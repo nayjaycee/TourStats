@@ -1,124 +1,124 @@
 {
   "events": [
     {
-      "timestamp": "2026-08-08 12:00:04 ET",
+      "timestamp": "2026-08-09 18:03:45 ET",
       "type": "field_odds_refresh",
       "event_name": "Wyndham Championship",
-      "details": "Field updated: 13"
+      "details": "Field updated: 13, 27"
     },
     {
-      "timestamp": "2026-08-08 12:00:12 ET",
+      "timestamp": "2026-08-09 18:03:45 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 81 players"
     },
     {
-      "timestamp": "2026-08-08 11:32:41 ET",
+      "timestamp": "2026-08-09 17:30:52 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 81 players"
     },
     {
-      "timestamp": "2026-08-08 11:00:11 ET",
+      "timestamp": "2026-08-09 13:30:46 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 81 players"
     },
     {
-      "timestamp": "2026-08-07 23:30:06 ET",
+      "timestamp": "2026-08-09 12:33:46 ET",
       "type": "live_odds_refresh",
       "event_name": "",
-      "details": "Live odds refreshed \u2014 144 players"
+      "details": "Live odds refreshed \u2014 81 players"
     },
     {
-      "timestamp": "2026-08-07 23:00:08 ET",
+      "timestamp": "2026-08-09 11:09:01 ET",
       "type": "live_odds_refresh",
       "event_name": "",
-      "details": "Live odds refreshed \u2014 144 players"
+      "details": "Live odds refreshed \u2014 81 players"
     },
     {
-      "timestamp": "2026-08-07 22:30:07 ET",
+      "timestamp": "2026-08-08 23:30:07 ET",
       "type": "live_odds_refresh",
       "event_name": "",
-      "details": "Live odds refreshed \u2014 144 players"
+      "details": "Live odds refreshed \u2014 81 players"
     },
     {
-      "timestamp": "2026-08-07 22:00:08 ET",
+      "timestamp": "2026-08-08 23:00:10 ET",
       "type": "live_odds_refresh",
       "event_name": "",
-      "details": "Live odds refreshed \u2014 144 players"
+      "details": "Live odds refreshed \u2014 81 players"
     },
     {
-      "timestamp": "2026-08-07 21:30:07 ET",
+      "timestamp": "2026-08-08 22:30:08 ET",
       "type": "live_odds_refresh",
       "event_name": "",
-      "details": "Live odds refreshed \u2014 144 players"
+      "details": "Live odds refreshed \u2014 81 players"
     },
     {
-      "timestamp": "2026-08-07 21:06:33 ET",
-      "type": "field_odds_refresh",
-      "event_name": "Wyndham Championship",
-      "details": "Field updated: 13"
-    },
-    {
-      "timestamp": "2026-08-07 21:00:10 ET",
+      "timestamp": "2026-08-08 22:00:10 ET",
       "type": "live_odds_refresh",
       "event_name": "",
-      "details": "Live odds refreshed \u2014 144 players"
+      "details": "Live odds refreshed \u2014 81 players"
     },
     {
-      "timestamp": "2026-08-07 20:30:08 ET",
+      "timestamp": "2026-08-08 20:30:38 ET",
       "type": "live_odds_refresh",
       "event_name": "",
-      "details": "Live odds refreshed \u2014 144 players"
+      "details": "Live odds refreshed \u2014 81 players"
     },
     {
-      "timestamp": "2026-08-07 20:00:17 ET",
+      "timestamp": "2026-08-08 18:30:06 ET",
       "type": "live_odds_refresh",
       "event_name": "",
-      "details": "Live odds refreshed \u2014 146 players"
+      "details": "Live odds refreshed \u2014 81 players"
     },
     {
-      "timestamp": "2026-08-07 17:36:43 ET",
+      "timestamp": "2026-08-08 16:30:09 ET",
       "type": "live_odds_refresh",
       "event_name": "",
-      "details": "Live odds refreshed \u2014 146 players"
+      "details": "Live odds refreshed \u2014 81 players"
     },
     {
-      "timestamp": "2026-08-07 17:08:52 ET",
+      "timestamp": "2026-08-08 16:00:09 ET",
       "type": "live_odds_refresh",
       "event_name": "",
-      "details": "Live odds refreshed \u2014 146 players"
+      "details": "Live odds refreshed \u2014 81 players"
     },
     {
-      "timestamp": "2026-08-07 16:34:34 ET",
+      "timestamp": "2026-08-08 15:30:10 ET",
       "type": "live_odds_refresh",
       "event_name": "",
-      "details": "Live odds refreshed \u2014 146 players"
+      "details": "Live odds refreshed \u2014 81 players"
     },
     {
-      "timestamp": "2026-08-07 15:00:10 ET",
+      "timestamp": "2026-08-08 15:00:10 ET",
       "type": "live_odds_refresh",
       "event_name": "",
-      "details": "Live odds refreshed \u2014 146 players"
+      "details": "Live odds refreshed \u2014 81 players"
     },
     {
-      "timestamp": "2026-08-07 14:30:07 ET",
+      "timestamp": "2026-08-08 14:30:08 ET",
       "type": "live_odds_refresh",
       "event_name": "",
-      "details": "Live odds refreshed \u2014 146 players"
+      "details": "Live odds refreshed \u2014 81 players"
     },
     {
-      "timestamp": "2026-08-07 13:00:09 ET",
+      "timestamp": "2026-08-08 14:00:11 ET",
       "type": "live_odds_refresh",
       "event_name": "",
-      "details": "Live odds refreshed \u2014 146 players"
+      "details": "Live odds refreshed \u2014 81 players"
     },
     {
-      "timestamp": "2026-08-07 12:30:07 ET",
+      "timestamp": "2026-08-08 13:30:08 ET",
       "type": "live_odds_refresh",
       "event_name": "",
-      "details": "Live odds refreshed \u2014 146 players"
+      "details": "Live odds refreshed \u2014 81 players"
+    },
+    {
+      "timestamp": "2026-08-08 13:00:09 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 81 players"
     }
   ]
 }
