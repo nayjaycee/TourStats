@@ -1,6 +1,12 @@
 {
   "events": [
     {
+      "timestamp": "2026-08-10 19:33:43 ET",
+      "type": "approach_refresh",
+      "event_name": "",
+      "details": "Approach skill refreshed \u2014 1,235 rows (l12/l24/ytd)"
+    },
+    {
       "timestamp": "2026-08-10 19:33:42 ET",
       "type": "rounds_refresh",
       "event_name": "",
@@ -110,12 +116,6 @@
     },
     {
       "timestamp": "2026-08-09 17:30:52 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 81 players"
-    },
-    {
-      "timestamp": "2026-08-09 13:30:46 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 81 players"
