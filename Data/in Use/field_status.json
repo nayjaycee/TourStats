@@ -74,8 +74,14 @@
       "Yellamaraju, Sudarshan",
       "Young, Cameron"
     ],
-    "last_updated": "2026-08-10 12:00:12 ET",
+    "last_updated": "2026-08-10 19:33:11 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-08-10 19:33:11 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-08-10 12:00:12 ET",
         "added": [
@@ -293,15 +299,6 @@
           "Higgo, Garrick"
         ],
         "note": "+6 / -2"
-      },
-      {
-        "timestamp": "2026-08-03 13:44:58 ET",
-        "added": [
-          "Springer, Hayden",
-          "Villegas, Camilo"
-        ],
-        "withdrawn": [],
-        "note": "+2 / -0"
       }
     ]
   },
