@@ -74,8 +74,14 @@
       "Yellamaraju, Sudarshan",
       "Young, Cameron"
     ],
-    "last_updated": "2026-08-10 19:33:11 ET",
+    "last_updated": "2026-08-10 19:33:31 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-08-10 19:33:31 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-08-10 19:33:11 ET",
         "added": [],
@@ -283,22 +289,6 @@
           "Berger, Daniel"
         ],
         "note": "+1 / -1"
-      },
-      {
-        "timestamp": "2026-08-04 12:00:15 ET",
-        "added": [
-          "Huskey, Keenan",
-          "List, Luke",
-          "McGirt, William",
-          "Rodriguez, Lorenzo",
-          "Silverman, Ben",
-          "Stanger, Jimmy"
-        ],
-        "withdrawn": [
-          "Cantlay, Patrick",
-          "Higgo, Garrick"
-        ],
-        "note": "+6 / -2"
       }
     ]
   },
