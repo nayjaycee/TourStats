@@ -74,8 +74,14 @@
       "Yellamaraju, Sudarshan",
       "Young, Cameron"
     ],
-    "last_updated": "2026-08-11 06:03:08 ET",
+    "last_updated": "2026-08-11 18:05:31 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-08-11 18:05:31 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-08-11 06:03:08 ET",
         "added": [],
@@ -275,16 +281,6 @@
         "added": [],
         "withdrawn": [],
         "note": "No changes"
-      },
-      {
-        "timestamp": "2026-08-05 18:00:45 ET",
-        "added": [
-          "Merritt, Troy"
-        ],
-        "withdrawn": [
-          "Moore, Taylor"
-        ],
-        "note": "+1 / -1"
       }
     ]
   },
