@@ -1,6 +1,30 @@
 {
   "events": [
     {
+      "timestamp": "2026-08-13 12:00:03 ET",
+      "type": "field_odds_refresh",
+      "event_name": "FedEx St. Jude Championship",
+      "details": "Field updated: 27"
+    },
+    {
+      "timestamp": "2026-08-13 12:00:08 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 69 players"
+    },
+    {
+      "timestamp": "2026-08-13 11:30:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 69 players"
+    },
+    {
+      "timestamp": "2026-08-13 11:00:08 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 69 players"
+    },
+    {
       "timestamp": "2026-08-12 18:00:26 ET",
       "type": "field_odds_refresh",
       "event_name": "FedEx St. Jude Championship",
@@ -92,30 +116,6 @@
     },
     {
       "timestamp": "2026-08-09 22:00:04 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 81 players"
-    },
-    {
-      "timestamp": "2026-08-09 21:30:04 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 81 players"
-    },
-    {
-      "timestamp": "2026-08-09 21:00:04 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 81 players"
-    },
-    {
-      "timestamp": "2026-08-09 20:30:05 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 81 players"
-    },
-    {
-      "timestamp": "2026-08-09 20:02:04 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 81 players"
