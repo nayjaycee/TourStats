@@ -74,8 +74,14 @@
       "Yellamaraju, Sudarshan",
       "Young, Cameron"
     ],
-    "last_updated": "2026-08-13 18:00:04 ET",
+    "last_updated": "2026-08-14 12:00:03 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-08-14 12:00:03 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-08-13 18:00:04 ET",
         "added": [],
@@ -275,12 +281,6 @@
           "Yu, Kevin"
         ],
         "note": "+33 / -111"
-      },
-      {
-        "timestamp": "2026-08-09 18:03:45 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
       }
     ]
   },
