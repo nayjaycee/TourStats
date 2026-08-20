@@ -1,6 +1,30 @@
 {
   "events": [
     {
+      "timestamp": "2026-08-20 12:00:03 ET",
+      "type": "field_odds_refresh",
+      "event_name": "BMW Championship",
+      "details": "Field updated: 28"
+    },
+    {
+      "timestamp": "2026-08-20 12:00:08 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 50 players"
+    },
+    {
+      "timestamp": "2026-08-20 11:30:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 50 players"
+    },
+    {
+      "timestamp": "2026-08-20 11:00:08 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 50 players"
+    },
+    {
       "timestamp": "2026-08-19 12:00:05 ET",
       "type": "field_odds_refresh",
       "event_name": "BMW Championship",
@@ -92,30 +116,6 @@
     },
     {
       "timestamp": "2026-08-17 09:35:35 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 68 players"
-    },
-    {
-      "timestamp": "2026-08-17 09:35:34 ET",
-      "type": "approach_refresh",
-      "event_name": "",
-      "details": "Approach skill refreshed \u2014 1,235 rows (l12/l24/ytd)"
-    },
-    {
-      "timestamp": "2026-08-17 09:35:26 ET",
-      "type": "rounds_refresh",
-      "event_name": "",
-      "details": "Rounds refreshed \u2014 26,133 rows across 71 events. Finishes rebuilt."
-    },
-    {
-      "timestamp": "2026-08-17 09:35:13 ET",
-      "type": "field_odds_refresh",
-      "event_name": "BMW Championship",
-      "details": "Field updated: 28"
-    },
-    {
-      "timestamp": "2026-08-16 23:00:03 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 68 players"

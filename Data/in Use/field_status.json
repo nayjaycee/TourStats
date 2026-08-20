@@ -55,8 +55,14 @@
       "Woodland, Gary",
       "Young, Cameron"
     ],
-    "last_updated": "2026-08-19 12:00:05 ET",
+    "last_updated": "2026-08-20 12:00:03 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-08-20 12:00:03 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-08-19 12:00:05 ET",
         "added": [],
@@ -130,12 +136,6 @@
           "Yellamaraju, Sudarshan"
         ],
         "note": "+0 / -19"
-      },
-      {
-        "timestamp": "2026-08-14 12:00:03 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
       }
     ]
   },
