@@ -1,6 +1,66 @@
 {
   "events": [
     {
+      "timestamp": "2026-08-24 12:06:33 ET",
+      "type": "field_odds_refresh",
+      "event_name": "TOUR Championship",
+      "details": "Field updated: 60"
+    },
+    {
+      "timestamp": "2026-08-23 22:30:03 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 50 players"
+    },
+    {
+      "timestamp": "2026-08-23 22:00:03 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 50 players"
+    },
+    {
+      "timestamp": "2026-08-23 21:30:03 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 50 players"
+    },
+    {
+      "timestamp": "2026-08-23 21:00:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 50 players"
+    },
+    {
+      "timestamp": "2026-08-23 20:30:20 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 50 players"
+    },
+    {
+      "timestamp": "2026-08-23 20:00:13 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 50 players"
+    },
+    {
+      "timestamp": "2026-08-23 19:30:21 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 50 players"
+    },
+    {
+      "timestamp": "2026-08-23 19:04:13 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 50 players"
+    },
+    {
+      "timestamp": "2026-08-23 18:30:11 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 50 players"
+    },
+    {
       "timestamp": "2026-08-23 18:01:56 ET",
       "type": "field_odds_refresh",
       "event_name": "BMW Championship",
@@ -56,66 +116,6 @@
     },
     {
       "timestamp": "2026-08-23 14:00:09 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
-    },
-    {
-      "timestamp": "2026-08-23 13:00:08 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
-    },
-    {
-      "timestamp": "2026-08-23 12:30:05 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
-    },
-    {
-      "timestamp": "2026-08-23 12:00:03 ET",
-      "type": "field_odds_refresh",
-      "event_name": "BMW Championship",
-      "details": "Field updated: 28"
-    },
-    {
-      "timestamp": "2026-08-23 12:00:08 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
-    },
-    {
-      "timestamp": "2026-08-23 11:30:06 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
-    },
-    {
-      "timestamp": "2026-08-23 11:00:08 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
-    },
-    {
-      "timestamp": "2026-08-22 22:00:09 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
-    },
-    {
-      "timestamp": "2026-08-22 21:30:06 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
-    },
-    {
-      "timestamp": "2026-08-22 21:00:08 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
-    },
-    {
-      "timestamp": "2026-08-22 20:30:04 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 50 players"
