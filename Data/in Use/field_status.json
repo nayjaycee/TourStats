@@ -35,8 +35,14 @@
       "Woodland, Gary",
       "Young, Cameron"
     ],
-    "last_updated": "2026-08-24 20:36:23 ET",
+    "last_updated": "2026-08-28 06:00:13 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-08-28 06:00:13 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-08-24 20:36:23 ET",
         "added": [],
@@ -108,12 +114,6 @@
       },
       {
         "timestamp": "2026-08-19 12:00:05 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
-      },
-      {
-        "timestamp": "2026-08-18 18:00:04 ET",
         "added": [],
         "withdrawn": [],
         "note": "No changes"

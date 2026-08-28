@@ -1,6 +1,114 @@
 {
   "events": [
     {
+      "timestamp": "2026-08-28 06:00:13 ET",
+      "type": "field_odds_refresh",
+      "event_name": "TOUR Championship",
+      "details": "Field updated: 60"
+    },
+    {
+      "timestamp": "2026-08-27 23:30:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 29 players"
+    },
+    {
+      "timestamp": "2026-08-27 23:00:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 29 players"
+    },
+    {
+      "timestamp": "2026-08-27 22:30:03 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 29 players"
+    },
+    {
+      "timestamp": "2026-08-27 22:00:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 29 players"
+    },
+    {
+      "timestamp": "2026-08-27 21:30:11 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 29 players"
+    },
+    {
+      "timestamp": "2026-08-27 21:00:23 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 29 players"
+    },
+    {
+      "timestamp": "2026-08-27 20:30:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 29 players"
+    },
+    {
+      "timestamp": "2026-08-27 20:00:06 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 29 players"
+    },
+    {
+      "timestamp": "2026-08-27 19:30:03 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 29 players"
+    },
+    {
+      "timestamp": "2026-08-27 19:00:31 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 29 players"
+    },
+    {
+      "timestamp": "2026-08-27 18:33:36 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 29 players"
+    },
+    {
+      "timestamp": "2026-08-27 16:03:59 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 30 players"
+    },
+    {
+      "timestamp": "2026-08-27 15:03:53 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 30 players"
+    },
+    {
+      "timestamp": "2026-08-27 14:04:45 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 30 players"
+    },
+    {
+      "timestamp": "2026-08-27 12:36:20 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 30 players"
+    },
+    {
+      "timestamp": "2026-08-27 11:30:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 30 players"
+    },
+    {
+      "timestamp": "2026-08-27 11:00:08 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 30 players"
+    },
+    {
       "timestamp": "2026-08-24 20:36:33 ET",
       "type": "approach_refresh",
       "event_name": "",
@@ -11,114 +119,6 @@
       "type": "rounds_refresh",
       "event_name": "",
       "details": "Rounds refreshed \u2014 26,975 rows across 74 events. Finishes rebuilt."
-    },
-    {
-      "timestamp": "2026-08-24 20:36:23 ET",
-      "type": "field_odds_refresh",
-      "event_name": "TOUR Championship",
-      "details": "Field updated: 60"
-    },
-    {
-      "timestamp": "2026-08-24 20:36:20 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 30 players"
-    },
-    {
-      "timestamp": "2026-08-24 20:36:18 ET",
-      "type": "approach_refresh",
-      "event_name": "",
-      "details": "Approach skill refreshed \u2014 1,231 rows (l12/l24/ytd)"
-    },
-    {
-      "timestamp": "2026-08-24 20:36:15 ET",
-      "type": "rounds_refresh",
-      "event_name": "",
-      "details": "Rounds refreshed \u2014 26,975 rows across 74 events. Finishes rebuilt."
-    },
-    {
-      "timestamp": "2026-08-24 20:36:04 ET",
-      "type": "field_odds_refresh",
-      "event_name": "TOUR Championship",
-      "details": "Field updated: 60"
-    },
-    {
-      "timestamp": "2026-08-24 18:02:02 ET",
-      "type": "field_odds_refresh",
-      "event_name": "TOUR Championship",
-      "details": "Field updated: 60"
-    },
-    {
-      "timestamp": "2026-08-24 12:06:33 ET",
-      "type": "field_odds_refresh",
-      "event_name": "TOUR Championship",
-      "details": "Field updated: 60"
-    },
-    {
-      "timestamp": "2026-08-23 22:30:03 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
-    },
-    {
-      "timestamp": "2026-08-23 22:00:03 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
-    },
-    {
-      "timestamp": "2026-08-23 21:30:03 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
-    },
-    {
-      "timestamp": "2026-08-23 21:00:04 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
-    },
-    {
-      "timestamp": "2026-08-23 20:30:20 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
-    },
-    {
-      "timestamp": "2026-08-23 20:00:13 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
-    },
-    {
-      "timestamp": "2026-08-23 19:30:21 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
-    },
-    {
-      "timestamp": "2026-08-23 19:04:13 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
-    },
-    {
-      "timestamp": "2026-08-23 18:30:11 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
-    },
-    {
-      "timestamp": "2026-08-23 18:01:56 ET",
-      "type": "field_odds_refresh",
-      "event_name": "BMW Championship",
-      "details": "Field updated: 28"
-    },
-    {
-      "timestamp": "2026-08-23 18:01:56 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 50 players"
     }
   ]
 }
