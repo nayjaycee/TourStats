@@ -1,6 +1,18 @@
 {
   "events": [
     {
+      "timestamp": "2026-08-28 12:00:04 ET",
+      "type": "field_odds_refresh",
+      "event_name": "TOUR Championship",
+      "details": "Field updated: 60"
+    },
+    {
+      "timestamp": "2026-08-28 12:00:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 29 players"
+    },
+    {
       "timestamp": "2026-08-28 06:00:13 ET",
       "type": "field_odds_refresh",
       "event_name": "TOUR Championship",
@@ -107,18 +119,6 @@
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 30 players"
-    },
-    {
-      "timestamp": "2026-08-24 20:36:33 ET",
-      "type": "approach_refresh",
-      "event_name": "",
-      "details": "Approach skill refreshed \u2014 1,231 rows (l12/l24/ytd)"
-    },
-    {
-      "timestamp": "2026-08-24 20:36:32 ET",
-      "type": "rounds_refresh",
-      "event_name": "",
-      "details": "Rounds refreshed \u2014 26,975 rows across 74 events. Finishes rebuilt."
     }
   ]
 }
