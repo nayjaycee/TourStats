@@ -1,6 +1,42 @@
 {
   "events": [
     {
+      "timestamp": "2026-08-30 12:03:55 ET",
+      "type": "field_odds_refresh",
+      "event_name": "TOUR Championship",
+      "details": "Field updated: 60"
+    },
+    {
+      "timestamp": "2026-08-30 12:03:55 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 29 players"
+    },
+    {
+      "timestamp": "2026-08-29 23:00:07 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 29 players"
+    },
+    {
+      "timestamp": "2026-08-29 19:30:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 29 players"
+    },
+    {
+      "timestamp": "2026-08-29 19:00:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 29 players"
+    },
+    {
+      "timestamp": "2026-08-29 18:30:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 29 players"
+    },
+    {
       "timestamp": "2026-08-29 18:00:03 ET",
       "type": "field_odds_refresh",
       "event_name": "TOUR Championship",
@@ -80,42 +116,6 @@
     },
     {
       "timestamp": "2026-08-28 17:03:49 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 29 players"
-    },
-    {
-      "timestamp": "2026-08-28 16:33:37 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 29 players"
-    },
-    {
-      "timestamp": "2026-08-28 16:11:27 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 29 players"
-    },
-    {
-      "timestamp": "2026-08-28 15:02:39 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 29 players"
-    },
-    {
-      "timestamp": "2026-08-28 13:02:40 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 29 players"
-    },
-    {
-      "timestamp": "2026-08-28 12:00:04 ET",
-      "type": "field_odds_refresh",
-      "event_name": "TOUR Championship",
-      "details": "Field updated: 60"
-    },
-    {
-      "timestamp": "2026-08-28 12:00:05 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
