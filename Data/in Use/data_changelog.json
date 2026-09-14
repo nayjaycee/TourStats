@@ -1,121 +1,121 @@
 {
   "events": [
     {
-      "timestamp": "2026-08-30 12:03:55 ET",
+      "timestamp": "2026-09-14 09:36:29 ET",
       "type": "field_odds_refresh",
-      "event_name": "TOUR Championship",
-      "details": "Field updated: 60"
+      "event_name": "Biltmore Championship Asheville",
+      "details": "Field updated: 557"
     },
     {
-      "timestamp": "2026-08-30 12:03:55 ET",
+      "timestamp": "2026-09-13 20:04:02 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
     },
     {
-      "timestamp": "2026-08-29 23:00:07 ET",
+      "timestamp": "2026-09-13 18:30:52 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
     },
     {
-      "timestamp": "2026-08-29 19:30:04 ET",
+      "timestamp": "2026-09-13 14:35:55 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
     },
     {
-      "timestamp": "2026-08-29 19:00:05 ET",
+      "timestamp": "2026-09-12 22:02:40 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
     },
     {
-      "timestamp": "2026-08-29 18:30:04 ET",
+      "timestamp": "2026-09-12 21:39:26 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
     },
     {
-      "timestamp": "2026-08-29 18:00:03 ET",
-      "type": "field_odds_refresh",
-      "event_name": "TOUR Championship",
-      "details": "Field updated: 60"
-    },
-    {
-      "timestamp": "2026-08-29 18:00:06 ET",
+      "timestamp": "2026-09-11 20:01:16 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
     },
     {
-      "timestamp": "2026-08-29 17:30:04 ET",
+      "timestamp": "2026-09-11 13:30:03 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
     },
     {
-      "timestamp": "2026-08-29 17:00:05 ET",
+      "timestamp": "2026-09-11 13:00:03 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
     },
     {
-      "timestamp": "2026-08-29 16:30:04 ET",
+      "timestamp": "2026-09-10 20:30:04 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
     },
     {
-      "timestamp": "2026-08-29 16:00:05 ET",
+      "timestamp": "2026-09-10 20:00:04 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
     },
     {
-      "timestamp": "2026-08-29 15:30:04 ET",
+      "timestamp": "2026-09-10 19:30:04 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
     },
     {
-      "timestamp": "2026-08-29 15:00:07 ET",
+      "timestamp": "2026-09-10 19:00:04 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
     },
     {
-      "timestamp": "2026-08-29 14:06:40 ET",
+      "timestamp": "2026-09-10 18:30:12 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
     },
     {
-      "timestamp": "2026-08-29 13:00:59 ET",
+      "timestamp": "2026-09-10 18:00:04 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
     },
     {
-      "timestamp": "2026-08-29 11:32:09 ET",
+      "timestamp": "2026-09-10 17:30:11 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
     },
     {
-      "timestamp": "2026-08-28 22:30:17 ET",
+      "timestamp": "2026-09-10 17:00:11 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
     },
     {
-      "timestamp": "2026-08-28 20:02:30 ET",
+      "timestamp": "2026-09-10 16:30:20 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
     },
     {
-      "timestamp": "2026-08-28 17:03:49 ET",
+      "timestamp": "2026-09-10 15:30:13 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 29 players"
+    },
+    {
+      "timestamp": "2026-09-10 15:00:19 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
