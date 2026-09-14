@@ -1,6 +1,12 @@
 {
   "events": [
     {
+      "timestamp": "2026-09-14 09:36:39 ET",
+      "type": "rounds_refresh",
+      "event_name": "",
+      "details": "Rounds refreshed \u2014 28,751 rows across 79 events. Finishes rebuilt."
+    },
+    {
       "timestamp": "2026-09-14 09:36:29 ET",
       "type": "field_odds_refresh",
       "event_name": "Biltmore Championship Asheville",
@@ -110,12 +116,6 @@
     },
     {
       "timestamp": "2026-09-10 15:30:13 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 29 players"
-    },
-    {
-      "timestamp": "2026-09-10 15:00:19 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 29 players"
