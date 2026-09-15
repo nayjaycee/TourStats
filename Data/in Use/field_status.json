@@ -137,8 +137,14 @@
       "Yribarren, Phillip",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-09-15 11:56:19 ET",
+    "last_updated": "2026-09-15 12:00:03 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-09-15 12:00:03 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-09-15 11:56:19 ET",
         "added": [
@@ -358,33 +364,6 @@
         "added": [],
         "withdrawn": [],
         "note": "No changes"
-      },
-      {
-        "timestamp": "2026-08-24 12:06:33 ET",
-        "added": [],
-        "withdrawn": [
-          "Brennan, Michael",
-          "Cauley, Bud",
-          "Cole, Eric",
-          "Echavarria, Nico",
-          "Fowler, Rickie",
-          "Griffin, Ben",
-          "Hisatsune, Ryo",
-          "Hojgaard, Nicolai",
-          "Im, Sungjae",
-          "Kitayama, Kurt",
-          "Knapp, Jake",
-          "McCarty, Matt",
-          "McNealy, Maverick",
-          "Noren, Alex",
-          "Poston, J.T.",
-          "Rai, Aaron",
-          "Straka, Sepp",
-          "Theegala, Sahith",
-          "Thomas, Justin",
-          "Thorbjornsen, Michael"
-        ],
-        "note": "+0 / -20"
       }
     ]
   },
