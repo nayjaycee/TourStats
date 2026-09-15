@@ -2,7 +2,7 @@
   "this_week": {
     "event_id": 557,
     "event_name": "Biltmore Championship Asheville",
-    "player_count": 128,
+    "player_count": 132,
     "player_names": [
       "Bauchou, Zach",
       "Bertagnole, Carson",
@@ -27,6 +27,7 @@
       "Deneen, Morgan",
       "Dou, Zecheng",
       "Dumont De Chassart, Adrien",
+      "Duncan, Austin",
       "Duncan, Tyler",
       "Dunlap, Nick",
       "Echavarria, Nico",
@@ -46,6 +47,7 @@
       "Grillo, Emiliano",
       "Hadwin, Adam",
       "Hardy, Nick",
+      "Harper, Keller",
       "Higgs, Harry",
       "Hirata, Kensei",
       "Hisatsune, Ryo",
@@ -84,9 +86,10 @@
       "Moore, Taylor",
       "Mouw, William",
       "Nakajima, Keita",
-      "Noh, S.Y.",
+      "Norlander, Henrik",
       "Novak, Andrew",
       "Nyholm, Pontus",
+      "Oxendine, Spencer",
       "Parry, John",
       "Paul, Jeremy",
       "Pavon, Matthieu",
@@ -131,10 +134,25 @@
       "Whaley, Vince",
       "Wise, Aaron",
       "Wu, Dylan",
+      "Yribarren, Phillip",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-09-14 09:36:29 ET",
+    "last_updated": "2026-09-15 11:56:19 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-09-15 11:56:19 ET",
+        "added": [
+          "Duncan, Austin",
+          "Harper, Keller",
+          "Norlander, Henrik",
+          "Oxendine, Spencer",
+          "Yribarren, Phillip"
+        ],
+        "withdrawn": [
+          "Noh, S.Y."
+        ],
+        "note": "+5 / -1"
+      },
       {
         "timestamp": "2026-09-14 09:36:29 ET",
         "added": [
@@ -367,12 +385,6 @@
           "Thorbjornsen, Michael"
         ],
         "note": "+0 / -20"
-      },
-      {
-        "timestamp": "2026-08-23 18:01:56 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
       }
     ]
   },
