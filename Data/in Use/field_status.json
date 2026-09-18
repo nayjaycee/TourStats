@@ -137,8 +137,14 @@
       "Yribarren, Phillip",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-09-18 06:00:12 ET",
+    "last_updated": "2026-09-18 12:00:03 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-09-18 12:00:03 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-09-18 06:00:12 ET",
         "added": [],
@@ -362,12 +368,6 @@
           "Young, Cameron"
         ],
         "note": "+127 / -29"
-      },
-      {
-        "timestamp": "2026-08-30 12:03:55 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
       }
     ]
   },
