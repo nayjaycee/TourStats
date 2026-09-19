@@ -1,6 +1,30 @@
 {
   "events": [
     {
+      "timestamp": "2026-09-19 12:00:04 ET",
+      "type": "field_odds_refresh",
+      "event_name": "Biltmore Championship Asheville",
+      "details": "Field updated: 557, 500"
+    },
+    {
+      "timestamp": "2026-09-19 12:00:08 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 130 players"
+    },
+    {
+      "timestamp": "2026-09-19 11:30:12 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 130 players"
+    },
+    {
+      "timestamp": "2026-09-19 11:00:24 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 130 players"
+    },
+    {
       "timestamp": "2026-09-19 06:00:27 ET",
       "type": "field_odds_refresh",
       "event_name": "Biltmore Championship Asheville",
@@ -95,30 +119,6 @@
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 131 players"
-    },
-    {
-      "timestamp": "2026-09-18 14:00:26 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 131 players"
-    },
-    {
-      "timestamp": "2026-09-18 13:30:12 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 131 players"
-    },
-    {
-      "timestamp": "2026-09-18 13:00:11 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 131 players"
-    },
-    {
-      "timestamp": "2026-09-18 12:00:03 ET",
-      "type": "field_odds_refresh",
-      "event_name": "Biltmore Championship Asheville",
-      "details": "Field updated: 557"
     }
   ]
 }
