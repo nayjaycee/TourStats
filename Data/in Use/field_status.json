@@ -29,8 +29,14 @@
       "Thomas, Justin",
       "Young, Cameron"
     ],
-    "last_updated": "2026-09-22 12:00:04 ET",
+    "last_updated": "2026-09-22 18:04:06 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-09-22 18:04:06 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-09-22 12:00:04 ET",
         "added": [],
@@ -225,12 +231,6 @@
       },
       {
         "timestamp": "2026-09-19 06:00:27 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
-      },
-      {
-        "timestamp": "2026-09-18 18:00:12 ET",
         "added": [],
         "withdrawn": [],
         "note": "No changes"
