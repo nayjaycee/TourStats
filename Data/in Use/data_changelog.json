@@ -1,6 +1,24 @@
 {
   "events": [
     {
+      "timestamp": "2026-09-26 12:01:34 ET",
+      "type": "field_odds_refresh",
+      "event_name": "Presidents Cup",
+      "details": "Field updated: 500"
+    },
+    {
+      "timestamp": "2026-09-26 12:01:34 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 76 players"
+    },
+    {
+      "timestamp": "2026-09-26 11:30:13 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 76 players"
+    },
+    {
       "timestamp": "2026-09-26 06:00:17 ET",
       "type": "field_odds_refresh",
       "event_name": "Presidents Cup",
@@ -98,24 +116,6 @@
     },
     {
       "timestamp": "2026-09-25 15:30:12 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 76 players"
-    },
-    {
-      "timestamp": "2026-09-25 15:00:04 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 76 players"
-    },
-    {
-      "timestamp": "2026-09-25 14:30:14 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 76 players"
-    },
-    {
-      "timestamp": "2026-09-25 14:00:15 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 76 players"
