@@ -29,8 +29,14 @@
       "Thomas, Justin",
       "Young, Cameron"
     ],
-    "last_updated": "2026-09-27 12:00:12 ET",
+    "last_updated": "2026-09-27 18:00:03 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-09-27 18:00:03 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-09-27 12:00:12 ET",
         "added": [],
@@ -81,12 +87,6 @@
       },
       {
         "timestamp": "2026-09-24 18:00:17 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
-      },
-      {
-        "timestamp": "2026-09-24 12:00:03 ET",
         "added": [],
         "withdrawn": [],
         "note": "No changes"
@@ -214,8 +214,14 @@
       "Yellamaraju, Sudarshan",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-09-27 12:00:12 ET",
+    "last_updated": "2026-09-27 18:00:03 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-09-27 18:00:03 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-09-27 12:00:12 ET",
         "added": [],
@@ -586,12 +592,6 @@
           "Yu, Kevin"
         ],
         "note": "+30 / -101"
-      },
-      {
-        "timestamp": "2026-08-02 18:00:03 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
       }
     ]
   }
