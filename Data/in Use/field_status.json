@@ -29,8 +29,14 @@
       "Thomas, Justin",
       "Young, Cameron"
     ],
-    "last_updated": "2026-09-27 06:00:15 ET",
+    "last_updated": "2026-09-27 12:00:12 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-09-27 12:00:12 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-09-27 06:00:15 ET",
         "added": [],
@@ -81,12 +87,6 @@
       },
       {
         "timestamp": "2026-09-24 12:00:03 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
-      },
-      {
-        "timestamp": "2026-09-23 18:00:12 ET",
         "added": [],
         "withdrawn": [],
         "note": "No changes"
@@ -214,8 +214,14 @@
       "Yellamaraju, Sudarshan",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-09-27 06:00:15 ET",
+    "last_updated": "2026-09-27 12:00:12 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-09-27 12:00:12 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-09-27 06:00:15 ET",
         "added": [],
@@ -586,53 +592,6 @@
         "added": [],
         "withdrawn": [],
         "note": "No changes"
-      },
-      {
-        "timestamp": "2026-08-01 12:14:52 ET",
-        "added": [
-          "Akina, Kihei",
-          "Berger, Daniel",
-          "Brown, Blades",
-          "Cauley, Bud",
-          "Collet, Tyler",
-          "Fitzpatrick, Alex",
-          "Harman, Brian",
-          "Hrabak, Cooper",
-          "Kim, Tom",
-          "Kohles, Ben",
-          "Noren, Alex",
-          "Pan, C.T.",
-          "Poston, J.T.",
-          "Rai, Aaron",
-          "Reitan, Kristoffer",
-          "Smalley, Alex",
-          "Straka, Sepp",
-          "Theegala, Sahith",
-          "Thomas, Justin"
-        ],
-        "withdrawn": [
-          "Bhatia, Akshay",
-          "Bridgeman, Jacob",
-          "Clark, Wyndham",
-          "Conners, Corey",
-          "Dalke, Brad",
-          "Fowler, Rickie",
-          "Gotterup, Chris",
-          "Henley, Russell",
-          "Hojgaard, Nicolai",
-          "Hooks, Joe",
-          "Jennings, William",
-          "Kim, Si Woo",
-          "Knapp, Jake",
-          "Nakajima, Keita",
-          "Ruffels, Ryan",
-          "Schauffele, Xander",
-          "Spaun, J.J.",
-          "Ventura, Kristoffer",
-          "Wilkes-Krier, Patrick",
-          "Yellamaraju, Sudarshan"
-        ],
-        "note": "+19 / -20"
       }
     ]
   }
