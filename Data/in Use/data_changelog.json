@@ -1,6 +1,24 @@
 {
   "events": [
     {
+      "timestamp": "2026-09-28 10:16:50 ET",
+      "type": "field_odds_refresh",
+      "event_name": "Bank of Utah Championship",
+      "details": "Field updated: 554"
+    },
+    {
+      "timestamp": "2026-09-27 21:30:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 76 players"
+    },
+    {
+      "timestamp": "2026-09-27 18:30:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 76 players"
+    },
+    {
       "timestamp": "2026-09-27 18:00:03 ET",
       "type": "field_odds_refresh",
       "event_name": "Presidents Cup",
@@ -98,24 +116,6 @@
     },
     {
       "timestamp": "2026-09-26 22:30:14 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 76 players"
-    },
-    {
-      "timestamp": "2026-09-26 21:30:14 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 76 players"
-    },
-    {
-      "timestamp": "2026-09-26 21:00:18 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 76 players"
-    },
-    {
-      "timestamp": "2026-09-26 20:30:11 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 76 players"
