@@ -21,6 +21,7 @@
       "Davis, Cam",
       "Dou, Zecheng",
       "Dumont De Chassart, Adrien",
+      "Duncan, Tyler",
       "Dunlap, Nick",
       "Eckroat, Austin",
       "Ewart, A.J.",
@@ -32,7 +33,6 @@
       "Ghim, Doug",
       "Glover, Lucas",
       "Greyserman, Max",
-      "Griffin, Lanto",
       "Grillo, Emiliano",
       "Hall, Harry",
       "Higgo, Garrick",
@@ -59,7 +59,6 @@
       "Koivun, Jackson",
       "Lamprecht, Christo",
       "Lebioda, Hank",
-      "Lee, K.H.",
       "Li, Haotong",
       "Lingmerth, David",
       "Lipsky, David",
@@ -94,6 +93,7 @@
       "Salinda, Isaiah",
       "Sargent, Gordon",
       "Schenk, Adam",
+      "Shelley, Tyson",
       "Shipley, Neal",
       "Silverman, Ben",
       "Skinns, David",
@@ -121,8 +121,20 @@
       "Yellamaraju, Sudarshan",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-09-28 10:16:50 ET",
+    "last_updated": "2026-09-28 12:02:03 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-09-28 12:02:03 ET",
+        "added": [
+          "Duncan, Tyler",
+          "Shelley, Tyson"
+        ],
+        "withdrawn": [
+          "Griffin, Lanto",
+          "Lee, K.H."
+        ],
+        "note": "+2 / -2"
+      },
       {
         "timestamp": "2026-09-28 10:16:50 ET",
         "added": [
@@ -309,12 +321,6 @@
       },
       {
         "timestamp": "2026-09-25 12:00:04 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
-      },
-      {
-        "timestamp": "2026-09-25 06:00:13 ET",
         "added": [],
         "withdrawn": [],
         "note": "No changes"
