@@ -2,9 +2,10 @@
   "this_week": {
     "event_id": 554,
     "event_name": "Bank of Utah Championship",
-    "player_count": 116,
+    "player_count": 120,
     "player_names": [
       "Akina, Kihei",
+      "An, Seonghyeon",
       "Bauchou, Zach",
       "Bezuidenhout, Christiaan",
       "Blair, Zac",
@@ -64,6 +65,7 @@
       "Lingmerth, David",
       "Lipsky, David",
       "Lower, Justin",
+      "Lundell, Carson",
       "Malnati, Peter",
       "Martin, Ben",
       "Mauss, Bowen",
@@ -86,6 +88,7 @@
       "Power, Seamus",
       "Putnam, Andrew",
       "Ramey, Chad",
+      "Rasmussen, Rhett",
       "Riley, Davis",
       "Rodgers, Patrick",
       "Roy, Kevin",
@@ -99,6 +102,7 @@
       "Skinns, David",
       "Smith, Jordan",
       "Smotherman, Austin",
+      "Snyder, Matt",
       "Springer, Hayden",
       "Stanger, Jimmy",
       "Streelman, Kevin",
@@ -121,8 +125,19 @@
       "Yellamaraju, Sudarshan",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-09-28 18:06:58 ET",
+    "last_updated": "2026-09-29 06:01:16 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-09-29 06:01:16 ET",
+        "added": [
+          "An, Seonghyeon",
+          "Lundell, Carson",
+          "Rasmussen, Rhett",
+          "Snyder, Matt"
+        ],
+        "withdrawn": [],
+        "note": "+4 / -0"
+      },
       {
         "timestamp": "2026-09-28 18:06:58 ET",
         "added": [
@@ -319,12 +334,6 @@
       },
       {
         "timestamp": "2026-09-26 06:00:17 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
-      },
-      {
-        "timestamp": "2026-09-25 18:00:13 ET",
         "added": [],
         "withdrawn": [],
         "note": "No changes"
