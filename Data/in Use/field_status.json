@@ -24,7 +24,6 @@
       "Dumont De Chassart, Adrien",
       "Duncan, Tyler",
       "Dunlap, Nick",
-      "Eckroat, Austin",
       "Ewart, A.J.",
       "Finau, Tony",
       "Fishburn, Patrick",
@@ -38,6 +37,7 @@
       "Grillo, Emiliano",
       "Hall, Harry",
       "Higgo, Garrick",
+      "Higgs, Harry",
       "Highsmith, Joe",
       "Hirata, Kensei",
       "Hodges, Lee",
@@ -125,8 +125,18 @@
       "Yellamaraju, Sudarshan",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-09-30 12:00:05 ET",
+    "last_updated": "2026-09-30 18:01:46 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-09-30 18:01:46 ET",
+        "added": [
+          "Higgs, Harry"
+        ],
+        "withdrawn": [
+          "Eckroat, Austin"
+        ],
+        "note": "+1 / -1"
+      },
       {
         "timestamp": "2026-09-30 12:00:05 ET",
         "added": [],
@@ -328,12 +338,6 @@
       },
       {
         "timestamp": "2026-09-27 06:00:15 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
-      },
-      {
-        "timestamp": "2026-09-26 18:06:46 ET",
         "added": [],
         "withdrawn": [],
         "note": "No changes"
