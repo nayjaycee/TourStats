@@ -36,6 +36,7 @@
       "Greyserman, Max",
       "Grillo, Emiliano",
       "Hall, Harry",
+      "Hardy, Nick",
       "Higgo, Garrick",
       "Higgs, Harry",
       "Highsmith, Joe",
@@ -78,7 +79,6 @@
       "Mouw, William",
       "Neergaard-Petersen, Rasmus",
       "Nyholm, Pontus",
-      "Pan, C.T.",
       "Parry, John",
       "Pavon, Matthieu",
       "Penge, Marco",
@@ -125,8 +125,18 @@
       "Yellamaraju, Sudarshan",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-10-01 06:01:06 ET",
+    "last_updated": "2026-10-01 12:02:30 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-10-01 12:02:30 ET",
+        "added": [
+          "Hardy, Nick"
+        ],
+        "withdrawn": [
+          "Pan, C.T."
+        ],
+        "note": "+1 / -1"
+      },
       {
         "timestamp": "2026-10-01 06:01:06 ET",
         "added": [],
@@ -332,12 +342,6 @@
       },
       {
         "timestamp": "2026-09-27 18:00:03 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
-      },
-      {
-        "timestamp": "2026-09-27 12:00:12 ET",
         "added": [],
         "withdrawn": [],
         "note": "No changes"
