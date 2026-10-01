@@ -1,6 +1,12 @@
 {
   "events": [
     {
+      "timestamp": "2026-10-01 06:01:06 ET",
+      "type": "field_odds_refresh",
+      "event_name": "Bank of Utah Championship",
+      "details": "Field updated: 554"
+    },
+    {
       "timestamp": "2026-09-30 18:01:46 ET",
       "type": "field_odds_refresh",
       "event_name": "Bank of Utah Championship",
@@ -113,12 +119,6 @@
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 76 players"
-    },
-    {
-      "timestamp": "2026-09-27 12:00:12 ET",
-      "type": "field_odds_refresh",
-      "event_name": "Presidents Cup",
-      "details": "Field updated: 500, 554"
     }
   ]
 }
