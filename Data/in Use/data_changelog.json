@@ -1,6 +1,48 @@
 {
   "events": [
     {
+      "timestamp": "2026-10-02 12:01:03 ET",
+      "type": "field_odds_refresh",
+      "event_name": "Bank of Utah Championship",
+      "details": "Field updated: 554"
+    },
+    {
+      "timestamp": "2026-10-02 12:01:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 119 players"
+    },
+    {
+      "timestamp": "2026-10-01 21:35:19 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 120 players"
+    },
+    {
+      "timestamp": "2026-10-01 20:01:13 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 120 players"
+    },
+    {
+      "timestamp": "2026-10-01 17:00:18 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 120 players"
+    },
+    {
+      "timestamp": "2026-10-01 14:01:52 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 120 players"
+    },
+    {
+      "timestamp": "2026-10-01 13:30:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 120 players"
+    },
+    {
       "timestamp": "2026-10-01 12:02:30 ET",
       "type": "field_odds_refresh",
       "event_name": "Bank of Utah Championship",
@@ -74,48 +116,6 @@
     },
     {
       "timestamp": "2026-09-27 21:30:04 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 76 players"
-    },
-    {
-      "timestamp": "2026-09-27 18:30:05 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 76 players"
-    },
-    {
-      "timestamp": "2026-09-27 18:00:03 ET",
-      "type": "field_odds_refresh",
-      "event_name": "Presidents Cup",
-      "details": "Field updated: 500, 554"
-    },
-    {
-      "timestamp": "2026-09-27 18:00:03 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 76 players"
-    },
-    {
-      "timestamp": "2026-09-27 17:30:03 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 76 players"
-    },
-    {
-      "timestamp": "2026-09-27 17:00:13 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 76 players"
-    },
-    {
-      "timestamp": "2026-09-27 15:00:09 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 76 players"
-    },
-    {
-      "timestamp": "2026-09-27 14:30:11 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 76 players"
