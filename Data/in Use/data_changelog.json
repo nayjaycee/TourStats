@@ -1,6 +1,42 @@
 {
   "events": [
     {
+      "timestamp": "2026-10-02 18:00:13 ET",
+      "type": "field_odds_refresh",
+      "event_name": "Bank of Utah Championship",
+      "details": "Field updated: 554"
+    },
+    {
+      "timestamp": "2026-10-02 18:00:13 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 119 players"
+    },
+    {
+      "timestamp": "2026-10-02 17:00:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 119 players"
+    },
+    {
+      "timestamp": "2026-10-02 14:30:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 119 players"
+    },
+    {
+      "timestamp": "2026-10-02 13:37:49 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 119 players"
+    },
+    {
+      "timestamp": "2026-10-02 13:07:00 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 119 players"
+    },
+    {
       "timestamp": "2026-10-02 12:01:03 ET",
       "type": "field_odds_refresh",
       "event_name": "Bank of Utah Championship",
@@ -83,42 +119,6 @@
       "type": "rounds_refresh",
       "event_name": "",
       "details": "Rounds refreshed \u2014 30,003 rows across 82 events. Finishes rebuilt."
-    },
-    {
-      "timestamp": "2026-09-29 11:37:37 ET",
-      "type": "field_odds_refresh",
-      "event_name": "Bank of Utah Championship",
-      "details": "Field updated: 554"
-    },
-    {
-      "timestamp": "2026-09-29 06:01:16 ET",
-      "type": "field_odds_refresh",
-      "event_name": "Bank of Utah Championship",
-      "details": "Field updated: 554"
-    },
-    {
-      "timestamp": "2026-09-28 18:06:58 ET",
-      "type": "field_odds_refresh",
-      "event_name": "Bank of Utah Championship",
-      "details": "Field updated: 554"
-    },
-    {
-      "timestamp": "2026-09-28 12:02:03 ET",
-      "type": "field_odds_refresh",
-      "event_name": "Bank of Utah Championship",
-      "details": "Field updated: 554"
-    },
-    {
-      "timestamp": "2026-09-28 10:16:50 ET",
-      "type": "field_odds_refresh",
-      "event_name": "Bank of Utah Championship",
-      "details": "Field updated: 554"
-    },
-    {
-      "timestamp": "2026-09-27 21:30:04 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 76 players"
     }
   ]
 }
