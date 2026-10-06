@@ -1,6 +1,12 @@
 {
   "events": [
     {
+      "timestamp": "2026-10-06 09:32:17 ET",
+      "type": "field_odds_refresh",
+      "event_name": "Baycurrent Classic",
+      "details": "Field updated: 527"
+    },
+    {
       "timestamp": "2026-10-06 06:01:13 ET",
       "type": "field_odds_refresh",
       "event_name": "Baycurrent Classic",
@@ -113,12 +119,6 @@
       "type": "field_odds_refresh",
       "event_name": "Bank of Utah Championship",
       "details": "Field updated: 554"
-    },
-    {
-      "timestamp": "2026-10-01 12:02:31 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 120 players"
     }
   ]
 }
