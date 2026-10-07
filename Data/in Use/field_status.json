@@ -77,8 +77,14 @@
       "Yonezawa, Ren",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-10-07 12:00:04 ET",
+    "last_updated": "2026-10-07 18:00:54 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-10-07 18:00:54 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-10-07 12:00:04 ET",
         "added": [],
@@ -260,12 +266,6 @@
           "Eckroat, Austin"
         ],
         "note": "+1 / -1"
-      },
-      {
-        "timestamp": "2026-09-30 12:00:05 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
       }
     ]
   },

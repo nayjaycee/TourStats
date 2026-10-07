@@ -1,6 +1,12 @@
 {
   "events": [
     {
+      "timestamp": "2026-10-07 18:00:54 ET",
+      "type": "field_odds_refresh",
+      "event_name": "Baycurrent Classic",
+      "details": "Field updated: 527"
+    },
+    {
       "timestamp": "2026-10-07 12:00:04 ET",
       "type": "field_odds_refresh",
       "event_name": "Baycurrent Classic",
@@ -110,12 +116,6 @@
     },
     {
       "timestamp": "2026-10-01 17:00:18 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 120 players"
-    },
-    {
-      "timestamp": "2026-10-01 14:01:52 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
