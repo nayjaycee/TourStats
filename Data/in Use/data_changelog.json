@@ -1,6 +1,90 @@
 {
   "events": [
     {
+      "timestamp": "2026-10-08 18:00:03 ET",
+      "type": "field_odds_refresh",
+      "event_name": "Baycurrent Classic",
+      "details": "Field updated: 527"
+    },
+    {
+      "timestamp": "2026-10-08 18:00:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 72 players"
+    },
+    {
+      "timestamp": "2026-10-08 17:30:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 72 players"
+    },
+    {
+      "timestamp": "2026-10-08 17:00:10 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 72 players"
+    },
+    {
+      "timestamp": "2026-10-08 16:30:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 72 players"
+    },
+    {
+      "timestamp": "2026-10-08 16:00:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 72 players"
+    },
+    {
+      "timestamp": "2026-10-08 15:30:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 72 players"
+    },
+    {
+      "timestamp": "2026-10-08 15:00:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 72 players"
+    },
+    {
+      "timestamp": "2026-10-08 14:30:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 72 players"
+    },
+    {
+      "timestamp": "2026-10-08 14:00:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 72 players"
+    },
+    {
+      "timestamp": "2026-10-08 13:30:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 72 players"
+    },
+    {
+      "timestamp": "2026-10-08 13:05:10 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 72 players"
+    },
+    {
+      "timestamp": "2026-10-08 12:30:03 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 72 players"
+    },
+    {
+      "timestamp": "2026-10-08 11:30:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 72 players"
+    },
+    {
       "timestamp": "2026-10-07 18:00:54 ET",
       "type": "field_odds_refresh",
       "event_name": "Baycurrent Classic",
@@ -35,90 +119,6 @@
       "type": "field_odds_refresh",
       "event_name": "Bank of Utah Championship",
       "details": "Field updated: 554, 527"
-    },
-    {
-      "timestamp": "2026-10-03 23:30:33 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 70 players"
-    },
-    {
-      "timestamp": "2026-10-03 14:03:08 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 118 players"
-    },
-    {
-      "timestamp": "2026-10-03 11:02:31 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 118 players"
-    },
-    {
-      "timestamp": "2026-10-02 18:00:13 ET",
-      "type": "field_odds_refresh",
-      "event_name": "Bank of Utah Championship",
-      "details": "Field updated: 554"
-    },
-    {
-      "timestamp": "2026-10-02 18:00:13 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 119 players"
-    },
-    {
-      "timestamp": "2026-10-02 17:00:05 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 119 players"
-    },
-    {
-      "timestamp": "2026-10-02 14:30:05 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 119 players"
-    },
-    {
-      "timestamp": "2026-10-02 13:37:49 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 119 players"
-    },
-    {
-      "timestamp": "2026-10-02 13:07:00 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 119 players"
-    },
-    {
-      "timestamp": "2026-10-02 12:01:03 ET",
-      "type": "field_odds_refresh",
-      "event_name": "Bank of Utah Championship",
-      "details": "Field updated: 554"
-    },
-    {
-      "timestamp": "2026-10-02 12:01:04 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 119 players"
-    },
-    {
-      "timestamp": "2026-10-01 21:35:19 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 120 players"
-    },
-    {
-      "timestamp": "2026-10-01 20:01:13 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 120 players"
-    },
-    {
-      "timestamp": "2026-10-01 17:00:18 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 120 players"
     }
   ]
 }
