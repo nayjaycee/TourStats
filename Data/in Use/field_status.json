@@ -77,8 +77,14 @@
       "Yonezawa, Ren",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-10-09 06:00:16 ET",
+    "last_updated": "2026-10-09 12:00:05 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-10-09 12:00:05 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-10-09 06:00:16 ET",
         "added": [],
@@ -252,16 +258,6 @@
         "added": [],
         "withdrawn": [],
         "note": "No changes"
-      },
-      {
-        "timestamp": "2026-10-01 12:02:30 ET",
-        "added": [
-          "Hardy, Nick"
-        ],
-        "withdrawn": [
-          "Pan, C.T."
-        ],
-        "note": "+1 / -1"
       }
     ]
   },
