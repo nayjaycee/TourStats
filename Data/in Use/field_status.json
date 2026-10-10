@@ -77,8 +77,14 @@
       "Yonezawa, Ren",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-10-10 12:02:59 ET",
+    "last_updated": "2026-10-10 18:00:11 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-10-10 18:00:11 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-10-10 12:02:59 ET",
         "added": [],
@@ -252,12 +258,6 @@
           "Yellamaraju, Sudarshan"
         ],
         "note": "+35 / -83"
-      },
-      {
-        "timestamp": "2026-10-04 06:01:11 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
       }
     ]
   },
