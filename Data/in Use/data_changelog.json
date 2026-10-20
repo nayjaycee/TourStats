@@ -1,6 +1,12 @@
 {
   "events": [
     {
+      "timestamp": "2026-10-20 18:00:26 ET",
+      "type": "field_odds_refresh",
+      "event_name": "Butterfield Bermuda Championship",
+      "details": "Field updated: 528"
+    },
+    {
       "timestamp": "2026-10-20 16:34:07 ET",
       "type": "approach_refresh",
       "event_name": "",
@@ -110,12 +116,6 @@
     },
     {
       "timestamp": "2026-10-11 12:00:11 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 72 players"
-    },
-    {
-      "timestamp": "2026-10-11 11:30:15 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 72 players"
