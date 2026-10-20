@@ -3949,6 +3949,78 @@ year,event_name,event_id,event_completed,player_name,dg_id,finish_text,finish_nu
 2026,3M Open,525,2026-07-26,"Wu, Dylan",25002,CUT,,0,0,0,0,0,1
 2026,3M Open,525,2026-07-26,"Yellamaraju, Sudarshan",29925,CUT,,0,0,0,0,0,1
 2026,3M Open,525,2026-07-26,"van Rooyen, Erik",17550,CUT,,0,0,0,0,0,1
+2026,Baycurrent Classic,527,2026-10-11,"Brennan, Michael",29197,1,1.0,1,1,1,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Bridgeman, Jacob",29433,T2,2.0,0,1,1,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Mitchell, Keith",17365,T2,2.0,0,1,1,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Gerard, Ryan",29767,T4,4.0,0,1,1,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Harman, Brian",8825,T4,4.0,0,1,1,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Jaeger, Stephan",16394,T4,4.0,0,1,1,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Schauffele, Xander",19895,T4,4.0,0,1,1,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Smith, Jordan",18586,T4,4.0,0,1,1,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Bauchou, Zach",19846,T9,9.0,0,0,1,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Im, Sungjae",17488,T9,9.0,0,0,1,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Lee, Min Woo",16841,T9,9.0,0,0,1,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Yonezawa, Ren",25739,T9,9.0,0,0,1,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Homa, Max",17538,T13,13.0,0,0,0,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Roy, Kevin",18424,T13,13.0,0,0,0,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Scott, Adam",6430,T13,13.0,0,0,0,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Spieth, Jordan",14636,T13,13.0,0,0,0,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Bezuidenhout, Christiaan",18103,T17,17.0,0,0,0,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Ghim, Doug",24550,T17,17.0,0,0,0,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Kim, Michael",17543,T17,17.0,0,0,0,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Kohles, Ben",16395,T17,17.0,0,0,0,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Horschel, Billy",11276,T21,21.0,0,0,0,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Matsuyama, Hideki",13562,T21,21.0,0,0,0,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Kanaya, Takumi",19729,T23,23.0,0,0,0,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Meissner, Mac",28159,T23,23.0,0,0,0,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Neergaard-Petersen, Rasmus",23841,T23,23.0,0,0,0,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Parry, John",13764,T23,23.0,0,0,0,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Sunagawa, Kosuke",19682,T23,23.0,0,0,0,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Thomas, Justin",14139,T23,23.0,0,0,0,1,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Castillo, Ricky",27819,T29,29.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Ishizaka, Tomohiro",25538,T29,29.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"McCarthy, Denny",19870,T29,29.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Rodgers, Patrick",16283,T29,29.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Echavarria, Nico",22833,T33,33.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Fujimoto, Yoshinori",11773,T33,33.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Hodges, Lee",25157,T33,33.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Hosono, Yusaku",25797,T33,33.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Keefer, Johnny",32457,T33,33.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Morikawa, Collin",22085,T33,33.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Putnam, Andrew",14704,T33,33.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Thorbjornsen, Michael",26649,T33,33.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Bradley, Keegan",13872,T41,41.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Finau, Tony",11676,T41,41.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Hisatsune, Ryo",22760,T41,41.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Hossler, Beau",15470,T41,41.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Kozuma, Jinichiro",14209,T41,41.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Moore, Taylor",21944,T41,41.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Suber, Jackson",29279,T41,41.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Taylor, Nick",13126,T41,41.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Ventura, Kristoffer",15651,T41,41.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Coody, Pierceson",28309,T50,50.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"McCarty, Matt",28635,T50,50.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Nakajima, Keita",21074,T50,50.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Wallace, Matt",20706,T50,50.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Iwasaki, Aguri",28203,T54,54.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Lipsky, David",15980,T54,54.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Pendrith, Taylor",17780,T54,54.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Phillips, Chandler",27164,T54,54.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Thompson, Davis",27364,T54,54.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"McNealy, Maverick",18634,T59,59.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Yu, Kevin",17881,T59,59.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Greyserman, Max",23465,T61,61.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Kitayama, Kurt",21891,T61,61.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Clark, Wyndham",23604,T63,63.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Smalley, Alex",18474,T63,63.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Lee, Sang-hee",13923,65,65.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Fisk, Steven",26657,66,66.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Iwata, Hiroshi",9099,67,67.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Theegala, Sahith",23014,68,68.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Nagasaki, Koshin",31582,69,69.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Hoge, Tom",15575,70,70.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Fowler, Rickie",12965,71,71.0,0,0,0,0,1,0
+2026,Baycurrent Classic,527,2026-10-11,"Potgieter, Aldrich",27900,72,72.0,0,0,0,0,1,0
 2026,Genesis Scottish Open,541,2026-07-12,"Kim, Tom",24766,1,1.0,1,1,1,1,1,0
 2026,Genesis Scottish Open,541,2026-07-12,"Lee, Min Woo",16841,2,2.0,0,1,1,1,1,0
 2026,Genesis Scottish Open,541,2026-07-12,"Fitzpatrick, Matt",17646,T3,3.0,0,1,1,1,1,0
@@ -9600,6 +9672,281 @@ year,event_name,event_id,event_completed,player_name,dg_id,finish_text,finish_nu
 2026,FedEx Open de France,2026137,2026-09-27,"Walker, Euan",27147,CUT,,0,0,0,0,0,1
 2026,FedEx Open de France,2026137,2026-09-27,"Waring, Paul",12426,CUT,,0,0,0,0,0,1
 2026,FedEx Open de France,2026137,2026-09-27,"Zanotti, Fabrizio",9842,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Forrest, Grant",16475,1,1.0,1,1,1,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Lopez-Chacarra, Eugenio",26745,T2,2.0,0,1,1,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Perez, Victor",20730,T2,2.0,0,1,1,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Olesen, Jacob Skov",25611,4,4.0,0,1,1,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Brown, Daniel",20766,T5,5.0,0,1,1,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Dean, Joe",16497,T5,5.0,0,1,1,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Aberg, Ludvig",23950,T7,7.0,0,0,1,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Girrbach, Joel",15592,T7,7.0,0,0,1,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Lindell, Oliver",20085,T7,7.0,0,0,1,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Otaegui, Adrian",14975,T7,7.0,0,0,1,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Couvra, Martin",27811,T11,11.0,0,0,0,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Lagergren, Joakim",14780,T11,11.0,0,0,0,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Crocker, Sean",23610,T13,13.0,0,0,0,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Lawrence, Thriston",18105,T13,13.0,0,0,0,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Lowry, Shane",13900,T13,13.0,0,0,0,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Luiten, Joost",10158,T13,13.0,0,0,0,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Mazzoli, Stefano",20844,T13,13.0,0,0,0,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Valimaki, Sami",23816,T13,13.0,0,0,0,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Wiesberger, Bernd",9531,T13,13.0,0,0,0,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Lemke, Niklas",10418,T20,20.0,0,0,0,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Molinari, Francesco",7655,T20,20.0,0,0,0,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Moller, Niklas Norgaard",15676,T20,20.0,0,0,0,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Penge, Marco",22465,T20,20.0,0,0,0,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Rozner, Antoine",18770,T20,20.0,0,0,0,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Vaillant, Tom",28157,T20,20.0,0,0,0,1,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Ayora, Angel",30445,T26,26.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Del Rey, Alejandro",22259,T26,26.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Du Plessis, Hennie",19421,T26,26.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Hillier, Daniel",21362,T26,26.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Jordan, Matthew",25601,T26,26.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Winther, Jeff",15680,T26,26.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Aphibarnrat, Kiradech",12321,T32,32.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Ballester, Jose Luis",28473,T32,32.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Garcia-Heredia, Alfredo",7887,T32,32.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Hidalgo, Angel",24127,T32,32.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Laporta, Francesco",14987,T32,32.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Daffue, Mj",17068,T37,37.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Elvira, Manuel",26008,T37,37.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Garcia, Sergio",5689,T37,37.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Lindberg, Mikael",20084,T37,37.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"List, Luke",7960,T37,37.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Puig, David",28984,T37,37.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Syme, Connor",22089,T37,37.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Vidal, Quim",29712,T37,37.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Wenyi, Ding",26193,T37,37.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Bairstow, Sam",28615,T46,46.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Kimsey, Nathan",18027,T46,46.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Larrazabal, Pablo",9133,T46,46.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Van Driel, Darius",13374,T46,46.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Von Dellingshausen, Nicolai",22231,T46,46.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Wu, Ashun",11763,T46,46.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Langasque, Romain",16652,T52,52.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Stewart, Michael",15867,T52,52.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Robinson-Thompson, Brandon",24497,54,54.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Campillo, Jorge",14016,T55,55.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Dantorp, Jens",14018,T55,55.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Elvira Mijares, Ignacio",12988,T55,55.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Helligkilde, Marcus",20190,T55,55.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Lacroix, Frederic",23733,T55,55.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Manassero, Matteo",11460,T55,55.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Pepperell, Eddie",15113,T55,55.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Ritchie, JC",18174,T55,55.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Scrivener, Jason",12734,T55,55.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Hoshino, Rikuya",19190,T64,64.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Noren, Alex",10419,T64,64.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Paratore, Renato",16549,T64,64.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Paul, Jeremy",22087,67,67.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Celli, Filippo",23549,68,68.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Guillamoundeguy, Oihan",28239,T69,69.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Law, David",14784,T69,69.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Stone, Brandon",15229,T69,69.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Da Costa Rodrigues, Daniel",27149,72,72.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Ko, Jeong Weon",26213,73,73.0,0,0,0,0,1,0
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Aiken, Thomas",7679,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Armitage, Marcus",17813,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Banos Ramos, Gonzalo",36134,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Bradbury, Dan",29971,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Bryant, Davis",32550,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Cabrera Bello, Rafa",7457,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Cantero Gutierrez, Ivan",19635,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Clements, Todd",22608,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Coussaud, Ugo",20727,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"De Leo, Gregorio",26506,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Desoisa, Sebastian",34569,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Detry, Thomas",14181,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Ferguson, Ewen",21646,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Fisher, Ross",9396,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Frittelli, Dylan",11955,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Garcia Rodriguez, Sebastian",12258,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Gavins, Daniel",18241,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Gouveia, Ricardo",18722,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Guerrier, Julien",10201,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Gumberg, Jordan",23892,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Hatton, Tyrrell",14796,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Hill, Calum",25131,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Hojgaard, Nicolai",23602,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Hollick, Michael",15993,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Jimenez Romero, Sergio",36135,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Johnston, Ryggs",32449,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Katsuragawa, Yuto",20448,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Kobori, Kazuma",24369,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Kruyswijk, Jacques",16896,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Mansell, Richard",24185,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Mckibbin , Tom",22322,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Meronk, Adrian",14196,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Micheluzzi, David",19224,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Migliozzi, Guido",17357,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Morrison, James",11061,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Naidoo, Dylan",19429,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Premlall, Yurav",25890,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Ravetto, David",23416,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Reed, Patrick",14838,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Rodriguez Andreu, Alejandro",28602,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Rose, Justin",6093,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Rosenmuller, Thomas",22736,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Salama, Juan",20699,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Schaper, Jayden Trey",26991,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Schmidt, Ben",27258,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Schott, Freddy",27588,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Senior, Jack",15115,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Siem, Marcel",6950,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Smylie, Elvis",24200,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Soderberg, Sebastian",18517,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Steinlechner, Maximilian",21677,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Sterne, Richard",7049,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Strydom, Ockie",13731,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Sullivan, Andy",15326,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Veerman, Johannes",20522,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Watson, Bubba",7334,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Willett, Danny",12920,CUT,,0,0,0,0,0,1
+2026,Open de España presented by Madrid,2026139,2026-10-11,"Zhou, Yanhan",29119,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Lopez-Chacarra, Eugenio",26745,1,1.0,1,1,1,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Hillier, Daniel",21362,2,2.0,0,1,1,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Hidalgo, Angel",24127,T3,3.0,0,1,1,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Meronk, Adrian",14196,T3,3.0,0,1,1,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"De Leo, Gregorio",26506,T5,5.0,0,1,1,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Fleetwood, Tommy",12294,T5,5.0,0,1,1,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Luiten, Joost",10158,T5,5.0,0,1,1,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Ritchie, JC",18174,T5,5.0,0,1,1,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Detry, Thomas",14181,T9,9.0,0,0,1,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Macintyre, Robert",23323,T9,9.0,0,0,1,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Mckibbin , Tom",22322,T9,9.0,0,0,1,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Otaegui, Adrian",14975,T9,9.0,0,0,1,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Canter, Laurie",14795,T13,13.0,0,0,0,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Girrbach, Joel",15592,T13,13.0,0,0,0,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Crocker, Sean",23610,T15,15.0,0,0,0,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Elvira Mijares, Ignacio",12988,T15,15.0,0,0,0,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Jamieson, Scott",11397,T15,15.0,0,0,0,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Lowry, Shane",13900,T15,15.0,0,0,0,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Schaper, Jayden Trey",26991,T15,15.0,0,0,0,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Moller, Niklas Norgaard",15676,T20,20.0,0,0,0,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Olesen, Jacob Skov",25611,T20,20.0,0,0,0,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Rai, Aaron",18554,T20,20.0,0,0,0,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Gumberg, Jordan",23892,T23,23.0,0,0,0,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Kimsey, Nathan",18027,T23,23.0,0,0,0,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Lacroix, Frederic",23733,T23,23.0,0,0,0,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Lahiri, Anirban",12669,T23,23.0,0,0,0,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Laporta, Francesco",14987,T23,23.0,0,0,0,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Reed, Patrick",14838,T23,23.0,0,0,0,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Vaillant, Tom",28157,T23,23.0,0,0,0,1,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Armitage, Marcus",17813,T30,30.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Kaneko, Kota",28268,T30,30.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Clements, Todd",22608,T32,32.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Jarvis, Casey",26947,T32,32.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Bradbury, Dan",29971,T34,34.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Ferguson, Ewen",21646,T34,34.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Manassero, Matteo",11460,T34,34.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Migliozzi, Guido",17357,T34,34.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Sandhu, Yuvraj Singh",23060,T34,34.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Schott, Freddy",27588,T34,34.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Von Dellingshausen, Nicolai",22231,T34,34.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Wiesberger, Bernd",9531,T34,34.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"An, Byeong Hun",14459,T42,42.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Chouhan, Om Prakash",13794,T42,42.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Couvra, Martin",27811,T42,42.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"McIlroy, Rory",10091,T42,42.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Morrison, James",11061,T42,42.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Rose, Justin",6093,T42,42.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Veerman, Johannes",20522,T42,42.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Bryant, Davis",32550,T49,49.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Kochhar, Karandeep",23056,T49,49.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Law, David",14784,T49,49.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Pepperell, Eddie",15113,T49,49.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Siem, Marcel",6950,T49,49.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Lawrence, Thriston",18105,54,54.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Mazzoli, Stefano",20844,T55,55.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Schmidt, Ben",27258,T55,55.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Senior, Jack",15115,T55,55.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Soderberg, Sebastian",18517,T55,55.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Talwar, Saptak",28553,T55,55.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Guillamoundeguy, Oihan",28239,T60,60.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Katsuragawa, Yuto",20448,T60,60.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Walker, Euan",27147,T60,60.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Langasque, Romain",16652,T63,63.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Peake, Ryan",15169,T63,63.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Robinson-Thompson, Brandon",24497,T63,63.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Baldwin, Matthew",13344,66,66.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Bergstrom, Albin",23620,T67,67.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Young, Daniel",19908,T67,67.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Adam, Cameron",34024,T69,69.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Dantorp, Jens",14018,T69,69.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Donald, Luke",4163,T69,69.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Elvira, Manuel",26008,T69,69.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Kapur, Shiv",9553,T69,69.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Townsend, Hugo",31165,T74,74.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Van Driel, Darius",13374,T74,74.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Cantero Gutierrez, Ivan",19635,T76,76.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Steinlechner, Maximilian",21677,T76,76.0,0,0,0,0,1,0
+2026,DP World India Championship,2026140,2026-10-18,"Ahlawat, Veer",22897,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Aphibarnrat, Kiradech",12321,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Ayora, Angel",30445,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Azhar, Mohd",27449,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Baisoya, Honey",16013,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Baisoya, Sachin",23823,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Berry, Joshua",31520,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Bhattacharya, Shaurya",29312,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Cabrera Bello, Rafa",7457,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Campillo, Jorge",14016,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Celli, Filippo",23549,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Cheema, Angad",15816,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Coussaud, Ugo",20727,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Da Costa Rodrigues, Daniel",27149,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Danek, Stepan",25946,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Fisher, Ross",9396,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Forrest, Grant",16475,WD,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Fox, Ryan",11889,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Frittelli, Dylan",11955,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Gandas, Manu",18058,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Garcia Rodriguez, Sebastian",12258,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Gouveia, Ricardo",18722,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Guerrier, Julien",10201,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Halvorsen, Andreas",17747,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Hollick, Michael",15993,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Hoshino, Rikuya",19190,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Hossain, Jamal",15206,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Jaglan, Shubham",33943,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Johnston, Ryggs",32449,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Jonsson, Tobias",28686,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Joshi, Khalin H",15156,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Kabthiyal, Anshul",29225,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Kaul, Kshitij Naveed",23825,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Khan, Rashid",12668,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Kinhult, Marcus",18514,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Ko, Jeong Weon",26213,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Lagergren, Joakim",14780,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Larrazabal, Pablo",9133,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Lee, Junghwan",13498,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Lemke, Niklas",10418,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Lindell, Oliver",20085,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Lombard, Zander",16897,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Madappa, Viraj",20882,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Malik, Amardip",10763,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Mory , Felix",25089,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Naidoo, Dylan",19429,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Paratore, Renato",16549,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Premlall, Yurav",25890,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Quayle, Anthony",18900,WD,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Ravetto, David",23416,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Repetto Taylor, Rocco Paolo",31235,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Rozner, Antoine",18770,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"S, Manoj",33187,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Sandhu, Ajeetesh",13801,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Scrivener, Jason",12734,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Sharma, Akshay",16085,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Sharma, Shubhankar",17081,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Sharma, Vishesh",33182,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Sheoran, Dhruv",24466,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Singh, Kartik",31786,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Smylie, Elvis",24200,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Sterne, Richard",7049,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Sullivan, Andy",15326,WD,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Tamang, Subash",31891,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Vidal, Quim",29712,CUT,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Willett, Danny",12920,WD,,0,0,0,0,0,1
+2026,DP World India Championship,2026140,2026-10-18,"Woo Lee, Min",16841,WD,,0,0,0,0,0,1
 2026,Alfred Dunhill Links Championship,2026144,2026-10-04,"Meronk, Adrian",14196,1,1.0,1,1,1,1,1,0
 2026,Alfred Dunhill Links Championship,2026144,2026-10-04,"Jarvis, Casey",26947,T2,2.0,0,1,1,1,1,0
 2026,Alfred Dunhill Links Championship,2026144,2026-10-04,"Moller, Niklas Norgaard",15676,T2,2.0,0,1,1,1,1,0
