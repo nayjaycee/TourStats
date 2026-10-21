@@ -125,8 +125,14 @@
       "Yonezawa, Ren",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-10-21 12:03:29 ET",
+    "last_updated": "2026-10-21 18:04:30 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-10-21 18:04:30 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-10-21 12:03:29 ET",
         "added": [],
@@ -339,12 +345,6 @@
       },
       {
         "timestamp": "2026-10-09 12:00:05 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
-      },
-      {
-        "timestamp": "2026-10-09 06:00:16 ET",
         "added": [],
         "withdrawn": [],
         "note": "No changes"
