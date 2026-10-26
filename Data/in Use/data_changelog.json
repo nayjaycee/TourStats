@@ -1,6 +1,12 @@
 {
   "events": [
     {
+      "timestamp": "2026-10-26 15:33:01 ET",
+      "type": "rounds_refresh",
+      "event_name": "",
+      "details": "Rounds refreshed \u2014 32,784 rows across 89 events. Finishes rebuilt."
+    },
+    {
       "timestamp": "2026-10-26 15:32:49 ET",
       "type": "field_odds_refresh",
       "event_name": "VidantaWorld Mexico Open",
@@ -110,12 +116,6 @@
     },
     {
       "timestamp": "2026-10-23 16:33:53 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 120 players"
-    },
-    {
-      "timestamp": "2026-10-23 13:06:28 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
