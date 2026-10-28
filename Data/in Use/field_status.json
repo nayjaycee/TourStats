@@ -125,8 +125,14 @@
       "Yellamaraju, Sudarshan",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-10-26 15:32:49 ET",
+    "last_updated": "2026-10-28 06:08:28 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-10-28 06:08:28 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-10-26 15:32:49 ET",
         "added": [
@@ -434,12 +440,6 @@
           "Wallace, Matt"
         ],
         "note": "+104 / -56"
-      },
-      {
-        "timestamp": "2026-10-11 12:00:09 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
       }
     ]
   },
