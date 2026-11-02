@@ -1,124 +1,124 @@
 {
   "events": [
     {
-      "timestamp": "2026-10-31 12:00:03 ET",
+      "timestamp": "2026-11-02 06:01:10 ET",
       "type": "field_odds_refresh",
-      "event_name": "VidantaWorld Mexico Open",
-      "details": "Field updated: 540, 457"
+      "event_name": "World Wide Technology Championship",
+      "details": "Field updated: 457"
     },
     {
-      "timestamp": "2026-10-31 12:00:05 ET",
+      "timestamp": "2026-11-01 23:01:44 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 68 players"
+    },
+    {
+      "timestamp": "2026-11-01 21:00:39 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 68 players"
+    },
+    {
+      "timestamp": "2026-11-01 14:30:16 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 68 players"
+    },
+    {
+      "timestamp": "2026-11-01 14:02:33 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 68 players"
+    },
+    {
+      "timestamp": "2026-11-01 12:34:27 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 68 players"
+    },
+    {
+      "timestamp": "2026-10-31 23:32:37 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 68 players"
+    },
+    {
+      "timestamp": "2026-10-31 21:01:19 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 119 players"
     },
     {
-      "timestamp": "2026-10-31 11:37:21 ET",
+      "timestamp": "2026-10-31 20:30:30 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 119 players"
     },
     {
-      "timestamp": "2026-10-30 23:30:06 ET",
+      "timestamp": "2026-10-31 20:00:17 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 119 players"
     },
     {
-      "timestamp": "2026-10-30 23:00:05 ET",
+      "timestamp": "2026-10-31 19:48:13 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 119 players"
     },
     {
-      "timestamp": "2026-10-30 22:30:04 ET",
+      "timestamp": "2026-10-31 17:32:05 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 119 players"
     },
     {
-      "timestamp": "2026-10-30 21:30:23 ET",
+      "timestamp": "2026-10-31 17:02:33 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 119 players"
     },
     {
-      "timestamp": "2026-10-30 21:00:43 ET",
+      "timestamp": "2026-10-31 15:32:42 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 119 players"
     },
     {
-      "timestamp": "2026-10-30 19:30:32 ET",
+      "timestamp": "2026-10-31 15:02:30 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 119 players"
     },
     {
-      "timestamp": "2026-10-30 17:00:58 ET",
+      "timestamp": "2026-10-31 14:30:04 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 119 players"
     },
     {
-      "timestamp": "2026-10-30 16:34:38 ET",
+      "timestamp": "2026-10-31 14:00:06 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 119 players"
     },
     {
-      "timestamp": "2026-10-30 15:00:05 ET",
+      "timestamp": "2026-10-31 13:30:05 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 119 players"
     },
     {
-      "timestamp": "2026-10-30 14:30:05 ET",
+      "timestamp": "2026-10-31 13:00:04 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 119 players"
     },
     {
-      "timestamp": "2026-10-30 12:00:04 ET",
-      "type": "field_odds_refresh",
-      "event_name": "VidantaWorld Mexico Open",
-      "details": "Field updated: 540"
-    },
-    {
-      "timestamp": "2026-10-30 12:00:07 ET",
+      "timestamp": "2026-10-31 12:34:17 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 119 players"
-    },
-    {
-      "timestamp": "2026-10-29 23:30:05 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 119 players"
-    },
-    {
-      "timestamp": "2026-10-29 23:00:05 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 119 players"
-    },
-    {
-      "timestamp": "2026-10-29 22:30:05 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 119 players"
-    },
-    {
-      "timestamp": "2026-10-29 22:00:06 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 119 players"
-    },
-    {
-      "timestamp": "2026-10-29 21:30:05 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 120 players"
     }
   ]
 }
