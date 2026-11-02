@@ -1,6 +1,12 @@
 {
   "events": [
     {
+      "timestamp": "2026-11-02 15:33:11 ET",
+      "type": "rounds_refresh",
+      "event_name": "",
+      "details": "Rounds refreshed \u2014 33,158 rows across 90 events. Finishes rebuilt."
+    },
+    {
       "timestamp": "2026-11-02 15:32:55 ET",
       "type": "field_odds_refresh",
       "event_name": "World Wide Technology Championship",
@@ -110,12 +116,6 @@
     },
     {
       "timestamp": "2026-10-31 14:00:06 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 119 players"
-    },
-    {
-      "timestamp": "2026-10-31 13:30:05 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 119 players"
