@@ -2,7 +2,7 @@
   "this_week": {
     "event_id": 457,
     "event_name": "World Wide Technology Championship",
-    "player_count": 116,
+    "player_count": 120,
     "player_names": [
       "Bauchou, Zach",
       "Bezuidenhout, Christiaan",
@@ -18,6 +18,7 @@
       "Dahmen, Joel",
       "Davis, Cam",
       "Donald, Luke",
+      "Donohue, Muzzy",
       "Dou, Zecheng",
       "Dumont De Chassart, Adrien",
       "Duncan, Tyler",
@@ -31,6 +32,7 @@
       "Garnett, Brice",
       "Gerard, Ryan",
       "Glover, Lucas",
+      "Gordon, Will",
       "Greyserman, Max",
       "Griffin, Ben",
       "Grillo, Emiliano",
@@ -66,8 +68,10 @@
       "Lindheim, Nicholas",
       "Lipsky, David",
       "Lower, Justin",
+      "Mack III, Willie",
       "Madariaga, Alejandro",
       "Malnati, Peter",
+      "Marchese, Nicholas",
       "Martin, Ben",
       "McCarthy, Denny",
       "McGreevy, Max",
@@ -93,7 +97,6 @@
       "Rozo, Marcelo",
       "Salinda, Isaiah",
       "Sargent, Gordon",
-      "Schenk, Adam",
       "Shipley, Neal",
       "Silverman, Ben",
       "Skinns, David",
@@ -107,6 +110,7 @@
       "Svensson, Jesper",
       "Taylor, Nick",
       "Tosti, Alejandro",
+      "Tseng, Nathan",
       "Valimaki, Sami",
       "Van Rooyen, Erik",
       "VanDerLaan, John",
@@ -121,8 +125,22 @@
       "Yellamaraju, Sudarshan",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-11-02 15:32:55 ET",
+    "last_updated": "2026-11-03 12:06:54 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-11-03 12:06:54 ET",
+        "added": [
+          "Donohue, Muzzy",
+          "Gordon, Will",
+          "Mack III, Willie",
+          "Marchese, Nicholas",
+          "Tseng, Nathan"
+        ],
+        "withdrawn": [
+          "Schenk, Adam"
+        ],
+        "note": "+5 / -1"
+      },
       {
         "timestamp": "2026-11-02 15:32:55 ET",
         "added": [],
@@ -329,12 +347,6 @@
       },
       {
         "timestamp": "2026-10-22 18:00:10 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
-      },
-      {
-        "timestamp": "2026-10-22 12:00:03 ET",
         "added": [],
         "withdrawn": [],
         "note": "No changes"
