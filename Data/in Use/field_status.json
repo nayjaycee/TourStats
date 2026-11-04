@@ -38,6 +38,7 @@
       "Grillo, Emiliano",
       "Hall, Harry",
       "Higgo, Garrick",
+      "Higgs, Harry",
       "Highsmith, Joe",
       "Hirata, Kensei",
       "Hitt, Austin",
@@ -87,7 +88,6 @@
       "Penge, Marco",
       "Peterson, Paul",
       "Phillips, Chandler",
-      "Potgieter, Aldrich",
       "Power, Seamus",
       "Putnam, Andrew",
       "Ramey, Chad",
@@ -125,8 +125,18 @@
       "Yellamaraju, Sudarshan",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-11-03 12:06:54 ET",
+    "last_updated": "2026-11-04 06:00:16 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-11-04 06:00:16 ET",
+        "added": [
+          "Higgs, Harry"
+        ],
+        "withdrawn": [
+          "Potgieter, Aldrich"
+        ],
+        "note": "+1 / -1"
+      },
       {
         "timestamp": "2026-11-03 12:06:54 ET",
         "added": [
@@ -344,12 +354,6 @@
           "Yonezawa, Ren"
         ],
         "note": "+45 / -45"
-      },
-      {
-        "timestamp": "2026-10-22 18:00:10 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
       }
     ]
   },
