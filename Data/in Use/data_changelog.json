@@ -1,6 +1,66 @@
 {
   "events": [
     {
+      "timestamp": "2026-11-06 12:05:14 ET",
+      "type": "field_odds_refresh",
+      "event_name": "World Wide Technology Championship",
+      "details": "Field updated: 457"
+    },
+    {
+      "timestamp": "2026-11-06 12:05:15 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 120 players"
+    },
+    {
+      "timestamp": "2026-11-06 11:05:10 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 120 players"
+    },
+    {
+      "timestamp": "2026-11-05 23:37:50 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 120 players"
+    },
+    {
+      "timestamp": "2026-11-05 23:01:29 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 120 players"
+    },
+    {
+      "timestamp": "2026-11-05 22:00:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 120 players"
+    },
+    {
+      "timestamp": "2026-11-05 21:30:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 120 players"
+    },
+    {
+      "timestamp": "2026-11-05 21:00:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 120 players"
+    },
+    {
+      "timestamp": "2026-11-05 20:36:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 120 players"
+    },
+    {
+      "timestamp": "2026-11-05 19:01:12 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 120 players"
+    },
+    {
       "timestamp": "2026-11-05 18:00:02 ET",
       "type": "field_odds_refresh",
       "event_name": "World Wide Technology Championship",
@@ -59,66 +119,6 @@
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
-    },
-    {
-      "timestamp": "2026-11-04 06:00:16 ET",
-      "type": "field_odds_refresh",
-      "event_name": "World Wide Technology Championship",
-      "details": "Field updated: 457"
-    },
-    {
-      "timestamp": "2026-11-03 12:06:54 ET",
-      "type": "field_odds_refresh",
-      "event_name": "World Wide Technology Championship",
-      "details": "Field updated: 457"
-    },
-    {
-      "timestamp": "2026-11-02 15:33:14 ET",
-      "type": "approach_refresh",
-      "event_name": "",
-      "details": "Approach skill refreshed \u2014 1,212 rows (l12/l24/ytd)"
-    },
-    {
-      "timestamp": "2026-11-02 15:33:11 ET",
-      "type": "rounds_refresh",
-      "event_name": "",
-      "details": "Rounds refreshed \u2014 33,158 rows across 90 events. Finishes rebuilt."
-    },
-    {
-      "timestamp": "2026-11-02 15:32:55 ET",
-      "type": "field_odds_refresh",
-      "event_name": "World Wide Technology Championship",
-      "details": "Field updated: 457"
-    },
-    {
-      "timestamp": "2026-11-02 12:05:03 ET",
-      "type": "field_odds_refresh",
-      "event_name": "World Wide Technology Championship",
-      "details": "Field updated: 457"
-    },
-    {
-      "timestamp": "2026-11-02 06:01:10 ET",
-      "type": "field_odds_refresh",
-      "event_name": "World Wide Technology Championship",
-      "details": "Field updated: 457"
-    },
-    {
-      "timestamp": "2026-11-01 23:01:44 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 68 players"
-    },
-    {
-      "timestamp": "2026-11-01 21:00:39 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 68 players"
-    },
-    {
-      "timestamp": "2026-11-01 14:30:16 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 68 players"
     }
   ]
 }

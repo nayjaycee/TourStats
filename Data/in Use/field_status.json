@@ -125,8 +125,14 @@
       "Yellamaraju, Sudarshan",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-11-05 18:00:02 ET",
+    "last_updated": "2026-11-06 12:05:14 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-11-06 12:05:14 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-11-05 18:00:02 ET",
         "added": [
@@ -260,12 +266,6 @@
           "Pan, C.T."
         ],
         "note": "+1 / -1"
-      },
-      {
-        "timestamp": "2026-10-28 06:08:28 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
       }
     ]
   },
