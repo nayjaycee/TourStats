@@ -1,121 +1,121 @@
 {
   "events": [
     {
-      "timestamp": "2026-11-06 12:05:14 ET",
+      "timestamp": "2026-11-07 06:00:14 ET",
       "type": "field_odds_refresh",
       "event_name": "World Wide Technology Championship",
-      "details": "Field updated: 457"
+      "details": "Field updated: 457, 558"
     },
     {
-      "timestamp": "2026-11-06 12:05:15 ET",
+      "timestamp": "2026-11-06 23:30:05 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
     },
     {
-      "timestamp": "2026-11-06 11:05:10 ET",
+      "timestamp": "2026-11-06 23:02:10 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
     },
     {
-      "timestamp": "2026-11-05 23:37:50 ET",
+      "timestamp": "2026-11-06 22:30:06 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
     },
     {
-      "timestamp": "2026-11-05 23:01:29 ET",
+      "timestamp": "2026-11-06 22:00:06 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
     },
     {
-      "timestamp": "2026-11-05 22:00:05 ET",
+      "timestamp": "2026-11-06 21:30:06 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
     },
     {
-      "timestamp": "2026-11-05 21:30:04 ET",
+      "timestamp": "2026-11-06 21:00:05 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
     },
     {
-      "timestamp": "2026-11-05 21:00:05 ET",
+      "timestamp": "2026-11-06 20:30:05 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
     },
     {
-      "timestamp": "2026-11-05 20:36:05 ET",
+      "timestamp": "2026-11-06 20:00:05 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
     },
     {
-      "timestamp": "2026-11-05 19:01:12 ET",
+      "timestamp": "2026-11-06 19:00:05 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
     },
     {
-      "timestamp": "2026-11-05 18:00:02 ET",
-      "type": "field_odds_refresh",
-      "event_name": "World Wide Technology Championship",
-      "details": "Field updated: 457"
-    },
-    {
-      "timestamp": "2026-11-05 18:00:05 ET",
+      "timestamp": "2026-11-06 18:34:07 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
     },
     {
-      "timestamp": "2026-11-05 17:35:00 ET",
+      "timestamp": "2026-11-06 17:32:41 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
     },
     {
-      "timestamp": "2026-11-05 17:00:38 ET",
+      "timestamp": "2026-11-06 16:30:05 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
     },
     {
-      "timestamp": "2026-11-05 14:31:24 ET",
+      "timestamp": "2026-11-06 16:00:04 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
     },
     {
-      "timestamp": "2026-11-05 14:00:33 ET",
+      "timestamp": "2026-11-06 15:30:03 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
     },
     {
-      "timestamp": "2026-11-05 13:30:37 ET",
+      "timestamp": "2026-11-06 15:00:48 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
     },
     {
-      "timestamp": "2026-11-05 13:04:00 ET",
+      "timestamp": "2026-11-06 14:34:06 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
     },
     {
-      "timestamp": "2026-11-05 12:33:35 ET",
+      "timestamp": "2026-11-06 14:06:14 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
     },
     {
-      "timestamp": "2026-11-05 11:06:37 ET",
+      "timestamp": "2026-11-06 13:04:42 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 120 players"
+    },
+    {
+      "timestamp": "2026-11-06 12:36:03 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 120 players"
