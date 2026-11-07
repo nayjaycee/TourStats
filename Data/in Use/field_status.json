@@ -125,8 +125,14 @@
       "Yellamaraju, Sudarshan",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-11-07 06:00:14 ET",
+    "last_updated": "2026-11-07 12:04:10 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-11-07 12:04:10 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-11-07 06:00:14 ET",
         "added": [],
@@ -250,18 +256,6 @@
         "added": [],
         "withdrawn": [],
         "note": "No changes"
-      },
-      {
-        "timestamp": "2026-10-30 12:00:04 ET",
-        "added": [
-          "Hardy, Nick",
-          "Paul, Jeremy"
-        ],
-        "withdrawn": [
-          "Baddeley, Aaron",
-          "Moore, Taylor"
-        ],
-        "note": "+2 / -2"
       }
     ]
   },
@@ -387,8 +381,14 @@
       "Yellamaraju, Sudarshan",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-11-07 06:00:14 ET",
+    "last_updated": "2026-11-07 12:04:10 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-11-07 12:04:10 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-11-07 06:00:14 ET",
         "added": [
@@ -861,12 +861,6 @@
       },
       {
         "timestamp": "2026-09-20 06:00:04 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
-      },
-      {
-        "timestamp": "2026-09-19 18:00:04 ET",
         "added": [],
         "withdrawn": [],
         "note": "No changes"
