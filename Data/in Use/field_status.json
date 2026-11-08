@@ -125,8 +125,14 @@
       "Yellamaraju, Sudarshan",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-11-07 18:00:12 ET",
+    "last_updated": "2026-11-08 06:00:53 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-11-08 06:00:53 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-11-07 18:00:12 ET",
         "added": [],
@@ -196,66 +202,6 @@
         "added": [],
         "withdrawn": [],
         "note": "No changes"
-      },
-      {
-        "timestamp": "2026-11-02 06:01:10 ET",
-        "added": [
-          "Collet, Tyler",
-          "Donald, Luke",
-          "Gerard, Ryan",
-          "Glover, Lucas",
-          "Hitt, Austin",
-          "Hoge, Tom",
-          "Jaeger, Stephan",
-          "Kim, Michael",
-          "Kirk, Chris",
-          "Kohles, Ben",
-          "Koivun, Jackson",
-          "Kuchar, Matt",
-          "Lazare, Lyon",
-          "Leng, Jay",
-          "Lindheim, Nicholas",
-          "Madariaga, Alejandro",
-          "Mitchell, Keith",
-          "Moore, Taylor",
-          "Power, Seamus",
-          "Schenk, Adam",
-          "Stout, Preston",
-          "Taylor, Nick",
-          "Valimaki, Sami",
-          "Villar, Jorge"
-        ],
-        "withdrawn": [
-          "Akina, Kihei",
-          "Campbell, Brian",
-          "Clark, Wyndham",
-          "Conners, Corey",
-          "Cowan, Ryder",
-          "Daly II, John",
-          "De La Fuente, Santiago",
-          "Endicott, Garrett",
-          "Fierro, Alejandro",
-          "Figueroa, Mauricio",
-          "Ghim, Doug",
-          "Gomez, Gerardo",
-          "Gordon, Will",
-          "Hadwin, Adam",
-          "Hardy, Nick",
-          "Higgs, Harry",
-          "Homa, Max",
-          "Kim, Chan",
-          "Kim, Tom",
-          "Meissner, Mac",
-          "Morales, Omar",
-          "Nakajima, Keita",
-          "Novak, Andrew",
-          "Ortego, Eli",
-          "Paul, Jeremy",
-          "Phillips, Trent",
-          "Tankersley, Cameron",
-          "Termeer, Tayler"
-        ],
-        "note": "+24 / -28"
       }
     ]
   },
@@ -381,8 +327,14 @@
       "Yellamaraju, Sudarshan",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-11-07 18:00:12 ET",
+    "last_updated": "2026-11-08 06:00:53 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-11-08 06:00:53 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-11-07 18:00:12 ET",
         "added": [],
@@ -858,12 +810,6 @@
           "Young, Cameron"
         ],
         "note": "+112 / -21"
-      },
-      {
-        "timestamp": "2026-09-20 12:00:04 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
       }
     ]
   }
