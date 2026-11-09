@@ -1,6 +1,96 @@
 {
   "events": [
     {
+      "timestamp": "2026-11-09 18:00:13 ET",
+      "type": "field_odds_refresh",
+      "event_name": "Austin Championship presented by Compliance Solutions",
+      "details": "Field updated: 558"
+    },
+    {
+      "timestamp": "2026-11-09 17:47:27 ET",
+      "type": "approach_refresh",
+      "event_name": "",
+      "details": "Approach skill refreshed \u2014 1,216 rows (l12/l24/ytd)"
+    },
+    {
+      "timestamp": "2026-11-09 17:47:26 ET",
+      "type": "rounds_refresh",
+      "event_name": "",
+      "details": "Rounds refreshed \u2014 34,170 rows across 93 events. Finishes rebuilt."
+    },
+    {
+      "timestamp": "2026-11-09 17:47:23 ET",
+      "type": "rounds_refresh",
+      "event_name": "",
+      "details": "Rounds refreshed \u2014 34,170 rows across 93 events. Finishes rebuilt."
+    },
+    {
+      "timestamp": "2026-11-09 17:47:10 ET",
+      "type": "field_odds_refresh",
+      "event_name": "Austin Championship presented by Compliance Solutions",
+      "details": "Field updated: 558"
+    },
+    {
+      "timestamp": "2026-11-09 17:46:47 ET",
+      "type": "field_odds_refresh",
+      "event_name": "Austin Championship presented by Compliance Solutions",
+      "details": "Field updated: 558"
+    },
+    {
+      "timestamp": "2026-11-08 23:30:03 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 75 players"
+    },
+    {
+      "timestamp": "2026-11-08 23:00:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 75 players"
+    },
+    {
+      "timestamp": "2026-11-08 22:30:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 75 players"
+    },
+    {
+      "timestamp": "2026-11-08 22:00:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 75 players"
+    },
+    {
+      "timestamp": "2026-11-08 21:30:03 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 75 players"
+    },
+    {
+      "timestamp": "2026-11-08 21:03:17 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 75 players"
+    },
+    {
+      "timestamp": "2026-11-08 17:31:17 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 75 players"
+    },
+    {
+      "timestamp": "2026-11-08 17:02:12 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 75 players"
+    },
+    {
+      "timestamp": "2026-11-08 14:32:23 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 75 players"
+    },
+    {
       "timestamp": "2026-11-08 06:00:53 ET",
       "type": "field_odds_refresh",
       "event_name": "World Wide Technology Championship",
@@ -29,96 +119,6 @@
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 75 players"
-    },
-    {
-      "timestamp": "2026-11-07 20:30:05 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 75 players"
-    },
-    {
-      "timestamp": "2026-11-07 20:01:56 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 75 players"
-    },
-    {
-      "timestamp": "2026-11-07 19:00:10 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 75 players"
-    },
-    {
-      "timestamp": "2026-11-07 18:30:09 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 75 players"
-    },
-    {
-      "timestamp": "2026-11-07 18:00:12 ET",
-      "type": "field_odds_refresh",
-      "event_name": "World Wide Technology Championship",
-      "details": "Field updated: 457, 558"
-    },
-    {
-      "timestamp": "2026-11-07 18:00:15 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 120 players"
-    },
-    {
-      "timestamp": "2026-11-07 17:30:20 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 120 players"
-    },
-    {
-      "timestamp": "2026-11-07 17:00:20 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 120 players"
-    },
-    {
-      "timestamp": "2026-11-07 16:30:11 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 120 players"
-    },
-    {
-      "timestamp": "2026-11-07 16:00:20 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 120 players"
-    },
-    {
-      "timestamp": "2026-11-07 15:30:12 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 120 players"
-    },
-    {
-      "timestamp": "2026-11-07 15:00:15 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 120 players"
-    },
-    {
-      "timestamp": "2026-11-07 14:30:19 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 120 players"
-    },
-    {
-      "timestamp": "2026-11-07 14:00:14 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 120 players"
-    },
-    {
-      "timestamp": "2026-11-07 13:30:19 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 120 players"
     }
   ]
 }
