@@ -2,7 +2,7 @@
   "this_week": {
     "event_id": 558,
     "event_name": "Austin Championship presented by Compliance Solutions",
-    "player_count": 116,
+    "player_count": 120,
     "player_names": [
       "Bauchou, Zach",
       "Berger, Daniel",
@@ -33,7 +33,9 @@
       "Gonzalez, Emilio",
       "Greyserman, Max",
       "Grillo, Emiliano",
+      "Hardy, Nick",
       "Harman, Brian",
+      "Harris, Frankie",
       "Highsmith, Joe",
       "Hirata, Kensei",
       "Hodges, Lee",
@@ -84,6 +86,7 @@
       "Ramey, Chad",
       "Riley, Davis",
       "Rodgers, Patrick",
+      "Rosenmueller, Thomas",
       "Roy, Kevin",
       "Rozo, Marcelo",
       "Russell, Casey",
@@ -94,6 +97,7 @@
       "Schenk, Adam",
       "Sherwood, Cole",
       "Shipley, Neal",
+      "Sides, William",
       "Skinns, David",
       "Smith, Jordan",
       "Smotherman, Austin",
@@ -121,8 +125,19 @@
       "Yellamaraju, Sudarshan",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-11-09 18:00:13 ET",
+    "last_updated": "2026-11-09 20:00:04 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-11-09 20:00:04 ET",
+        "added": [
+          "Hardy, Nick",
+          "Harris, Frankie",
+          "Rosenmueller, Thomas",
+          "Sides, William"
+        ],
+        "withdrawn": [],
+        "note": "+4 / -0"
+      },
       {
         "timestamp": "2026-11-09 18:00:13 ET",
         "added": [],
@@ -232,16 +247,6 @@
         ],
         "withdrawn": [
           "Donald, Luke"
-        ],
-        "note": "+1 / -1"
-      },
-      {
-        "timestamp": "2026-11-04 06:00:16 ET",
-        "added": [
-          "Higgs, Harry"
-        ],
-        "withdrawn": [
-          "Potgieter, Aldrich"
         ],
         "note": "+1 / -1"
       }
