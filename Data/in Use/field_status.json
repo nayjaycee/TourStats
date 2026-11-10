@@ -125,8 +125,14 @@
       "Yellamaraju, Sudarshan",
       "Yu, Kevin"
     ],
-    "last_updated": "2026-11-09 20:00:04 ET",
+    "last_updated": "2026-11-10 06:09:15 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-11-10 06:09:15 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-11-09 20:00:04 ET",
         "added": [
@@ -239,16 +245,6 @@
         "added": [],
         "withdrawn": [],
         "note": "No changes"
-      },
-      {
-        "timestamp": "2026-11-05 18:00:02 ET",
-        "added": [
-          "Montgomery, Taylor"
-        ],
-        "withdrawn": [
-          "Donald, Luke"
-        ],
-        "note": "+1 / -1"
       }
     ]
   },
