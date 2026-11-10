@@ -1,6 +1,12 @@
 {
   "events": [
     {
+      "timestamp": "2026-11-09 20:00:29 ET",
+      "type": "rounds_refresh",
+      "event_name": "",
+      "details": "Rounds refreshed \u2014 34,170 rows across 93 events. Finishes rebuilt."
+    },
+    {
       "timestamp": "2026-11-09 20:00:04 ET",
       "type": "field_odds_refresh",
       "event_name": "Austin Championship presented by Compliance Solutions",
@@ -110,12 +116,6 @@
     },
     {
       "timestamp": "2026-11-07 22:30:08 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 75 players"
-    },
-    {
-      "timestamp": "2026-11-07 21:30:06 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 75 players"
