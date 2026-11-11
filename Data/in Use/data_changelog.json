@@ -1,6 +1,12 @@
 {
   "events": [
     {
+      "timestamp": "2026-11-11 12:06:55 ET",
+      "type": "field_odds_refresh",
+      "event_name": "Austin Championship presented by Compliance Solutions",
+      "details": "Field updated: 558"
+    },
+    {
       "timestamp": "2026-11-10 06:09:15 ET",
       "type": "field_odds_refresh",
       "event_name": "Austin Championship presented by Compliance Solutions",
@@ -113,12 +119,6 @@
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 75 players"
-    },
-    {
-      "timestamp": "2026-11-08 06:00:53 ET",
-      "type": "field_odds_refresh",
-      "event_name": "World Wide Technology Championship",
-      "details": "Field updated: 457, 558"
     }
   ]
 }
