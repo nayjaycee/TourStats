@@ -1,6 +1,60 @@
 {
   "events": [
     {
+      "timestamp": "2026-11-14 06:00:12 ET",
+      "type": "field_odds_refresh",
+      "event_name": "",
+      "details": "Field updated: "
+    },
+    {
+      "timestamp": "2026-11-13 23:30:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 75 players"
+    },
+    {
+      "timestamp": "2026-11-13 23:00:25 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 75 players"
+    },
+    {
+      "timestamp": "2026-11-13 22:30:12 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 75 players"
+    },
+    {
+      "timestamp": "2026-11-13 22:00:06 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 75 players"
+    },
+    {
+      "timestamp": "2026-11-13 21:30:06 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 75 players"
+    },
+    {
+      "timestamp": "2026-11-13 21:03:42 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 75 players"
+    },
+    {
+      "timestamp": "2026-11-13 20:30:13 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 75 players"
+    },
+    {
+      "timestamp": "2026-11-13 19:02:16 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 75 players"
+    },
+    {
       "timestamp": "2026-11-13 18:01:47 ET",
       "type": "field_odds_refresh",
       "event_name": "",
@@ -65,60 +119,6 @@
       "type": "field_odds_refresh",
       "event_name": "Austin Championship presented by Compliance Solutions",
       "details": "Field updated: 558"
-    },
-    {
-      "timestamp": "2026-11-09 18:00:13 ET",
-      "type": "field_odds_refresh",
-      "event_name": "Austin Championship presented by Compliance Solutions",
-      "details": "Field updated: 558"
-    },
-    {
-      "timestamp": "2026-11-09 17:47:27 ET",
-      "type": "approach_refresh",
-      "event_name": "",
-      "details": "Approach skill refreshed \u2014 1,216 rows (l12/l24/ytd)"
-    },
-    {
-      "timestamp": "2026-11-09 17:47:26 ET",
-      "type": "rounds_refresh",
-      "event_name": "",
-      "details": "Rounds refreshed \u2014 34,170 rows across 93 events. Finishes rebuilt."
-    },
-    {
-      "timestamp": "2026-11-09 17:47:23 ET",
-      "type": "rounds_refresh",
-      "event_name": "",
-      "details": "Rounds refreshed \u2014 34,170 rows across 93 events. Finishes rebuilt."
-    },
-    {
-      "timestamp": "2026-11-09 17:47:10 ET",
-      "type": "field_odds_refresh",
-      "event_name": "Austin Championship presented by Compliance Solutions",
-      "details": "Field updated: 558"
-    },
-    {
-      "timestamp": "2026-11-09 17:46:47 ET",
-      "type": "field_odds_refresh",
-      "event_name": "Austin Championship presented by Compliance Solutions",
-      "details": "Field updated: 558"
-    },
-    {
-      "timestamp": "2026-11-08 23:30:03 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 75 players"
-    },
-    {
-      "timestamp": "2026-11-08 23:00:04 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 75 players"
-    },
-    {
-      "timestamp": "2026-11-08 22:30:04 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 75 players"
     }
   ]
 }
