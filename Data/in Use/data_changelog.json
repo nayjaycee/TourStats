@@ -1,121 +1,121 @@
 {
   "events": [
     {
-      "timestamp": "2026-11-14 18:00:04 ET",
+      "timestamp": "2026-11-20 18:03:02 ET",
+      "type": "field_odds_refresh",
+      "event_name": "The RSM Classic",
+      "details": "Field updated: 493"
+    },
+    {
+      "timestamp": "2026-11-20 18:03:02 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 145 players"
+    },
+    {
+      "timestamp": "2026-11-20 17:00:56 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 145 players"
+    },
+    {
+      "timestamp": "2026-11-20 13:31:45 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 147 players"
+    },
+    {
+      "timestamp": "2026-11-19 21:30:55 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 147 players"
+    },
+    {
+      "timestamp": "2026-11-19 17:02:39 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 147 players"
+    },
+    {
+      "timestamp": "2026-11-19 13:35:52 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 147 players"
+    },
+    {
+      "timestamp": "2026-11-19 11:31:15 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 147 players"
+    },
+    {
+      "timestamp": "2026-11-17 22:00:09 ET",
+      "type": "approach_refresh",
+      "event_name": "",
+      "details": "Approach skill refreshed \u2014 1,224 rows (l12/l24/ytd)"
+    },
+    {
+      "timestamp": "2026-11-17 22:00:07 ET",
+      "type": "rounds_refresh",
+      "event_name": "",
+      "details": "Rounds refreshed \u2014 35,489 rows across 96 events. Finishes rebuilt."
+    },
+    {
+      "timestamp": "2026-11-17 21:59:46 ET",
+      "type": "field_odds_refresh",
+      "event_name": "The RSM Classic",
+      "details": "Field updated: 493"
+    },
+    {
+      "timestamp": "2026-11-17 21:56:56 ET",
       "type": "field_odds_refresh",
       "event_name": "",
       "details": "Field updated: "
     },
     {
-      "timestamp": "2026-11-14 18:00:07 ET",
+      "timestamp": "2026-11-15 22:35:25 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 75 players"
     },
     {
-      "timestamp": "2026-11-14 17:30:05 ET",
+      "timestamp": "2026-11-15 19:32:52 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 75 players"
     },
     {
-      "timestamp": "2026-11-14 17:00:06 ET",
+      "timestamp": "2026-11-15 15:33:00 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 75 players"
     },
     {
-      "timestamp": "2026-11-14 16:30:04 ET",
+      "timestamp": "2026-11-15 14:31:41 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 75 players"
     },
     {
-      "timestamp": "2026-11-14 15:36:05 ET",
+      "timestamp": "2026-11-15 13:31:04 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 75 players"
     },
     {
-      "timestamp": "2026-11-14 15:00:27 ET",
+      "timestamp": "2026-11-14 23:00:06 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 75 players"
     },
     {
-      "timestamp": "2026-11-14 14:30:08 ET",
+      "timestamp": "2026-11-14 22:30:07 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 75 players"
     },
     {
-      "timestamp": "2026-11-14 14:00:13 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 75 players"
-    },
-    {
-      "timestamp": "2026-11-14 13:30:11 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 75 players"
-    },
-    {
-      "timestamp": "2026-11-14 13:00:14 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 75 players"
-    },
-    {
-      "timestamp": "2026-11-14 12:00:12 ET",
-      "type": "field_odds_refresh",
-      "event_name": "",
-      "details": "Field updated: "
-    },
-    {
-      "timestamp": "2026-11-14 12:00:15 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 75 players"
-    },
-    {
-      "timestamp": "2026-11-14 11:30:16 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 75 players"
-    },
-    {
-      "timestamp": "2026-11-14 06:00:12 ET",
-      "type": "field_odds_refresh",
-      "event_name": "",
-      "details": "Field updated: "
-    },
-    {
-      "timestamp": "2026-11-13 23:30:05 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 75 players"
-    },
-    {
-      "timestamp": "2026-11-13 23:00:25 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 75 players"
-    },
-    {
-      "timestamp": "2026-11-13 22:30:12 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 75 players"
-    },
-    {
-      "timestamp": "2026-11-13 22:00:06 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 75 players"
-    },
-    {
-      "timestamp": "2026-11-13 21:30:06 ET",
+      "timestamp": "2026-11-14 22:00:04 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 75 players"
