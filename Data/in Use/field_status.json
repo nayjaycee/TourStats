@@ -152,8 +152,14 @@
       "Wu, Dylan",
       "Young, Carson"
     ],
-    "last_updated": "2026-11-20 18:03:02 ET",
+    "last_updated": "2026-11-21 12:00:58 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-11-21 12:00:58 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-11-20 18:03:02 ET",
         "added": [
@@ -340,12 +346,6 @@
       },
       {
         "timestamp": "2026-11-08 06:00:53 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
-      },
-      {
-        "timestamp": "2026-11-07 18:00:12 ET",
         "added": [],
         "withdrawn": [],
         "note": "No changes"
