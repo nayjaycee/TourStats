@@ -21,13 +21,15 @@ def ownership(opp_picks: list[np.ndarray], weeks: list[int]) -> dict[int, pd.Ser
     return own
 
 
-def run_strategy(eng, lg, *, plan=True, beta=0.0, alpha=0.0, own=None, fixed=None, disc=1.0) -> list[int]:
+def run_strategy(eng, lg, *, plan=True, beta=0.0, alpha=0.0, own=None, fixed=None, disc=1.0, vault=None) -> list[int]:
     """Return our pick (dg_id) for each league week.
 
     plan=False -> greedy (best value this week).  plan=True -> rolling assignment.
     value = (EV + beta * EV_top5) * (1 - alpha * ownership)
     disc: future weeks count disc ** (weeks_ahead / 10) as much (1.0 = full saving).
+    vault: optional Vault; its members (as of each week) can only be picked at premium events.
     """
+    from .vault import PREMIUM
     weeks = league_weeks(eng, lg)
     used = set()
     picks = []
@@ -38,6 +40,11 @@ def run_strategy(eng, lg, *, plan=True, beta=0.0, alpha=0.0, own=None, fixed=Non
         o_now = own[t].reindex(field).fillna(0).values if (own is not None and alpha) else 0.0
         v_now = (s["ev"] + beta * s["ev_top5"]) * (1 - alpha * o_now)
         avail = np.array([d not in used for d in field])
+        members = set()
+        if vault is not None:
+            members = vault.members(eng.weeks.date.iloc[t] - pd.Timedelta(days=3))
+            if eng.weeks.etype.iloc[t] not in PREMIUM:
+                v_now = np.where(np.isin(field, list(members)), -BIG, v_now)
         if not plan or k == len(weeks) - 1:
             i = np.argmax(np.where(avail, v_now, -BIG))
             pick = int(field[i])
@@ -60,6 +67,9 @@ def run_strategy(eng, lg, *, plan=True, beta=0.0, alpha=0.0, own=None, fixed=Non
                 if own is not None and alpha:
                     of = np.array([own.get(u, pd.Series(dtype=float)).get(d, 0.0) for u, d in zip(P.u.values, P.dg_id.values)])
                     vf = vf * (1 - alpha * of)
+                if members:
+                    prem = P.u.map(lambda u: eng.weeks.etype.iloc[u] in PREMIUM).values
+                    vf = np.where(P.dg_id.isin(list(members)).values & ~prem, -BIG, vf)
                 V[players.get_indexer(P.dg_id.values), P.u.map(col).values] = vf
             r, c = linear_sum_assignment(-V)
             pick = int(players[r[c == 0][0]])

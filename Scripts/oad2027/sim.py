@@ -13,6 +13,10 @@ CAL_A, CAL_B = 0.0, 1.00
 # Superstar term, fitted on 2021-2025 events only: ratings above STAR_C gain STAR_GAMMA x the excess.
 # Without it the top two players in a field won 37-43 times against ~31 predicted.
 STAR_GAMMA, STAR_C = 1.0, 2.0
+# Recent form: mean adj SG of the last 12 rounds minus the long rating, fitted on 2021-2025 PGA events.
+FORM_COEF = 0.07
+# Big-event history (majors + THE PLAYERS): shrunk past residual in those events, fitted on 2019-2025.
+BIG_COEF, BIG_K = 0.12, 20.0
 CH_COEF, CH_K = 0.13, 8.0    # course-history term
 
 

@@ -1,25 +1,25 @@
 key,season,league,strategy,recommended,points,wins,top5,top20,cuts,weeks,real_rank,real_cash_line,real_winner
-2023|1k|greedy,2023,1k,Best player each week,False,9634610,3,5,10,20,30,,,
-2023|1k|plan_d1,2023,1k,"Planner, full saving",False,12360241,3,5,11,22,30,,,
-2023|1k|plan_d0.55,2023,1k,"Planner, moderate saving",True,13346369,3,6,11,20,30,,,
-2023|3.5k|greedy,2023,3.5k,Best player each week,False,11055039,2,4,10,21,27,,,
-2023|3.5k|plan_d1,2023,3.5k,"Planner, full saving",True,18566086,3,7,10,18,27,,,
-2023|3.5k|plan_d0.55,2023,3.5k,"Planner, moderate saving",False,9140365,1,4,10,20,27,,,
-2024|1k|greedy,2024,1k,Best player each week,False,7362309,1,1,9,25,31,below 10th,17280000.0,22150000.0
-2024|1k|plan_d1,2024,1k,"Planner, full saving",False,12246536,1,4,9,26,31,below 10th,17280000.0,22150000.0
-2024|1k|plan_d0.55,2024,1k,"Planner, moderate saving",True,8124131,1,3,8,23,31,below 10th,17280000.0,22150000.0
-2024|3.5k|greedy,2024,3.5k,Best player each week,False,7892757,1,2,5,23,28,,,
-2024|3.5k|plan_d1,2024,3.5k,"Planner, full saving",True,16438380,3,4,10,21,28,,,
-2024|3.5k|plan_d0.55,2024,3.5k,"Planner, moderate saving",False,9581770,1,4,7,22,28,,,
-2025|1k|greedy,2025,1k,Best player each week,False,14990423,1,6,20,26,31,3,12920000.0,17410000.0
-2025|1k|plan_d1,2025,1k,"Planner, full saving",False,11442503,1,5,18,23,31,below 10th,12920000.0,17410000.0
-2025|1k|plan_d0.55,2025,1k,"Planner, moderate saving",True,13431468,1,5,19,26,31,6,12920000.0,17410000.0
-2025|3.5k|greedy,2025,3.5k,Best player each week,False,9737329,1,2,12,22,28,,,
-2025|3.5k|plan_d1,2025,3.5k,"Planner, full saving",True,7000032,0,2,14,21,28,,,
-2025|3.5k|plan_d0.55,2025,3.5k,"Planner, moderate saving",False,12087012,1,3,15,24,28,,,
-2026|1k|greedy,2026,1k,Best player each week,False,15193311,4,8,19,26,31,7,15020000.0,20560000.0
-2026|1k|plan_d1,2026,1k,"Planner, full saving",False,10097777,1,6,14,25,31,below 10th,15020000.0,20560000.0
-2026|1k|plan_d0.55,2026,1k,"Planner, moderate saving",True,15798073,2,10,17,27,31,7,15020000.0,20560000.0
-2026|3.5k|greedy,2026,3.5k,Best player each week,False,16338135,2,9,19,25,28,20,16250000.0,28400000.0
-2026|3.5k|plan_d1,2026,3.5k,"Planner, full saving",True,15642958,2,6,14,24,28,25,16250000.0,28400000.0
-2026|3.5k|plan_d0.55,2026,3.5k,"Planner, moderate saving",False,11710716,1,7,14,25,28,below 33th,16250000.0,28400000.0
+2023|1k|greedy,2023,1k,Best player each week,False,9097000,3,4,11,22,30,,,
+2023|1k|plan_d1,2023,1k,"Planner, full saving (no shortlist)",False,10261496,3,5,12,24,30,,,
+2023|1k|plan_d0.85_vault,2023,1k,Planner + elite shortlist,True,12008388,3,6,12,20,30,,,
+2023|3.5k|greedy,2023,3.5k,Best player each week,False,13847913,4,6,15,22,27,,,
+2023|3.5k|plan_d1,2023,3.5k,"Planner, full saving (no shortlist)",False,18729996,3,6,13,21,27,,,
+2023|3.5k|plan_d0.85_vault,2023,3.5k,Planner + elite shortlist,True,12965022,4,4,10,21,27,,,
+2024|1k|greedy,2024,1k,Best player each week,False,7361618,1,1,11,23,31,below 10th,17280000.0,22150000.0
+2024|1k|plan_d1,2024,1k,"Planner, full saving (no shortlist)",False,7989167,1,2,7,22,31,below 10th,17280000.0,22150000.0
+2024|1k|plan_d0.85_vault,2024,1k,Planner + elite shortlist,True,8882289,1,2,13,21,31,below 10th,17280000.0,22150000.0
+2024|3.5k|greedy,2024,3.5k,Best player each week,False,8705915,1,3,9,23,28,,,
+2024|3.5k|plan_d1,2024,3.5k,"Planner, full saving (no shortlist)",False,12836096,2,3,9,21,28,,,
+2024|3.5k|plan_d0.85_vault,2024,3.5k,Planner + elite shortlist,True,15061873,2,4,10,19,28,,,
+2025|1k|greedy,2025,1k,Best player each week,False,13622788,1,5,19,26,31,6,12920000.0,17410000.0
+2025|1k|plan_d1,2025,1k,"Planner, full saving (no shortlist)",False,11665479,1,5,21,25,31,below 10th,12920000.0,17410000.0
+2025|1k|plan_d0.85_vault,2025,1k,Planner + elite shortlist,True,11856293,1,5,17,25,31,below 10th,12920000.0,17410000.0
+2025|3.5k|greedy,2025,3.5k,Best player each week,False,13775529,2,4,12,24,28,,,
+2025|3.5k|plan_d1,2025,3.5k,"Planner, full saving (no shortlist)",False,12021184,1,4,19,23,28,,,
+2025|3.5k|plan_d0.85_vault,2025,3.5k,Planner + elite shortlist,True,12076753,1,4,17,22,28,,,
+2026|1k|greedy,2026,1k,Best player each week,False,13285310,3,7,17,24,31,below 10th,15020000.0,20560000.0
+2026|1k|plan_d1,2026,1k,"Planner, full saving (no shortlist)",False,11774120,1,5,16,25,31,below 10th,15020000.0,20560000.0
+2026|1k|plan_d0.85_vault,2026,1k,Planner + elite shortlist,True,12919212,2,5,14,23,31,below 10th,15020000.0,20560000.0
+2026|3.5k|greedy,2026,3.5k,Best player each week,False,12634578,1,8,17,25,28,below 33th,16250000.0,28400000.0
+2026|3.5k|plan_d1,2026,3.5k,"Planner, full saving (no shortlist)",False,15844284,2,7,16,24,28,23,16250000.0,28400000.0
+2026|3.5k|plan_d0.85_vault,2026,3.5k,Planner + elite shortlist,True,14500276,2,7,15,22,28,below 33th,16250000.0,28400000.0

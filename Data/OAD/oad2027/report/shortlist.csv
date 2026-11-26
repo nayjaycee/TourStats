@@ -1,0 +1,641 @@
+key,season,week,event,player,dg_id,on_list,rating_rank,starts,cut_rate,top10_rate,wins,recent12
+2026|1|18417,2026,1,Sony Open in Hawaii,Scottie Scheffler,18417,True,1,38,1.0,0.842,13,3.15
+2026|1|10091,2026,1,Sony Open in Hawaii,Rory McIlroy,10091,True,2,33,0.939,0.424,4,2.61
+2026|1|12294,2026,1,Sony Open in Hawaii,Tommy Fleetwood,12294,True,3,37,0.919,0.324,1,3.53
+2026|1|19895,2026,1,Sony Open in Hawaii,Xander Schauffele,19895,True,4,36,1.0,0.5,3,1.97
+2026|1|14578,2026,1,Sony Open in Hawaii,Russell Henley,14578,True,5,36,0.917,0.444,1,2.03
+2026|1|17646,2026,1,Sony Open in Hawaii,Matt Fitzpatrick,17646,False,6,38,0.842,0.211,0,2.01
+2026|1|18841,2026,1,Sony Open in Hawaii,Viktor Hovland,18841,False,7,32,0.812,0.156,1,2.33
+2026|1|23950,2026,1,Sony Open in Hawaii,Ludvig Aberg,23950,False,8,37,0.838,0.378,1,1.99
+2026|1|24968,2026,1,Sony Open in Hawaii,Ben Griffin,24968,False,9,58,0.759,0.276,2,2.7
+2026|1|10419,2026,1,Sony Open in Hawaii,Alex Noren,10419,False,10,29,0.759,0.207,0,2.24
+2026|1|17536,2026,1,Sony Open in Hawaii,J.J. Spaun,17536,False,11,46,0.739,0.239,1,2.66
+2026|1|23323,2026,1,Sony Open in Hawaii,Robert MacIntyre,23323,False,12,42,0.714,0.262,2,1.82
+2026|1|15466,2026,1,Sony Open in Hawaii,Patrick Cantlay,15466,False,13,37,0.892,0.243,0,1.37
+2026|1|13562,2026,1,Sony Open in Hawaii,Hideki Matsuyama,13562,False,14,40,0.9,0.2,3,2.02
+2026|1|19483,2026,1,Sony Open in Hawaii,Sam Burns,19483,True,15,45,0.867,0.311,0,1.65
+2026|1|14139,2026,1,Sony Open in Hawaii,Justin Thomas,14139,False,16,41,0.854,0.341,1,0.37
+2026|1|22085,2026,1,Sony Open in Hawaii,Collin Morikawa,22085,False,17,40,0.9,0.275,0,1.01
+2026|1|13900,2026,1,Sony Open in Hawaii,Shane Lowry,13900,False,18,38,0.868,0.263,0,2.36
+2026|1|13872,2026,1,Sony Open in Hawaii,Keegan Bradley,13872,False,19,41,0.854,0.195,2,1.5
+2026|1|17511,2026,1,Sony Open in Hawaii,Sepp Straka,17511,False,20,43,0.744,0.233,2,0.75
+2026|2|18417,2026,2,The American Express,Scottie Scheffler,18417,True,1,37,1.0,0.865,13,3.15
+2026|2|10091,2026,2,The American Express,Rory McIlroy,10091,True,2,33,0.939,0.424,4,3.14
+2026|2|12294,2026,2,The American Express,Tommy Fleetwood,12294,True,3,37,0.919,0.324,1,2.48
+2026|2|19895,2026,2,The American Express,Xander Schauffele,19895,True,4,35,1.0,0.486,3,1.97
+2026|2|14578,2026,2,The American Express,Russell Henley,14578,True,5,37,0.919,0.432,1,1.84
+2026|2|17646,2026,2,The American Express,Matt Fitzpatrick,17646,False,6,38,0.842,0.211,0,2.01
+2026|2|18841,2026,2,The American Express,Viktor Hovland,18841,False,7,32,0.812,0.156,1,2.33
+2026|2|23950,2026,2,The American Express,Ludvig Aberg,23950,False,8,37,0.838,0.378,1,1.99
+2026|2|24968,2026,2,The American Express,Ben Griffin,24968,False,9,58,0.759,0.259,2,1.93
+2026|2|23323,2026,2,The American Express,Robert MacIntyre,23323,False,10,42,0.738,0.286,2,1.8
+2026|2|10419,2026,2,The American Express,Alex Noren,10419,False,11,28,0.75,0.214,0,2.24
+2026|2|15466,2026,2,The American Express,Patrick Cantlay,15466,False,12,36,0.889,0.25,0,1.37
+2026|2|13562,2026,2,The American Express,Hideki Matsuyama,13562,False,13,41,0.902,0.195,3,2.18
+2026|2|17536,2026,2,The American Express,J.J. Spaun,17536,False,14,47,0.745,0.234,1,1.88
+2026|2|13900,2026,2,The American Express,Shane Lowry,13900,False,15,37,0.892,0.27,0,2.31
+2026|2|19483,2026,2,The American Express,Sam Burns,19483,True,16,44,0.864,0.295,0,1.65
+2026|2|14139,2026,2,The American Express,Justin Thomas,14139,False,17,40,0.85,0.325,1,0.37
+2026|2|17511,2026,2,The American Express,Sepp Straka,17511,False,18,43,0.744,0.233,2,0.75
+2026|2|17576,2026,2,The American Express,Corey Conners,17576,False,19,41,0.976,0.268,0,0.81
+2026|2|22085,2026,2,The American Express,Collin Morikawa,22085,False,20,41,0.878,0.268,0,0.69
+2026|3|18417,2026,3,Farmers Insurance Open,Scottie Scheffler,18417,True,1,38,1.0,0.868,14,3.55
+2026|3|10091,2026,3,Farmers Insurance Open,Rory McIlroy,10091,True,2,33,0.939,0.424,4,2.35
+2026|3|12294,2026,3,Farmers Insurance Open,Tommy Fleetwood,12294,True,3,37,0.919,0.324,1,1.52
+2026|3|19895,2026,3,Farmers Insurance Open,Xander Schauffele,19895,True,4,34,1.0,0.471,3,1.97
+2026|3|14578,2026,3,Farmers Insurance Open,Russell Henley,14578,True,5,38,0.921,0.447,1,1.65
+2026|3|18841,2026,3,Farmers Insurance Open,Viktor Hovland,18841,False,6,32,0.812,0.156,1,2.32
+2026|3|24968,2026,3,Farmers Insurance Open,Ben Griffin,24968,False,7,58,0.776,0.259,2,2.14
+2026|3|17646,2026,3,Farmers Insurance Open,Matt Fitzpatrick,17646,False,8,39,0.846,0.205,0,1.41
+2026|3|23950,2026,3,Farmers Insurance Open,Ludvig Aberg,23950,False,9,36,0.833,0.361,1,1.19
+2026|3|23323,2026,3,Farmers Insurance Open,Robert MacIntyre,23323,False,10,42,0.762,0.286,2,1.29
+2026|3|15466,2026,3,Farmers Insurance Open,Patrick Cantlay,15466,False,11,36,0.889,0.25,0,1.82
+2026|3|13562,2026,3,Farmers Insurance Open,Hideki Matsuyama,13562,False,12,40,0.9,0.2,3,2.18
+2026|3|17536,2026,3,Farmers Insurance Open,J.J. Spaun,17536,False,13,46,0.761,0.239,1,1.88
+2026|3|10419,2026,3,Farmers Insurance Open,Alex Noren,10419,False,14,29,0.724,0.207,0,1.76
+2026|3|13900,2026,3,Farmers Insurance Open,Shane Lowry,13900,False,15,36,0.889,0.278,0,2.02
+2026|3|19483,2026,3,Farmers Insurance Open,Sam Burns,19483,True,16,45,0.867,0.289,0,1.3
+2026|3|14139,2026,3,Farmers Insurance Open,Justin Thomas,14139,False,17,40,0.85,0.325,1,0.37
+2026|3|27194,2026,3,Farmers Insurance Open,Harry Hall,27194,False,18,43,0.814,0.163,0,1.29
+2026|3|17576,2026,3,Farmers Insurance Open,Corey Conners,17576,False,19,41,0.976,0.268,0,0.81
+2026|3|22085,2026,3,Farmers Insurance Open,Collin Morikawa,22085,False,20,40,0.9,0.275,0,0.69
+2026|4|18417,2026,4,WM Phoenix Open,Scottie Scheffler,18417,True,1,37,1.0,0.865,14,3.55
+2026|4|10091,2026,4,WM Phoenix Open,Rory McIlroy,10091,True,2,32,0.938,0.438,4,2.35
+2026|4|12294,2026,4,WM Phoenix Open,Tommy Fleetwood,12294,True,3,36,0.917,0.333,1,1.52
+2026|4|14578,2026,4,WM Phoenix Open,Russell Henley,14578,True,4,37,0.919,0.459,1,1.65
+2026|4|19895,2026,4,WM Phoenix Open,Xander Schauffele,19895,True,5,34,0.971,0.471,3,2.03
+2026|4|18841,2026,4,WM Phoenix Open,Viktor Hovland,18841,False,6,31,0.806,0.161,1,2.32
+2026|4|24968,2026,4,WM Phoenix Open,Ben Griffin,24968,False,7,57,0.772,0.263,2,2.14
+2026|4|17646,2026,4,WM Phoenix Open,Matt Fitzpatrick,17646,False,8,38,0.842,0.211,0,1.41
+2026|4|23323,2026,4,WM Phoenix Open,Robert MacIntyre,23323,False,9,42,0.762,0.286,2,1.29
+2026|4|13562,2026,4,WM Phoenix Open,Hideki Matsuyama,13562,False,10,40,0.9,0.2,3,2.4
+2026|4|15466,2026,4,WM Phoenix Open,Patrick Cantlay,15466,False,11,36,0.861,0.25,0,1.29
+2026|4|13900,2026,4,WM Phoenix Open,Shane Lowry,13900,False,12,36,0.889,0.278,0,2.02
+2026|4|19483,2026,4,WM Phoenix Open,Sam Burns,19483,False,13,44,0.864,0.273,0,1.3
+2026|4|14139,2026,4,WM Phoenix Open,Justin Thomas,14139,False,14,39,0.846,0.308,1,0.37
+2026|4|17536,2026,4,WM Phoenix Open,J.J. Spaun,17536,False,15,46,0.739,0.239,1,1.67
+2026|4|14609,2026,4,WM Phoenix Open,Si Woo Kim,14609,False,16,51,0.824,0.157,0,2.45
+2026|4|10419,2026,4,WM Phoenix Open,Alex Noren,10419,False,17,29,0.69,0.207,0,1.17
+2026|4|23950,2026,4,WM Phoenix Open,Ludvig Aberg,23950,False,18,36,0.806,0.333,1,0.73
+2026|4|27194,2026,4,WM Phoenix Open,Harry Hall,27194,False,19,43,0.814,0.163,0,1.29
+2026|4|26651,2026,4,WM Phoenix Open,Cameron Young,26651,False,20,45,0.822,0.311,1,1.8
+2026|5|18417,2026,5,AT&T Pebble Beach Pro-Am,Scottie Scheffler,18417,True,1,37,1.0,0.865,14,3.33
+2026|5|10091,2026,5,AT&T Pebble Beach Pro-Am,Rory McIlroy,10091,True,2,32,0.938,0.438,4,2.35
+2026|5|12294,2026,5,AT&T Pebble Beach Pro-Am,Tommy Fleetwood,12294,True,3,36,0.917,0.333,1,1.52
+2026|5|14578,2026,5,AT&T Pebble Beach Pro-Am,Russell Henley,14578,True,4,37,0.919,0.459,1,1.65
+2026|5|18841,2026,5,AT&T Pebble Beach Pro-Am,Viktor Hovland,18841,False,5,32,0.812,0.188,1,2.3
+2026|5|19895,2026,5,AT&T Pebble Beach Pro-Am,Xander Schauffele,19895,True,6,35,0.971,0.457,3,1.9
+2026|5|13562,2026,5,AT&T Pebble Beach Pro-Am,Hideki Matsuyama,13562,False,7,40,0.9,0.225,3,2.38
+2026|5|17646,2026,5,AT&T Pebble Beach Pro-Am,Matt Fitzpatrick,17646,False,8,38,0.842,0.237,0,2.01
+2026|5|24968,2026,5,AT&T Pebble Beach Pro-Am,Ben Griffin,24968,False,9,57,0.772,0.263,2,1.27
+2026|5|23323,2026,5,AT&T Pebble Beach Pro-Am,Robert MacIntyre,23323,False,10,41,0.78,0.293,2,1.29
+2026|5|14609,2026,5,AT&T Pebble Beach Pro-Am,Si Woo Kim,14609,False,11,51,0.824,0.176,0,2.91
+2026|5|15466,2026,5,AT&T Pebble Beach Pro-Am,Patrick Cantlay,15466,False,12,36,0.861,0.25,0,1.29
+2026|5|13900,2026,5,AT&T Pebble Beach Pro-Am,Shane Lowry,13900,False,13,35,0.886,0.286,0,2.02
+2026|5|14139,2026,5,AT&T Pebble Beach Pro-Am,Justin Thomas,14139,False,14,38,0.842,0.316,1,0.37
+2026|5|17536,2026,5,AT&T Pebble Beach Pro-Am,J.J. Spaun,17536,False,15,45,0.756,0.244,1,1.67
+2026|5|10419,2026,5,AT&T Pebble Beach Pro-Am,Alex Noren,10419,False,16,28,0.679,0.214,0,1.17
+2026|5|23950,2026,5,AT&T Pebble Beach Pro-Am,Ludvig Aberg,23950,False,17,36,0.806,0.333,1,0.73
+2026|5|18634,2026,5,AT&T Pebble Beach Pro-Am,Maverick McNealy,18634,False,18,50,0.82,0.26,1,1.88
+2026|5|19483,2026,5,AT&T Pebble Beach Pro-Am,Sam Burns,19483,False,19,44,0.841,0.25,0,0.83
+2026|5|26651,2026,5,AT&T Pebble Beach Pro-Am,Cameron Young,26651,False,20,45,0.822,0.289,1,1.33
+2026|6|18417,2026,6,The Genesis Invitational,Scottie Scheffler,18417,True,1,37,1.0,0.865,14,3.36
+2026|6|10091,2026,6,The Genesis Invitational,Rory McIlroy,10091,True,2,32,0.938,0.438,4,2.13
+2026|6|12294,2026,6,The Genesis Invitational,Tommy Fleetwood,12294,True,3,36,0.917,0.333,1,1.63
+2026|6|14578,2026,6,The Genesis Invitational,Russell Henley,14578,True,4,37,0.919,0.459,1,1.81
+2026|6|19895,2026,6,The Genesis Invitational,Xander Schauffele,19895,True,5,35,0.971,0.429,3,1.64
+2026|6|13562,2026,6,The Genesis Invitational,Hideki Matsuyama,13562,False,6,40,0.9,0.225,2,2.73
+2026|6|17646,2026,6,The Genesis Invitational,Matt Fitzpatrick,17646,False,7,38,0.868,0.237,0,1.79
+2026|6|18841,2026,6,The Genesis Invitational,Viktor Hovland,18841,False,8,32,0.812,0.188,1,1.29
+2026|6|15466,2026,6,The Genesis Invitational,Patrick Cantlay,15466,False,9,36,0.861,0.222,0,1.67
+2026|6|13900,2026,6,The Genesis Invitational,Shane Lowry,13900,True,10,36,0.889,0.306,0,2.21
+2026|6|24968,2026,6,The Genesis Invitational,Ben Griffin,24968,False,11,57,0.772,0.263,2,1.12
+2026|6|23323,2026,6,The Genesis Invitational,Robert MacIntyre,23323,False,12,42,0.786,0.286,2,1.41
+2026|6|14609,2026,6,The Genesis Invitational,Si Woo Kim,14609,False,13,51,0.824,0.176,0,2.35
+2026|6|14139,2026,6,The Genesis Invitational,Justin Thomas,14139,False,14,37,0.865,0.324,1,0.37
+2026|6|22085,2026,6,The Genesis Invitational,Collin Morikawa,22085,False,15,40,0.9,0.3,1,1.62
+2026|6|19483,2026,6,The Genesis Invitational,Sam Burns,19483,False,16,44,0.841,0.25,0,1.33
+2026|6|10419,2026,6,The Genesis Invitational,Alex Noren,10419,False,17,29,0.69,0.207,0,1.34
+2026|6|17536,2026,6,The Genesis Invitational,J.J. Spaun,17536,False,18,45,0.778,0.244,1,0.73
+2026|6|18634,2026,6,The Genesis Invitational,Maverick McNealy,18634,False,19,51,0.824,0.255,1,1.98
+2026|6|23950,2026,6,The Genesis Invitational,Ludvig Aberg,23950,False,20,36,0.806,0.333,1,0.72
+2026|7|18417,2026,7,Cognizant Classic in The Palm Beaches,Scottie Scheffler,18417,True,1,38,1.0,0.842,14,2.86
+2026|7|10091,2026,7,Cognizant Classic in The Palm Beaches,Rory McIlroy,10091,True,2,33,0.939,0.455,4,2.47
+2026|7|12294,2026,7,Cognizant Classic in The Palm Beaches,Tommy Fleetwood,12294,True,3,37,0.919,0.351,1,2.22
+2026|7|19895,2026,7,Cognizant Classic in The Palm Beaches,Xander Schauffele,19895,True,4,36,0.972,0.444,3,1.78
+2026|7|14578,2026,7,Cognizant Classic in The Palm Beaches,Russell Henley,14578,True,5,38,0.895,0.447,1,1.58
+2026|7|13562,2026,7,Cognizant Classic in The Palm Beaches,Hideki Matsuyama,13562,False,6,41,0.902,0.22,2,2.36
+2026|7|17646,2026,7,Cognizant Classic in The Palm Beaches,Matt Fitzpatrick,17646,False,7,39,0.872,0.231,0,2.2
+2026|7|23323,2026,7,Cognizant Classic in The Palm Beaches,Robert MacIntyre,23323,False,8,42,0.786,0.262,2,1.22
+2026|7|13900,2026,7,Cognizant Classic in The Palm Beaches,Shane Lowry,13900,True,9,37,0.892,0.297,0,1.72
+2026|7|22085,2026,7,Cognizant Classic in The Palm Beaches,Collin Morikawa,22085,True,10,41,0.902,0.317,1,2.2
+2026|7|18841,2026,7,Cognizant Classic in The Palm Beaches,Viktor Hovland,18841,False,11,33,0.818,0.182,1,0.78
+2026|7|15466,2026,7,Cognizant Classic in The Palm Beaches,Patrick Cantlay,15466,False,12,37,0.865,0.216,0,1.06
+2026|7|10419,2026,7,Cognizant Classic in The Palm Beaches,Alex Noren,10419,False,13,30,0.7,0.2,0,0.78
+2026|7|24968,2026,7,Cognizant Classic in The Palm Beaches,Ben Griffin,24968,False,14,58,0.776,0.259,2,0.78
+2026|7|14139,2026,7,Cognizant Classic in The Palm Beaches,Justin Thomas,14139,False,15,37,0.865,0.324,1,0.37
+2026|7|14609,2026,7,Cognizant Classic in The Palm Beaches,Si Woo Kim,14609,False,16,52,0.827,0.173,0,1.53
+2026|7|23950,2026,7,Cognizant Classic in The Palm Beaches,Ludvig Aberg,23950,False,17,37,0.811,0.324,1,0.29
+2026|7|19483,2026,7,Cognizant Classic in The Palm Beaches,Sam Burns,19483,False,18,45,0.822,0.244,0,0.83
+2026|7|14577,2026,7,Cognizant Classic in The Palm Beaches,Harris English,14577,False,19,48,0.854,0.125,1,1.53
+2026|7|19396,2026,7,Cognizant Classic in The Palm Beaches,Jake Knapp,19396,False,20,43,0.767,0.209,0,2.87
+2026|8|18417,2026,8,Arnold Palmer Invitational presented by Mastercard,Scottie Scheffler,18417,True,1,38,1.0,0.842,14,2.86
+2026|8|10091,2026,8,Arnold Palmer Invitational presented by Mastercard,Rory McIlroy,10091,True,2,32,0.938,0.469,4,2.47
+2026|8|12294,2026,8,Arnold Palmer Invitational presented by Mastercard,Tommy Fleetwood,12294,True,3,37,0.919,0.351,1,2.22
+2026|8|19895,2026,8,Arnold Palmer Invitational presented by Mastercard,Xander Schauffele,19895,True,4,36,0.972,0.444,3,1.78
+2026|8|14578,2026,8,Arnold Palmer Invitational presented by Mastercard,Russell Henley,14578,True,5,37,0.892,0.459,1,1.58
+2026|8|13562,2026,8,Arnold Palmer Invitational presented by Mastercard,Hideki Matsuyama,13562,False,6,41,0.902,0.22,2,2.36
+2026|8|17646,2026,8,Arnold Palmer Invitational presented by Mastercard,Matt Fitzpatrick,17646,False,7,38,0.868,0.237,0,2.2
+2026|8|13900,2026,8,Arnold Palmer Invitational presented by Mastercard,Shane Lowry,13900,True,8,37,0.892,0.297,0,2.27
+2026|8|23323,2026,8,Arnold Palmer Invitational presented by Mastercard,Robert MacIntyre,23323,False,9,41,0.78,0.268,2,1.22
+2026|8|22085,2026,8,Arnold Palmer Invitational presented by Mastercard,Collin Morikawa,22085,True,10,41,0.902,0.317,1,2.2
+2026|8|18841,2026,8,Arnold Palmer Invitational presented by Mastercard,Viktor Hovland,18841,False,11,33,0.818,0.182,1,0.78
+2026|8|15466,2026,8,Arnold Palmer Invitational presented by Mastercard,Patrick Cantlay,15466,False,12,37,0.865,0.216,0,1.06
+2026|8|24968,2026,8,Arnold Palmer Invitational presented by Mastercard,Ben Griffin,24968,False,13,57,0.789,0.263,2,0.78
+2026|8|10419,2026,8,Arnold Palmer Invitational presented by Mastercard,Alex Noren,10419,False,14,29,0.69,0.172,0,0.78
+2026|8|14139,2026,8,Arnold Palmer Invitational presented by Mastercard,Justin Thomas,14139,False,15,37,0.865,0.324,1,0.37
+2026|8|14609,2026,8,Arnold Palmer Invitational presented by Mastercard,Si Woo Kim,14609,False,16,52,0.827,0.173,0,1.53
+2026|8|23950,2026,8,Arnold Palmer Invitational presented by Mastercard,Ludvig Aberg,23950,False,17,37,0.811,0.324,1,0.29
+2026|8|19483,2026,8,Arnold Palmer Invitational presented by Mastercard,Sam Burns,19483,False,18,45,0.822,0.244,0,0.83
+2026|8|14577,2026,8,Arnold Palmer Invitational presented by Mastercard,Harris English,14577,False,19,48,0.854,0.125,1,1.53
+2026|8|19396,2026,8,Arnold Palmer Invitational presented by Mastercard,Jake Knapp,19396,False,20,42,0.762,0.19,0,2.87
+2026|9|18417,2026,9,THE PLAYERS Championship,Scottie Scheffler,18417,True,1,38,1.0,0.816,13,2.13
+2026|9|10091,2026,9,THE PLAYERS Championship,Rory McIlroy,10091,True,2,31,0.935,0.484,4,2.65
+2026|9|12294,2026,9,THE PLAYERS Championship,Tommy Fleetwood,12294,True,3,37,0.946,0.351,1,1.63
+2026|9|14578,2026,9,THE PLAYERS Championship,Russell Henley,14578,True,4,37,0.892,0.459,1,1.88
+2026|9|19895,2026,9,THE PLAYERS Championship,Xander Schauffele,19895,True,5,36,0.972,0.444,3,1.88
+2026|9|22085,2026,9,THE PLAYERS Championship,Collin Morikawa,22085,True,6,41,0.927,0.341,1,3.21
+2026|9|13562,2026,9,THE PLAYERS Championship,Hideki Matsuyama,13562,False,7,41,0.902,0.22,2,1.29
+2026|9|17646,2026,9,THE PLAYERS Championship,Matt Fitzpatrick,17646,False,8,38,0.895,0.237,0,1.38
+2026|9|13900,2026,9,THE PLAYERS Championship,Shane Lowry,13900,True,9,37,0.865,0.27,0,1.89
+2026|9|23950,2026,9,THE PLAYERS Championship,Ludvig Aberg,23950,False,10,37,0.811,0.351,1,2.13
+2026|9|23323,2026,9,THE PLAYERS Championship,Robert MacIntyre,23323,False,11,42,0.786,0.262,2,1.3
+2026|9|18841,2026,9,THE PLAYERS Championship,Viktor Hovland,18841,False,12,33,0.818,0.182,1,0.54
+2026|9|26651,2026,9,THE PLAYERS Championship,Cameron Young,26651,False,13,45,0.822,0.311,1,2.05
+2026|9|14609,2026,9,THE PLAYERS Championship,Si Woo Kim,14609,False,14,52,0.827,0.173,0,1.04
+2026|9|10419,2026,9,THE PLAYERS Championship,Alex Noren,10419,False,15,30,0.7,0.167,0,1.63
+2026|9|24968,2026,9,THE PLAYERS Championship,Ben Griffin,24968,False,16,58,0.776,0.259,2,0.38
+2026|9|15466,2026,9,THE PLAYERS Championship,Patrick Cantlay,15466,False,17,37,0.838,0.216,0,0.78
+2026|9|16841,2026,9,THE PLAYERS Championship,Min Woo Lee,16841,False,18,38,0.789,0.132,1,2.96
+2026|9|18634,2026,9,THE PLAYERS Championship,Maverick McNealy,18634,False,19,51,0.804,0.255,1,1.23
+2026|9|19396,2026,9,THE PLAYERS Championship,Jake Knapp,19396,False,20,41,0.756,0.195,0,2.87
+2026|10|18417,2026,10,Valspar Championship,Scottie Scheffler,18417,True,1,38,1.0,0.789,12,1.84
+2026|10|10091,2026,10,Valspar Championship,Rory McIlroy,10091,True,2,31,0.935,0.484,4,2.5
+2026|10|12294,2026,10,Valspar Championship,Tommy Fleetwood,12294,True,3,37,0.946,0.378,1,1.51
+2026|10|19895,2026,10,Valspar Championship,Xander Schauffele,19895,True,4,36,0.972,0.444,3,2.43
+2026|10|14578,2026,10,Valspar Championship,Russell Henley,14578,True,5,37,0.919,0.459,1,1.94
+2026|10|17646,2026,10,Valspar Championship,Matt Fitzpatrick,17646,False,6,38,0.895,0.237,0,1.84
+2026|10|23950,2026,10,Valspar Championship,Ludvig Aberg,23950,False,7,37,0.811,0.351,1,2.84
+2026|10|23323,2026,10,Valspar Championship,Robert MacIntyre,23323,False,8,42,0.81,0.286,2,2.09
+2026|10|22085,2026,10,Valspar Championship,Collin Morikawa,22085,True,9,40,0.925,0.35,1,3.21
+2026|10|26651,2026,10,Valspar Championship,Cameron Young,26651,False,10,45,0.822,0.333,2,3.43
+2026|10|13562,2026,10,Valspar Championship,Hideki Matsuyama,13562,False,11,41,0.902,0.195,2,1.01
+2026|10|18841,2026,10,Valspar Championship,Viktor Hovland,18841,False,12,33,0.818,0.182,1,1.51
+2026|10|13900,2026,10,Valspar Championship,Shane Lowry,13900,True,13,37,0.838,0.27,0,1.09
+2026|10|10419,2026,10,Valspar Championship,Alex Noren,10419,False,14,30,0.7,0.167,0,1.59
+2026|10|14609,2026,10,Valspar Championship,Si Woo Kim,14609,False,15,52,0.827,0.154,0,1.09
+2026|10|15466,2026,10,Valspar Championship,Patrick Cantlay,15466,False,16,37,0.838,0.216,0,1.08
+2026|10|19483,2026,10,Valspar Championship,Sam Burns,19483,False,17,45,0.8,0.244,0,1.52
+2026|10|26096,2026,10,Valspar Championship,Akshay Bhatia,26096,False,18,50,0.78,0.2,2,2.93
+2026|10|16841,2026,10,Valspar Championship,Min Woo Lee,16841,False,19,38,0.789,0.132,1,2.26
+2026|10|24968,2026,10,Valspar Championship,Ben Griffin,24968,False,20,58,0.776,0.259,2,0.15
+2026|11|18417,2026,11,Texas Children's Houston Open,Scottie Scheffler,18417,True,1,38,1.0,0.789,12,1.84
+2026|11|10091,2026,11,Texas Children's Houston Open,Rory McIlroy,10091,True,2,31,0.935,0.484,4,2.5
+2026|11|12294,2026,11,Texas Children's Houston Open,Tommy Fleetwood,12294,True,3,37,0.946,0.378,1,1.51
+2026|11|19895,2026,11,Texas Children's Houston Open,Xander Schauffele,19895,True,4,36,0.972,0.444,3,2.37
+2026|11|14578,2026,11,Texas Children's Houston Open,Russell Henley,14578,True,5,37,0.919,0.459,1,1.94
+2026|11|17646,2026,11,Texas Children's Houston Open,Matt Fitzpatrick,17646,False,6,39,0.897,0.256,1,2.45
+2026|11|23950,2026,11,Texas Children's Houston Open,Ludvig Aberg,23950,False,7,37,0.811,0.351,1,2.84
+2026|11|23323,2026,11,Texas Children's Houston Open,Robert MacIntyre,23323,False,8,41,0.805,0.293,2,2.09
+2026|11|22085,2026,11,Texas Children's Houston Open,Collin Morikawa,22085,True,9,40,0.925,0.35,1,3.21
+2026|11|26651,2026,11,Texas Children's Houston Open,Cameron Young,26651,False,10,44,0.818,0.318,2,3.43
+2026|11|13562,2026,11,Texas Children's Houston Open,Hideki Matsuyama,13562,False,11,41,0.902,0.195,2,1.01
+2026|11|18841,2026,11,Texas Children's Houston Open,Viktor Hovland,18841,False,12,34,0.794,0.176,1,1.38
+2026|11|13900,2026,11,Texas Children's Houston Open,Shane Lowry,13900,True,13,37,0.838,0.27,0,1.09
+2026|11|15466,2026,11,Texas Children's Houston Open,Patrick Cantlay,15466,False,14,38,0.842,0.237,0,1.18
+2026|11|10419,2026,11,Texas Children's Houston Open,Alex Noren,10419,False,15,30,0.7,0.167,0,1.59
+2026|11|14609,2026,11,Texas Children's Houston Open,Si Woo Kim,14609,False,16,52,0.827,0.154,0,1.09
+2026|11|19483,2026,11,Texas Children's Houston Open,Sam Burns,19483,False,17,44,0.818,0.25,0,1.52
+2026|11|26096,2026,11,Texas Children's Houston Open,Akshay Bhatia,26096,False,18,49,0.776,0.204,2,2.93
+2026|11|16841,2026,11,Texas Children's Houston Open,Min Woo Lee,16841,False,19,37,0.811,0.135,1,2.26
+2026|11|18634,2026,11,Texas Children's Houston Open,Maverick McNealy,18634,False,20,50,0.8,0.24,1,1.44
+2026|12|18417,2026,12,Valero Texas Open,Scottie Scheffler,18417,True,1,37,1.0,0.784,12,1.84
+2026|12|10091,2026,12,Valero Texas Open,Rory McIlroy,10091,True,2,31,0.935,0.484,4,2.5
+2026|12|12294,2026,12,Valero Texas Open,Tommy Fleetwood,12294,True,3,37,0.946,0.378,1,1.51
+2026|12|19895,2026,12,Valero Texas Open,Xander Schauffele,19895,True,4,36,0.972,0.444,3,2.37
+2026|12|14578,2026,12,Valero Texas Open,Russell Henley,14578,True,5,37,0.919,0.459,1,1.94
+2026|12|17646,2026,12,Valero Texas Open,Matt Fitzpatrick,17646,False,6,39,0.897,0.256,1,2.45
+2026|12|23950,2026,12,Valero Texas Open,Ludvig Aberg,23950,False,7,37,0.811,0.351,1,2.84
+2026|12|23323,2026,12,Valero Texas Open,Robert MacIntyre,23323,False,8,40,0.825,0.3,2,2.09
+2026|12|22085,2026,12,Valero Texas Open,Collin Morikawa,22085,True,9,40,0.925,0.35,1,3.21
+2026|12|26651,2026,12,Valero Texas Open,Cameron Young,26651,False,10,44,0.818,0.318,2,3.43
+2026|12|13562,2026,12,Valero Texas Open,Hideki Matsuyama,13562,False,11,41,0.902,0.195,2,1.01
+2026|12|18841,2026,12,Valero Texas Open,Viktor Hovland,18841,False,12,34,0.794,0.176,1,1.38
+2026|12|16841,2026,12,Valero Texas Open,Min Woo Lee,16841,False,13,38,0.816,0.158,1,2.53
+2026|12|15466,2026,12,Valero Texas Open,Patrick Cantlay,15466,False,14,38,0.842,0.237,0,1.18
+2026|12|13900,2026,12,Valero Texas Open,Shane Lowry,13900,True,15,38,0.842,0.263,0,1.03
+2026|12|10419,2026,12,Valero Texas Open,Alex Noren,10419,False,16,29,0.69,0.172,0,1.59
+2026|12|14609,2026,12,Valero Texas Open,Si Woo Kim,14609,False,17,51,0.824,0.157,0,1.09
+2026|12|19396,2026,12,Valero Texas Open,Jake Knapp,19396,False,18,41,0.756,0.22,0,2.09
+2026|12|19483,2026,12,Valero Texas Open,Sam Burns,19483,False,19,45,0.822,0.244,0,1.0
+2026|12|18634,2026,12,Valero Texas Open,Maverick McNealy,18634,False,20,50,0.8,0.24,1,1.44
+2026|13|18417,2026,13,Masters Tournament,Scottie Scheffler,18417,True,1,37,1.0,0.784,12,1.84
+2026|13|10091,2026,13,Masters Tournament,Rory McIlroy,10091,True,2,30,0.933,0.467,4,2.5
+2026|13|12294,2026,13,Masters Tournament,Tommy Fleetwood,12294,True,3,37,0.946,0.378,1,1.28
+2026|13|19895,2026,13,Masters Tournament,Xander Schauffele,19895,True,4,36,0.972,0.444,3,2.37
+2026|13|17646,2026,13,Masters Tournament,Matt Fitzpatrick,17646,False,5,38,0.895,0.237,1,2.45
+2026|13|14578,2026,13,Masters Tournament,Russell Henley,14578,True,6,37,0.892,0.432,1,1.58
+2026|13|23950,2026,13,Masters Tournament,Ludvig Aberg,23950,False,7,37,0.811,0.378,1,3.2
+2026|13|23323,2026,13,Masters Tournament,Robert MacIntyre,23323,False,8,41,0.829,0.317,2,2.53
+2026|13|22085,2026,13,Masters Tournament,Collin Morikawa,22085,True,9,39,0.923,0.359,1,3.21
+2026|13|26651,2026,13,Masters Tournament,Cameron Young,26651,False,10,44,0.818,0.318,2,3.43
+2026|13|13562,2026,13,Masters Tournament,Hideki Matsuyama,13562,False,11,41,0.902,0.171,2,1.12
+2026|13|18841,2026,13,Masters Tournament,Viktor Hovland,18841,False,12,34,0.794,0.176,1,1.38
+2026|13|16841,2026,13,Masters Tournament,Min Woo Lee,16841,False,13,38,0.816,0.158,1,2.53
+2026|13|15466,2026,13,Masters Tournament,Patrick Cantlay,15466,False,14,38,0.842,0.237,0,1.18
+2026|13|13900,2026,13,Masters Tournament,Shane Lowry,13900,True,15,38,0.842,0.263,0,1.03
+2026|13|14609,2026,13,Masters Tournament,Si Woo Kim,14609,False,16,52,0.827,0.173,0,1.45
+2026|13|10419,2026,13,Masters Tournament,Alex Noren,10419,False,17,29,0.69,0.172,0,1.12
+2026|13|19396,2026,13,Masters Tournament,Jake Knapp,19396,False,18,41,0.756,0.22,0,2.09
+2026|13|19483,2026,13,Masters Tournament,Sam Burns,19483,False,19,45,0.822,0.244,0,1.0
+2026|13|18634,2026,13,Masters Tournament,Maverick McNealy,18634,False,20,50,0.8,0.24,1,1.53
+2026|14|18417,2026,14,RBC Heritage,Scottie Scheffler,18417,True,1,37,1.0,0.784,11,2.43
+2026|14|10091,2026,14,RBC Heritage,Rory McIlroy,10091,True,2,30,0.933,0.5,5,2.58
+2026|14|12294,2026,14,RBC Heritage,Tommy Fleetwood,12294,True,3,37,0.946,0.351,1,2.04
+2026|14|19895,2026,14,RBC Heritage,Xander Schauffele,19895,True,4,36,0.972,0.444,3,3.12
+2026|14|14578,2026,14,RBC Heritage,Russell Henley,14578,True,5,37,0.892,0.459,1,2.45
+2026|14|17646,2026,14,RBC Heritage,Matt Fitzpatrick,17646,False,6,38,0.895,0.237,1,3.12
+2026|14|22085,2026,14,RBC Heritage,Collin Morikawa,22085,True,7,39,0.923,0.359,1,3.1
+2026|14|26651,2026,14,RBC Heritage,Cameron Young,26651,False,8,44,0.818,0.318,2,3.85
+2026|14|23950,2026,14,RBC Heritage,Ludvig Aberg,23950,False,9,37,0.811,0.351,1,2.71
+2026|14|13562,2026,14,RBC Heritage,Hideki Matsuyama,13562,False,10,41,0.902,0.171,2,1.87
+2026|14|23323,2026,14,RBC Heritage,Robert MacIntyre,23323,False,11,42,0.81,0.31,2,2.18
+2026|14|18841,2026,14,RBC Heritage,Viktor Hovland,18841,False,12,34,0.824,0.176,1,1.9
+2026|14|15466,2026,14,RBC Heritage,Patrick Cantlay,15466,False,13,38,0.842,0.237,0,2.04
+2026|14|19483,2026,14,RBC Heritage,Sam Burns,19483,False,14,45,0.844,0.267,0,2.45
+2026|14|19396,2026,14,RBC Heritage,Jake Knapp,19396,False,15,41,0.756,0.22,0,2.41
+2026|14|13900,2026,14,RBC Heritage,Shane Lowry,13900,True,16,38,0.842,0.263,0,0.55
+2026|14|10419,2026,14,RBC Heritage,Alex Noren,10419,False,17,30,0.7,0.167,0,1.29
+2026|14|18634,2026,14,RBC Heritage,Maverick McNealy,18634,False,18,51,0.804,0.235,1,1.71
+2026|14|14609,2026,14,RBC Heritage,Si Woo Kim,14609,False,19,52,0.827,0.173,0,0.96
+2026|14|6093,2026,14,RBC Heritage,Justin Rose,6093,False,20,35,0.629,0.257,2,1.49
+2026|15|18417,2026,15,Cadillac Championship,Scottie Scheffler,18417,True,1,37,1.0,0.784,10,3.33
+2026|15|10091,2026,15,Cadillac Championship,Rory McIlroy,10091,True,2,29,0.931,0.517,5,2.58
+2026|15|19895,2026,15,Cadillac Championship,Xander Schauffele,19895,True,3,36,0.972,0.444,3,2.43
+2026|15|17646,2026,15,Cadillac Championship,Matt Fitzpatrick,17646,False,4,38,0.895,0.263,2,3.02
+2026|15|12294,2026,15,Cadillac Championship,Tommy Fleetwood,12294,True,5,37,0.946,0.351,1,1.18
+2026|15|14578,2026,15,Cadillac Championship,Russell Henley,14578,True,6,37,0.892,0.459,1,1.78
+2026|15|22085,2026,15,Cadillac Championship,Collin Morikawa,22085,True,7,39,0.923,0.359,1,3.08
+2026|15|23950,2026,15,Cadillac Championship,Ludvig Aberg,23950,False,8,37,0.811,0.351,1,2.43
+2026|15|26651,2026,15,Cadillac Championship,Cameron Young,26651,False,9,44,0.818,0.318,2,3.08
+2026|15|13562,2026,15,Cadillac Championship,Hideki Matsuyama,13562,False,10,41,0.902,0.171,2,1.87
+2026|15|23323,2026,15,Cadillac Championship,Robert MacIntyre,23323,False,11,43,0.814,0.302,2,2.0
+2026|15|15466,2026,15,Cadillac Championship,Patrick Cantlay,15466,False,12,38,0.842,0.237,0,2.18
+2026|15|19483,2026,15,Cadillac Championship,Sam Burns,19483,False,13,45,0.844,0.267,0,2.09
+2026|15|18841,2026,15,Cadillac Championship,Viktor Hovland,18841,False,14,35,0.829,0.171,1,1.06
+2026|15|14609,2026,15,Cadillac Championship,Si Woo Kim,14609,False,15,52,0.827,0.192,0,1.77
+2026|15|13900,2026,15,Cadillac Championship,Shane Lowry,13900,False,16,38,0.842,0.263,0,1.09
+2026|15|18634,2026,15,Cadillac Championship,Maverick McNealy,18634,False,17,52,0.808,0.231,1,1.68
+2026|15|6093,2026,15,Cadillac Championship,Justin Rose,6093,False,18,34,0.618,0.265,2,1.49
+2026|15|14577,2026,15,Cadillac Championship,Harris English,14577,False,19,48,0.854,0.146,1,1.76
+2026|15|10419,2026,15,Cadillac Championship,Alex Noren,10419,False,20,31,0.71,0.161,0,0.68
+2026|16|18417,2026,16,Truist Championship,Scottie Scheffler,18417,True,1,38,1.0,0.789,10,3.51
+2026|16|10091,2026,16,Truist Championship,Rory McIlroy,10091,True,2,29,0.931,0.517,5,2.58
+2026|16|19895,2026,16,Truist Championship,Xander Schauffele,19895,True,3,36,0.972,0.444,3,2.43
+2026|16|17646,2026,16,Truist Championship,Matt Fitzpatrick,17646,False,4,38,0.895,0.263,2,3.02
+2026|16|12294,2026,16,Truist Championship,Tommy Fleetwood,12294,True,5,38,0.947,0.342,1,0.92
+2026|16|26651,2026,16,Truist Championship,Cameron Young,26651,False,6,45,0.822,0.333,3,3.09
+2026|16|23950,2026,16,Truist Championship,Ludvig Aberg,23950,False,7,37,0.811,0.351,1,2.43
+2026|16|14578,2026,16,Truist Championship,Russell Henley,14578,True,8,38,0.895,0.447,1,1.76
+2026|16|22085,2026,16,Truist Championship,Collin Morikawa,22085,True,9,40,0.925,0.35,1,1.76
+2026|16|23323,2026,16,Truist Championship,Robert MacIntyre,23323,False,10,42,0.833,0.31,2,2.0
+2026|16|13562,2026,16,Truist Championship,Hideki Matsuyama,13562,False,11,42,0.905,0.167,2,1.3
+2026|16|15466,2026,16,Truist Championship,Patrick Cantlay,15466,False,12,38,0.842,0.237,0,2.18
+2026|16|14609,2026,16,Truist Championship,Si Woo Kim,14609,False,13,52,0.827,0.212,0,1.92
+2026|16|19483,2026,16,Truist Championship,Sam Burns,19483,False,14,46,0.848,0.261,0,1.84
+2026|16|18841,2026,16,Truist Championship,Viktor Hovland,18841,False,15,36,0.833,0.167,1,1.17
+2026|16|13900,2026,16,Truist Championship,Shane Lowry,13900,False,16,39,0.846,0.256,0,1.09
+2026|16|18634,2026,16,Truist Championship,Maverick McNealy,18634,False,17,52,0.808,0.231,1,1.51
+2026|16|10419,2026,16,Truist Championship,Alex Noren,10419,False,18,31,0.71,0.161,0,1.09
+2026|16|24968,2026,16,Truist Championship,Ben Griffin,24968,False,19,59,0.763,0.271,2,1.59
+2026|16|6430,2026,16,Truist Championship,Adam Scott,6430,False,20,38,0.895,0.158,0,1.8
+2026|17|18417,2026,17,PGA Championship,Scottie Scheffler,18417,True,1,38,1.0,0.789,10,3.51
+2026|17|10091,2026,17,PGA Championship,Rory McIlroy,10091,True,2,29,0.931,0.483,4,2.2
+2026|17|12294,2026,17,PGA Championship,Tommy Fleetwood,12294,True,3,38,0.947,0.368,1,1.44
+2026|17|26651,2026,17,PGA Championship,Cameron Young,26651,False,4,45,0.822,0.356,3,2.61
+2026|17|23950,2026,17,PGA Championship,Ludvig Aberg,23950,False,5,38,0.816,0.368,1,2.35
+2026|17|19895,2026,17,PGA Championship,Xander Schauffele,19895,True,6,36,0.972,0.417,3,1.51
+2026|17|17646,2026,17,PGA Championship,Matt Fitzpatrick,17646,False,7,38,0.895,0.263,2,1.93
+2026|17|14578,2026,17,PGA Championship,Russell Henley,14578,True,8,37,0.892,0.432,1,1.76
+2026|17|22085,2026,17,PGA Championship,Collin Morikawa,22085,True,9,39,0.923,0.359,1,1.76
+2026|17|15466,2026,17,PGA Championship,Patrick Cantlay,15466,False,10,38,0.842,0.263,0,2.26
+2026|17|23323,2026,17,PGA Championship,Robert MacIntyre,23323,False,11,43,0.837,0.302,2,-0.09
+2026|17|18841,2026,17,PGA Championship,Viktor Hovland,18841,False,12,36,0.833,0.167,1,0.69
+2026|17|19483,2026,17,PGA Championship,Sam Burns,19483,False,13,46,0.848,0.261,0,0.86
+2026|17|14609,2026,17,PGA Championship,Si Woo Kim,14609,False,14,52,0.827,0.212,0,1.53
+2026|17|13900,2026,17,PGA Championship,Shane Lowry,13900,False,15,38,0.842,0.263,0,1.09
+2026|17|17536,2026,17,PGA Championship,J.J. Spaun,17536,False,16,48,0.771,0.271,2,1.86
+2026|17|12965,2026,17,PGA Championship,Rickie Fowler,12965,False,17,42,0.833,0.19,0,2.36
+2026|17|10419,2026,17,PGA Championship,Alex Noren,10419,False,18,31,0.71,0.161,0,0.86
+2026|17|18634,2026,17,PGA Championship,Maverick McNealy,18634,False,19,53,0.811,0.226,1,0.94
+2026|17|13562,2026,17,PGA Championship,Hideki Matsuyama,13562,False,20,43,0.907,0.163,2,-0.03
+2026|18|18417,2026,18,THE CJ CUP Byron Nelson,Scottie Scheffler,18417,True,1,38,1.0,0.763,10,2.91
+2026|18|10091,2026,18,THE CJ CUP Byron Nelson,Rory McIlroy,10091,True,2,29,0.931,0.517,4,2.78
+2026|18|23950,2026,18,THE CJ CUP Byron Nelson,Ludvig Aberg,23950,False,3,38,0.842,0.395,1,2.66
+2026|18|26651,2026,18,THE CJ CUP Byron Nelson,Cameron Young,26651,False,4,45,0.822,0.356,3,2.79
+2026|18|19895,2026,18,THE CJ CUP Byron Nelson,Xander Schauffele,19895,True,5,36,0.972,0.417,2,1.33
+2026|18|12294,2026,18,THE CJ CUP Byron Nelson,Tommy Fleetwood,12294,True,6,38,0.921,0.368,1,1.67
+2026|18|17646,2026,18,THE CJ CUP Byron Nelson,Matt Fitzpatrick,17646,False,7,38,0.921,0.263,2,1.91
+2026|18|14578,2026,18,THE CJ CUP Byron Nelson,Russell Henley,14578,True,8,37,0.865,0.432,1,1.39
+2026|18|15466,2026,18,THE CJ CUP Byron Nelson,Patrick Cantlay,15466,False,9,38,0.842,0.263,0,1.91
+2026|18|22085,2026,18,THE CJ CUP Byron Nelson,Collin Morikawa,22085,True,10,39,0.923,0.333,1,0.91
+2026|18|23323,2026,18,THE CJ CUP Byron Nelson,Robert MacIntyre,23323,False,11,43,0.814,0.279,2,-0.12
+2026|18|19483,2026,18,THE CJ CUP Byron Nelson,Sam Burns,19483,False,12,46,0.87,0.261,0,0.95
+2026|18|14609,2026,18,THE CJ CUP Byron Nelson,Si Woo Kim,14609,False,13,52,0.846,0.212,0,0.95
+2026|18|13900,2026,18,THE CJ CUP Byron Nelson,Shane Lowry,13900,False,14,38,0.842,0.237,0,0.99
+2026|18|18634,2026,18,THE CJ CUP Byron Nelson,Maverick McNealy,18634,False,15,53,0.811,0.226,1,1.12
+2026|18|10419,2026,18,THE CJ CUP Byron Nelson,Alex Noren,10419,False,16,31,0.71,0.161,0,1.54
+2026|18|13562,2026,18,THE CJ CUP Byron Nelson,Hideki Matsuyama,13562,False,17,43,0.907,0.163,2,-0.3
+2026|18|18841,2026,18,THE CJ CUP Byron Nelson,Viktor Hovland,18841,False,18,36,0.806,0.139,1,-0.33
+2026|18|16841,2026,18,THE CJ CUP Byron Nelson,Min Woo Lee,16841,False,19,40,0.8,0.15,1,1.7
+2026|18|23602,2026,18,THE CJ CUP Byron Nelson,Nicolai Hojgaard,23602,False,20,35,0.743,0.171,0,1.87
+2026|19|18417,2026,19,Charles Schwab Challenge,Scottie Scheffler,18417,True,1,38,1.0,0.763,10,2.62
+2026|19|10091,2026,19,Charles Schwab Challenge,Rory McIlroy,10091,True,2,29,0.931,0.517,4,2.78
+2026|19|23950,2026,19,Charles Schwab Challenge,Ludvig Aberg,23950,False,3,38,0.842,0.395,1,2.66
+2026|19|26651,2026,19,Charles Schwab Challenge,Cameron Young,26651,False,4,45,0.822,0.356,3,2.79
+2026|19|19895,2026,19,Charles Schwab Challenge,Xander Schauffele,19895,True,5,36,0.972,0.417,2,1.33
+2026|19|12294,2026,19,Charles Schwab Challenge,Tommy Fleetwood,12294,True,6,38,0.921,0.368,1,1.67
+2026|19|17646,2026,19,Charles Schwab Challenge,Matt Fitzpatrick,17646,False,7,38,0.921,0.263,2,1.91
+2026|19|14578,2026,19,Charles Schwab Challenge,Russell Henley,14578,True,8,37,0.865,0.432,1,1.39
+2026|19|15466,2026,19,Charles Schwab Challenge,Patrick Cantlay,15466,False,9,38,0.842,0.263,0,1.91
+2026|19|22085,2026,19,Charles Schwab Challenge,Collin Morikawa,22085,True,10,38,0.921,0.316,1,0.91
+2026|19|14609,2026,19,Charles Schwab Challenge,Si Woo Kim,14609,False,11,52,0.846,0.231,0,1.13
+2026|19|23323,2026,19,Charles Schwab Challenge,Robert MacIntyre,23323,False,12,42,0.833,0.286,2,-0.12
+2026|19|19483,2026,19,Charles Schwab Challenge,Sam Burns,19483,False,13,46,0.87,0.261,0,0.95
+2026|19|13900,2026,19,Charles Schwab Challenge,Shane Lowry,13900,False,14,38,0.842,0.237,0,0.99
+2026|19|18634,2026,19,Charles Schwab Challenge,Maverick McNealy,18634,False,15,52,0.808,0.231,1,1.12
+2026|19|10419,2026,19,Charles Schwab Challenge,Alex Noren,10419,False,16,31,0.71,0.161,0,1.54
+2026|19|13562,2026,19,Charles Schwab Challenge,Hideki Matsuyama,13562,False,17,43,0.907,0.163,2,-0.3
+2026|19|18841,2026,19,Charles Schwab Challenge,Viktor Hovland,18841,False,18,36,0.806,0.139,1,-0.33
+2026|19|16841,2026,19,Charles Schwab Challenge,Min Woo Lee,16841,False,19,39,0.795,0.154,1,1.7
+2026|19|23602,2026,19,Charles Schwab Challenge,Nicolai Hojgaard,23602,False,20,34,0.765,0.176,0,1.87
+2026|20|18417,2026,20,the Memorial Tournament presented by Workday,Scottie Scheffler,18417,True,1,38,1.0,0.763,10,2.62
+2026|20|10091,2026,20,the Memorial Tournament presented by Workday,Rory McIlroy,10091,True,2,28,0.929,0.5,4,2.78
+2026|20|26651,2026,20,the Memorial Tournament presented by Workday,Cameron Young,26651,False,3,44,0.841,0.364,3,2.79
+2026|20|23950,2026,20,the Memorial Tournament presented by Workday,Ludvig Aberg,23950,False,4,39,0.846,0.385,1,2.41
+2026|20|19895,2026,20,the Memorial Tournament presented by Workday,Xander Schauffele,19895,True,5,36,0.972,0.417,2,1.33
+2026|20|12294,2026,20,the Memorial Tournament presented by Workday,Tommy Fleetwood,12294,True,6,37,0.919,0.378,1,1.67
+2026|20|17646,2026,20,the Memorial Tournament presented by Workday,Matt Fitzpatrick,17646,False,7,38,0.921,0.263,2,1.91
+2026|20|14578,2026,20,the Memorial Tournament presented by Workday,Russell Henley,14578,True,8,38,0.868,0.447,2,1.18
+2026|20|15466,2026,20,the Memorial Tournament presented by Workday,Patrick Cantlay,15466,False,9,38,0.842,0.263,0,1.91
+2026|20|22085,2026,20,the Memorial Tournament presented by Workday,Collin Morikawa,22085,True,10,38,0.921,0.316,1,0.91
+2026|20|14609,2026,20,the Memorial Tournament presented by Workday,Si Woo Kim,14609,False,11,52,0.846,0.231,0,1.13
+2026|20|19483,2026,20,the Memorial Tournament presented by Workday,Sam Burns,19483,False,12,45,0.867,0.244,0,0.95
+2026|20|24968,2026,20,the Memorial Tournament presented by Workday,Ben Griffin,24968,False,13,60,0.783,0.267,2,1.56
+2026|20|13562,2026,20,the Memorial Tournament presented by Workday,Hideki Matsuyama,13562,False,14,44,0.909,0.159,2,0.3
+2026|20|13900,2026,20,the Memorial Tournament presented by Workday,Shane Lowry,13900,False,15,37,0.838,0.243,0,0.99
+2026|20|23323,2026,20,the Memorial Tournament presented by Workday,Robert MacIntyre,23323,False,16,42,0.833,0.262,1,-0.25
+2026|20|18634,2026,20,the Memorial Tournament presented by Workday,Maverick McNealy,18634,False,17,51,0.804,0.216,1,1.12
+2026|20|17536,2026,20,the Memorial Tournament presented by Workday,J.J. Spaun,17536,False,18,48,0.792,0.292,2,1.94
+2026|20|10419,2026,20,the Memorial Tournament presented by Workday,Alex Noren,10419,False,19,30,0.733,0.167,0,1.54
+2026|20|18841,2026,20,the Memorial Tournament presented by Workday,Viktor Hovland,18841,False,20,36,0.806,0.139,1,-0.33
+2026|21|18417,2026,21,RBC Canadian Open,Scottie Scheffler,18417,True,1,38,1.0,0.737,9,2.5
+2026|21|10091,2026,21,RBC Canadian Open,Rory McIlroy,10091,True,2,28,0.929,0.5,4,2.17
+2026|21|12294,2026,21,RBC Canadian Open,Tommy Fleetwood,12294,True,3,37,0.919,0.405,1,2.04
+2026|21|19895,2026,21,RBC Canadian Open,Xander Schauffele,19895,True,4,36,0.972,0.389,2,1.27
+2026|21|23950,2026,21,RBC Canadian Open,Ludvig Aberg,23950,False,5,39,0.846,0.359,1,1.85
+2026|21|17646,2026,21,RBC Canadian Open,Matt Fitzpatrick,17646,False,6,38,0.921,0.237,2,1.03
+2026|21|26651,2026,21,RBC Canadian Open,Cameron Young,26651,False,7,44,0.841,0.364,3,1.41
+2026|21|14578,2026,21,RBC Canadian Open,Russell Henley,14578,True,8,38,0.868,0.447,2,1.56
+2026|21|15466,2026,21,RBC Canadian Open,Patrick Cantlay,15466,False,9,38,0.868,0.263,0,1.96
+2026|21|22085,2026,21,RBC Canadian Open,Collin Morikawa,22085,True,10,37,0.919,0.297,1,0.91
+2026|21|14609,2026,21,RBC Canadian Open,Si Woo Kim,14609,False,11,52,0.846,0.25,0,2.31
+2026|21|19483,2026,21,RBC Canadian Open,Sam Burns,19483,False,12,45,0.867,0.267,0,1.84
+2026|21|18634,2026,21,RBC Canadian Open,Maverick McNealy,18634,False,13,52,0.808,0.231,1,1.73
+2026|21|10419,2026,21,RBC Canadian Open,Alex Noren,10419,False,14,30,0.733,0.2,0,1.73
+2026|21|17536,2026,21,RBC Canadian Open,J.J. Spaun,17536,False,15,49,0.796,0.286,2,2.19
+2026|21|13900,2026,21,RBC Canadian Open,Shane Lowry,13900,False,16,37,0.838,0.243,0,1.35
+2026|21|18841,2026,21,RBC Canadian Open,Viktor Hovland,18841,False,17,35,0.8,0.143,1,-0.33
+2026|21|13562,2026,21,RBC Canadian Open,Hideki Matsuyama,13562,False,18,44,0.909,0.136,2,1.34
+2026|21|24968,2026,21,RBC Canadian Open,Ben Griffin,24968,False,19,60,0.783,0.267,2,1.34
+2026|21|14139,2026,21,RBC Canadian Open,Justin Thomas,14139,False,20,39,0.897,0.308,1,2.3
+2026|22|18417,2026,22,U.S. Open,Scottie Scheffler,18417,True,1,37,1.0,0.757,9,2.5
+2026|22|10091,2026,22,U.S. Open,Rory McIlroy,10091,True,2,27,0.926,0.481,4,2.17
+2026|22|12294,2026,22,U.S. Open,Tommy Fleetwood,12294,True,3,37,0.919,0.405,1,1.95
+2026|22|17646,2026,22,U.S. Open,Matt Fitzpatrick,17646,False,4,38,0.921,0.263,2,2.07
+2026|22|19895,2026,22,U.S. Open,Xander Schauffele,19895,True,5,35,0.971,0.371,2,1.27
+2026|22|23950,2026,22,U.S. Open,Ludvig Aberg,23950,False,6,38,0.842,0.368,1,1.85
+2026|22|26651,2026,22,U.S. Open,Cameron Young,26651,False,7,43,0.837,0.372,3,1.41
+2026|22|14578,2026,22,U.S. Open,Russell Henley,14578,True,8,37,0.865,0.432,2,1.56
+2026|22|15466,2026,22,U.S. Open,Patrick Cantlay,15466,False,9,37,0.865,0.243,0,1.96
+2026|22|22085,2026,22,U.S. Open,Collin Morikawa,22085,False,10,37,0.919,0.297,1,0.42
+2026|22|14609,2026,22,U.S. Open,Si Woo Kim,14609,False,11,51,0.843,0.255,0,2.31
+2026|22|19483,2026,22,U.S. Open,Sam Burns,19483,False,12,45,0.867,0.244,0,2.08
+2026|22|18841,2026,22,U.S. Open,Viktor Hovland,18841,False,13,35,0.829,0.171,1,1.53
+2026|22|18634,2026,22,U.S. Open,Maverick McNealy,18634,False,14,52,0.808,0.231,1,1.73
+2026|22|17536,2026,22,U.S. Open,J.J. Spaun,17536,False,15,49,0.796,0.286,2,2.19
+2026|22|13900,2026,22,U.S. Open,Shane Lowry,13900,False,16,37,0.838,0.243,0,1.32
+2026|22|23323,2026,22,U.S. Open,Robert MacIntyre,23323,False,17,43,0.837,0.256,1,0.59
+2026|22|10419,2026,22,U.S. Open,Alex Noren,10419,False,18,30,0.733,0.2,0,1.42
+2026|22|13562,2026,22,U.S. Open,Hideki Matsuyama,13562,False,19,43,0.907,0.116,2,1.34
+2026|22|24968,2026,22,U.S. Open,Ben Griffin,24968,False,20,60,0.783,0.267,2,1.34
+2026|23|18417,2026,23,Travelers Championship,Scottie Scheffler,18417,True,1,37,1.0,0.757,8,2.85
+2026|23|10091,2026,23,Travelers Championship,Rory McIlroy,10091,True,2,28,0.929,0.464,4,2.1
+2026|23|12294,2026,23,Travelers Championship,Tommy Fleetwood,12294,True,3,37,0.919,0.405,1,2.47
+2026|23|19895,2026,23,Travelers Championship,Xander Schauffele,19895,True,4,35,0.971,0.371,2,2.16
+2026|23|17646,2026,23,Travelers Championship,Matt Fitzpatrick,17646,False,5,38,0.921,0.263,2,1.86
+2026|23|23950,2026,23,Travelers Championship,Ludvig Aberg,23950,False,6,38,0.842,0.368,1,1.46
+2026|23|26651,2026,23,Travelers Championship,Cameron Young,26651,False,7,43,0.837,0.349,3,0.87
+2026|23|14578,2026,23,Travelers Championship,Russell Henley,14578,True,8,37,0.865,0.432,2,1.35
+2026|23|19483,2026,23,Travelers Championship,Sam Burns,19483,False,9,45,0.867,0.267,0,2.6
+2026|23|22085,2026,23,Travelers Championship,Collin Morikawa,22085,True,10,37,0.919,0.297,1,1.25
+2026|23|15466,2026,23,Travelers Championship,Patrick Cantlay,15466,False,11,37,0.838,0.216,0,1.44
+2026|23|14609,2026,23,Travelers Championship,Si Woo Kim,14609,False,12,51,0.824,0.255,0,1.42
+2026|23|18634,2026,23,Travelers Championship,Maverick McNealy,18634,False,13,53,0.811,0.226,1,1.9
+2026|23|14139,2026,23,Travelers Championship,Justin Thomas,14139,False,14,38,0.921,0.289,1,1.91
+2026|23|24968,2026,23,Travelers Championship,Ben Griffin,24968,False,15,60,0.783,0.267,2,1.88
+2026|23|18841,2026,23,Travelers Championship,Viktor Hovland,18841,False,16,35,0.8,0.171,1,0.89
+2026|23|17536,2026,23,Travelers Championship,J.J. Spaun,17536,False,17,50,0.78,0.28,2,1.25
+2026|23|23323,2026,23,Travelers Championship,Robert MacIntyre,23323,False,18,43,0.837,0.256,1,0.79
+2026|23|13900,2026,23,Travelers Championship,Shane Lowry,13900,False,19,37,0.811,0.216,0,0.93
+2026|23|6093,2026,23,Travelers Championship,Justin Rose,6093,False,20,34,0.647,0.265,2,1.89
+2026|24|18417,2026,24,John Deere Classic,Scottie Scheffler,18417,True,1,38,1.0,0.763,8,3.19
+2026|24|10091,2026,24,John Deere Classic,Rory McIlroy,10091,True,2,28,0.929,0.464,4,2.1
+2026|24|12294,2026,24,John Deere Classic,Tommy Fleetwood,12294,True,3,38,0.921,0.395,1,2.26
+2026|24|17646,2026,24,John Deere Classic,Matt Fitzpatrick,17646,False,4,39,0.923,0.282,2,2.81
+2026|24|19895,2026,24,John Deere Classic,Xander Schauffele,19895,True,5,36,0.972,0.361,2,1.53
+2026|24|23950,2026,24,John Deere Classic,Ludvig Aberg,23950,False,6,39,0.846,0.359,1,1.11
+2026|24|22085,2026,24,John Deere Classic,Collin Morikawa,22085,True,7,38,0.921,0.316,1,2.21
+2026|24|26651,2026,24,John Deere Classic,Cameron Young,26651,False,8,43,0.837,0.326,3,0.67
+2026|24|14578,2026,24,John Deere Classic,Russell Henley,14578,True,9,38,0.868,0.421,2,1.17
+2026|24|19483,2026,24,John Deere Classic,Sam Burns,19483,False,10,46,0.87,0.261,0,2.38
+2026|24|15466,2026,24,John Deere Classic,Patrick Cantlay,15466,False,11,38,0.842,0.211,0,1.24
+2026|24|18841,2026,24,John Deere Classic,Viktor Hovland,18841,False,12,36,0.806,0.194,2,1.9
+2026|24|17536,2026,24,John Deere Classic,J.J. Spaun,17536,False,13,50,0.78,0.28,2,2.0
+2026|24|14139,2026,24,John Deere Classic,Justin Thomas,14139,False,14,39,0.923,0.282,1,2.16
+2026|24|24968,2026,24,John Deere Classic,Ben Griffin,24968,False,15,60,0.783,0.283,2,1.93
+2026|24|14609,2026,24,John Deere Classic,Si Woo Kim,14609,False,16,52,0.827,0.25,0,1.45
+2026|24|23323,2026,24,John Deere Classic,Robert MacIntyre,23323,False,17,43,0.86,0.279,1,1.79
+2026|24|18634,2026,24,John Deere Classic,Maverick McNealy,18634,False,18,53,0.811,0.226,1,1.45
+2026|24|13900,2026,24,John Deere Classic,Shane Lowry,13900,False,19,38,0.816,0.211,0,1.05
+2026|24|23604,2026,24,John Deere Classic,Wyndham Clark,23604,False,20,44,0.795,0.205,2,2.79
+2026|25|18417,2026,25,Genesis Scottish Open,Scottie Scheffler,18417,True,1,38,1.0,0.763,8,3.19
+2026|25|10091,2026,25,Genesis Scottish Open,Rory McIlroy,10091,True,2,28,0.929,0.464,4,2.1
+2026|25|12294,2026,25,Genesis Scottish Open,Tommy Fleetwood,12294,True,3,38,0.921,0.395,1,2.26
+2026|25|17646,2026,25,Genesis Scottish Open,Matt Fitzpatrick,17646,False,4,39,0.923,0.282,2,2.81
+2026|25|19895,2026,25,Genesis Scottish Open,Xander Schauffele,19895,True,5,36,0.972,0.361,2,1.53
+2026|25|23950,2026,25,Genesis Scottish Open,Ludvig Aberg,23950,False,6,39,0.846,0.359,1,1.11
+2026|25|22085,2026,25,Genesis Scottish Open,Collin Morikawa,22085,True,7,38,0.921,0.316,1,2.21
+2026|25|26651,2026,25,Genesis Scottish Open,Cameron Young,26651,False,8,43,0.837,0.326,3,0.67
+2026|25|14578,2026,25,Genesis Scottish Open,Russell Henley,14578,True,9,38,0.868,0.421,2,1.17
+2026|25|19483,2026,25,Genesis Scottish Open,Sam Burns,19483,False,10,46,0.87,0.261,0,2.38
+2026|25|15466,2026,25,Genesis Scottish Open,Patrick Cantlay,15466,False,11,38,0.842,0.211,0,1.24
+2026|25|18841,2026,25,Genesis Scottish Open,Viktor Hovland,18841,False,12,36,0.806,0.194,2,1.9
+2026|25|17536,2026,25,Genesis Scottish Open,J.J. Spaun,17536,False,13,49,0.776,0.286,2,2.0
+2026|25|14139,2026,25,Genesis Scottish Open,Justin Thomas,14139,False,14,39,0.923,0.282,1,2.16
+2026|25|14609,2026,25,Genesis Scottish Open,Si Woo Kim,14609,False,15,52,0.827,0.25,0,1.45
+2026|25|24968,2026,25,Genesis Scottish Open,Ben Griffin,24968,False,16,60,0.783,0.267,2,1.93
+2026|25|23323,2026,25,Genesis Scottish Open,Robert MacIntyre,23323,False,17,43,0.86,0.279,1,1.79
+2026|25|18634,2026,25,Genesis Scottish Open,Maverick McNealy,18634,False,18,52,0.827,0.231,1,1.45
+2026|25|27774,2026,25,Genesis Scottish Open,Chris Gotterup,27774,False,19,48,0.729,0.188,4,1.73
+2026|25|13900,2026,25,Genesis Scottish Open,Shane Lowry,13900,False,20,38,0.816,0.211,0,1.05
+2026|26|18417,2026,26,The Open Championship,Scottie Scheffler,18417,True,1,39,0.974,0.744,8,2.54
+2026|26|10091,2026,26,The Open Championship,Rory McIlroy,10091,True,2,28,0.929,0.464,4,2.11
+2026|26|17646,2026,26,The Open Championship,Matt Fitzpatrick,17646,True,3,39,0.923,0.308,2,2.97
+2026|26|12294,2026,26,The Open Championship,Tommy Fleetwood,12294,True,4,38,0.921,0.395,1,2.33
+2026|26|19895,2026,26,The Open Championship,Xander Schauffele,19895,True,5,36,0.944,0.361,2,1.04
+2026|26|22085,2026,26,The Open Championship,Collin Morikawa,22085,True,6,37,0.919,0.297,1,2.21
+2026|26|26651,2026,26,The Open Championship,Cameron Young,26651,False,7,43,0.837,0.326,3,0.67
+2026|26|14578,2026,26,The Open Championship,Russell Henley,14578,True,8,38,0.868,0.421,2,1.17
+2026|26|23950,2026,26,The Open Championship,Ludvig Aberg,23950,False,9,39,0.821,0.333,1,0.72
+2026|26|19483,2026,26,The Open Championship,Sam Burns,19483,False,10,46,0.87,0.261,0,2.38
+2026|26|18841,2026,26,The Open Championship,Viktor Hovland,18841,False,11,36,0.806,0.194,2,2.23
+2026|26|23323,2026,26,The Open Championship,Robert MacIntyre,23323,False,12,43,0.86,0.279,0,2.38
+2026|26|14609,2026,26,The Open Championship,Si Woo Kim,14609,False,13,52,0.827,0.269,0,1.34
+2026|26|15466,2026,26,The Open Championship,Patrick Cantlay,15466,False,14,39,0.821,0.205,0,1.01
+2026|26|27774,2026,26,The Open Championship,Chris Gotterup,27774,False,15,48,0.75,0.188,4,2.32
+2026|26|24968,2026,26,The Open Championship,Ben Griffin,24968,False,16,59,0.78,0.271,2,1.93
+2026|26|17536,2026,26,The Open Championship,J.J. Spaun,17536,False,17,50,0.78,0.28,2,1.42
+2026|26|14139,2026,26,The Open Championship,Justin Thomas,14139,False,18,39,0.923,0.282,1,1.65
+2026|26|23604,2026,26,The Open Championship,Wyndham Clark,23604,False,19,44,0.795,0.182,2,2.87
+2026|26|18634,2026,26,The Open Championship,Maverick McNealy,18634,False,20,52,0.827,0.231,1,1.45
+2026|27|18417,2026,27,3M Open,Scottie Scheffler,18417,True,1,39,0.974,0.744,8,2.79
+2026|27|10091,2026,27,3M Open,Rory McIlroy,10091,True,2,28,0.964,0.464,4,1.65
+2026|27|12294,2026,27,3M Open,Tommy Fleetwood,12294,True,3,38,0.947,0.421,1,2.75
+2026|27|17646,2026,27,3M Open,Matt Fitzpatrick,17646,True,4,39,0.897,0.308,2,2.48
+2026|27|26651,2026,27,3M Open,Cameron Young,26651,False,5,43,0.837,0.349,3,1.77
+2026|27|19483,2026,27,3M Open,Sam Burns,19483,False,6,46,0.87,0.283,0,3.11
+2026|27|19895,2026,27,3M Open,Xander Schauffele,19895,True,7,36,0.944,0.333,1,1.13
+2026|27|22085,2026,27,3M Open,Collin Morikawa,22085,True,8,37,0.919,0.297,1,2.57
+2026|27|14578,2026,27,3M Open,Russell Henley,14578,True,9,38,0.868,0.421,2,1.41
+2026|27|23950,2026,27,3M Open,Ludvig Aberg,23950,False,10,39,0.846,0.359,1,1.13
+2026|27|14609,2026,27,3M Open,Si Woo Kim,14609,False,11,52,0.827,0.288,0,2.13
+2026|27|23323,2026,27,3M Open,Robert MacIntyre,23323,False,12,43,0.86,0.279,0,2.6
+2026|27|15466,2026,27,3M Open,Patrick Cantlay,15466,False,13,39,0.821,0.205,0,0.81
+2026|27|27774,2026,27,3M Open,Chris Gotterup,27774,False,14,49,0.755,0.184,4,2.43
+2026|27|18841,2026,27,3M Open,Viktor Hovland,18841,False,15,36,0.806,0.194,2,1.46
+2026|27|17536,2026,27,3M Open,J.J. Spaun,17536,False,16,51,0.784,0.275,2,1.66
+2026|27|24968,2026,27,3M Open,Ben Griffin,24968,False,17,59,0.797,0.271,2,1.41
+2026|27|13562,2026,27,3M Open,Hideki Matsuyama,13562,False,18,43,0.93,0.116,2,1.32
+2026|27|14838,2026,27,3M Open,Patrick Reed,14838,False,19,11,0.636,0.182,0,0.72
+2026|27|14139,2026,27,3M Open,Justin Thomas,14139,False,20,39,0.923,0.282,1,1.07
+2026|28|18417,2026,28,Rocket Classic,Scottie Scheffler,18417,True,1,40,0.975,0.75,8,2.55
+2026|28|10091,2026,28,Rocket Classic,Rory McIlroy,10091,True,2,28,0.964,0.464,4,1.65
+2026|28|12294,2026,28,Rocket Classic,Tommy Fleetwood,12294,True,3,38,0.947,0.421,1,2.75
+2026|28|17646,2026,28,Rocket Classic,Matt Fitzpatrick,17646,True,4,39,0.897,0.308,2,2.48
+2026|28|26651,2026,28,Rocket Classic,Cameron Young,26651,False,5,43,0.837,0.349,3,1.77
+2026|28|19483,2026,28,Rocket Classic,Sam Burns,19483,False,6,45,0.867,0.289,0,3.11
+2026|28|19895,2026,28,Rocket Classic,Xander Schauffele,19895,True,7,36,0.944,0.333,1,1.13
+2026|28|22085,2026,28,Rocket Classic,Collin Morikawa,22085,True,8,37,0.919,0.297,1,2.57
+2026|28|14578,2026,28,Rocket Classic,Russell Henley,14578,True,9,38,0.868,0.421,2,1.41
+2026|28|23950,2026,28,Rocket Classic,Ludvig Aberg,23950,False,10,39,0.846,0.359,1,1.13
+2026|28|14609,2026,28,Rocket Classic,Si Woo Kim,14609,False,11,52,0.827,0.288,0,2.13
+2026|28|23323,2026,28,Rocket Classic,Robert MacIntyre,23323,False,12,43,0.86,0.279,0,2.6
+2026|28|15466,2026,28,Rocket Classic,Patrick Cantlay,15466,False,13,39,0.821,0.205,0,0.81
+2026|28|27774,2026,28,Rocket Classic,Chris Gotterup,27774,False,14,48,0.75,0.188,4,2.43
+2026|28|18841,2026,28,Rocket Classic,Viktor Hovland,18841,False,15,36,0.806,0.194,2,1.46
+2026|28|13562,2026,28,Rocket Classic,Hideki Matsuyama,13562,False,16,44,0.932,0.136,2,2.58
+2026|28|17536,2026,28,Rocket Classic,J.J. Spaun,17536,False,17,50,0.78,0.26,2,1.66
+2026|28|24968,2026,28,Rocket Classic,Ben Griffin,24968,False,18,58,0.81,0.276,2,1.41
+2026|28|14838,2026,28,Rocket Classic,Patrick Reed,14838,False,19,11,0.636,0.182,0,0.72
+2026|28|14139,2026,28,Rocket Classic,Justin Thomas,14139,False,20,39,0.923,0.282,1,1.07
+2026|29|18417,2026,29,Wyndham Championship,Scottie Scheffler,18417,True,1,40,0.975,0.75,8,2.55
+2026|29|10091,2026,29,Wyndham Championship,Rory McIlroy,10091,True,2,28,0.964,0.464,4,1.65
+2026|29|12294,2026,29,Wyndham Championship,Tommy Fleetwood,12294,True,3,38,0.947,0.421,1,2.75
+2026|29|17646,2026,29,Wyndham Championship,Matt Fitzpatrick,17646,True,4,39,0.897,0.308,2,2.48
+2026|29|26651,2026,29,Wyndham Championship,Cameron Young,26651,False,5,44,0.841,0.364,3,2.35
+2026|29|19895,2026,29,Wyndham Championship,Xander Schauffele,19895,True,6,37,0.946,0.351,1,1.62
+2026|29|19483,2026,29,Wyndham Championship,Sam Burns,19483,False,7,45,0.867,0.289,0,3.11
+2026|29|22085,2026,29,Wyndham Championship,Collin Morikawa,22085,True,8,37,0.919,0.297,1,2.57
+2026|29|14578,2026,29,Wyndham Championship,Russell Henley,14578,True,9,39,0.872,0.41,2,2.17
+2026|29|23950,2026,29,Wyndham Championship,Ludvig Aberg,23950,False,10,39,0.846,0.359,1,1.13
+2026|29|15466,2026,29,Wyndham Championship,Patrick Cantlay,15466,False,11,40,0.825,0.225,0,1.5
+2026|29|23323,2026,29,Wyndham Championship,Robert MacIntyre,23323,False,12,43,0.86,0.279,0,2.6
+2026|29|14609,2026,29,Wyndham Championship,Si Woo Kim,14609,False,13,53,0.83,0.283,0,1.94
+2026|29|13562,2026,29,Wyndham Championship,Hideki Matsuyama,13562,False,14,45,0.933,0.156,2,2.54
+2026|29|18841,2026,29,Wyndham Championship,Viktor Hovland,18841,False,15,36,0.806,0.194,2,1.46
+2026|29|27774,2026,29,Wyndham Championship,Chris Gotterup,27774,False,16,49,0.735,0.184,4,1.67
+2026|29|17536,2026,29,Wyndham Championship,J.J. Spaun,17536,False,17,51,0.784,0.255,2,0.68
+2026|29|14838,2026,29,Wyndham Championship,Patrick Reed,14838,False,18,11,0.636,0.182,0,0.72
+2026|29|14139,2026,29,Wyndham Championship,Justin Thomas,14139,False,19,39,0.923,0.282,1,1.07
+2026|29|24968,2026,29,Wyndham Championship,Ben Griffin,24968,False,20,59,0.797,0.271,2,0.63
+2026|30|18417,2026,30,FedEx St. Jude Championship,Scottie Scheffler,18417,True,1,40,0.975,0.75,8,2.55
+2026|30|10091,2026,30,FedEx St. Jude Championship,Rory McIlroy,10091,True,2,28,0.964,0.464,4,1.65
+2026|30|12294,2026,30,FedEx St. Jude Championship,Tommy Fleetwood,12294,True,3,38,0.947,0.421,1,2.75
+2026|30|17646,2026,30,FedEx St. Jude Championship,Matt Fitzpatrick,17646,True,4,39,0.897,0.308,2,2.48
+2026|30|19895,2026,30,FedEx St. Jude Championship,Xander Schauffele,19895,True,5,37,0.946,0.351,1,1.62
+2026|30|19483,2026,30,FedEx St. Jude Championship,Sam Burns,19483,False,6,45,0.867,0.289,0,3.11
+2026|30|22085,2026,30,FedEx St. Jude Championship,Collin Morikawa,22085,True,7,37,0.919,0.297,1,2.57
+2026|30|26651,2026,30,FedEx St. Jude Championship,Cameron Young,26651,False,8,44,0.841,0.364,3,1.93
+2026|30|14578,2026,30,FedEx St. Jude Championship,Russell Henley,14578,True,9,39,0.872,0.41,2,2.17
+2026|30|23950,2026,30,FedEx St. Jude Championship,Ludvig Aberg,23950,False,10,39,0.846,0.359,1,1.13
+2026|30|15466,2026,30,FedEx St. Jude Championship,Patrick Cantlay,15466,False,11,40,0.825,0.225,0,1.5
+2026|30|13562,2026,30,FedEx St. Jude Championship,Hideki Matsuyama,13562,False,12,46,0.935,0.174,2,2.6
+2026|30|23323,2026,30,FedEx St. Jude Championship,Robert MacIntyre,23323,False,13,42,0.881,0.286,0,2.6
+2026|30|14609,2026,30,FedEx St. Jude Championship,Si Woo Kim,14609,False,14,52,0.846,0.288,0,1.94
+2026|30|18841,2026,30,FedEx St. Jude Championship,Viktor Hovland,18841,False,15,36,0.806,0.194,2,1.46
+2026|30|14796,2026,30,FedEx St. Jude Championship,Tyrrell Hatton,14796,False,16,12,0.917,0.417,1,1.07
+2026|30|27774,2026,30,FedEx St. Jude Championship,Chris Gotterup,27774,False,17,48,0.729,0.188,4,1.67
+2026|30|14139,2026,30,FedEx St. Jude Championship,Justin Thomas,14139,False,18,40,0.925,0.275,1,0.81
+2026|30|17536,2026,30,FedEx St. Jude Championship,J.J. Spaun,17536,False,19,50,0.78,0.24,2,0.68
+2026|30|14838,2026,30,FedEx St. Jude Championship,Patrick Reed,14838,False,20,11,0.636,0.182,0,0.72
+2026|31|18417,2026,31,BMW Championship,Scottie Scheffler,18417,True,1,40,0.975,0.75,9,3.47
+2026|31|12294,2026,31,BMW Championship,Tommy Fleetwood,12294,True,2,38,0.947,0.447,1,2.98
+2026|31|10091,2026,31,BMW Championship,Rory McIlroy,10091,True,3,28,0.964,0.464,4,1.0
+2026|31|17646,2026,31,BMW Championship,Matt Fitzpatrick,17646,True,4,39,0.897,0.308,2,2.43
+2026|31|19895,2026,31,BMW Championship,Xander Schauffele,19895,True,5,37,0.946,0.351,1,2.81
+2026|31|19483,2026,31,BMW Championship,Sam Burns,19483,False,6,45,0.867,0.289,0,3.34
+2026|31|23950,2026,31,BMW Championship,Ludvig Aberg,23950,False,7,39,0.846,0.385,1,1.77
+2026|31|14578,2026,31,BMW Championship,Russell Henley,14578,True,8,39,0.872,0.41,2,1.91
+2026|31|26651,2026,31,BMW Championship,Cameron Young,26651,False,9,44,0.841,0.364,3,1.22
+2026|31|22085,2026,31,BMW Championship,Collin Morikawa,22085,True,10,37,0.919,0.297,1,2.21
+2026|31|14609,2026,31,BMW Championship,Si Woo Kim,14609,False,11,52,0.846,0.308,0,2.44
+2026|31|13562,2026,31,BMW Championship,Hideki Matsuyama,13562,False,12,46,0.935,0.174,1,2.7
+2026|31|15466,2026,31,BMW Championship,Patrick Cantlay,15466,False,13,40,0.825,0.225,0,2.2
+2026|31|23323,2026,31,BMW Championship,Robert MacIntyre,23323,False,14,41,0.878,0.268,0,2.6
+2026|31|18841,2026,31,BMW Championship,Viktor Hovland,18841,False,15,36,0.806,0.167,2,1.88
+2026|31|10419,2026,31,BMW Championship,Alex Noren,10419,False,16,32,0.719,0.219,0,2.8
+2026|31|14796,2026,31,BMW Championship,Tyrrell Hatton,14796,False,17,12,0.917,0.417,1,1.07
+2026|31|27774,2026,31,BMW Championship,Chris Gotterup,27774,False,18,49,0.735,0.184,4,1.4
+2026|31|32319,2026,31,BMW Championship,Jackson Koivun,32319,False,19,12,0.833,0.25,1,1.45
+2026|31|17536,2026,31,BMW Championship,J.J. Spaun,17536,False,20,51,0.784,0.235,2,1.0
+2027|0|18417,2027,0,"Start of 2027 (as of Aug 31, 2026)",Scottie Scheffler,18417,True,1,40,0.975,0.75,9,3.21
+2027|0|10091,2027,0,"Start of 2027 (as of Aug 31, 2026)",Rory McIlroy,10091,True,2,28,0.964,0.5,4,1.46
+2027|0|12294,2027,0,"Start of 2027 (as of Aug 31, 2026)",Tommy Fleetwood,12294,True,3,38,0.947,0.421,1,2.28
+2027|0|17646,2027,0,"Start of 2027 (as of Aug 31, 2026)",Matt Fitzpatrick,17646,True,4,39,0.897,0.308,2,1.76
+2027|0|19895,2027,0,"Start of 2027 (as of Aug 31, 2026)",Xander Schauffele,19895,True,5,37,0.946,0.324,1,2.72
+2027|0|19483,2027,0,"Start of 2027 (as of Aug 31, 2026)",Sam Burns,19483,True,6,45,0.867,0.267,0,3.02
+2027|0|23950,2027,0,"Start of 2027 (as of Aug 31, 2026)",Ludvig Aberg,23950,True,7,39,0.846,0.359,1,2.7
+2027|0|22085,2027,0,"Start of 2027 (as of Aug 31, 2026)",Collin Morikawa,22085,True,8,37,0.919,0.324,1,2.08
+2027|0|14578,2027,0,"Start of 2027 (as of Aug 31, 2026)",Russell Henley,14578,True,9,39,0.872,0.41,2,1.99
+2027|0|15466,2027,0,"Start of 2027 (as of Aug 31, 2026)",Patrick Cantlay,15466,False,10,40,0.825,0.25,0,3.09
+2027|0|26651,2027,0,"Start of 2027 (as of Aug 31, 2026)",Cameron Young,26651,False,11,44,0.841,0.364,3,0.8
+2027|0|13562,2027,0,"Start of 2027 (as of Aug 31, 2026)",Hideki Matsuyama,13562,False,12,47,0.936,0.17,1,2.42
+2027|0|14609,2027,0,"Start of 2027 (as of Aug 31, 2026)",Si Woo Kim,14609,False,13,52,0.846,0.288,0,1.93
+2027|0|23323,2027,0,"Start of 2027 (as of Aug 31, 2026)",Robert MacIntyre,23323,False,14,42,0.881,0.286,0,2.7
+2027|0|27774,2027,0,"Start of 2027 (as of Aug 31, 2026)",Chris Gotterup,27774,False,15,50,0.74,0.2,4,1.83
+2027|0|18841,2027,0,"Start of 2027 (as of Aug 31, 2026)",Viktor Hovland,18841,False,16,36,0.806,0.167,2,1.31
+2027|0|23604,2027,0,"Start of 2027 (as of Aug 31, 2026)",Wyndham Clark,23604,False,17,45,0.778,0.2,3,1.91
+2027|0|18634,2027,0,"Start of 2027 (as of Aug 31, 2026)",Maverick McNealy,18634,False,18,53,0.83,0.226,1,2.29
+2027|0|10419,2027,0,"Start of 2027 (as of Aug 31, 2026)",Alex Noren,10419,False,19,32,0.719,0.188,0,2.5
+2027|0|14139,2027,0,"Start of 2027 (as of Aug 31, 2026)",Justin Thomas,14139,False,20,40,0.925,0.275,1,1.74

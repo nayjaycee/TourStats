@@ -29,22 +29,26 @@ def pos(f):
     return int(m.group(1)) if m else None
 
 
-def strat_set():
+def strat_set(vault=None):
     out = {"greedy": dict(plan=False)}
     for d in DISCS:
         out[f"plan_d{d:g}"] = dict(plan=True, disc=d)
+    if vault is not None:
+        out["greedy_vault"] = dict(plan=False, vault=vault)
+        for d in (1.0, 0.85, 0.7, 0.55):
+            out[f"plan_d{d:g}_vault"] = dict(plan=True, disc=d, vault=vault)
     return out
 
 
-def run(seasons=(2023, 2024, 2025, 2026)):
+def run(seasons=(2023, 2024, 2025, 2026), tag="_wf", vault=None, out_tag=""):
     res = pd.read_parquet(OUT_DIR / "results_cache.parquet")
     names = res.drop_duplicates("dg_id", keep="last").set_index("dg_id").player_name
     pts, picks = [], {}
     for Y in seasons:
-        eng = load_season(Y, "_wf")
+        eng = load_season(Y, tag)
         for lg in ("1k", "3.5k"):
             weeks = L.league_weeks(eng, lg)
-            for sname, kw in strat_set().items():
+            for sname, kw in strat_set(vault).items():
                 pk = L.run_strategy(eng, lg, **kw)
                 picks[(Y, lg, sname)] = (weeks, pk)
                 fins, total = [], 0.0
@@ -64,8 +68,8 @@ def run(seasons=(2023, 2024, 2025, 2026)):
         prior = d[(d.season < Y) & d.strategy.str.startswith("plan")]
         chosen[Y] = prior.groupby("strategy").norm.mean().idxmax() if len(prior) else "plan_d1"
     d["walk_forward_pick"] = [chosen[y] == s for y, s in zip(d.season, d.strategy)]
-    d.to_csv(OUT_DIR / "walk_forward_results.csv", index=False)
-    pd.to_pickle(picks, OUT_DIR / "walk_forward_picks.pkl")
+    d.to_csv(OUT_DIR / f"walk_forward_results{out_tag}.csv", index=False)
+    pd.to_pickle(picks, OUT_DIR / f"walk_forward_picks{out_tag}.pkl")
     return d, chosen, picks
 
 
@@ -78,8 +82,16 @@ def real_rank(lg, Y, total_m):
 
 
 if __name__ == "__main__":
+    import sys, pickle
     pd.set_option("display.width", 250)
-    d, chosen, picks = run()
+    if "--v2" in sys.argv:
+        from .project import Projector
+        from .vault import Vault
+        m = pickle.load(open(OUT_DIR / "skill_model.pkl", "rb"))
+        pj = Projector(m, pd.read_parquet(OUT_DIR / "results_cache.parquet"))
+        d, chosen, picks = run(tag="_wf2", vault=Vault(pj), out_tag="_v2")
+    else:
+        d, chosen, picks = run()
     print("walk-forward save-strength chosen per test season:", chosen)
     d["points_M"] = (d.points / 1e6).round(2)
     print(d.pivot_table(index="strategy", columns=["league", "season"], values="points_M").to_string())

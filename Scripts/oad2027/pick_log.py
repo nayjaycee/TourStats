@@ -9,8 +9,9 @@ from .walk_forward import REAL
 from . import opponents as op
 
 R = OUT_DIR / "report"
-PLANNER = {"1k": "plan_d0.55", "3.5k": "plan_d1"}   # recommended setting per league
-LABEL = {"greedy": "Best player each week", "plan_d1": "Planner, full saving", "plan_d0.55": "Planner, moderate saving"}
+PLANNER = {"1k": "plan_d0.85_vault", "3.5k": "plan_d0.85_vault"}   # recommended: shortlist + 0.85 saving
+LABEL = {"greedy": "Best player each week", "plan_d1": "Planner, full saving (no shortlist)",
+         "plan_d0.85_vault": "Planner + elite shortlist"}
 
 
 def fl(n):
@@ -29,12 +30,12 @@ def pos(f):
 def main():
     res = pd.read_parquet(OUT_DIR / "results_cache.parquet")
     names = res.drop_duplicates("dg_id", keep="last").set_index("dg_id").player_name.map(fl)
-    wf = pd.read_pickle(OUT_DIR / "walk_forward_picks.pkl")
-    wfr = pd.read_csv(OUT_DIR / "walk_forward_results.csv")
+    wf = pd.read_pickle(OUT_DIR / "walk_forward_picks_v2.pkl")
+    wfr = pd.read_csv(OUT_DIR / "walk_forward_results_v2.csv")
     real = op.load_picks_2026(res)
     rows, summ = [], []
     for Y in (2023, 2024, 2025, 2026):
-        eng = load_season(Y, "_wf")
+        eng = load_season(Y, "_wf2")
         for lg in ("1k", "3.5k"):
             weeks, pp = wf[(Y, lg, PLANNER[lg])]
             _, gp = wf[(Y, lg, "greedy")]
@@ -65,7 +66,7 @@ def main():
                              "plan_cum": round(cum_p), "greedy_cum": round(cum_g),
                              "real_top_pick": top_pick, "real_top_share": top_share})
             realtop = REAL.get((lg, Y))
-            for s in ("greedy", "plan_d1", "plan_d0.55"):
+            for s in ("greedy", "plan_d1", "plan_d0.85_vault"):
                 x = wfr[(wfr.season == Y) & (wfr.league == lg) & (wfr.strategy == s)].iloc[0]
                 pts_m = x.points / 1e6
                 if realtop:

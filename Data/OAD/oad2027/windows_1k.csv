@@ -1,61 +1,61 @@
 player,dg_id,skill,liv,best_event,best_value,2nd,2nd_value,3rd,plan_event,plan_value
-"Scheffler, Scottie",18417,2.8798529591476107,False,Masters Tournament,1930348.4588435374,THE PLAYERS Championship,1738102.408866995,U.S. Open,THE PLAYERS Championship,1738102.408866995
-"McIlroy, Rory",10091,2.078846317003065,False,Masters Tournament,615815.6141156462,BMW Championship,594938.4645432692,THE PLAYERS Championship,The Genesis Invitational,510636.02580368903
-"Fleetwood, Tommy",12294,1.9310837703218535,False,BMW Championship,488071.6882726648,Masters Tournament,486516.46964285715,THE PLAYERS Championship,Truist Championship,426010.4752140975
-"Rahm, Jon",19195,1.9165295242194114,False,Masters Tournament,495953.7039115646,U.S. Open,419155.5954719388,BMW Championship,Masters Tournament,495953.7039115646
-"Fitzpatrick, Matt",17646,1.8445339845790165,False,BMW Championship,457321.6953554258,Masters Tournament,443840.15143494896,THE PLAYERS Championship,RBC Heritage,387419.19326416333
-"Schauffele, Xander",19895,1.7850738748425614,False,Masters Tournament,454098.5797937925,BMW Championship,437650.1644059066,THE PLAYERS Championship,PGA Championship,349982.6485544217
-"Burns, Sam",19483,1.7567071962410197,False,BMW Championship,455795.8838427198,Masters Tournament,417457.75967261905,the Memorial Tournament presented by Workday,AT&T Pebble Beach Pro-Am,376875.11755599466
-"Aberg, Ludvig",23950,1.7171992784266392,False,BMW Championship,433114.17754120874,Masters Tournament,422500.8010735544,THE PLAYERS Championship,Travelers Championship,367022.0409716732
-"Morikawa, Collin",22085,1.6621705054467097,False,Masters Tournament,429726.00951318024,BMW Championship,380520.5685525412,FedEx St. Jude Championship,FedEx St. Jude Championship,373960.0967977335
-"Henley, Russell",14578,1.6620789839562076,False,Masters Tournament,423874.0888392857,Arnold Palmer Invitational presented by Mastercard,406564.66992753616,BMW Championship,Arnold Palmer Invitational presented by Mastercard,406564.66992753616
-"Cantlay, Patrick",15466,1.6542866652051538,False,the Memorial Tournament presented by Workday,387915.67706392007,The Genesis Invitational,374373.1555734481,Arnold Palmer Invitational presented by Mastercard,the Memorial Tournament presented by Workday,387915.67706392007
-"DeChambeau, Bryson",19841,1.591799224665139,False,Masters Tournament,339044.12253639917,THE PLAYERS Championship,283235.3571428571,U.S. Open,U.S. Open,279753.5161164519
-"Young, Cameron",26651,1.5587934811946307,False,The Genesis Invitational,384472.5612573091,Cadillac Championship,383516.7616727042,Masters Tournament,Cadillac Championship,383516.7616727042
-"Matsuyama, Hideki",13562,1.5019152119142618,False,THE PLAYERS Championship,353858.7103174603,Masters Tournament,339148.9113706118,BMW Championship,The Sentry,112627.1460933826
-"Kim, Si Woo",14609,1.48627672229143,False,THE PLAYERS Championship,364052.1245039682,Cadillac Championship,333675.9126595284,Masters Tournament,The American Express,96882.94014122838
-"MacIntyre, Robert",23323,1.4642581377739863,False,The Genesis Invitational,356102.85254711594,THE PLAYERS Championship,339447.67371031747,BMW Championship,Valero Texas Open,119183.12633093033
-"Niemann, Joaquin",18079,1.4237121970987028,False,Masters Tournament,235080.724166229,U.S. Open,231830.22477266385,THE PLAYERS Championship,The Open Championship,186162.13668862876
-"Gotterup, Chris",27774,1.37792844645519,False,Masters Tournament,322524.79516918625,BMW Championship,307526.45674860856,the Memorial Tournament presented by Workday,Texas Children's Houston Open,122442.65943930692
-"Hovland, Viktor",18841,1.3587703520311982,False,Masters Tournament,307022.4313933137,The Genesis Invitational,298072.1265084098,BMW Championship,Valspar Championship,98257.39918299616
-"Clark, Wyndham",23604,1.3574390011981565,False,BMW Championship,306872.21973562153,THE PLAYERS Championship,302159.76408730156,Masters Tournament,THE CJ CUP Byron Nelson,104689.14657574346
-"McNealy, Maverick",18634,1.2930492688557402,False,BMW Championship,298471.58650278294,Masters Tournament,297241.7487475903,AT&T Pebble Beach Pro-Am,WM Phoenix Open,98350.45568787266
-"Noren, Alex",10419,1.2687128023791692,False,BMW Championship,295860.09450371057,Cadillac Championship,272622.8158791195,The Genesis Invitational,BMW Championship,295860.09450371057
-"Thomas, Justin",14139,1.2546899366130622,False,BMW Championship,292960.4837662338,Truist Championship,277615.6515646112,Cadillac Championship,Charles Schwab Challenge,102358.84775989644
-"Spaun, J.J.",17536,1.2514643363700424,False,Truist Championship,286039.12247724767,THE PLAYERS Championship,275236.2029761905,Cadillac Championship,Genesis Scottish Open,63037.68179849001
-"Hatton, Tyrrell",14796,1.250959270629116,False,Masters Tournament,237587.04629635502,U.S. Open,206588.5518735415,THE PLAYERS Championship,(not used),0.0
-"Koivun, Jackson",32319,1.2392788279414946,False,FedEx St. Jude Championship,222470.48260667903,Masters Tournament,202632.40446100314,THE PLAYERS Championship,Sompo Championship,91087.52566493613
-"Lindell, Oliver",20085,1.217908038537404,False,Masters Tournament,196195.32320936187,THE PLAYERS Championship,184318.47857142854,BMW Championship,(not used),0.0
-"Rose, Justin",6093,1.1454061249785346,False,Masters Tournament,272409.80621258623,BMW Championship,266411.232606679,Travelers Championship,RBC Canadian Open,78626.068731572
-"Scott, Adam",6430,1.1437500331688097,False,BMW Championship,271412.0353664193,Cadillac Championship,263541.008778188,The Genesis Invitational,(not used),0.0
-"Fowler, Rickie",12965,1.1250391278313598,False,Arnold Palmer Invitational presented by Mastercard,258276.1597259431,The Genesis Invitational,250134.10575030284,BMW Championship,(not used),0.0
-"Reed, Patrick",14838,1.1105719681253694,False,Masters Tournament,252627.04372951415,U.S. Open,166215.63514308978,PGA Championship,(not used),0.0
-"Kitayama, Kurt",21891,1.1100734194574324,False,Cadillac Championship,243558.80912005526,THE PLAYERS Championship,242087.6557268999,BMW Championship,3M Open,74779.08709955536
-"Lowry, Shane",13900,1.1090736401107935,False,Cadillac Championship,241156.4826208835,Arnold Palmer Invitational presented by Mastercard,233353.21742491762,THE PLAYERS Championship,Cognizant Classic in The Palm Beaches,110218.24016547113
-"Vincent, Scott",14559,1.089479378838895,True,The Open Championship,87801.45024318322,Masters Tournament,67536.41789215687,U.S. Open,(not used),0.0
-"Bridgeman, Jacob",29433,1.0722531921354579,False,THE PLAYERS Championship,234505.02177142617,The Genesis Invitational,233612.47449427427,Arnold Palmer Invitational presented by Mastercard,John Deere Classic,83207.11762235468
-"Gerard, Ryan",29767,1.0526455375873596,False,THE PLAYERS Championship,226119.87985959993,BMW Championship,225448.00945906652,Cadillac Championship,Wyndham Championship,72812.88477871008
-"Griffin, Ben",24968,1.0278850286940313,False,BMW Championship,220911.4249753489,the Memorial Tournament presented by Workday,220253.9926253961,Cadillac Championship,(not used),0.0
-"Smalley, Alex",18474,0.9792067259855932,False,Truist Championship,224571.63494486982,Cadillac Championship,219161.9097579516,BMW Championship,(not used),0.0
-"Bradley, Keegan",13872,0.949752529840171,False,THE PLAYERS Championship,225560.06733344492,Arnold Palmer Invitational presented by Mastercard,216773.68057046624,Truist Championship,(not used),0.0
-"Bhatia, Akshay",26096,0.9442531271288664,False,THE PLAYERS Championship,216261.16232842318,BMW Championship,215505.499465893,Arnold Palmer Invitational presented by Mastercard,(not used),0.0
-"Lee, Min Woo",16841,0.9435039769955988,False,THE PLAYERS Championship,209992.62053795613,BMW Championship,201544.37488938612,Truist Championship,(not used),0.0
-"Herbert, Lucas",17064,0.9376129178977708,True,U.S. Open,101481.99777879902,The Open Championship,80308.03764233559,Masters Tournament,(not used),0.0
-"Grace, Branden",11952,0.9299638203120357,True,Masters Tournament,52315.158038996844,U.S. Open,38058.75786720938,PGA Championship,(not used),0.0
-"Leishman, Marc",7649,0.9239779689891044,True,Masters Tournament,54331.44101234243,U.S. Open,41755.38365502451,PGA Championship,(not used),0.0
-"Reitan, Kristoffer",21407,0.9205665468085489,False,Truist Championship,206225.902354089,BMW Championship,205119.83028987155,Cadillac Championship,(not used),0.0
-"Burmester, Dean",14424,0.9132586470079347,True,Masters Tournament,51284.581516981794,PGA Championship,36028.702933517154,U.S. Open,(not used),0.0
-"Rai, Aaron",18554,0.9093032026771654,False,THE PLAYERS Championship,210436.41280967527,BMW Championship,202075.34234678396,the Memorial Tournament presented by Workday,(not used),0.0
-"Hojgaard, Nicolai",23602,0.9047961778001097,False,BMW Championship,208761.285674555,Truist Championship,203066.50572880093,Cadillac Championship,(not used),0.0
-"Puig, David",28984,0.8972688012192923,False,Masters Tournament,129560.40095949636,U.S. Open,129048.33430316986,PGA Championship,(not used),0.0
-"Knapp, Jake",19396,0.8944613057008749,False,The Genesis Invitational,200682.44734358962,BMW Championship,199334.51414277407,AT&T Pebble Beach Pro-Am,(not used),0.0
-"Im, Sungjae",17488,0.8930848078178885,False,BMW Championship,214781.86910586062,Arnold Palmer Invitational presented by Mastercard,197131.17603930345,Travelers Championship,(not used),0.0
-"Woodland, Gary",12577,0.8862722504505965,False,Truist Championship,202606.78599947784,the Memorial Tournament presented by Workday,189583.1917478596,BMW Championship,(not used),0.0
-"Fitzpatrick, Alex",25362,0.884351589916682,False,Cadillac Championship,200888.02618767892,Truist Championship,196536.41963501996,BMW Championship,(not used),0.0
-"Conners, Corey",17576,0.8841979432237541,False,THE PLAYERS Championship,216173.2296304821,Arnold Palmer Invitational presented by Mastercard,203206.3388263765,Truist Championship,(not used),0.0
-"Kim, Tom",24766,0.8817029419202255,False,BMW Championship,200924.19588137136,The Genesis Invitational,182108.33552295459,FedEx St. Jude Championship,(not used),0.0
-"Cauley, Bud",14502,0.8362565588717982,False,Arnold Palmer Invitational presented by Mastercard,192623.31733078332,the Memorial Tournament presented by Workday,187035.2625412998,BMW Championship,(not used),0.0
-"Ayora, Angel",30445,0.8252329862430999,False,Masters Tournament,119635.81414972694,PGA Championship,107589.57872320633,The Open Championship,(not used),0.0
-"Detry, Thomas",14181,0.818844068902527,False,Masters Tournament,104962.95016686893,PGA Championship,102908.53242210191,U.S. Open,(not used),0.0
-"Spieth, Jordan",14636,0.8105266065995943,False,Arnold Palmer Invitational presented by Mastercard,193362.98130874248,Cadillac Championship,186617.59840157366,Travelers Championship,(not used),0.0
-"Fox, Ryan",11889,0.7939720576625177,False,BMW Championship,188479.85170155743,Arnold Palmer Invitational presented by Mastercard,187014.15828179294,The Genesis Invitational,(not used),0.0
+"Scheffler, Scottie",18417,2.8798529591476107,False,Masters Tournament,2013259.97670068,THE PLAYERS Championship,1818061.6256157635,U.S. Open,Masters Tournament,2013259.97670068
+"McIlroy, Rory",10091,2.078846317003065,False,BMW Championship,609449.9678056318,Masters Tournament,596708.5254889455,THE PLAYERS Championship,BMW Championship,609449.9678056318
+"Fleetwood, Tommy",12294,1.9310837703218535,False,Masters Tournament,501416.31546556123,THE PLAYERS Championship,501343.7463054187,BMW Championship,Truist Championship,439133.1870783926
+"Rahm, Jon",19195,1.9165295242194114,True,Masters Tournament,493379.1875,U.S. Open,406764.59375,PGA Championship,U.S. Open,406764.59375
+"Fitzpatrick, Matt",17646,1.8445339845790165,False,BMW Championship,466781.48308722524,THE PLAYERS Championship,459756.8854679803,Masters Tournament,RBC Heritage,403054.2040711462
+"Schauffele, Xander",19895,1.7850738748425614,False,Masters Tournament,476562.1368197279,THE PLAYERS Championship,454132.73399014777,BMW Championship,PGA Championship,364509.708152636
+"Burns, Sam",19483,1.7567071962410197,False,BMW Championship,464143.2293097527,Masters Tournament,409060.0444940476,the Memorial Tournament presented by Workday,AT&T Pebble Beach Pro-Am,392579.24990118574
+"Aberg, Ludvig",23950,1.7171992784266392,False,THE PLAYERS Championship,448832.7352216749,BMW Championship,442690.55588942306,Masters Tournament,THE PLAYERS Championship,448832.7352216749
+"Morikawa, Collin",22085,1.6621705054467097,False,Masters Tournament,434926.4206632653,BMW Championship,391111.84731284337,FedEx St. Jude Championship,FedEx St. Jude Championship,385477.7047561813
+"Henley, Russell",14578,1.6620789839562076,False,Masters Tournament,429205.1670068027,Arnold Palmer Invitational presented by Mastercard,419519.88978919626,BMW Championship,Arnold Palmer Invitational presented by Mastercard,419519.88978919626
+"Cantlay, Patrick",15466,1.6542866652051538,False,the Memorial Tournament presented by Workday,402288.8472591883,The Genesis Invitational,387039.39084849507,Arnold Palmer Invitational presented by Mastercard,the Memorial Tournament presented by Workday,402288.8472591883
+"DeChambeau, Bryson",19841,1.591799224665139,True,Masters Tournament,289758.8690878378,U.S. Open,231340.94995777027,PGA Championship,The Open Championship,200308.87320523648
+"Young, Cameron",26651,1.5587934811946307,False,The Genesis Invitational,398959.1494374039,Cadillac Championship,393419.0374666092,Masters Tournament,Cadillac Championship,393419.0374666092
+"Matsuyama, Hideki",13562,1.5019152119142618,False,THE PLAYERS Championship,391202.06894841266,Masters Tournament,369072.89867846994,BMW Championship,Travelers Championship,343960.9166380321
+"Kim, Si Woo",14609,1.48627672229143,False,THE PLAYERS Championship,399064.8472222222,Arnold Palmer Invitational presented by Mastercard,340277.79411200865,Cadillac Championship,Valero Texas Open,135558.97862323184
+"MacIntyre, Robert",23323,1.4642581377739863,False,The Genesis Invitational,366197.2544963522,THE PLAYERS Championship,351321.1010912698,the Memorial Tournament presented by Workday,The Genesis Invitational,366197.2544963522
+"Niemann, Joaquin",18079,1.4237121970987028,True,U.S. Open,200132.01900337837,Masters Tournament,193526.25600961538,PGA Championship,(not used),0.0
+"Gotterup, Chris",27774,1.37792844645519,False,the Memorial Tournament presented by Workday,316484.2595299663,BMW Championship,315004.18518089055,THE PLAYERS Championship,Texas Children's Houston Open,124327.82993752703
+"Hovland, Viktor",18841,1.3587703520311982,False,Masters Tournament,332492.20067725243,The Genesis Invitational,307209.1759898818,THE PLAYERS Championship,Valspar Championship,99078.84222044701
+"Clark, Wyndham",23604,1.3574390011981565,False,BMW Championship,312336.05299165123,THE PLAYERS Championship,311767.2651785714,The Genesis Invitational,THE CJ CUP Byron Nelson,107355.73134957583
+"McNealy, Maverick",18634,1.2930492688557402,False,BMW Championship,305964.1172309833,AT&T Pebble Beach Pro-Am,290073.8292533954,Travelers Championship,WM Phoenix Open,97699.83160662725
+"Noren, Alex",10419,1.2687128023791692,False,BMW Championship,302132.1820500928,THE PLAYERS Championship,283403.23402777774,The Genesis Invitational,RBC Canadian Open,89238.43987565364
+"Thomas, Justin",14139,1.2546899366130622,False,BMW Championship,299068.7918599258,Truist Championship,286783.29859574226,Cadillac Championship,Charles Schwab Challenge,104179.34157643707
+"Spaun, J.J.",17536,1.2514643363700424,False,Truist Championship,296268.16514782223,THE PLAYERS Championship,296200.7446428571,Cadillac Championship,Sompo Championship,88321.85741052282
+"Hatton, Tyrrell",14796,1.250959270629116,False,Masters Tournament,228540.3973895977,THE PLAYERS Championship,198703.04999999996,U.S. Open,Genesis Scottish Open,65432.43068173
+"Koivun, Jackson",32319,1.2392788279414946,False,FedEx St. Jude Championship,230951.6354359926,Masters Tournament,199363.70248490022,THE PLAYERS Championship,Wyndham Championship,81481.4232060479
+"Lindell, Oliver",20085,1.217908038537404,False,Masters Tournament,197594.09048384978,THE PLAYERS Championship,189191.14285714284,BMW Championship,(not used),0.0
+"Rose, Justin",6093,1.1454061249785346,False,Masters Tournament,283407.00291066355,BMW Championship,272273.4066558441,THE PLAYERS Championship,(not used),0.0
+"Scott, Adam",6430,1.1437500331688097,False,BMW Championship,278436.6422773655,Cadillac Championship,269931.29552165355,The Genesis Invitational,(not used),0.0
+"Fowler, Rickie",12965,1.1250391278313598,False,Arnold Palmer Invitational presented by Mastercard,265845.40111543704,The Genesis Invitational,259974.78384555204,Truist Championship,John Deere Classic,84620.81216994196
+"Reed, Patrick",14838,1.1105719681253694,False,Masters Tournament,246592.56861074807,U.S. Open,176027.57737720158,PGA Championship,(not used),0.0
+"Kitayama, Kurt",21891,1.1100734194574324,False,THE PLAYERS Championship,250249.23667140945,Cadillac Championship,248051.7919671312,The Genesis Invitational,3M Open,76911.5397414311
+"Lowry, Shane",13900,1.1090736401107935,False,Cadillac Championship,245496.7862993797,Arnold Palmer Invitational presented by Mastercard,241135.54519346764,THE PLAYERS Championship,Cognizant Classic in The Palm Beaches,111979.3197661842
+"Vincent, Scott",14559,1.089479378838895,True,The Open Championship,87863.30794589972,Masters Tournament,64713.18700214461,U.S. Open,(not used),0.0
+"Bridgeman, Jacob",29433,1.0722531921354579,False,The Genesis Invitational,242724.31500105778,THE PLAYERS Championship,238845.15598844996,Arnold Palmer Invitational presented by Mastercard,The American Express,76890.93810157376
+"Gerard, Ryan",29767,1.0526455375873596,False,THE PLAYERS Championship,245190.6203914881,BMW Championship,230956.42013046116,Arnold Palmer Invitational presented by Mastercard,The Sentry,85341.44646633818
+"Griffin, Ben",24968,1.0278850286940313,False,BMW Championship,226793.4291439118,the Memorial Tournament presented by Workday,226461.4532606029,Arnold Palmer Invitational presented by Mastercard,(not used),0.0
+"Smalley, Alex",18474,0.9792067259855932,False,THE PLAYERS Championship,231489.59024522934,Truist Championship,231138.24336389743,Cadillac Championship,(not used),0.0
+"Bradley, Keegan",13872,0.949752529840171,False,THE PLAYERS Championship,240895.94717212085,Arnold Palmer Invitational presented by Mastercard,224068.1495970174,Truist Championship,(not used),0.0
+"Bhatia, Akshay",26096,0.9442531271288664,False,THE PLAYERS Championship,228972.35028352027,BMW Championship,219836.95259405338,Arnold Palmer Invitational presented by Mastercard,(not used),0.0
+"Lee, Min Woo",16841,0.9435039769955988,False,THE PLAYERS Championship,219494.0134436726,BMW Championship,206127.61255119843,Truist Championship,(not used),0.0
+"Herbert, Lucas",17064,0.9376129178977708,True,U.S. Open,95555.96663092321,The Open Championship,81780.06655305352,Masters Tournament,(not used),0.0
+"Grace, Branden",11952,0.9299638203120357,True,Masters Tournament,53835.167875744046,U.S. Open,39945.45349155287,PGA Championship,(not used),0.0
+"Leishman, Marc",7649,0.9239779689891044,True,Masters Tournament,55587.265876663165,U.S. Open,37200.280495010506,PGA Championship,(not used),0.0
+"Reitan, Kristoffer",21407,0.9205665468085489,False,Truist Championship,213080.0041738688,BMW Championship,209383.99518039543,Cadillac Championship,(not used),0.0
+"Burmester, Dean",14424,0.9132586470079347,True,Masters Tournament,52661.50060180322,PGA Championship,34825.979005273985,U.S. Open,(not used),0.0
+"Rai, Aaron",18554,0.9093032026771654,False,THE PLAYERS Championship,225773.15096145798,BMW Championship,205747.23271895226,the Memorial Tournament presented by Workday,(not used),0.0
+"Hojgaard, Nicolai",23602,0.9047961778001097,False,BMW Championship,212342.37718383395,Truist Championship,210656.03121089458,Cadillac Championship,(not used),0.0
+"Puig, David",28984,0.8972688012192923,True,U.S. Open,97226.219445721,PGA Championship,89999.58531198939,The Open Championship,(not used),0.0
+"Knapp, Jake",19396,0.8944613057008749,False,The Genesis Invitational,207717.39514997342,BMW Championship,204422.47109817454,AT&T Pebble Beach Pro-Am,(not used),0.0
+"Im, Sungjae",17488,0.8930848078178885,False,BMW Championship,219253.8108723958,Arnold Palmer Invitational presented by Mastercard,203438.45787560317,Travelers Championship,(not used),0.0
+"Woodland, Gary",12577,0.8862722504505965,False,Truist Championship,208661.55356343064,the Memorial Tournament presented by Workday,196509.62918174613,Travelers Championship,(not used),0.0
+"Fitzpatrick, Alex",25362,0.884351589916682,False,Cadillac Championship,204299.79805857144,Truist Championship,203184.98431873322,BMW Championship,(not used),0.0
+"Conners, Corey",17576,0.8841979432237541,False,THE PLAYERS Championship,231159.22849012387,Arnold Palmer Invitational presented by Mastercard,210065.22316609722,Truist Championship,(not used),0.0
+"Kim, Tom",24766,0.8817029419202255,False,BMW Championship,205002.55321791564,The Genesis Invitational,188508.69576333745,FedEx St. Jude Championship,(not used),0.0
+"Cauley, Bud",14502,0.8362565588717982,False,Arnold Palmer Invitational presented by Mastercard,198552.6688703546,THE PLAYERS Championship,197834.08263412287,the Memorial Tournament presented by Workday,(not used),0.0
+"Ayora, Angel",30445,0.8252329862430999,False,Masters Tournament,111648.43133722694,PGA Championship,100861.45516904719,The Open Championship,(not used),0.0
+"Detry, Thomas",14181,0.818844068902527,True,PGA Championship,80364.31023731107,The Open Championship,61486.28251378677,Masters Tournament,(not used),0.0
+"Spieth, Jordan",14636,0.8105266065995943,False,Arnold Palmer Invitational presented by Mastercard,199908.36034419504,Masters Tournament,194484.73265898577,Cadillac Championship,(not used),0.0
+"Fox, Ryan",11889,0.7939720576625177,False,Arnold Palmer Invitational presented by Mastercard,193722.22641128305,The Genesis Invitational,192945.8871786605,BMW Championship,(not used),0.0

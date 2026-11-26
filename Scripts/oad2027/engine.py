@@ -93,7 +93,7 @@ class SeasonEngine:
             if self.results is not None:
                 field = self.results[(self.results.event_key == w.event_key) & (self.results.status != "WD")].dg_id.values
                 field_all = self.results[self.results.event_key == w.event_key].dg_id.values
-                mu = self.pj.mu(field, asof, course, snap)
+                mu = self.pj.mu(field, asof, course, snap, big=w.etype in ("MAJOR", "PLAYERS"))
                 sr = simulate(mu, w.cut, self.n_cur, rng=self.rng)
                 cur = {"field": field, "field_all": field_all, "pay": {}, "summ": {}}
                 for lg in LG:
@@ -117,7 +117,9 @@ class SeasonEngine:
                 tmpl = order[:n_field]
                 ghosts = order[n_field:]
                 cu = self.course_map.get(wu.event_key)
-                mu_all = self.pj.mu(cand.dg_id.values, asof, cu, snap)
+                # recent form is a short-lived edge: it counts this week, not in weeks ahead
+                mu_all = self.pj.mu(cand.dg_id.values, asof, cu, snap, big=wu.etype in ("MAJOR", "PLAYERS"),
+                                    form=(u == t))
                 sr = simulate(mu_all[tmpl], wu.cut, self.n_fut, mu_ghost=mu_all[ghosts], rng=self.rng)
                 idx = np.r_[tmpl, ghosts]
                 vu = self._vecs(wu)

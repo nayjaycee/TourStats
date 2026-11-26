@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 from .events import classify
-from .sim import CAL_A, CAL_B, CH_COEF, CH_K, STAR_GAMMA, STAR_C
+from .sim import CAL_A, CAL_B, CH_COEF, CH_K, STAR_GAMMA, STAR_C, FORM_COEF, BIG_COEF, BIG_K
 
 ALIASES = {"Wells Fargo Championship": "Truist Championship",
            "Rocket Mortgage Classic": "Rocket Classic",
@@ -54,10 +54,15 @@ class Projector:
         et["course"] = et.event_key.map(self.course_of)
         et["res"] = et.adj_mean - (CAL_A + CAL_B * et.skill_pre)
         self.et = et[et.course.notna()][["dg_id", "course", "date", "res", "n"]].copy()
+        big = {"Masters Tournament", "PGA Championship", "U.S. Open", "The Open Championship", "THE PLAYERS Championship"}
+        self.big_et = et[et.event_name.isin(big) & (et.tour == "PGA")][["dg_id", "date", "res", "n"]].copy()
         self.results = results
         self._snap = {}
         # LIV flag by date: share of rounds on LIV in trailing year
-        self.tour_rounds = r[["dg_id", "date", "tour"]]
+        tr = r[["dg_id", "date", "tour", "event_name"]].copy()
+        liv_names = set(r.loc[r.tour == "LIV", "event_name"])
+        tr.loc[(tr.tour == "IMP") & tr.event_name.isin(liv_names), "tour"] = "LIV"   # imputed late-2026 LIV events
+        self.tour_rounds = tr[["dg_id", "date", "tour"]]
         self.part_table = None
 
     # ------------------------------------------------------------- strength
@@ -72,6 +77,10 @@ class Projector:
             s["liv"] = s.dg_id.map(liv).fillna(0) > 0.5
             s["recent_rounds"] = s.dg_id.map(tr.groupby("dg_id").size()).fillna(0)
             s["pga_rounds"] = s.dg_id.map(pga).fillna(0)
+            prior = self.m.r[self.m.r.date < key][["dg_id", "adj_sg"]]
+            tail = prior.groupby("dg_id").tail(12).groupby("dg_id").adj_sg.agg(["mean", "size"])
+            s["recent12"] = s.dg_id.map(tail["mean"].where(tail["size"] >= 8))
+            s["form_gap"] = (s.recent12 - s.skill).fillna(0.0)
             s = s.sort_values("skill", ascending=False).reset_index(drop=True)
             self._snap[key] = s
         return self._snap[key]
@@ -86,11 +95,24 @@ class Projector:
         ch = (g.rs / (g.n + CH_K)) * CH_COEF
         return pd.Series(dg_ids).map(ch).fillna(0).values
 
-    def mu(self, dg_ids, date, course=None, skill_snapshot=None) -> np.ndarray:
+    def big_hist(self, dg_ids, date) -> np.ndarray:
+        h = self.big_et[self.big_et.date < pd.Timestamp(date)]
+        if h.empty:
+            return np.zeros(len(dg_ids))
+        g = h.assign(rs=h.res * h.n).groupby("dg_id").agg(rs=("rs", "sum"), n=("n", "sum"))
+        return pd.Series(dg_ids).map((g.rs / (g.n + BIG_K)) * BIG_COEF).fillna(0).values
+
+    def mu(self, dg_ids, date, course=None, skill_snapshot=None, big=False, form=True) -> np.ndarray:
         s = skill_snapshot if skill_snapshot is not None else self.snapshot(date)
-        sk = pd.Series(dg_ids).map(s.set_index("dg_id").skill).fillna(-2.0).values
+        si = s.set_index("dg_id")
+        ids = pd.Series(dg_ids)
+        sk = ids.map(si.skill).fillna(-2.0).values
         base = CAL_A + CAL_B * sk
         base = base + STAR_GAMMA * np.maximum(base - STAR_C, 0.0)
+        if form and "form_gap" in si:
+            base = base + FORM_COEF * ids.map(si.form_gap).fillna(0.0).values
+        if big:
+            base = base + self.big_hist(dg_ids, date)
         return base + self.course_hist(dg_ids, course, date)
 
     # ------------------------------------------------------------- participation

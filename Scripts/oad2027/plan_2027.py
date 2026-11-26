@@ -27,7 +27,8 @@ FIELD_DEFAULT = {"REG": 144, "SIG": 72, "MAJOR": 156, "PLAYERS": 144, "PLAYOFF":
 # Strategy parameters (see walk_forward_results.csv): the 3.5k rewards saving players for the
 # boosted majors and TOUR Championship (full saving); in the 1k moderate saving averaged best.
 DEFAULT_BETA = {"1k": 0.0, "3.5k": 0.0}
-DEFAULT_DISC = {"1k": 0.55, "3.5k": 1.0}
+DEFAULT_DISC = {"1k": 0.85, "3.5k": 0.85}
+USE_VAULT = True   # elite shortlist players may only be used at premium events (see vault.py)
 
 
 def build_weeks(pj: Projector, res: pd.DataFrame) -> tuple[pd.DataFrame, dict, dict]:
@@ -47,6 +48,18 @@ def build_weeks(pj: Projector, res: pd.DataFrame) -> tuple[pd.DataFrame, dict, d
     s["in_1k"] = s.event_key.isin(a.event_key)
     s["in_3.5k"] = s.event_key.isin(b.event_key)
     return s, prev_fields, course_map
+
+
+def shortlist(asof="2026-08-31"):
+    from .vault import Vault
+    m = pickle.load(open(OUT_DIR / "skill_model.pkl", "rb"))
+    pj = Projector(m, pd.read_parquet(OUT_DIR / "results_cache.parquet"))
+    v = Vault(pj)
+    t = v.table(asof)
+    t["on_list"] = t.dg_id.isin(v.members(asof))
+    names = m.r.drop_duplicates("dg_id", keep="last").set_index("dg_id").player_name
+    t["player"] = t.dg_id.map(names)
+    return t
 
 
 def project(asof="2026-08-31", n_sims=4000, start=None):
@@ -70,11 +83,15 @@ def project(asof="2026-08-31", n_sims=4000, start=None):
     return weeks, P
 
 
-def value_matrix(P, weeks, lg, beta=0.0, used=(), disc=1.0):
+def value_matrix(P, weeks, lg, beta=0.0, used=(), disc=1.0, vault_members=()):
+    from .vault import PREMIUM
     w = weeks[weeks[f"in_{lg}"]].index.tolist()
     q = P[P.u.isin(w) & ~P.dg_id.isin(used)].copy()
     ahead = q.u.map({u: j for j, u in enumerate(w)})
     q["val"] = q.p * (q[f"ev_{lg}"] + beta * q[f"evtop_{lg}"]) * disc ** (ahead / 10.0)
+    if len(vault_members):
+        nonprem = ~q.u.map(lambda u: weeks.etype[u] in PREMIUM)
+        q.loc[q.dg_id.isin(list(vault_members)) & nonprem, "val"] = -1e9
     q["ev_exp"] = q.p * q[f"ev_{lg}"]
     V = q.pivot_table(index="dg_id", columns="u", values="val", fill_value=0.0).reindex(columns=w, fill_value=0.0)
     return V, q
@@ -85,8 +102,8 @@ def solve(V: pd.DataFrame):
     return {V.columns[j]: V.index[i] for i, j in zip(r, c)}, V.values[r, c].sum()
 
 
-def plan_league(P, weeks, lg, beta=0.0, used=(), n_alt=6, disc=1.0):
-    V, q = value_matrix(P, weeks, lg, beta, used, disc)
+def plan_league(P, weeks, lg, beta=0.0, used=(), n_alt=6, disc=1.0, vault_members=()):
+    V, q = value_matrix(P, weeks, lg, beta, used, disc, vault_members)
     assign, total = solve(V)
     look = q.set_index(["dg_id", "u"])
     rows = []
@@ -96,7 +113,7 @@ def plan_league(P, weeks, lg, beta=0.0, used=(), n_alt=6, disc=1.0):
         col = V[u].sort_values(ascending=False)
         alts = []
         for d2 in col.index[:n_alt]:
-            if d2 == d:
+            if d2 == d or V.loc[d2, u] < -1e8:
                 continue
             V2 = V.copy()
             V2[u] = -1e12
@@ -155,14 +172,20 @@ def main():
     P.to_parquet(OUT_DIR / "proj_2027.parquet")
     weeks.to_csv(OUT_DIR / "weeks_2027.csv", index=False)
     keymap = P.drop_duplicates("dg_id").assign(k=lambda d: d.player.map(name_key)).set_index("k").dg_id
+    sl = shortlist(a.asof)
+    sl.to_csv(OUT_DIR / "shortlist_2027.csv", index=False)
+    members = set(sl[sl.on_list].dg_id) if USE_VAULT else set()
+    print("Elite shortlist as of", a.asof, ":", ", ".join(sl[sl.on_list].player))
     for lg, used_s in (("1k", a.used_1k), ("3.5k", a.used_35k)):
         used = [keymap.get(name_key(x)) for x in used_s.split(";") if x.strip()]
-        plan, total, V, q = plan_league(P, weeks, lg, DEFAULT_BETA[lg], used, disc=DEFAULT_DISC[lg])
+        plan, total, V, q = plan_league(P, weeks, lg, DEFAULT_BETA[lg], used, disc=DEFAULT_DISC[lg],
+                                        vault_members=members - set(used))
         total = plan.exp_value.sum()
         assign = dict(zip(plan.week, plan.dg_id))
         plan.to_csv(OUT_DIR / f"plan_{lg}.csv", index=False)
         windows(q, V, assign, lg).to_csv(OUT_DIR / f"windows_{lg}.csv", index=False)
         event_value(q, weeks, lg).to_csv(OUT_DIR / f"event_value_{lg}.csv", index=False)
+        q = q[q.val > -1e8]
         q.to_csv(OUT_DIR / f"ev_matrix_{lg}.csv", index=False)
         pd.set_option("display.width", 250)
         print(f"\n{lg}: planned season expected points {total/1e6:.2f}M")

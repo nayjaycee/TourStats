@@ -14,5 +14,6 @@ wf = "--wf" in sys.argv   # walk-forward test setup: real 2026 league windows, s
 for Y in [int(a) for a in args] or [2024, 2025, 2026]:
     t = time.time()
     print("season", Y)
-    build_backtest_season(pj, res, Y, windows=WINDOWS_2026 if wf else None, tag="_wf" if wf else "")
+    tag = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--tag=")), "_wf" if wf else "")
+    build_backtest_season(pj, res, Y, windows=WINDOWS_2026 if wf else None, tag=tag)
     print("  done in", round(time.time() - t), "s")

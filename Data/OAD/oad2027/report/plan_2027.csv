@@ -1,60 +1,60 @@
 key,league,week,date,event,type,pick,p_play,exp_value,p_win,p_top10,p_mc,best_alt,alt_cost
-1k|0,1k,0,2027-01-24,The American Express,Regular events,Si Woo Kim,0.617,96883.0,0.02,0.225,0.313,Scottie Scheffler,596510.0
-1k|1,1k,1,2027-01-30,The Sentry,Regular events,Hideki Matsuyama,0.617,112627.0,0.034,0.222,0.312,Cameron Young,5265.0
-1k|2,1k,2,2027-02-07,AT&T Pebble Beach Pro-Am,Signature events,Sam Burns,0.865,376875.0,0.028,0.282,0.0,Scottie Scheffler,468.0
-1k|3,1k,3,2027-02-14,WM Phoenix Open,Regular events,Maverick McNealy,0.617,98350.0,0.023,0.212,0.258,Scottie Scheffler,620688.0
-1k|4,1k,4,2027-02-21,The Genesis Invitational,Signature events,Rory McIlroy,0.865,510636.0,0.044,0.363,0.123,Scottie Scheffler,9837.0
-1k|5,1k,5,2027-02-28,Cognizant Classic in The Palm Beaches,Regular events,Shane Lowry,0.669,110218.0,0.024,0.212,0.274,Scottie Scheffler,891305.0
-1k|6,1k,6,2027-03-07,Cadillac Championship,Signature events,Cameron Young,0.92,383517.0,0.025,0.264,0.0,Scottie Scheffler,154167.0
-1k|7,1k,7,2027-03-14,THE PLAYERS Championship,PLAYERS,Scottie Scheffler,0.906,1738102.0,0.258,0.724,0.047,Rory McIlroy,25948.0
-1k|8,1k,8,2027-03-21,Arnold Palmer Invitational presented by Mastercard,Signature events,Russell Henley,0.865,406565.0,0.028,0.283,0.156,Scottie Scheffler,177167.0
-1k|9,1k,9,2027-03-28,Texas Children's Houston Open,Regular events,Chris Gotterup,0.617,122443.0,0.04,0.229,0.292,Sam Burns,15811.0
-1k|10,1k,10,2027-04-04,Valero Texas Open,Regular events,Robert MacIntyre,0.617,119183.0,0.03,0.245,0.262,Si Woo Kim,7326.0
-1k|11,1k,11,2027-04-11,Masters Tournament,Majors,Jon Rahm,0.99,495954.0,0.03,0.272,0.24,Scottie Scheffler,93115.0
-1k|12,1k,12,2027-04-18,RBC Heritage,Signature events,Matt Fitzpatrick,0.865,387419.0,0.032,0.281,0.0,Scottie Scheffler,358982.0
-1k|13,1k,13,2027-05-02,THE CJ CUP Byron Nelson,Regular events,Wyndham Clark,0.617,104689.0,0.02,0.214,0.32,Scottie Scheffler,712932.0
-1k|14,1k,14,2027-05-09,Valspar Championship,Regular events,Viktor Hovland,0.617,98257.0,0.029,0.213,0.299,Patrick Cantlay,4388.0
-1k|15,1k,15,2027-05-16,Truist Championship,Signature events,Tommy Fleetwood,0.865,426010.0,0.032,0.313,0.0,Scottie Scheffler,632920.0
-1k|16,1k,16,2027-05-23,PGA Championship,Majors,Xander Schauffele,0.99,349983.0,0.027,0.213,0.299,Scottie Scheffler,425389.0
-1k|17,1k,17,2027-05-30,Charles Schwab Challenge,Regular events,Justin Thomas,0.617,102359.0,0.026,0.204,0.302,Hideki Matsuyama,14650.0
-1k|18,1k,18,2027-06-06,the Memorial Tournament presented by Workday,Signature events,Patrick Cantlay,0.92,387916.0,0.025,0.255,0.172,Scottie Scheffler,482383.0
-1k|19,1k,19,2027-06-13,RBC Canadian Open,Regular events,Justin Rose,0.617,78626.0,0.018,0.156,0.37,Matt Fitzpatrick,27172.0
-1k|20,1k,20,2027-06-20,U.S. Open,Majors,Bryson DeChambeau,0.964,279754.0,0.014,0.172,0.398,Scottie Scheffler,466187.0
-1k|21,1k,21,2027-06-27,Travelers Championship,Signature events,Ludvig Aberg,0.865,367022.0,0.028,0.26,0.0,Scottie Scheffler,565632.0
-1k|22,1k,22,2027-07-04,John Deere Classic,Regular events,Jacob Bridgeman,0.669,83207.0,0.021,0.169,0.361,Chris Gotterup,15886.0
-1k|23,1k,23,2027-07-11,Genesis Scottish Open,Regular events,J.J. Spaun,0.617,63038.0,0.012,0.141,0.391,Scottie Scheffler,819819.0
-1k|24,1k,24,2027-07-18,The Open Championship,Majors,Joaquin Niemann,0.964,186162.0,0.014,0.142,0.362,Scottie Scheffler,647539.0
-1k|25,1k,25,2027-07-25,3M Open,Regular events,Kurt Kitayama,0.669,74779.0,0.012,0.164,0.358,Scottie Scheffler,816198.0
-1k|26,1k,26,2027-08-01,Sompo Championship,Regular events,Jackson Koivun,0.617,91088.0,0.017,0.186,0.336,Scottie Scheffler,815029.0
-1k|27,1k,27,2027-08-08,Wyndham Championship,Regular events,Ryan Gerard,0.669,72813.0,0.017,0.155,0.389,Cameron Young,21132.0
-1k|28,1k,28,2027-08-15,FedEx St. Jude Championship,FedEx playoffs,Collin Morikawa,0.886,373960.0,0.026,0.262,0.0,Scottie Scheffler,665738.0
-1k|29,1k,29,2027-08-22,BMW Championship,FedEx playoffs,Alex Noren,0.783,295860.0,0.014,0.232,0.0,Scottie Scheffler,667236.0
-3.5k|2,3.5k,2,2027-02-07,AT&T Pebble Beach Pro-Am,Signature events,Xander Schauffele,0.865,373149.0,0.026,0.274,0.0,Scottie Scheffler,662742.0
-3.5k|3,3.5k,3,2027-02-14,WM Phoenix Open,Regular events,Maverick McNealy,0.617,90374.0,0.023,0.212,0.258,Scottie Scheffler,1402031.0
-3.5k|4,3.5k,4,2027-02-21,The Genesis Invitational,Signature events,Robert MacIntyre,0.92,347221.0,0.022,0.223,0.193,Scottie Scheffler,578814.0
-3.5k|5,3.5k,5,2027-02-28,Cognizant Classic in The Palm Beaches,Regular events,Shane Lowry,0.669,101054.0,0.024,0.212,0.274,Scottie Scheffler,1738045.0
-3.5k|6,3.5k,6,2027-03-07,Cadillac Championship,Signature events,Cameron Young,0.92,383517.0,0.025,0.264,0.0,Scottie Scheffler,663744.0
-3.5k|7,3.5k,7,2027-03-14,THE PLAYERS Championship,PLAYERS,Ludvig Aberg,0.906,455866.0,0.024,0.234,0.241,Scottie Scheffler,176919.0
-3.5k|8,3.5k,8,2027-03-21,Arnold Palmer Invitational presented by Mastercard,Signature events,Russell Henley,0.865,399837.0,0.028,0.283,0.156,Scottie Scheffler,549804.0
-3.5k|9,3.5k,9,2027-03-28,Texas Children's Houston Open,Regular events,Chris Gotterup,0.617,113441.0,0.04,0.229,0.292,Sam Burns,83345.0
-3.5k|10,3.5k,10,2027-04-04,Valero Texas Open,Regular events,Si Woo Kim,0.617,125513.0,0.038,0.274,0.244,Tommy Fleetwood,154788.0
-3.5k|11,3.5k,11,2027-04-11,Masters Tournament,Majors,Scottie Scheffler,0.99,2141937.0,0.278,0.757,0.053,Rory McIlroy,105063.0
-3.5k|12,3.5k,12,2027-04-18,RBC Heritage,Signature events,Matt Fitzpatrick,0.865,387419.0,0.032,0.281,0.0,Scottie Scheffler,616089.0
-3.5k|13,3.5k,13,2027-05-02,THE CJ CUP Byron Nelson,Regular events,Wyndham Clark,0.617,94808.0,0.02,0.214,0.32,Scottie Scheffler,1346706.0
-3.5k|14,3.5k,14,2027-05-09,Valspar Championship,Regular events,Viktor Hovland,0.617,89039.0,0.029,0.213,0.299,Patrick Cantlay,30281.0
-3.5k|15,3.5k,15,2027-05-16,Truist Championship,Signature events,J.J. Spaun,0.92,286039.0,0.014,0.195,0.0,Scottie Scheffler,1100396.0
-3.5k|16,3.5k,16,2027-05-23,PGA Championship,Majors,Rory McIlroy,0.99,618006.0,0.037,0.291,0.234,Scottie Scheffler,105063.0
-3.5k|17,3.5k,17,2027-05-30,Charles Schwab Challenge,Regular events,Justin Thomas,0.617,93048.0,0.026,0.204,0.302,Hideki Matsuyama,28918.0
-3.5k|18,3.5k,18,2027-06-06,the Memorial Tournament presented by Workday,Signature events,Patrick Cantlay,0.92,380011.0,0.025,0.255,0.172,Scottie Scheffler,539171.0
-3.5k|19,3.5k,19,2027-06-13,RBC Canadian Open,Regular events,Alex Noren,0.617,76923.0,0.018,0.185,0.336,Matt Fitzpatrick,67586.0
-3.5k|20,3.5k,20,2027-06-20,U.S. Open,Majors,Jon Rahm,0.99,467953.0,0.03,0.239,0.338,Scottie Scheffler,167335.0
-3.5k|21,3.5k,21,2027-06-27,Travelers Championship,Signature events,Hideki Matsuyama,0.92,334002.0,0.02,0.221,0.0,Scottie Scheffler,645345.0
-3.5k|22,3.5k,22,2027-07-04,John Deere Classic,Regular events,Rickie Fowler,0.617,71285.0,0.022,0.183,0.341,Scottie Scheffler,1722679.0
-3.5k|23,3.5k,23,2027-07-11,Genesis Scottish Open,Regular events,Tyrrell Hatton,0.617,47264.0,0.01,0.138,0.402,Scottie Scheffler,1461054.0
-3.5k|24,3.5k,24,2027-07-18,The Open Championship,Majors,Bryson DeChambeau,0.964,347327.0,0.018,0.181,0.326,Scottie Scheffler,138818.0
-3.5k|25,3.5k,25,2027-07-25,3M Open,Regular events,Kurt Kitayama,0.669,62814.0,0.012,0.164,0.358,Scottie Scheffler,1410351.0
-3.5k|26,3.5k,26,2027-08-01,Sompo Championship,Regular events,Jackson Koivun,0.617,80712.0,0.017,0.186,0.336,Scottie Scheffler,1385161.0
-3.5k|27,3.5k,27,2027-08-08,Wyndham Championship,Regular events,Ryan Gerard,0.669,59802.0,0.017,0.155,0.389,Cameron Young,55158.0
-3.5k|28,3.5k,28,2027-08-15,FedEx St. Jude Championship,FedEx playoffs,Collin Morikawa,0.886,373960.0,0.026,0.262,0.0,Scottie Scheffler,606960.0
-3.5k|29,3.5k,29,2027-08-22,BMW Championship,FedEx playoffs,Sam Burns,0.886,455796.0,0.028,0.337,0.0,Scottie Scheffler,551356.0
-3.5k|30,3.5k,30,2027-08-29,TOUR Championship,TOUR Championship,Tommy Fleetwood,0.739,623697.0,0.048,0.474,0.0,Scottie Scheffler,429941.0
+1k|0,1k,0,2027-01-24,The American Express,Regular events,Jacob Bridgeman,0.669,76891.0,0.014,0.155,0.38,Patrick Cantlay,40454.0
+1k|1,1k,1,2027-01-30,The Sentry,Regular events,Ryan Gerard,0.669,85341.0,0.018,0.156,0.363,Cameron Young,50447.0
+1k|2,1k,2,2027-02-07,AT&T Pebble Beach Pro-Am,Signature events,Sam Burns,0.865,392579.0,0.03,0.291,0.0,Scottie Scheffler,320740.0
+1k|3,1k,3,2027-02-14,WM Phoenix Open,Regular events,Maverick McNealy,0.617,97700.0,0.023,0.211,0.26,Hideki Matsuyama,19552.0
+1k|4,1k,4,2027-02-21,The Genesis Invitational,Signature events,Robert MacIntyre,0.92,366197.0,0.022,0.232,0.188,Scottie Scheffler,262588.0
+1k|5,1k,5,2027-02-28,Cognizant Classic in The Palm Beaches,Regular events,Shane Lowry,0.669,111979.0,0.024,0.215,0.27,Ryan Gerard,8404.0
+1k|6,1k,6,2027-03-07,Cadillac Championship,Signature events,Cameron Young,0.92,393419.0,0.027,0.268,0.0,Scottie Scheffler,372330.0
+1k|7,1k,7,2027-03-14,THE PLAYERS Championship,PLAYERS,Ludvig Aberg,0.906,448833.0,0.026,0.252,0.222,Scottie Scheffler,66753.0
+1k|8,1k,8,2027-03-21,Arnold Palmer Invitational presented by Mastercard,Signature events,Russell Henley,0.865,419520.0,0.03,0.292,0.152,Scottie Scheffler,316069.0
+1k|9,1k,9,2027-03-28,Texas Children's Houston Open,Regular events,Chris Gotterup,0.617,124328.0,0.04,0.232,0.289,Wyndham Clark,12104.0
+1k|10,1k,10,2027-04-04,Valero Texas Open,Regular events,Si Woo Kim,0.617,135559.0,0.04,0.276,0.24,Robert MacIntyre,8535.0
+1k|11,1k,11,2027-04-11,Masters Tournament,Majors,Scottie Scheffler,0.99,2013260.0,0.289,0.778,0.038,Rory McIlroy,66753.0
+1k|12,1k,12,2027-04-18,RBC Heritage,Signature events,Matt Fitzpatrick,0.865,403054.0,0.034,0.292,0.0,Scottie Scheffler,426092.0
+1k|13,1k,13,2027-05-02,THE CJ CUP Byron Nelson,Regular events,Wyndham Clark,0.617,107356.0,0.02,0.216,0.313,Si Woo Kim,10910.0
+1k|14,1k,14,2027-05-09,Valspar Championship,Regular events,Viktor Hovland,0.617,99079.0,0.029,0.214,0.295,Patrick Cantlay,23024.0
+1k|15,1k,15,2027-05-16,Truist Championship,Signature events,Tommy Fleetwood,0.865,439133.0,0.034,0.324,0.0,Scottie Scheffler,852648.0
+1k|16,1k,16,2027-05-23,PGA Championship,Majors,Xander Schauffele,0.99,364510.0,0.026,0.223,0.282,Scottie Scheffler,383959.0
+1k|17,1k,17,2027-05-30,Charles Schwab Challenge,Regular events,Justin Thomas,0.617,104179.0,0.027,0.208,0.298,Hideki Matsuyama,20358.0
+1k|18,1k,18,2027-06-06,the Memorial Tournament presented by Workday,Signature events,Patrick Cantlay,0.92,402289.0,0.027,0.265,0.168,Scottie Scheffler,456268.0
+1k|19,1k,19,2027-06-13,RBC Canadian Open,Regular events,Alex Noren,0.617,89238.0,0.019,0.189,0.33,Robert MacIntyre,932.0
+1k|20,1k,20,2027-06-20,U.S. Open,Majors,Jon Rahm,1.0,406765.0,0.026,0.235,0.324,Scottie Scheffler,361879.0
+1k|21,1k,21,2027-06-27,Travelers Championship,Signature events,Hideki Matsuyama,0.92,343961.0,0.021,0.23,0.0,Scottie Scheffler,562216.0
+1k|22,1k,22,2027-07-04,John Deere Classic,Regular events,Rickie Fowler,0.617,84621.0,0.022,0.191,0.33,Chris Gotterup,18444.0
+1k|23,1k,23,2027-07-11,Genesis Scottish Open,Regular events,Tyrrell Hatton,0.617,65432.0,0.013,0.146,0.386,Patrick Cantlay,57517.0
+1k|24,1k,24,2027-07-18,The Open Championship,Majors,Bryson DeChambeau,0.804,200309.0,0.02,0.182,0.311,Scottie Scheffler,642649.0
+1k|25,1k,25,2027-07-25,3M Open,Regular events,Kurt Kitayama,0.669,76912.0,0.012,0.17,0.353,Hideki Matsuyama,26814.0
+1k|26,1k,26,2027-08-01,Sompo Championship,Regular events,J.J. Spaun,0.617,88322.0,0.017,0.184,0.346,Patrick Cantlay,51378.0
+1k|27,1k,27,2027-08-08,Wyndham Championship,Regular events,Jackson Koivun,0.617,81481.0,0.023,0.192,0.335,Cameron Young,58947.0
+1k|28,1k,28,2027-08-15,FedEx St. Jude Championship,FedEx playoffs,Collin Morikawa,0.886,385478.0,0.027,0.272,0.0,Scottie Scheffler,628540.0
+1k|29,1k,29,2027-08-22,BMW Championship,FedEx playoffs,Rory McIlroy,0.886,609450.0,0.055,0.429,0.0,Scottie Scheffler,593199.0
+3.5k|2,3.5k,2,2027-02-07,AT&T Pebble Beach Pro-Am,Signature events,Sam Burns,0.865,392579.0,0.03,0.291,0.0,Scottie Scheffler,485349.0
+3.5k|3,3.5k,3,2027-02-14,WM Phoenix Open,Regular events,Maverick McNealy,0.617,89662.0,0.023,0.211,0.26,Hideki Matsuyama,25481.0
+3.5k|4,3.5k,4,2027-02-21,The Genesis Invitational,Signature events,Robert MacIntyre,0.92,357568.0,0.022,0.232,0.188,Scottie Scheffler,426756.0
+3.5k|5,3.5k,5,2027-02-28,Cognizant Classic in The Palm Beaches,Regular events,Shane Lowry,0.669,102957.0,0.024,0.215,0.27,Ryan Gerard,7619.0
+3.5k|6,3.5k,6,2027-03-07,Cadillac Championship,Signature events,Cameron Young,0.92,393419.0,0.027,0.268,0.0,Scottie Scheffler,546512.0
+3.5k|7,3.5k,7,2027-03-14,THE PLAYERS Championship,PLAYERS,Rory McIlroy,0.906,615188.0,0.036,0.325,0.186,Scottie Scheffler,74260.0
+3.5k|8,3.5k,8,2027-03-21,Arnold Palmer Invitational presented by Mastercard,Signature events,Russell Henley,0.865,412944.0,0.03,0.292,0.152,Scottie Scheffler,461532.0
+3.5k|9,3.5k,9,2027-03-28,Texas Children's Houston Open,Regular events,Chris Gotterup,0.617,115403.0,0.04,0.232,0.289,Wyndham Clark,21801.0
+3.5k|10,3.5k,10,2027-04-04,Valero Texas Open,Regular events,Si Woo Kim,0.617,128162.0,0.04,0.276,0.24,Robert MacIntyre,17894.0
+3.5k|11,3.5k,11,2027-04-11,Masters Tournament,Majors,Scottie Scheffler,0.99,2234863.0,0.289,0.778,0.038,Rory McIlroy,74260.0
+3.5k|12,3.5k,12,2027-04-18,RBC Heritage,Signature events,Matt Fitzpatrick,0.865,403054.0,0.034,0.292,0.0,Scottie Scheffler,594182.0
+3.5k|13,3.5k,13,2027-05-02,THE CJ CUP Byron Nelson,Regular events,Wyndham Clark,0.617,97690.0,0.02,0.216,0.313,Si Woo Kim,15509.0
+3.5k|14,3.5k,14,2027-05-09,Valspar Championship,Regular events,Viktor Hovland,0.617,89984.0,0.029,0.214,0.295,Patrick Cantlay,31083.0
+3.5k|15,3.5k,15,2027-05-16,Truist Championship,Signature events,J.J. Spaun,0.92,296268.0,0.015,0.204,0.0,Scottie Scheffler,1045270.0
+3.5k|16,3.5k,16,2027-05-23,PGA Championship,Majors,Xander Schauffele,0.99,474968.0,0.026,0.223,0.282,Scottie Scheffler,210795.0
+3.5k|17,3.5k,17,2027-05-30,Charles Schwab Challenge,Regular events,Justin Thomas,0.617,94977.0,0.027,0.208,0.298,Hideki Matsuyama,26998.0
+3.5k|18,3.5k,18,2027-06-06,the Memorial Tournament presented by Workday,Signature events,Patrick Cantlay,0.92,394568.0,0.027,0.265,0.168,Scottie Scheffler,620203.0
+3.5k|19,3.5k,19,2027-06-13,RBC Canadian Open,Regular events,Alex Noren,0.617,79040.0,0.019,0.189,0.33,Robert MacIntyre,20734.0
+3.5k|20,3.5k,20,2027-06-20,U.S. Open,Majors,Jon Rahm,1.0,454150.0,0.026,0.235,0.324,Scottie Scheffler,366416.0
+3.5k|21,3.5k,21,2027-06-27,Travelers Championship,Signature events,Hideki Matsuyama,0.92,343961.0,0.021,0.23,0.0,Scottie Scheffler,751238.0
+3.5k|22,3.5k,22,2027-07-04,John Deere Classic,Regular events,Rickie Fowler,0.617,74423.0,0.022,0.191,0.33,Chris Gotterup,20584.0
+3.5k|23,3.5k,23,2027-07-11,Genesis Scottish Open,Regular events,Tyrrell Hatton,0.617,53529.0,0.013,0.146,0.386,Patrick Cantlay,68357.0
+3.5k|24,3.5k,24,2027-07-18,The Open Championship,Majors,Bryson DeChambeau,0.804,306856.0,0.02,0.182,0.311,Scottie Scheffler,352385.0
+3.5k|25,3.5k,25,2027-07-25,3M Open,Regular events,Kurt Kitayama,0.669,65113.0,0.012,0.17,0.353,Hideki Matsuyama,32628.0
+3.5k|26,3.5k,26,2027-08-01,Sompo Championship,Regular events,Jackson Koivun,0.617,79247.0,0.015,0.185,0.322,Patrick Cantlay,61519.0
+3.5k|27,3.5k,27,2027-08-08,Wyndham Championship,Regular events,Ryan Gerard,0.669,61860.0,0.017,0.159,0.382,Cameron Young,65398.0
+3.5k|28,3.5k,28,2027-08-15,FedEx St. Jude Championship,FedEx playoffs,Collin Morikawa,0.886,385478.0,0.027,0.272,0.0,Scottie Scheffler,803318.0
+3.5k|29,3.5k,29,2027-08-22,BMW Championship,FedEx playoffs,Ludvig Aberg,0.886,442691.0,0.024,0.326,0.0,Scottie Scheffler,766810.0
+3.5k|30,3.5k,30,2027-08-29,TOUR Championship,TOUR Championship,Tommy Fleetwood,0.739,644470.0,0.052,0.49,0.0,Scottie Scheffler,693884.0

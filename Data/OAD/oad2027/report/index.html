@@ -49,7 +49,7 @@
 <div class="oad">
   <header class="oad-head" id="top">
     <h1>2027 One-and-Done Plan</h1>
-    <p class="oad-lede">Tested on actual results from 2023 to 2026, the model picks well week to week, but no strategy wins reliably. One-and-done seasons swing too much on a few results. In the 3.5k, saving players for the boosted majors and the TOUR Championship paid off on average. In the 1k, saving hard did not: picking the best player each week, or saving moderately, did as well or better.</p>
+    <p class="oad-lede">The plan now keeps a dynamic elite shortlist: the few players with a top-tier rating, a high floor (cuts made), a high ceiling (top 10s) and current form. They are saved for majors, THE PLAYERS, signature events and the playoffs, and the planner places each where his expected value is highest. Tested on actual results from 2023 to 2026, this had the best worst-season in both leagues. No strategy wins reliably, because one-and-done seasons swing on a few results.</p>
     <p class="oad-muted">The model was tuned only on events through 2025, so 2026 is a true out-of-sample test. Every season is played week by week with only the information available that week, scored with real finishes, and compared with your real league standings where you sent them.</p>
   </header>
 
@@ -63,7 +63,7 @@
 
   <section class="oad-sec" id="results">
     <h2>Season totals on actual results, 2023-2026</h2>
-    <p>Each strategy's real season total, next to your real league's last paid place where you sent the standings. "Full saving" holds stars for their single best event. "Moderate saving" spends them sooner when a good week comes up early. The recommended setting for each league is in bold.</p>
+    <p>Each strategy's real season total, next to your real league's last paid place where you sent the standings. "Full saving" holds stars for their single best event with no shortlist. "Planner + elite shortlist" is the recommended version (in bold): shortlisted players only at premium events, and slightly less saving so good weeks early in the season are not wasted.</p>
     <div class="oad-chart" data-draw="res-chart" data-source="seasons" id="res-chart"></div>
     <div class="oad-scroll">
       <table data-source="seasons" data-row-key="key" id="res-table">
@@ -104,9 +104,33 @@
     </div>
   </section>
 
+  <section class="oad-sec" id="shortlist">
+    <h2>Elite shortlist</h2>
+    <p>Recomputed every week from data available that week. A player joins when he has a top-12 rating among PGA TOUR players, has made at least 85% of cuts and finished top 10 in at least 30% of starts over the last 24 months, and is averaging at least +1.0 strokes gained over his last 12 rounds. He stays on while he clears looser lines (rank 16, 80% cuts, 25% top 10s, +0.5 recent), so the list does not flicker week to week. Shortlisted players can only be picked at premium events. LIV players are left off because they can only play majors anyway.</p>
+    <div class="oad-scroll">
+      <table data-source="shortlist" data-row-key="key" id="sl-table">
+        <thead><tr>
+          <th data-field="player">Going into 2027</th>
+          <th class="num" data-field="rating_rank">Rating rank</th>
+          <th class="num" data-field="starts">Starts (24 mo)</th>
+          <th class="num" data-field="cut_rate">Cuts made</th>
+          <th class="num" data-field="top10_rate">Top 10s</th>
+          <th class="num" data-field="wins">Wins</th>
+          <th class="num" data-field="recent12">Last 12 rounds</th>
+        </tr></thead>
+        <tbody data-draw="sl-rows"></tbody>
+      </table>
+    </div>
+    <h2 id="sl-timeline-head">How the list moved through 2026</h2>
+    <p>Filled cells are weeks a player was on the list. Point at a cell for his numbers that week.</p>
+    <div class="oad-scroll">
+      <div class="oad-chart oad-heat" data-draw="sl-timeline" data-source="shortlist" id="sl-timeline"></div>
+    </div>
+  </section>
+
   <section class="oad-sec" id="picklog">
     <h2>Pick log: every week, 2023-2026</h2>
-    <p>Every pick by the recommended planner setting and by best-player-each-week, scored with what actually happened. For 2026, the last column shows your real league's most popular pick. Comment on any row, or tell me in chat what you would have done differently.</p>
+    <p>Every pick by the planner with the elite shortlist and by best-player-each-week, scored with what actually happened. For 2026, the last column shows your real league's most popular pick. Comment on any row, or tell me in chat what you would have done differently.</p>
     <div class="oad-toggle" role="group" aria-label="Season" id="season-switch">
       <button type="button" data-season="2023" aria-pressed="false">2023</button>
       <button type="button" data-season="2024" aria-pressed="false">2024</button>
@@ -133,7 +157,7 @@
         <tbody data-draw="pl-rows"></tbody>
       </table>
     </div>
-    <p class="oad-muted">Shaded rows are majors, THE PLAYERS, the playoffs and the TOUR Championship. Green points beat the other strategy that week, and red is a missed cut. The 1k planner uses moderate saving and the 3.5k planner uses full saving.</p>
+    <p class="oad-muted">Shaded rows are majors, THE PLAYERS, the playoffs and the TOUR Championship. Green points beat the other strategy that week, and red is a missed cut. The planner uses the elite shortlist in both leagues.</p>
   </section>
 
   <section class="oad-sec" id="scoring">
@@ -159,7 +183,7 @@
 
   <section class="oad-sec" id="plan">
     <h2>2027 week-by-week plan</h2>
-    <p>The best full-season assignment for the selected league, as of the end of the 2026 season, from the recalibrated model. The 3.5k plan saves players fully for the boosted majors and the TOUR Championship. The 1k plan saves moderately, since full saving did not pay off there. "Plays" is the chance the player enters, based on his history and status. "Cost to switch" is how many expected season points you lose by taking the listed alternative this week and re-planning the rest. When it is small, either choice is fine. Re-run the plan each week once fields are set.</p>
+    <p>The best full-season assignment for the selected league, as of the end of the 2026 season, from the recalibrated model with the elite shortlist. Shortlisted players only appear at premium events, each placed where his expected value is highest. "Plays" is the chance the player enters, based on his history and status. "Cost to switch" is how many expected season points you lose by taking the listed alternative this week and re-planning the rest. When it is small, either choice is fine. Re-run the plan each week once fields are set.</p>
     <div class="oad-scroll">
       <table data-source="plan" data-row-key="key" id="plan-table">
         <thead><tr>
@@ -190,8 +214,9 @@
   <section class="oad-sec" id="playbook">
     <h2>In-season playbook</h2>
     <ul>
-      <li>3.5k: save the top players for the majors, THE PLAYERS and the TOUR Championship. The multipliers make those weeks worth far more, and that is where saving paid off on actual results.</li>
-      <li>1k: don't hold stars all season. When a top player is a clear favorite in a regular or signature field, take him. In 2025 and 2026, the strategy that did this would have finished 3rd and 7th.</li>
+      <li>Never use a shortlisted player at a regular event. Their value is in the $3.6M+ weeks, and in the 3.5k the $5M majors, THE PLAYERS and the TOUR Championship.</li>
+      <li>Use everyone else freely, especially players in hot form. Recent form is a short-lived edge, so a hot non-shortlist player is worth more now than later.</li>
+      <li>Check the shortlist every week. A player who falls off (slump, injury, missed cuts) becomes usable anywhere, and a breakout player who qualifies gets saved.</li>
       <li>Use LIV players at majors. They have no other window.</li>
       <li>In the 3.5k, prefer no-cut weeks and reliable cut-makers in full-field events. A missed cut costs $50K, more at the boosted events.</li>
       <li>Use the week's betting odds for the current pick. They pick up injuries, form and course fit faster than any model. Use this plan to decide which weeks to save players for.</li>
@@ -204,7 +229,8 @@
     <div>
       <p><b>Player ratings.</b> Round-level strokes gained from the PGA TOUR, DP World Tour and LIV since 2017, adjusted for field strength using only ratings known before each event, with a long memory and a small course-history term. Settings were tuned on events through 2025 to predict winners and top-5 finishes.</p>
       <p><b>Simulator.</b> Four integer-scored rounds with a weekly form shock, each event's cut rule, playoffs for first place, tie splits, and payout tables fitted to your 2026 league earnings (exact at regular events, within about 1-5% at signature events and majors). A superstar term, fitted on 2021-2025, lets the top few players win as often as they actually have. Without it the model underrated favorites and overrated players ranked 3rd to 20th in a field.</p>
-      <p><b>Tests.</b> Every season is played week by week, with the actual field each week, ratings as of that week, and the players already used. Picks are scored with real results. Save settings were compared across 2023-2026. Choosing them from earlier seasons alone did not reliably beat simple picking, because season results swing so much on a few finishes.</p>
+      <p><b>Tests.</b> Every season is played week by week, with the actual field each week, ratings as of that week, and the players already used. Picks are scored with real results. Strategies were compared across 2023-2026. Differences of about $1M a season are within the noise of four seasons, so the recommended setting was chosen for the best worst-season while staying close to the best average.</p>
+      <p><b>Form and big-event history.</b> Two small terms, both fitted on pre-2026 data: recent form (the last 12 rounds against the long-run rating) counts for the current week only, and a player's past results at majors and THE PLAYERS adjust his rating at those events.</p>
       <p><b>Limits.</b> The 2026 round file ends in mid-May, so later 2026 ratings come from finish-based estimates. The 2026 TOUR Championship is missing. The real 2024-2025 1k windows are assumed to match 2026 (Sony to BMW). 3.5k segment and side prizes are not modeled.</p>
       <p><b>2027 inputs.</b> The schedule was assembled from August 2026 announcements: The Sentry moves to Torrey Pines as a full-field event, the Sompo Championship replaces the Rocket Classic at Silverado, the U.S. Open is at Pebble Beach and The Open at St Andrews. Purses are 2026 levels. Fields are projected from participation history, so re-run the plan when real fields are set.</p>
     </div>
@@ -247,7 +273,7 @@
 </script>
 <script>
 (function () {
-  var STRATS = ['Best player each week', 'Planner, full saving', 'Planner, moderate saving'];
+  var STRATS = ['Best player each week', 'Planner, full saving (no shortlist)', 'Planner + elite shortlist'];
   var BIG = ['MAJOR', 'PLAYERS', 'PLAYOFF', 'TC'];
   function lgRows(rows) { return rows.filter(function (r) { return r.league === window.oadState.league; }); }
   function td(tr, v, cls) { var c = document.createElement('td'); if (cls) c.className = cls; c.textContent = v; tr.appendChild(c); }
@@ -355,7 +381,7 @@
     if (p.status !== 'ok') { el.textContent = '—'; return; }
     var rows = sel(p.data).map(function (r) { return { w: +r.week, ev: r.event, p: +r.plan_cum, g: +r.greedy_cum }; });
     if (!rows.length) { el.textContent = 'No weeks for this season.'; return; }
-    var series = [{ k: 'p', name: 'Planner', color: dash.colors[window.oadState.league === '1k' ? 2 : 1] }, { k: 'g', name: 'Best player each week', color: dash.colors[0] }];
+    var series = [{ k: 'p', name: 'Planner + shortlist', color: dash.colors[2] }, { k: 'g', name: 'Best player each week', color: dash.colors[0] }];
     var W = el.clientWidth || 600, H = 240, m = { l: 56, r: 12, t: 10, b: 26 };
     var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('height', H).attr('role', 'img')
       .attr('aria-label', 'Running season points by week for the planner and best player each week');
@@ -486,6 +512,63 @@
         var p = d3.pointer(ev, el);
         tip.style('opacity', 1).style('left', Math.min(p[0] + 12, W - 240) + 'px').style('top', (p[1] + 14) + 'px')
           .text(r.player + ' at ' + r.event + ': ' + window.oadFmt.usd(+r.value) + (String(r.planned) === 'True' ? ' (planned)' : ''));
+      })
+      .on('pointerleave', function () { tip.style('opacity', 0); });
+  });
+})();
+</script>
+<script>
+(function () {
+  dash.draw('sl-rows', function (tb) {
+    var s = dash.data('shortlist');
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    s.data.filter(function (r) { return String(r.season) === '2027' && String(r.on_list) === 'True'; })
+      .sort(function (a, b) { return +a.rating_rank - +b.rating_rank; })
+      .forEach(function (r) {
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-key', window.oadFmt.enc(r.key));
+        [r.player, r.rating_rank, r.starts, window.oadFmt.pct(+r.cut_rate), window.oadFmt.pct(+r.top10_rate), r.wins,
+          (+r.recent12 >= 0 ? '+' : '') + d3.format('.2f')(+r.recent12)].forEach(function (v, i) {
+          var c = document.createElement('td'); if (i) c.className = 'num'; if (!i) c.className = 'oad-pick'; c.textContent = v; tr.appendChild(c);
+        });
+        tb.appendChild(tr);
+      });
+  });
+  dash.draw('sl-timeline', function (el) {
+    var s = dash.data('shortlist');
+    el.replaceChildren();
+    if (s.status === 'error') { el.textContent = 'The shortlist file did not load.'; return; }
+    if (s.status !== 'ok') { el.textContent = '—'; return; }
+    var rows = s.data.filter(function (r) { return String(r.season) === '2026'; });
+    var onAny = new Set(rows.filter(function (r) { return String(r.on_list) === 'True'; }).map(function (r) { return r.player; }));
+    rows = rows.filter(function (r) { return onAny.has(r.player); });
+    var weeks = Array.from(d3.group(rows, function (r) { return +r.week; }), function (kv) { return { w: kv[0], ev: kv[1][0].event }; })
+      .sort(function (a, b) { return a.w - b.w; });
+    var count = d3.rollup(rows, function (v) { return v.filter(function (r) { return String(r.on_list) === 'True'; }).length; }, function (r) { return r.player; });
+    var players = Array.from(onAny).sort(function (a, b) { return count.get(b) - count.get(a); });
+    var cell = 20, left = 140, top = 10, bottom = 70;
+    var W = left + weeks.length * cell + 4, H = top + players.length * cell + bottom;
+    var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('width', W).attr('height', H).style('width', W + 'px')
+      .attr('role', 'img').attr('aria-label', 'Weeks each player was on the 2026 elite shortlist');
+    var xi = new Map(weeks.map(function (d, i) { return [d.w, i]; }));
+    var yi = new Map(players.map(function (d, i) { return [d, i]; }));
+    svg.append('g').selectAll('text').data(players).join('text').attr('class', 'oad-lab').attr('x', left - 8)
+      .attr('y', function (d, i) { return top + i * cell + cell / 2; }).attr('text-anchor', 'end').attr('dominant-baseline', 'middle').text(function (d) { return d; });
+    svg.append('g').selectAll('text').data(weeks).join('text')
+      .attr('transform', function (d, i) { return 'translate(' + (left + i * cell + cell / 2 + 3) + ',' + (top + players.length * cell + 6) + ') rotate(60)'; })
+      .text(function (d) { return d.ev.replace(' Championship', '').replace('the Memorial Tournament presented by Workday', 'Memorial').replace('Arnold Palmer Invitational presented by Mastercard', 'API').slice(0, 14); });
+    var tip = d3.select(el).append('div').attr('class', 'oad-tip').style('opacity', 0);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', function (r) { return left + xi.get(+r.week) * cell + 1; }).attr('y', function (r) { return top + yi.get(r.player) * cell + 1; })
+      .attr('width', cell - 2).attr('height', cell - 2).attr('rx', 3)
+      .style('fill', function (r) { return String(r.on_list) === 'True' ? dash.colors[2] : 'var(--color-panel)'; })
+      .style('stroke', 'var(--color-border-line)')
+      .on('pointermove', function (ev, r) {
+        var p = d3.pointer(ev, el);
+        tip.style('opacity', 1).style('left', Math.max(0, Math.min(p[0] + 12, W - 280)) + 'px').style('top', (p[1] + 14) + 'px')
+          .text(r.player + ', ' + r.event + ': ' + (String(r.on_list) === 'True' ? 'on list' : 'off list') + ' (rank ' + r.rating_rank + ', cuts ' +
+            window.oadFmt.pct(+r.cut_rate) + ', top 10 ' + window.oadFmt.pct(+r.top10_rate) + ', last 12 ' + d3.format('+.2f')(+r.recent12) + ')');
       })
       .on('pointerleave', function () { tip.style('opacity', 0); });
   });
