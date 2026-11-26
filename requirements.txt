@@ -7,3 +7,5 @@ matplotlib==3.9.2
 python-dotenv
 papermill
 ipykernel
+scipy>=1.11
+pyarrow>=14

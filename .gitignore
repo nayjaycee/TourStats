@@ -58,3 +58,6 @@ Data/OAD/oad2027/rounds_cache.parquet
 Data/OAD/oad2027/report/w*.json
 Data/OAD/oad2027/report/batch.json
 Data/OAD/oad2027/report/ds_*.json
+
+# OAD weekly board outputs (regenerated each week by Scripts.oad2027.weekly)
+Data/OAD/oad2027/weekly/

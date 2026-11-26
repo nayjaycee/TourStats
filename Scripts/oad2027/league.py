@@ -21,7 +21,7 @@ def ownership(opp_picks: list[np.ndarray], weeks: list[int]) -> dict[int, pd.Ser
     return own
 
 
-def run_strategy(eng, lg, *, plan=True, beta=0.0, alpha=0.0, own=None, fixed=None, disc=1.0, vault=None, liv_rule=None) -> list[int]:
+def run_strategy(eng, lg, *, plan=True, beta=0.0, alpha=0.0, own=None, fixed=None, disc=1.0, vault=None, liv_rule=None, per_week=None) -> list[int]:
     """Return our pick (dg_id) for each league week.
 
     plan=False -> greedy (best value this week).  plan=True -> rolling assignment.
@@ -31,9 +31,15 @@ def run_strategy(eng, lg, *, plan=True, beta=0.0, alpha=0.0, own=None, fixed=Non
     """
     from .vault import PREMIUM
     weeks = league_weeks(eng, lg)
-    used = set()
-    picks = []
+    used = set(fixed[1]) if fixed else set()
+    picks = list(fixed[0]) if fixed else []
+    beta0, alpha0 = beta, alpha
     for k, t in enumerate(weeks):
+        if k < len(picks):
+            continue
+        if per_week is not None:
+            beta = per_week[k].get("beta", beta0)
+            alpha = per_week[k].get("alpha", alpha0)
         cur = eng.cur[t]
         s = cur["summ"][lg]
         field = cur["field"]

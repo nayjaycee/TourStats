@@ -22,3 +22,21 @@ python -m Scripts.oad2027.plan_2027 --asof 2027-03-09 --start "THE PLAYERS Champ
 ```
 
 Opponent model parameters live in `Data/OAD/oad2027/opp_<league>.json` (fitted to 2026 picks; `b_sharp`/`herd_sharp` match 2026 scoring).
+
+## Weekly decision board (Streamlit "OAD Board" tab)
+
+Every Tuesday once the field and odds files are refreshed:
+
+```bash
+python -m Scripts.oad2027.weekly --asof 2027-01-19
+```
+
+Then open the **OAD Board** tab. Pick the league, enter used players and season points, and the
+board re-plans the rest of the season: this week's options with value, odds, league ownership,
+where the plan would otherwise use each player, and the cost of using him now. It switches to
+Chase mode when you are below 95% of the $15M pace. To include rivals' used players in the ownership
+estimate, drop this season's league exports at `Data/OAD/solo_OaD_2027.csv` (1k) and
+`Data/OAD/OAD_events_2027/*.csv` (3.5k), same formats as 2026.
+
+Requirements: `pip install scipy pyarrow` (added to requirements.txt). The board needs the model
+caches; rebuild them with the commands above if `Data/OAD/oad2027/skill_model.pkl` is missing.

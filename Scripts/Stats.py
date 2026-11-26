@@ -2005,6 +2005,7 @@ _live_label = "🔴 Live" if _live_active else "⚫ Live"
 
 _OAD_GT_AVAILABLE   = (Path(__file__).parent / "oad_game_theory_tab.py").exists()
 _OAD_SOLO_AVAILABLE = (Path(__file__).parent / "oad_solo_tab.py").exists()
+_OAD_BOARD_AVAILABLE = (Path(__file__).parent / "oad_board_tab.py").exists()
 
 TAB_NAMES = [
     "Overview",
@@ -2016,7 +2017,7 @@ TAB_NAMES = [
     "Deep Dive",
     _live_label,
     "Archive",
-] + (["3.5k"] if _OAD_GT_AVAILABLE else []) + (["1k"] if _OAD_SOLO_AVAILABLE else []) + ["Guide"]
+] + (["3.5k"] if _OAD_GT_AVAILABLE else []) + (["1k"] if _OAD_SOLO_AVAILABLE else []) + (["OAD Board"] if _OAD_BOARD_AVAILABLE else []) + ["Guide"]
 
 # Handle ?nav_dd=<dg_id> query param - clicking a player name/photo anywhere in the
 # app sets this param; we intercept it here, clear it, and navigate to Deep Dive.
@@ -2084,7 +2085,7 @@ if _ctx_name:
     )
 # ─────────────────────────────────────────────────────────────────────────────
 
-if event_id is None and active_tab not in {"Archive", "Guide", _live_label}:
+if event_id is None and active_tab not in {"Archive", "Guide", _live_label, "OAD Board"}:
     st.stop()
 
 if active_tab == "Field":
@@ -2196,6 +2197,10 @@ elif active_tab == "Guide":
 elif active_tab == "3.5k" and _OAD_GT_AVAILABLE:
     from oad_game_theory_tab import render_oad_game_theory_tab
     render_oad_game_theory_tab(selected_row=selected_row)
+
+elif active_tab == "OAD Board" and _OAD_BOARD_AVAILABLE:
+    from oad_board_tab import render_oad_board_tab
+    render_oad_board_tab(selected_row=selected_row)
 
 elif active_tab == "1k" and _OAD_SOLO_AVAILABLE:
     from oad_solo_tab import render_oad_solo_tab
