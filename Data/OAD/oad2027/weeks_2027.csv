@@ -1,0 +1,32 @@
+date,event_name,etype,cut,table,purse,season,event_key,field_n,in_1k,in_3.5k
+2027-01-24,The American Express,REG,65.0,STD,9200000.0,2027,2027|The American Express,156,True,False
+2027-01-30,The Sentry,REG,65.0,STD,9600000.0,2027,2027|The Sentry,147,True,False
+2027-02-07,AT&T Pebble Beach Pro-Am,SIG,,SIG18,20000000.0,2027,2027|AT&T Pebble Beach Pro-Am,80,True,True
+2027-02-14,WM Phoenix Open,REG,65.0,STD,9600000.0,2027,2027|WM Phoenix Open,123,True,True
+2027-02-21,The Genesis Invitational,SIG,50.0,SIG20,20000000.0,2027,2027|The Genesis Invitational,72,True,True
+2027-02-28,Cognizant Classic in The Palm Beaches,REG,65.0,STD,9600000.0,2027,2027|Cognizant Classic in The Palm Beaches,123,True,True
+2027-03-07,Cadillac Championship,SIG,,SIG18,20000000.0,2027,2027|Cadillac Championship,72,True,True
+2027-03-14,THE PLAYERS Championship,PLAYERS,65.0,STD,25000000.0,2027,2027|THE PLAYERS Championship,122,True,True
+2027-03-21,Arnold Palmer Invitational presented by Mastercard,SIG,50.0,SIG20,20000000.0,2027,2027|Arnold Palmer Invitational presented by Mastercard,72,True,True
+2027-03-28,Texas Children's Houston Open,REG,65.0,STD,9900000.0,2027,2027|Texas Children's Houston Open,135,True,True
+2027-04-04,Valero Texas Open,REG,65.0,STD,9800000.0,2027,2027|Valero Texas Open,132,True,True
+2027-04-11,Masters Tournament,MAJOR,50.0,SIG20,22500000.0,2027,2027|Masters Tournament,91,True,True
+2027-04-18,RBC Heritage,SIG,,SIG18,20000000.0,2027,2027|RBC Heritage,82,True,True
+2027-05-02,THE CJ CUP Byron Nelson,REG,65.0,STD,10300000.0,2027,2027|THE CJ CUP Byron Nelson,147,True,True
+2027-05-09,Valspar Championship,REG,65.0,STD,9100000.0,2027,2027|Valspar Championship,135,True,True
+2027-05-16,Truist Championship,SIG,,SIG18,20000000.0,2027,2027|Truist Championship,72,True,True
+2027-05-23,PGA Championship,MAJOR,70.0,SIG18,20500000.0,2027,2027|PGA Championship,156,True,True
+2027-05-30,Charles Schwab Challenge,REG,65.0,STD,9900000.0,2027,2027|Charles Schwab Challenge,132,True,True
+2027-06-06,the Memorial Tournament presented by Workday,SIG,50.0,SIG20,20000000.0,2027,2027|the Memorial Tournament presented by Workday,72,True,True
+2027-06-13,RBC Canadian Open,REG,65.0,STD,9800000.0,2027,2027|RBC Canadian Open,146,True,True
+2027-06-20,U.S. Open,MAJOR,60.0,SIG20,21500000.0,2027,2027|U.S. Open,155,True,True
+2027-06-27,Travelers Championship,SIG,,SIG18,20000000.0,2027,2027|Travelers Championship,72,True,True
+2027-07-04,John Deere Classic,REG,65.0,STD,8800000.0,2027,2027|John Deere Classic,144,True,True
+2027-07-11,Genesis Scottish Open,REG,65.0,STD,9000000.0,2027,2027|Genesis Scottish Open,156,True,True
+2027-07-18,The Open Championship,MAJOR,70.0,SIG18,17000000.0,2027,2027|The Open Championship,156,True,True
+2027-07-25,3M Open,REG,65.0,STD,8800000.0,2027,2027|3M Open,144,True,True
+2027-08-01,Sompo Championship,REG,65.0,STD,10000000.0,2027,2027|Sompo Championship,144,True,True
+2027-08-08,Wyndham Championship,REG,65.0,STD,8500000.0,2027,2027|Wyndham Championship,147,True,True
+2027-08-15,FedEx St. Jude Championship,PLAYOFF,,FSJ,20000000.0,2027,2027|FedEx St. Jude Championship,69,True,True
+2027-08-22,BMW Championship,PLAYOFF,,FSJ,20000000.0,2027,2027|BMW Championship,50,True,True
+2027-08-29,TOUR Championship,TC,,TC,40000000.0,2027,2027|TOUR Championship,30,False,True

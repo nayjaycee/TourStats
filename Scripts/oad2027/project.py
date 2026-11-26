@@ -1,0 +1,137 @@
+"""Projections: point-in-time player strength, course history, participation odds."""
+from __future__ import annotations
+import re
+
+import numpy as np
+import pandas as pd
+
+from .events import classify
+from .sim import CAL_A, CAL_B, CH_COEF, CH_K
+
+ALIASES = {"Wells Fargo Championship": "Truist Championship",
+           "Rocket Mortgage Classic": "Rocket Classic",
+           "Mexico Open at Vidanta": "Mexico Open at VidantaWorld",
+           "Procore Championship": "Sompo Championship",
+           "Farmers Insurance Open": "The Sentry"}   # 2027 Sentry is played at Torrey Pines
+
+
+def canon(name: str) -> str:
+    return ALIASES.get(name, name)
+
+
+def etype_group(et: str) -> str:
+    return et
+
+
+RANK_BINS = [0, 10, 30, 60, 100, 150, 250, 10000]
+
+_COURSE_SPECIAL = {"old course st andrews": "st andrews old", "st andrews links old course": "st andrews old",
+                   "pebble beach gl": "pebble beach", "east lake gc": "east lake"}
+
+
+def course_key(name):
+    """Normalise venue names that drift across seasons ('TPC Sawgrass (THE PLAYERS ...)' -> 'tpc sawgrass')."""
+    if name is None or (isinstance(name, float) and name != name):
+        return None
+    s = re.sub(r"[^a-z ]", " ", str(name).lower())
+    s = re.sub(r"\s+", " ", s).strip()
+    if s in _COURSE_SPECIAL:
+        return _COURSE_SPECIAL[s]
+    if any(x in s for x in ("cyprus", "prague", "korea", "torrance", "fairmont")):
+        return s
+    stop = {"the", "at", "and", "of", "cc", "gc", "gl", "country", "club", "golf", "links", "course", "resort", "spa"}
+    toks = [t for t in s.split() if t not in stop]
+    return " ".join(toks[:2]) if toks else None
+
+
+class Projector:
+    def __init__(self, model, results: pd.DataFrame):
+        self.m = model
+        r = model.r
+        self.course_of = r.groupby("event_key").course_name.agg(
+            lambda s: course_key(s.mode().iloc[0]) if s.notna().any() else None).to_dict()
+        et = model.event_table()
+        et["course"] = et.event_key.map(self.course_of)
+        et["res"] = et.adj_mean - (CAL_A + CAL_B * et.skill_pre)
+        self.et = et[et.course.notna()][["dg_id", "course", "date", "res", "n"]].copy()
+        self.results = results
+        self._snap = {}
+        # LIV flag by date: share of rounds on LIV in trailing year
+        self.tour_rounds = r[["dg_id", "date", "tour"]]
+        self.part_table = None
+
+    # ------------------------------------------------------------- strength
+    def snapshot(self, date) -> pd.DataFrame:
+        key = pd.Timestamp(date).strftime("%Y-%m-%d")
+        if key not in self._snap:
+            s = self.m.snapshot(key)
+            tr = self.tour_rounds[(self.tour_rounds.date < key) &
+                                  (self.tour_rounds.date >= pd.Timestamp(key) - pd.Timedelta(days=365))]
+            liv = tr.assign(l=tr.tour.eq("LIV")).groupby("dg_id").l.mean()
+            pga = tr.assign(p=tr.tour.isin(["PGA", "IMP"])).groupby("dg_id").p.sum()
+            s["liv"] = s.dg_id.map(liv).fillna(0) > 0.5
+            s["recent_rounds"] = s.dg_id.map(tr.groupby("dg_id").size()).fillna(0)
+            s["pga_rounds"] = s.dg_id.map(pga).fillna(0)
+            s = s.sort_values("skill", ascending=False).reset_index(drop=True)
+            self._snap[key] = s
+        return self._snap[key]
+
+    def course_hist(self, dg_ids, course, date) -> np.ndarray:
+        if course is None:
+            return np.zeros(len(dg_ids))
+        h = self.et[(self.et.course == course) & (self.et.date < pd.Timestamp(date))]
+        if h.empty:
+            return np.zeros(len(dg_ids))
+        g = h.assign(rs=h.res * h.n).groupby("dg_id").agg(rs=("rs", "sum"), n=("n", "sum"))
+        ch = (g.rs / (g.n + CH_K)) * CH_COEF
+        return pd.Series(dg_ids).map(ch).fillna(0).values
+
+    def mu(self, dg_ids, date, course=None, skill_snapshot=None) -> np.ndarray:
+        s = skill_snapshot if skill_snapshot is not None else self.snapshot(date)
+        sk = pd.Series(dg_ids).map(s.set_index("dg_id").skill).fillna(-2.0).values
+        return CAL_A + CAL_B * sk + self.course_hist(dg_ids, course, date)
+
+    # ------------------------------------------------------------- participation
+    def fit_participation(self, seasons=(2023, 2024, 2025, 2026)):
+        res = self.results
+        rows = []
+        for Y in seasons:
+            ry = res[res.date.dt.year == Y]
+            prev = res[res.date.dt.year == Y - 1]
+            starts = pd.concat([ry, prev]).query("etype in ['REG','SIG','MAJOR','PLAYERS','PLAYOFF','TC']")
+            snap = self.snapshot(f"{Y}-01-01")
+            pga_pool = set(starts.groupby("dg_id").size().loc[lambda x: x >= 4].index)
+            snap = snap[snap.dg_id.isin(pga_pool) | snap.liv].reset_index(drop=True)
+            snap["rank"] = np.arange(1, len(snap) + 1)
+            snap["rb"] = pd.cut(snap["rank"], RANK_BINS, labels=False)
+            prev_by = prev.assign(c=prev.event_name.map(canon)).groupby("c").dg_id.apply(set).to_dict()
+            for (ek, en), g in ry.groupby(["event_key", "event_name"]):
+                et = etype_group(classify(en)["etype"])
+                if et in ("TEAM", "EXCLUDE"):
+                    continue
+                played = set(g.dg_id)
+                last = prev_by.get(canon(en))
+                for x in snap.itertuples():
+                    pl = -1 if last is None else int(x.dg_id in last)
+                    rows.append((et, pl, x.rb, bool(x.liv), int(x.dg_id in played)))
+        d = pd.DataFrame(rows, columns=["et", "pl", "rb", "liv", "y"])
+        t = d.groupby(["et", "pl", "rb", "liv"]).y.agg(["sum", "count"]).reset_index()
+        base = d.groupby(["et", "rb", "liv"]).y.mean().rename("base").reset_index()
+        t = t.merge(base, on=["et", "rb", "liv"])
+        t["p"] = (t["sum"] + 5 * t["base"]) / (t["count"] + 5)
+        self.part_table = t.set_index(["et", "pl", "rb", "liv"]).p
+        self.part_base = base.set_index(["et", "rb", "liv"]).base
+        return t
+
+    def p_play(self, snap: pd.DataFrame, event_name: str, last_field: set | None) -> np.ndarray:
+        et = etype_group(classify(event_name)["etype"])
+        rb = pd.cut(np.arange(1, len(snap) + 1), RANK_BINS, labels=False)
+        out = np.empty(len(snap))
+        for i, (d, l, b) in enumerate(zip(snap.dg_id.values, snap.liv.values, rb)):
+            pl = -1 if last_field is None else int(d in last_field)
+            key = (et, pl, b, bool(l))
+            if key in self.part_table.index:
+                out[i] = self.part_table[key]
+            else:
+                out[i] = self.part_base.get((et, b, bool(l)), 0.0)
+        return out

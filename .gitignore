@@ -50,3 +50,10 @@ Scripts/model_lab_tab.py
 Scripts/oad_solo_tab.py
 Scripts/validate_boost_metrics.py
 Scripts/boost_validation_results.csv
+
+# OAD 2027 toolkit: large rebuildable caches (python -m Scripts.oad2027.build_seasons)
+Data/OAD/oad2027/season_*.pkl
+Data/OAD/oad2027/skill_model.pkl
+Data/OAD/oad2027/rounds_cache.parquet
+Data/OAD/oad2027/report/w*.json
+Data/OAD/oad2027/report/batch.json

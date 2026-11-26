@@ -1,0 +1,31 @@
+key,league,who,event_type,share
+1k|Greedy|MAJOR,1k,Greedy,Majors,0.233
+1k|Greedy|PLAYERS,1k,Greedy,PLAYERS,0.067
+1k|Greedy|REG,1k,Greedy,Regular events,0.367
+1k|Greedy|SIG,1k,Greedy,Signature events,0.333
+1k|Season planner|MAJOR,1k,Season planner,Majors,0.259
+1k|Season planner|PLAYERS,1k,Season planner,PLAYERS,0.111
+1k|Season planner|PLAYOFF,1k,Season planner,FedEx playoffs,0.111
+1k|Season planner|REG,1k,Season planner,Regular events,0.111
+1k|Season planner|SIG,1k,Season planner,Signature events,0.407
+1k|Typical entrant|MAJOR,1k,Typical entrant,Majors,0.217
+1k|Typical entrant|PLAYERS,1k,Typical entrant,PLAYERS,0.063
+1k|Typical entrant|PLAYOFF,1k,Typical entrant,FedEx playoffs,0.029
+1k|Typical entrant|REG,1k,Typical entrant,Regular events,0.317
+1k|Typical entrant|SIG,1k,Typical entrant,Signature events,0.374
+3.5k|Greedy|MAJOR,3.5k,Greedy,Majors,0.214
+3.5k|Greedy|PLAYERS,3.5k,Greedy,PLAYERS,0.107
+3.5k|Greedy|REG,3.5k,Greedy,Regular events,0.25
+3.5k|Greedy|SIG,3.5k,Greedy,Signature events,0.429
+3.5k|Season planner|MAJOR,3.5k,Season planner,Majors,0.333
+3.5k|Season planner|PLAYERS,3.5k,Season planner,PLAYERS,0.111
+3.5k|Season planner|PLAYOFF,3.5k,Season planner,FedEx playoffs,0.111
+3.5k|Season planner|REG,3.5k,Season planner,Regular events,0.074
+3.5k|Season planner|SIG,3.5k,Season planner,Signature events,0.333
+3.5k|Season planner|TC,3.5k,Season planner,TOUR Championship,0.037
+3.5k|Typical entrant|MAJOR,3.5k,Typical entrant,Majors,0.223
+3.5k|Typical entrant|PLAYERS,3.5k,Typical entrant,PLAYERS,0.062
+3.5k|Typical entrant|PLAYOFF,3.5k,Typical entrant,FedEx playoffs,0.032
+3.5k|Typical entrant|REG,3.5k,Typical entrant,Regular events,0.267
+3.5k|Typical entrant|SIG,3.5k,Typical entrant,Signature events,0.404
+3.5k|Typical entrant|TC,3.5k,Typical entrant,TOUR Championship,0.012

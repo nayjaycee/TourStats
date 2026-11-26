@@ -1,0 +1,526 @@
+season,league,who,etype,event,model_ev,actual
+2024,1k,plan_b0_a0,REG,The American Express,197787.015625,0.0
+2024,1k,greedy_ev,REG,The American Express,463558.90625,135700.0
+2024,1k,typical_entrant,REG,The American Express,340747.0,197355.38302469125
+2024,1k,plan_b0_a0,REG,Farmers Insurance Open,189144.1875,251999.99999999953
+2024,1k,greedy_ev,REG,Farmers Insurance Open,346650.78125,251999.99999999953
+2024,1k,typical_entrant,REG,Farmers Insurance Open,271316.34375,122032.27777777762
+2024,1k,plan_b0_a0,SIG,AT&T Pebble Beach Pro-Am,647805.375,41889.26652085688
+2024,1k,greedy_ev,SIG,AT&T Pebble Beach Pro-Am,906452.25,38102.959645520896
+2024,1k,typical_entrant,SIG,AT&T Pebble Beach Pro-Am,734100.0625,196466.83682621794
+2024,1k,plan_b0_a0,REG,WM Phoenix Open,201449.171875,0.0
+2024,1k,greedy_ev,REG,WM Phoenix Open,251874.0,0.0
+2024,1k,typical_entrant,REG,WM Phoenix Open,245247.5625,202321.9740259738
+2024,1k,plan_b0_a0,SIG,The Genesis Invitational,714054.0,248391.82859929316
+2024,1k,greedy_ev,SIG,The Genesis Invitational,714054.0,248391.82859929316
+2024,1k,typical_entrant,SIG,The Genesis Invitational,646593.75,313170.1469465922
+2024,1k,plan_b0_a0,REG,Mexico Open at Vidanta,214365.359375,125416.66666666667
+2024,1k,greedy_ev,REG,Mexico Open at Vidanta,227981.421875,21350.0
+2024,1k,typical_entrant,REG,Mexico Open at Vidanta,168684.671875,83753.54166666658
+2024,1k,plan_b0_a0,REG,Cognizant Classic in The Palm Beaches,214845.65625,0.0
+2024,1k,greedy_ev,REG,Cognizant Classic in The Palm Beaches,214845.65625,0.0
+2024,1k,typical_entrant,REG,Cognizant Classic in The Palm Beaches,223397.890625,108588.39682539667
+2024,1k,plan_b0_a0,SIG,Arnold Palmer Invitational presented by Mastercard,798468.5,222256.8767766226
+2024,1k,greedy_ev,SIG,Arnold Palmer Invitational presented by Mastercard,546958.0625,0.0
+2024,1k,typical_entrant,SIG,Arnold Palmer Invitational presented by Mastercard,526711.4375,243298.1913789435
+2024,1k,plan_b0_a0,PLAYERS,THE PLAYERS Championship,475588.28125,119285.71428571375
+2024,1k,greedy_ev,PLAYERS,THE PLAYERS Championship,483060.53125,51499.99999999814
+2024,1k,typical_entrant,PLAYERS,THE PLAYERS Championship,451169.875,480627.8108465605
+2024,1k,plan_b0_a0,REG,Valspar Championship,189447.640625,0.0
+2024,1k,greedy_ev,REG,Valspar Championship,220038.34375,0.0
+2024,1k,typical_entrant,REG,Valspar Championship,213987.765625,79409.38055555546
+2024,1k,plan_b0_a0,REG,Texas Children's Houston Open,241156.359375,70785.0
+2024,1k,greedy_ev,REG,Texas Children's Houston Open,279244.9375,59201.99999999926
+2024,1k,typical_entrant,REG,Texas Children's Houston Open,212020.28125,176245.53298611075
+2024,1k,plan_b0_a0,REG,Valero Texas Open,188666.9375,237649.99999999977
+2024,1k,greedy_ev,REG,Valero Texas Open,248421.546875,140184.54545454538
+2024,1k,typical_entrant,REG,Valero Texas Open,184364.4375,152930.66529882126
+2024,1k,plan_b0_a0,MAJOR,Masters Tournament,1265922.125,4500000.0
+2024,1k,greedy_ev,MAJOR,Masters Tournament,844511.9375,66107.65931675397
+2024,1k,typical_entrant,MAJOR,Masters Tournament,628647.4375,259336.07293522323
+2024,1k,plan_b0_a0,SIG,RBC Heritage,456978.0625,129449.51372802928
+2024,1k,greedy_ev,SIG,RBC Heritage,549034.5625,46552.1590870774
+2024,1k,typical_entrant,SIG,RBC Heritage,445752.5,367089.92007471225
+2024,1k,plan_b0_a0,REG,THE CJ CUP Byron Nelson,263337.1875,56696.818181817674
+2024,1k,greedy_ev,REG,THE CJ CUP Byron Nelson,263337.1875,56696.818181817674
+2024,1k,typical_entrant,REG,THE CJ CUP Byron Nelson,183206.890625,110231.64411976893
+2024,1k,plan_b0_a0,SIG,Wells Fargo Championship,488863.625,49603.62363550663
+2024,1k,greedy_ev,SIG,Wells Fargo Championship,439303.8125,43162.11878957227
+2024,1k,typical_entrant,SIG,Wells Fargo Championship,399080.59375,242840.04217156736
+2024,1k,plan_b0_a0,MAJOR,PGA Championship,294096.6875,2214000.0
+2024,1k,greedy_ev,MAJOR,PGA Championship,385407.21875,39055.533636659384
+2024,1k,typical_entrant,MAJOR,PGA Championship,317390.78125,304490.7478194333
+2024,1k,plan_b0_a0,REG,Charles Schwab Challenge,232346.609375,0.0
+2024,1k,greedy_ev,REG,Charles Schwab Challenge,173687.0,131457.85714285713
+2024,1k,typical_entrant,REG,Charles Schwab Challenge,145079.65625,139480.06547619036
+2024,1k,plan_b0_a0,REG,RBC Canadian Open,201414.1875,355250.0
+2024,1k,greedy_ev,REG,RBC Canadian Open,237228.375,0.0
+2024,1k,typical_entrant,REG,RBC Canadian Open,196541.78125,116130.1944444442
+2024,1k,plan_b0_a0,SIG,the Memorial Tournament presented by Workday,445265.96875,0.0
+2024,1k,greedy_ev,SIG,the Memorial Tournament presented by Workday,449688.25,142663.2094692116
+2024,1k,typical_entrant,SIG,the Memorial Tournament presented by Workday,392544.875,373498.5638588317
+2024,1k,plan_b0_a0,MAJOR,U.S. Open,375716.9375,159872.58935766295
+2024,1k,greedy_ev,MAJOR,U.S. Open,423834.125,4300000.0
+2024,1k,typical_entrant,MAJOR,U.S. Open,334423.71875,749475.7382722495
+2024,1k,plan_b0_a0,SIG,Travelers Championship,475095.9375,47180.08981290513
+2024,1k,greedy_ev,SIG,Travelers Championship,463652.125,182000.39591753902
+2024,1k,typical_entrant,SIG,Travelers Championship,415269.875,257423.78381942186
+2024,1k,plan_b0_a0,REG,Rocket Mortgage Classic,218120.875,669999.9999999998
+2024,1k,greedy_ev,REG,Rocket Mortgage Classic,229847.125,0.0
+2024,1k,typical_entrant,REG,Rocket Mortgage Classic,162480.6875,226203.81664631644
+2024,1k,plan_b0_a0,REG,John Deere Classic,202187.734375,18744.0
+2024,1k,greedy_ev,REG,John Deere Classic,206920.015625,174680.0
+2024,1k,typical_entrant,REG,John Deere Classic,160943.359375,175367.9074074073
+2024,1k,plan_b0_a0,REG,Genesis Scottish Open,158581.765625,0.0
+2024,1k,greedy_ev,REG,Genesis Scottish Open,129761.84375,17910.0
+2024,1k,typical_entrant,REG,Genesis Scottish Open,123312.6796875,109307.61363636353
+2024,1k,plan_b0_a0,MAJOR,The Open Championship,286909.875,33360.947511034086
+2024,1k,greedy_ev,MAJOR,The Open Championship,286909.875,33360.947511034086
+2024,1k,typical_entrant,MAJOR,The Open Championship,273181.0625,89049.20973059452
+2024,1k,plan_b0_a0,REG,3M Open,201607.203125,0.0
+2024,1k,greedy_ev,REG,3M Open,237140.046875,164371.42857142858
+2024,1k,typical_entrant,REG,3M Open,150614.1875,70869.23148148145
+2024,1k,plan_b0_a0,REG,Wyndham Championship,220355.5,32724.999999999767
+2024,1k,greedy_ev,REG,Wyndham Championship,174660.328125,249474.99999999962
+2024,1k,typical_entrant,REG,Wyndham Championship,137551.328125,94779.63789682525
+2024,1k,plan_b0_a0,PLAYOFF,FedEx St. Jude Championship,602245.0625,175617.49999999953
+2024,1k,greedy_ev,PLAYOFF,FedEx St. Jude Championship,415420.375,47247.5
+2024,1k,typical_entrant,PLAYOFF,FedEx St. Jude Championship,342256.84375,551978.9872685182
+2024,1k,plan_b0_a0,PLAYOFF,BMW Championship,439628.375,1493333.3333333333
+2024,1k,greedy_ev,PLAYOFF,BMW Championship,411035.9375,71560.0
+2024,1k,typical_entrant,PLAYOFF,BMW Championship,402448.4375,364875.3935185183
+2024,3.5k,plan_b0_a0,SIG,AT&T Pebble Beach Pro-Am,502150.4375,38102.959645520896
+2024,3.5k,greedy_ev,SIG,AT&T Pebble Beach Pro-Am,906452.25,38102.959645520896
+2024,3.5k,typical_entrant,SIG,AT&T Pebble Beach Pro-Am,625197.3125,324312.24637059035
+2024,3.5k,plan_b0_a0,REG,WM Phoenix Open,172708.5625,19391.999999998137
+2024,3.5k,greedy_ev,REG,WM Phoenix Open,466500.53125,566400.0
+2024,3.5k,typical_entrant,REG,WM Phoenix Open,302273.9375,284872.0838973232
+2024,3.5k,plan_b0_a0,SIG,The Genesis Invitational,710352.5,248391.82859929316
+2024,3.5k,greedy_ev,SIG,The Genesis Invitational,710352.5,248391.82859929316
+2024,3.5k,typical_entrant,SIG,The Genesis Invitational,593060.875,320468.7139808063
+2024,3.5k,plan_b0_a0,REG,Mexico Open at Vidanta,220882.203125,21350.0
+2024,3.5k,greedy_ev,REG,Mexico Open at Vidanta,220882.203125,21350.0
+2024,3.5k,typical_entrant,REG,Mexico Open at Vidanta,166335.734375,68732.06572769948
+2024,3.5k,plan_b0_a0,REG,Cognizant Classic in The Palm Beaches,203479.765625,-50000.0
+2024,3.5k,greedy_ev,REG,Cognizant Classic in The Palm Beaches,203479.765625,-50000.0
+2024,3.5k,typical_entrant,REG,Cognizant Classic in The Palm Beaches,208606.15625,58078.7900737759
+2024,3.5k,plan_b0_a0,SIG,Arnold Palmer Invitational presented by Mastercard,795184.625,222256.8767766226
+2024,3.5k,greedy_ev,SIG,Arnold Palmer Invitational presented by Mastercard,652044.375,160774.42945510522
+2024,3.5k,typical_entrant,SIG,Arnold Palmer Invitational presented by Mastercard,524487.5,317347.5907223219
+2024,3.5k,plan_b0_a0,PLAYERS,THE PLAYERS Championship,513414.875,132539.68253968123
+2024,3.5k,greedy_ev,PLAYERS,THE PLAYERS Championship,521958.03125,57222.22222222015
+2024,3.5k,typical_entrant,PLAYERS,THE PLAYERS Championship,474384.15625,645375.3927888314
+2024,3.5k,plan_b0_a0,REG,Valspar Championship,209106.03125,-50000.0
+2024,3.5k,greedy_ev,REG,Valspar Championship,209106.03125,-50000.0
+2024,3.5k,typical_entrant,REG,Valspar Championship,229794.109375,117368.62349374012
+2024,3.5k,plan_b0_a0,REG,Texas Children's Houston Open,229857.5,70785.0
+2024,3.5k,greedy_ev,REG,Texas Children's Houston Open,269413.0,59201.99999999926
+2024,3.5k,typical_entrant,REG,Texas Children's Houston Open,238668.171875,208281.08773474142
+2024,3.5k,plan_b0_a0,REG,Valero Texas Open,175250.8125,237649.99999999977
+2024,3.5k,greedy_ev,REG,Valero Texas Open,237006.234375,140184.54545454538
+2024,3.5k,typical_entrant,REG,Valero Texas Open,180195.1875,214703.49557191617
+2024,3.5k,plan_b0_a0,MAJOR,Masters Tournament,1402094.125,5000000.0
+2024,3.5k,greedy_ev,MAJOR,Masters Tournament,931695.875,73452.95479639371
+2024,3.5k,typical_entrant,MAJOR,Masters Tournament,642247.3125,252871.2450473302
+2024,3.5k,plan_b0_a0,SIG,RBC Heritage,456978.0625,129449.51372802928
+2024,3.5k,greedy_ev,SIG,RBC Heritage,549034.5625,46552.1590870774
+2024,3.5k,typical_entrant,SIG,RBC Heritage,392237.75,308733.36695983715
+2024,3.5k,plan_b0_a0,REG,THE CJ CUP Byron Nelson,252438.484375,56696.818181817674
+2024,3.5k,greedy_ev,REG,THE CJ CUP Byron Nelson,252438.484375,56696.818181817674
+2024,3.5k,typical_entrant,REG,THE CJ CUP Byron Nelson,162682.125,129603.02437351365
+2024,3.5k,plan_b0_a0,SIG,Wells Fargo Championship,488863.625,49603.62363550663
+2024,3.5k,greedy_ev,SIG,Wells Fargo Championship,439303.8125,43162.11878957227
+2024,3.5k,typical_entrant,SIG,Wells Fargo Championship,392267.34375,314854.01825362595
+2024,3.5k,plan_b0_a0,MAJOR,PGA Championship,642443.0625,-67750.67750677507
+2024,3.5k,greedy_ev,MAJOR,PGA Championship,506492.34375,52920.77728544548
+2024,3.5k,typical_entrant,MAJOR,PGA Championship,402353.8125,323257.388667319
+2024,3.5k,plan_b0_a0,REG,Charles Schwab Challenge,161020.765625,131457.85714285713
+2024,3.5k,greedy_ev,REG,Charles Schwab Challenge,252858.765625,485100.0
+2024,3.5k,typical_entrant,REG,Charles Schwab Challenge,168572.84375,173751.09446680077
+2024,3.5k,plan_b0_a0,REG,RBC Canadian Open,187464.65625,355250.0
+2024,3.5k,greedy_ev,REG,RBC Canadian Open,225729.1875,-50000.0
+2024,3.5k,typical_entrant,REG,RBC Canadian Open,234343.25,130863.47887323926
+2024,3.5k,plan_b0_a0,SIG,the Memorial Tournament presented by Workday,524689.9375,745510.3420119578
+2024,3.5k,greedy_ev,SIG,the Memorial Tournament presented by Workday,442104.84375,142663.2094692116
+2024,3.5k,typical_entrant,SIG,the Memorial Tournament presented by Workday,396113.8125,400618.5937752149
+2024,3.5k,plan_b0_a0,MAJOR,U.S. Open,477175.9375,5000000.0
+2024,3.5k,greedy_ev,MAJOR,U.S. Open,477175.9375,5000000.0
+2024,3.5k,typical_entrant,MAJOR,U.S. Open,363454.5625,546121.4816098626
+2024,3.5k,plan_b0_a0,SIG,Travelers Championship,475095.9375,47180.08981290513
+2024,3.5k,greedy_ev,SIG,Travelers Championship,463652.125,182000.39591753902
+2024,3.5k,typical_entrant,SIG,Travelers Championship,403643.71875,300576.35706407897
+2024,3.5k,plan_b0_a0,REG,Rocket Mortgage Classic,217348.546875,-50000.0
+2024,3.5k,greedy_ev,REG,Rocket Mortgage Classic,217348.546875,-50000.0
+2024,3.5k,typical_entrant,REG,Rocket Mortgage Classic,152219.359375,206922.10394847704
+2024,3.5k,plan_b0_a0,REG,John Deere Classic,194387.5,174680.0
+2024,3.5k,greedy_ev,REG,John Deere Classic,194387.5,174680.0
+2024,3.5k,typical_entrant,REG,John Deere Classic,134605.875,177101.82159624406
+2024,3.5k,plan_b0_a0,REG,Genesis Scottish Open,143732.09375,-50000.0
+2024,3.5k,greedy_ev,REG,Genesis Scottish Open,113162.15625,17910.0
+2024,3.5k,typical_entrant,REG,Genesis Scottish Open,125185.0703125,74505.15471617573
+2024,3.5k,plan_b0_a0,MAJOR,The Open Championship,448926.8125,54511.35214221105
+2024,3.5k,greedy_ev,MAJOR,The Open Championship,448926.8125,54511.35214221105
+2024,3.5k,typical_entrant,MAJOR,The Open Championship,438687.40625,65812.80303865754
+2024,3.5k,plan_b0_a0,REG,3M Open,226141.125,164371.42857142858
+2024,3.5k,greedy_ev,REG,3M Open,226141.125,164371.42857142858
+2024,3.5k,typical_entrant,REG,3M Open,130707.90625,84943.99374021907
+2024,3.5k,plan_b0_a0,REG,Wyndham Championship,161044.15625,249474.99999999962
+2024,3.5k,greedy_ev,REG,Wyndham Championship,161044.15625,249474.99999999962
+2024,3.5k,typical_entrant,REG,Wyndham Championship,121841.40625,103991.35703107521
+2024,3.5k,plan_b0_a0,PLAYOFF,FedEx St. Jude Championship,602245.0625,175617.49999999953
+2024,3.5k,greedy_ev,PLAYOFF,FedEx St. Jude Championship,415420.375,47247.5
+2024,3.5k,typical_entrant,PLAYOFF,FedEx St. Jude Championship,329775.9375,519881.8212050076
+2024,3.5k,plan_b0_a0,PLAYOFF,BMW Championship,524837.5,323511.1111111111
+2024,3.5k,greedy_ev,PLAYOFF,BMW Championship,411035.9375,71560.0
+2024,3.5k,typical_entrant,PLAYOFF,BMW Championship,386856.5,488940.94027125696
+2024,3.5k,plan_b0_a0,TC,TOUR Championship,1689775.625,1308333.3333333333
+2024,3.5k,greedy_ev,TC,TOUR Championship,543061.6875,178750.0
+2024,3.5k,typical_entrant,TC,TOUR Championship,641766.9375,546287.0892018777
+2025,1k,plan_b0_a0,REG,The American Express,195132.84375,279449.99999999977
+2025,1k,greedy_ev,REG,The American Express,237029.03125,1002800.0
+2025,1k,typical_entrant,REG,The American Express,169752.6875,262404.923611111
+2025,1k,plan_b0_a0,REG,Farmers Insurance Open,195550.765625,132575.9999999999
+2025,1k,greedy_ev,REG,Farmers Insurance Open,339390.25,51359.9999999993
+2025,1k,typical_entrant,REG,Farmers Insurance Open,254002.71875,62613.76190476153
+2025,1k,plan_b0_a0,SIG,AT&T Pebble Beach Pro-Am,628760.25,278084.3521469977
+2025,1k,greedy_ev,SIG,AT&T Pebble Beach Pro-Am,1300107.75,540134.4381028576
+2025,1k,typical_entrant,SIG,AT&T Pebble Beach Pro-Am,1175249.75,767500.1477149455
+2025,1k,plan_b0_a0,REG,WM Phoenix Open,197345.578125,204000.0
+2025,1k,greedy_ev,REG,WM Phoenix Open,198869.078125,21696.0
+2025,1k,typical_entrant,REG,WM Phoenix Open,258290.390625,108406.21904761893
+2025,1k,plan_b0_a0,SIG,The Genesis Invitational,936162.1875,267065.41950723395
+2025,1k,greedy_ev,SIG,The Genesis Invitational,936162.1875,267065.41950723395
+2025,1k,typical_entrant,SIG,The Genesis Invitational,727157.0,267135.7918515417
+2025,1k,plan_b0_a0,REG,Mexico Open at VidantaWorld,179110.140625,204749.99999999907
+2025,1k,greedy_ev,REG,Mexico Open at VidantaWorld,199546.90625,32040.909090908837
+2025,1k,typical_entrant,REG,Mexico Open at VidantaWorld,138844.671875,98555.4787457909
+2025,1k,plan_b0_a0,REG,Cognizant Classic in The Palm Beaches,206361.265625,0.0
+2025,1k,greedy_ev,REG,Cognizant Classic in The Palm Beaches,246868.734375,193028.5714285713
+2025,1k,typical_entrant,REG,Cognizant Classic in The Palm Beaches,163994.625,150700.16666666657
+2025,1k,plan_b0_a0,SIG,Arnold Palmer Invitational presented by Mastercard,483347.25,175849.37066108795
+2025,1k,greedy_ev,SIG,Arnold Palmer Invitational presented by Mastercard,697563.875,74746.76538244635
+2025,1k,typical_entrant,SIG,Arnold Palmer Invitational presented by Mastercard,558999.4375,529519.8158448128
+2025,1k,plan_b0_a0,PLAYERS,THE PLAYERS Championship,553577.1875,0.0
+2025,1k,greedy_ev,PLAYERS,THE PLAYERS Championship,679325.625,656249.9999999991
+2025,1k,typical_entrant,PLAYERS,THE PLAYERS Championship,512251.34375,418464.84374999907
+2025,1k,plan_b0_a0,REG,Valspar Championship,180675.28125,58410.62499999977
+2025,1k,greedy_ev,REG,Valspar Championship,305357.40625,134225.0
+2025,1k,typical_entrant,REG,Valspar Championship,204057.71875,206977.9088541665
+2025,1k,plan_b0_a0,REG,Texas Children's Houston Open,202859.546875,0.0
+2025,1k,greedy_ev,REG,Texas Children's Houston Open,202859.546875,0.0
+2025,1k,typical_entrant,REG,Texas Children's Houston Open,154114.515625,85966.76731150779
+2025,1k,plan_b0_a0,REG,Valero Texas Open,265777.125,116619.99999999988
+2025,1k,greedy_ev,REG,Valero Texas Open,265777.125,116619.99999999988
+2025,1k,typical_entrant,REG,Valero Texas Open,215257.6875,88502.28333333324
+2025,1k,plan_b0_a0,MAJOR,Masters Tournament,1292402.125,1148918.4646610655
+2025,1k,greedy_ev,MAJOR,Masters Tournament,757288.1875,366741.5470194319
+2025,1k,typical_entrant,MAJOR,Masters Tournament,569125.3125,326498.0233893234
+2025,1k,plan_b0_a0,SIG,RBC Heritage,518636.84375,3600000.0
+2025,1k,greedy_ev,SIG,RBC Heritage,477591.03125,578863.9000259774
+2025,1k,typical_entrant,SIG,RBC Heritage,428960.625,540835.8563972448
+2025,1k,plan_b0_a0,REG,THE CJ CUP Byron Nelson,175525.0625,0.0
+2025,1k,greedy_ev,REG,THE CJ CUP Byron Nelson,175525.0625,0.0
+2025,1k,typical_entrant,REG,THE CJ CUP Byron Nelson,136181.859375,88211.66174768504
+2025,1k,plan_b0_a0,SIG,Truist Championship,518250.96875,51601.318180567025
+2025,1k,greedy_ev,SIG,Truist Championship,481308.71875,822328.2431647225
+2025,1k,typical_entrant,SIG,Truist Championship,444259.96875,519138.073270675
+2025,1k,plan_b0_a0,MAJOR,PGA Championship,580789.5625,1542003.9799905792
+2025,1k,greedy_ev,MAJOR,PGA Championship,580789.5625,1542003.9799905792
+2025,1k,typical_entrant,MAJOR,PGA Championship,434958.5625,716599.0497049296
+2025,1k,plan_b0_a0,REG,Charles Schwab Challenge,188793.921875,0.0
+2025,1k,greedy_ev,REG,Charles Schwab Challenge,188793.921875,0.0
+2025,1k,typical_entrant,REG,Charles Schwab Challenge,157710.9375,131267.8247767855
+2025,1k,plan_b0_a0,SIG,the Memorial Tournament presented by Workday,553483.875,156844.00962289856
+2025,1k,greedy_ev,SIG,the Memorial Tournament presented by Workday,442695.625,1475430.972098424
+2025,1k,typical_entrant,SIG,the Memorial Tournament presented by Workday,418080.875,272380.3451954922
+2025,1k,plan_b0_a0,REG,RBC Canadian Open,196877.609375,1068200.0
+2025,1k,greedy_ev,REG,RBC Canadian Open,216450.515625,180810.0
+2025,1k,typical_entrant,REG,RBC Canadian Open,170899.859375,214335.04814814802
+2025,1k,plan_b0_a0,MAJOR,U.S. Open,654663.875,689801.2531764408
+2025,1k,greedy_ev,MAJOR,U.S. Open,479108.34375,0.0
+2025,1k,typical_entrant,MAJOR,U.S. Open,490317.4375,356957.9545293643
+2025,1k,plan_b0_a0,SIG,Travelers Championship,447604.46875,438441.53765589837
+2025,1k,greedy_ev,SIG,Travelers Championship,422833.59375,3600000.0
+2025,1k,typical_entrant,SIG,Travelers Championship,382786.53125,544591.3601654525
+2025,1k,plan_b0_a0,REG,Rocket Classic,214822.546875,179166.66666666666
+2025,1k,greedy_ev,REG,Rocket Classic,214822.546875,179166.66666666666
+2025,1k,typical_entrant,REG,Rocket Classic,198766.390625,133795.04188712485
+2025,1k,plan_b0_a0,REG,John Deere Classic,209136.515625,0.0
+2025,1k,greedy_ev,REG,John Deere Classic,209136.515625,0.0
+2025,1k,typical_entrant,REG,John Deere Classic,150453.96875,68719.08650793643
+2025,1k,plan_b0_a0,REG,Genesis Scottish Open,127564.2109375,0.0
+2025,1k,greedy_ev,REG,Genesis Scottish Open,138081.03125,25170.0
+2025,1k,typical_entrant,REG,Genesis Scottish Open,103241.7890625,88477.4999999999
+2025,1k,plan_b0_a0,MAJOR,The Open Championship,291765.4375,236321.2095154271
+2025,1k,greedy_ev,MAJOR,The Open Championship,291765.4375,236321.2095154271
+2025,1k,typical_entrant,MAJOR,The Open Championship,268118.3125,167464.579928982
+2025,1k,plan_b0_a0,REG,3M Open,183791.609375,0.0
+2025,1k,greedy_ev,REG,3M Open,183791.609375,0.0
+2025,1k,typical_entrant,REG,3M Open,142379.421875,68733.04320987649
+2025,1k,plan_b0_a0,REG,Wyndham Championship,165400.015625,248624.99999999968
+2025,1k,greedy_ev,REG,Wyndham Championship,165400.015625,248624.99999999968
+2025,1k,typical_entrant,REG,Wyndham Championship,128224.5,112063.61900252516
+2025,1k,plan_b0_a0,PLAYOFF,FedEx St. Jude Championship,552477.0,1160000.0
+2025,1k,greedy_ev,PLAYOFF,FedEx St. Jude Championship,384280.78125,53400.0
+2025,1k,typical_entrant,PLAYOFF,FedEx St. Jude Championship,357964.625,337062.4328703702
+2025,1k,plan_b0_a0,PLAYOFF,BMW Championship,482650.125,189460.0
+2025,1k,greedy_ev,PLAYOFF,BMW Championship,482650.125,189460.0
+2025,1k,typical_entrant,PLAYOFF,BMW Championship,413697.28125,395659.0277777777
+2025,3.5k,plan_b0_a0,SIG,AT&T Pebble Beach Pro-Am,628760.25,278084.3521469977
+2025,3.5k,greedy_ev,SIG,AT&T Pebble Beach Pro-Am,1300107.75,540134.4381028576
+2025,3.5k,typical_entrant,SIG,AT&T Pebble Beach Pro-Am,886222.875,904351.4814754489
+2025,3.5k,plan_b0_a0,REG,WM Phoenix Open,186046.203125,204000.0
+2025,3.5k,greedy_ev,REG,WM Phoenix Open,233028.5625,72205.71428571429
+2025,3.5k,typical_entrant,REG,WM Phoenix Open,389660.53125,90252.4246814218
+2025,3.5k,plan_b0_a0,SIG,The Genesis Invitational,932695.5625,267065.41950723395
+2025,3.5k,greedy_ev,SIG,The Genesis Invitational,932695.5625,267065.41950723395
+2025,3.5k,typical_entrant,SIG,The Genesis Invitational,637406.1875,268227.40236727207
+2025,3.5k,plan_b0_a0,REG,Mexico Open at VidantaWorld,170476.921875,204749.99999999907
+2025,3.5k,greedy_ev,REG,Mexico Open at VidantaWorld,190664.0,32040.909090908837
+2025,3.5k,typical_entrant,REG,Mexico Open at VidantaWorld,137863.0625,87848.75960307264
+2025,3.5k,plan_b0_a0,REG,Cognizant Classic in The Palm Beaches,235586.6875,193028.5714285713
+2025,3.5k,greedy_ev,REG,Cognizant Classic in The Palm Beaches,235586.6875,193028.5714285713
+2025,3.5k,typical_entrant,REG,Cognizant Classic in The Palm Beaches,139216.953125,89279.49698189125
+2025,3.5k,plan_b0_a0,SIG,Arnold Palmer Invitational presented by Mastercard,476246.65625,175849.37066108795
+2025,3.5k,greedy_ev,SIG,Arnold Palmer Invitational presented by Mastercard,692595.3125,74746.76538244635
+2025,3.5k,typical_entrant,SIG,Arnold Palmer Invitational presented by Mastercard,506723.375,297019.74947300454
+2025,3.5k,plan_b0_a0,PLAYERS,THE PLAYERS Championship,602254.125,-55555.555555555555
+2025,3.5k,greedy_ev,PLAYERS,THE PLAYERS Championship,743291.625,729166.6666666642
+2025,3.5k,typical_entrant,PLAYERS,THE PLAYERS Championship,501945.46875,620891.3667188308
+2025,3.5k,plan_b0_a0,REG,Valspar Championship,180287.828125,257074.99999999953
+2025,3.5k,greedy_ev,REG,Valspar Championship,296158.75,134225.0
+2025,3.5k,typical_entrant,REG,Valspar Championship,205999.515625,163329.49462050066
+2025,3.5k,plan_b0_a0,REG,Texas Children's Houston Open,189977.15625,-50000.0
+2025,3.5k,greedy_ev,REG,Texas Children's Houston Open,189977.15625,-50000.0
+2025,3.5k,typical_entrant,REG,Texas Children's Houston Open,183959.5625,107627.21556002671
+2025,3.5k,plan_b0_a0,REG,Valero Texas Open,184193.0625,116619.99999999988
+2025,3.5k,greedy_ev,REG,Valero Texas Open,255877.84375,116619.99999999988
+2025,3.5k,typical_entrant,REG,Valero Texas Open,193109.109375,31749.72535211257
+2025,3.5k,plan_b0_a0,MAJOR,Masters Tournament,1431477.125,1276576.0718456283
+2025,3.5k,greedy_ev,MAJOR,Masters Tournament,832504.9375,407490.6077993677
+2025,3.5k,typical_entrant,MAJOR,Masters Tournament,580473.4375,423393.75394141476
+2025,3.5k,plan_b0_a0,SIG,RBC Heritage,477591.03125,578863.9000259774
+2025,3.5k,greedy_ev,SIG,RBC Heritage,518636.84375,3600000.0
+2025,3.5k,typical_entrant,SIG,RBC Heritage,393238.28125,421038.1668050357
+2025,3.5k,plan_b0_a0,REG,THE CJ CUP Byron Nelson,201254.4375,54933.333333332404
+2025,3.5k,greedy_ev,REG,THE CJ CUP Byron Nelson,201254.4375,54933.333333332404
+2025,3.5k,typical_entrant,REG,THE CJ CUP Byron Nelson,123119.578125,46885.98884976508
+2025,3.5k,plan_b0_a0,SIG,Truist Championship,597077.4375,1760000.0
+2025,3.5k,greedy_ev,SIG,Truist Championship,518250.96875,51601.318180567025
+2025,3.5k,typical_entrant,SIG,Truist Championship,426668.78125,372337.70507702086
+2025,3.5k,plan_b0_a0,MAJOR,PGA Championship,776093.8125,2089436.2872501072
+2025,3.5k,greedy_ev,MAJOR,PGA Championship,776093.8125,2089436.2872501072
+2025,3.5k,typical_entrant,MAJOR,PGA Championship,504665.75,500252.3931422733
+2025,3.5k,plan_b0_a0,REG,Charles Schwab Challenge,176677.796875,-50000.0
+2025,3.5k,greedy_ev,REG,Charles Schwab Challenge,176677.796875,-50000.0
+2025,3.5k,typical_entrant,REG,Charles Schwab Challenge,143575.046875,146627.08121646527
+2025,3.5k,plan_b0_a0,SIG,the Memorial Tournament presented by Workday,434745.59375,1475430.972098424
+2025,3.5k,greedy_ev,SIG,the Memorial Tournament presented by Workday,451859.53125,414572.6315850299
+2025,3.5k,typical_entrant,SIG,the Memorial Tournament presented by Workday,380030.34375,332311.9197709075
+2025,3.5k,plan_b0_a0,REG,RBC Canadian Open,184311.3125,1068200.0
+2025,3.5k,greedy_ev,REG,RBC Canadian Open,204218.046875,180810.0
+2025,3.5k,typical_entrant,REG,RBC Canadian Open,171050.25,173816.021596244
+2025,3.5k,plan_b0_a0,MAJOR,U.S. Open,750541.625,802094.480437722
+2025,3.5k,greedy_ev,MAJOR,U.S. Open,542590.75,-58139.53488372093
+2025,3.5k,typical_entrant,MAJOR,U.S. Open,619383.125,334678.6830036008
+2025,3.5k,plan_b0_a0,SIG,Travelers Championship,447604.46875,438441.53765589837
+2025,3.5k,greedy_ev,SIG,Travelers Championship,422833.59375,3600000.0
+2025,3.5k,typical_entrant,SIG,Travelers Championship,337863.65625,427615.9456919637
+2025,3.5k,plan_b0_a0,REG,Rocket Classic,260979.171875,37499.99999999963
+2025,3.5k,greedy_ev,REG,Rocket Classic,201523.71875,179166.66666666666
+2025,3.5k,typical_entrant,REG,Rocket Classic,165016.84375,96215.0875624113
+2025,3.5k,plan_b0_a0,REG,John Deere Classic,197303.75,-50000.0
+2025,3.5k,greedy_ev,REG,John Deere Classic,197303.75,-50000.0
+2025,3.5k,typical_entrant,REG,John Deere Classic,134024.203125,41290.335703107456
+2025,3.5k,plan_b0_a0,REG,Genesis Scottish Open,115412.8984375,18900.0
+2025,3.5k,greedy_ev,REG,Genesis Scottish Open,120764.6953125,25170.0
+2025,3.5k,typical_entrant,REG,Genesis Scottish Open,89670.1953125,64266.59389671353
+2025,3.5k,plan_b0_a0,MAJOR,The Open Championship,456670.34375,386145.7671820697
+2025,3.5k,greedy_ev,MAJOR,The Open Championship,456670.34375,386145.7671820697
+2025,3.5k,typical_entrant,MAJOR,The Open Championship,524588.3125,196994.86338560263
+2025,3.5k,plan_b0_a0,REG,3M Open,170125.6875,-50000.0
+2025,3.5k,greedy_ev,REG,3M Open,170125.6875,-50000.0
+2025,3.5k,typical_entrant,REG,3M Open,121077.53125,103992.77256129363
+2025,3.5k,plan_b0_a0,REG,Wyndham Championship,156215.15625,189124.99999999977
+2025,3.5k,greedy_ev,REG,Wyndham Championship,151983.6875,248624.99999999968
+2025,3.5k,typical_entrant,REG,Wyndham Championship,102542.5078125,95023.51872599222
+2025,3.5k,plan_b0_a0,PLAYOFF,FedEx St. Jude Championship,403351.5625,123850.0
+2025,3.5k,greedy_ev,PLAYOFF,FedEx St. Jude Championship,413335.375,280004.0
+2025,3.5k,typical_entrant,PLAYOFF,FedEx St. Jude Championship,330506.90625,295323.5602503911
+2025,3.5k,plan_b0_a0,PLAYOFF,BMW Championship,682164.4375,900790.0
+2025,3.5k,greedy_ev,PLAYOFF,BMW Championship,482650.125,189460.0
+2025,3.5k,typical_entrant,PLAYOFF,BMW Championship,388944.8125,336226.54929577425
+2025,3.5k,plan_b0_a0,TC,TOUR Championship,712099.375,330000.0
+2025,3.5k,greedy_ev,TC,TOUR Championship,712099.375,330000.0
+2025,3.5k,typical_entrant,TC,TOUR Championship,668038.3125,718765.062597809
+2026,1k,plan_b0_a0,REG,The American Express,214672.171875,81419.9999999997
+2026,1k,greedy_ev,REG,The American Express,662897.25,1656000.0
+2026,1k,typical_entrant,REG,The American Express,613453.0,1491496.3333333333
+2026,1k,plan_b0_a0,REG,Farmers Insurance Open,178908.703125,0.0
+2026,1k,greedy_ev,REG,Farmers Insurance Open,242095.234375,0.0
+2026,1k,typical_entrant,REG,Farmers Insurance Open,173363.640625,77006.36507936503
+2026,1k,plan_b0_a0,REG,WM Phoenix Open,206126.59375,280799.99999999907
+2026,1k,greedy_ev,REG,WM Phoenix Open,212582.734375,62948.5714285709
+2026,1k,typical_entrant,REG,WM Phoenix Open,230229.015625,222580.8412698409
+2026,1k,plan_b0_a0,SIG,AT&T Pebble Beach Pro-Am,667506.1875,349158.4193945285
+2026,1k,greedy_ev,SIG,AT&T Pebble Beach Pro-Am,667506.1875,349158.4193945285
+2026,1k,typical_entrant,SIG,AT&T Pebble Beach Pro-Am,495740.84375,414467.3557636265
+2026,1k,plan_b0_a0,SIG,The Genesis Invitational,410042.53125,75319.55421309173
+2026,1k,greedy_ev,SIG,The Genesis Invitational,692512.3125,597144.9489660546
+2026,1k,typical_entrant,SIG,The Genesis Invitational,500136.78125,650505.2559170746
+2026,1k,plan_b0_a0,REG,Cognizant Classic in The Palm Beaches,306778.15625,726400.0
+2026,1k,greedy_ev,REG,Cognizant Classic in The Palm Beaches,306778.15625,726400.0
+2026,1k,typical_entrant,REG,Cognizant Classic in The Palm Beaches,196715.96875,251129.33333333323
+2026,1k,plan_b0_a0,SIG,Arnold Palmer Invitational presented by Mastercard,1492624.25,156590.2916598175
+2026,1k,greedy_ev,SIG,Arnold Palmer Invitational presented by Mastercard,504860.40625,688017.9986270126
+2026,1k,typical_entrant,SIG,Arnold Palmer Invitational presented by Mastercard,425779.71875,233910.29652945377
+2026,1k,plan_b0_a0,PLAYERS,THE PLAYERS Championship,623669.5625,731249.9999999994
+2026,1k,greedy_ev,PLAYERS,THE PLAYERS Championship,461402.375,178750.0
+2026,1k,typical_entrant,PLAYERS,THE PLAYERS Championship,493777.875,569037.808641975
+2026,1k,plan_b0_a0,REG,Valspar Championship,203952.765625,276412.49999999977
+2026,1k,greedy_ev,REG,Valspar Championship,267356.65625,1638000.0
+2026,1k,typical_entrant,REG,Valspar Championship,193211.546875,291925.8935185184
+2026,1k,plan_b0_a0,REG,Texas Children's Houston Open,241100.96875,584100.0
+2026,1k,greedy_ev,REG,Texas Children's Houston Open,241100.96875,584100.0
+2026,1k,typical_entrant,REG,Texas Children's Houston Open,173412.109375,234030.75624999983
+2026,1k,plan_b0_a0,REG,Valero Texas Open,242744.109375,237649.99999999977
+2026,1k,greedy_ev,REG,Valero Texas Open,272436.84375,741533.3333333334
+2026,1k,typical_entrant,REG,Valero Texas Open,249564.171875,172952.10138888872
+2026,1k,plan_b0_a0,MAJOR,Masters Tournament,895950.6875,91949.78218033165
+2026,1k,greedy_ev,MAJOR,Masters Tournament,895950.6875,91949.78218033165
+2026,1k,typical_entrant,MAJOR,Masters Tournament,669723.625,587175.0376048667
+2026,1k,plan_b0_a0,SIG,RBC Heritage,532016.75,141643.91353003168
+2026,1k,greedy_ev,SIG,RBC Heritage,532016.75,141643.91353003168
+2026,1k,typical_entrant,SIG,RBC Heritage,413729.5625,425405.361287826
+2026,1k,plan_b0_a0,SIG,Cadillac Championship,554595.6875,38135.121639543526
+2026,1k,greedy_ev,SIG,Cadillac Championship,554595.6875,38135.121639543526
+2026,1k,typical_entrant,SIG,Cadillac Championship,421453.625,694215.2869141758
+2026,1k,plan_b0_a0,SIG,Truist Championship,620222.1875,38841.98849100992
+2026,1k,greedy_ev,SIG,Truist Championship,514897.28125,597862.6664137561
+2026,1k,typical_entrant,SIG,Truist Championship,504693.28125,251390.85390804894
+2026,1k,plan_b0_a0,MAJOR,PGA Championship,298936.5625,0.0
+2026,1k,greedy_ev,MAJOR,PGA Championship,311562.65625,491223.05119437585
+2026,1k,typical_entrant,MAJOR,PGA Championship,412036.875,676117.0982789026
+2026,1k,plan_b0_a0,REG,THE CJ CUP Byron Nelson,209319.875,100596.66666666644
+2026,1k,greedy_ev,REG,THE CJ CUP Byron Nelson,266866.75,1122700.0
+2026,1k,typical_entrant,REG,THE CJ CUP Byron Nelson,156361.4375,220058.17162698397
+2026,1k,plan_b0_a0,REG,Charles Schwab Challenge,204903.640625,193875.0
+2026,1k,greedy_ev,REG,Charles Schwab Challenge,214051.578125,0.0
+2026,1k,typical_entrant,REG,Charles Schwab Challenge,251881.78125,294094.91964285704
+2026,1k,plan_b0_a0,SIG,the Memorial Tournament presented by Workday,348951.125,918641.0808560788
+2026,1k,greedy_ev,SIG,the Memorial Tournament presented by Workday,406001.09375,313749.39677708596
+2026,1k,typical_entrant,SIG,the Memorial Tournament presented by Workday,411831.71875,246562.32963360113
+2026,1k,plan_b0_a0,REG,RBC Canadian Open,202169.0,0.0
+2026,1k,greedy_ev,REG,RBC Canadian Open,231598.25,96856.66666666657
+2026,1k,typical_entrant,REG,RBC Canadian Open,212105.109375,183184.23148148134
+2026,1k,plan_b0_a0,MAJOR,U.S. Open,383600.90625,0.0
+2026,1k,greedy_ev,MAJOR,U.S. Open,360312.03125,0.0
+2026,1k,typical_entrant,MAJOR,U.S. Open,416028.0,302966.1753900128
+2026,1k,plan_b0_a0,SIG,Travelers Championship,348353.65625,736901.1745169675
+2026,1k,greedy_ev,SIG,Travelers Championship,371102.8125,40177.60676090233
+2026,1k,typical_entrant,SIG,Travelers Championship,347728.625,309322.7254645047
+2026,1k,plan_b0_a0,REG,John Deere Classic,212443.546875,1584000.0
+2026,1k,greedy_ev,REG,John Deere Classic,212443.546875,1584000.0
+2026,1k,typical_entrant,REG,John Deere Classic,162164.5,264107.06666666665
+2026,1k,plan_b0_a0,REG,Genesis Scottish Open,134183.984375,22860.0
+2026,1k,greedy_ev,REG,Genesis Scottish Open,135274.3125,171000.0
+2026,1k,typical_entrant,REG,Genesis Scottish Open,126503.3203125,86816.2686011904
+2026,1k,plan_b0_a0,MAJOR,The Open Championship,253609.328125,0.0
+2026,1k,greedy_ev,MAJOR,The Open Championship,253609.328125,0.0
+2026,1k,typical_entrant,MAJOR,The Open Championship,209484.40625,176044.00827851627
+2026,1k,plan_b0_a0,REG,3M Open,192594.15625,45847.99999999963
+2026,1k,greedy_ev,REG,3M Open,154020.859375,70085.71428571416
+2026,1k,typical_entrant,REG,3M Open,133621.0,228151.47288359777
+2026,1k,plan_b0_a0,REG,Rocket Classic,195402.734375,23859.99999999963
+2026,1k,greedy_ev,REG,Rocket Classic,195402.734375,23859.99999999963
+2026,1k,typical_entrant,REG,Rocket Classic,183563.6875,150219.06746031708
+2026,1k,plan_b0_a0,REG,Wyndham Championship,159195.234375,18530.0
+2026,1k,greedy_ev,REG,Wyndham Championship,168568.34375,146625.0
+2026,1k,typical_entrant,REG,Wyndham Championship,142150.0,72162.03310886634
+2026,1k,plan_b0_a0,PLAYOFF,FedEx St. Jude Championship,468814.84375,132590.0
+2026,1k,greedy_ev,PLAYOFF,FedEx St. Jude Championship,319786.15625,760630.0
+2026,1k,typical_entrant,PLAYOFF,FedEx St. Jude Championship,367138.625,452328.5853174602
+2026,1k,plan_b0_a0,PLAYOFF,BMW Championship,519416.1875,288286.6666666667
+2026,1k,greedy_ev,PLAYOFF,BMW Championship,389587.3125,94870.0
+2026,1k,typical_entrant,PLAYOFF,BMW Championship,382038.59375,471513.34259259247
+2026,3.5k,plan_b0_a0,SIG,AT&T Pebble Beach Pro-Am,424586.125,239166.16246120408
+2026,3.5k,greedy_ev,SIG,AT&T Pebble Beach Pro-Am,1351560.375,887656.9157273676
+2026,3.5k,typical_entrant,SIG,AT&T Pebble Beach Pro-Am,903845.5625,632748.3757719545
+2026,3.5k,plan_b0_a0,SIG,The Genesis Invitational,497455.65625,-50000.0
+2026,3.5k,greedy_ev,SIG,The Genesis Invitational,713137.3125,1792561.480562598
+2026,3.5k,typical_entrant,SIG,The Genesis Invitational,726438.5625,415997.76787253906
+2026,3.5k,plan_b0_a0,REG,Cognizant Classic in The Palm Beaches,298945.65625,726400.0
+2026,3.5k,greedy_ev,REG,Cognizant Classic in The Palm Beaches,298945.65625,726400.0
+2026,3.5k,typical_entrant,REG,Cognizant Classic in The Palm Beaches,183781.65625,253739.75586854442
+2026,3.5k,plan_b0_a0,SIG,Arnold Palmer Invitational presented by Mastercard,468504.78125,75319.55421309173
+2026,3.5k,greedy_ev,SIG,Arnold Palmer Invitational presented by Mastercard,647536.375,55373.65911660716
+2026,3.5k,typical_entrant,SIG,Arnold Palmer Invitational presented by Mastercard,596046.625,219742.2620977523
+2026,3.5k,plan_b0_a0,PLAYERS,THE PLAYERS Championship,1567032.625,301388.88888888806
+2026,3.5k,greedy_ev,PLAYERS,THE PLAYERS Championship,544453.0,454475.3086419751
+2026,3.5k,typical_entrant,PLAYERS,THE PLAYERS Championship,541461.5,590456.7502753141
+2026,3.5k,plan_b0_a0,REG,Valspar Championship,193403.5,276412.49999999977
+2026,3.5k,greedy_ev,REG,Valspar Championship,276018.46875,382958.333333333
+2026,3.5k,typical_entrant,REG,Valspar Championship,176054.90625,329482.1402582159
+2026,3.5k,plan_b0_a0,REG,Texas Children's Houston Open,230735.40625,584100.0
+2026,3.5k,greedy_ev,REG,Texas Children's Houston Open,230735.40625,584100.0
+2026,3.5k,typical_entrant,REG,Texas Children's Houston Open,170879.4375,232668.96795774632
+2026,3.5k,plan_b0_a0,REG,Valero Texas Open,233478.296875,237649.99999999977
+2026,3.5k,greedy_ev,REG,Valero Texas Open,263921.25,741533.3333333334
+2026,3.5k,typical_entrant,REG,Valero Texas Open,210381.75,150530.27331768372
+2026,3.5k,plan_b0_a0,MAJOR,Masters Tournament,989052.9375,102166.42464481294
+2026,3.5k,greedy_ev,MAJOR,Masters Tournament,989052.9375,102166.42464481294
+2026,3.5k,typical_entrant,MAJOR,Masters Tournament,659968.875,806839.9244395003
+2026,3.5k,plan_b0_a0,SIG,RBC Heritage,567533.0625,45217.197599731386
+2026,3.5k,greedy_ev,SIG,RBC Heritage,532016.75,141643.91353003168
+2026,3.5k,typical_entrant,SIG,RBC Heritage,398825.625,352707.228838557
+2026,3.5k,plan_b0_a0,SIG,Cadillac Championship,554595.6875,38135.121639543526
+2026,3.5k,greedy_ev,SIG,Cadillac Championship,554595.6875,38135.121639543526
+2026,3.5k,typical_entrant,SIG,Cadillac Championship,394014.1875,581569.8672858804
+2026,3.5k,plan_b0_a0,SIG,Truist Championship,439430.1875,38841.98849100992
+2026,3.5k,greedy_ev,SIG,Truist Championship,623926.1875,42183.63247777708
+2026,3.5k,typical_entrant,SIG,Truist Championship,522392.0,276001.2869278413
+2026,3.5k,plan_b0_a0,MAJOR,PGA Championship,842447.125,854320.2111236086
+2026,3.5k,greedy_ev,MAJOR,PGA Championship,508953.1875,1142122.5599510025
+2026,3.5k,typical_entrant,MAJOR,PGA Championship,577910.0,956229.8121131809
+2026,3.5k,plan_b0_a0,REG,THE CJ CUP Byron Nelson,197187.640625,100596.66666666644
+2026,3.5k,greedy_ev,REG,THE CJ CUP Byron Nelson,257001.46875,1122700.0
+2026,3.5k,typical_entrant,REG,THE CJ CUP Byron Nelson,149428.734375,262590.0183322154
+2026,3.5k,plan_b0_a0,REG,Charles Schwab Challenge,192839.84375,524699.9999999997
+2026,3.5k,greedy_ev,REG,Charles Schwab Challenge,203302.546875,-50000.0
+2026,3.5k,typical_entrant,REG,Charles Schwab Challenge,199137.921875,519924.5108148893
+2026,3.5k,plan_b0_a0,SIG,the Memorial Tournament presented by Workday,628743.75,59069.51511385664
+2026,3.5k,greedy_ev,SIG,the Memorial Tournament presented by Workday,397401.71875,313749.39677708596
+2026,3.5k,typical_entrant,SIG,the Memorial Tournament presented by Workday,403513.46875,255312.24714506464
+2026,3.5k,plan_b0_a0,REG,RBC Canadian Open,189736.078125,-50000.0
+2026,3.5k,greedy_ev,REG,RBC Canadian Open,220649.125,96856.66666666657
+2026,3.5k,typical_entrant,REG,RBC Canadian Open,179584.171875,142037.66197183082
+2026,3.5k,plan_b0_a0,MAJOR,U.S. Open,401840.4375,-58139.53488372093
+2026,3.5k,greedy_ev,MAJOR,U.S. Open,429075.1875,-58139.53488372093
+2026,3.5k,typical_entrant,MAJOR,U.S. Open,456574.65625,203917.5312715942
+2026,3.5k,plan_b0_a0,SIG,Travelers Championship,454876.8125,438441.53765589837
+2026,3.5k,greedy_ev,SIG,Travelers Championship,371102.8125,40177.60676090233
+2026,3.5k,typical_entrant,SIG,Travelers Championship,352691.125,317841.8897109422
+2026,3.5k,plan_b0_a0,REG,John Deere Classic,201077.484375,1584000.0
+2026,3.5k,greedy_ev,REG,John Deere Classic,244484.03125,92311.99999999981
+2026,3.5k,typical_entrant,REG,John Deere Classic,132262.953125,103259.14366197176
+2026,3.5k,plan_b0_a0,REG,Genesis Scottish Open,118924.8125,171000.0
+2026,3.5k,greedy_ev,REG,Genesis Scottish Open,118924.8125,171000.0
+2026,3.5k,typical_entrant,REG,Genesis Scottish Open,144959.75,78878.17152917497
+2026,3.5k,plan_b0_a0,MAJOR,The Open Championship,656064.1875,-81699.34640522876
+2026,3.5k,greedy_ev,MAJOR,The Open Championship,391925.375,-81699.34640522876
+2026,3.5k,typical_entrant,MAJOR,The Open Championship,381049.375,300835.2300796374
+2026,3.5k,plan_b0_a0,REG,3M Open,181044.78125,45847.99999999963
+2026,3.5k,greedy_ev,REG,3M Open,186988.859375,429549.99999999977
+2026,3.5k,typical_entrant,REG,3M Open,105276.8984375,81822.14777554206
+2026,3.5k,plan_b0_a0,REG,Rocket Classic,180383.28125,-50000.0
+2026,3.5k,greedy_ev,REG,Rocket Classic,212711.546875,-50000.0
+2026,3.5k,typical_entrant,REG,Rocket Classic,186309.6875,243737.8437290407
+2026,3.5k,plan_b0_a0,REG,Wyndham Championship,155002.09375,146625.0
+2026,3.5k,greedy_ev,REG,Wyndham Championship,155002.09375,146625.0
+2026,3.5k,typical_entrant,REG,Wyndham Championship,137510.03125,96501.55009010277
+2026,3.5k,plan_b0_a0,PLAYOFF,FedEx St. Jude Championship,310368.90625,115108.0
+2026,3.5k,greedy_ev,PLAYOFF,FedEx St. Jude Championship,319786.15625,760630.0
+2026,3.5k,typical_entrant,PLAYOFF,FedEx St. Jude Championship,357585.125,384186.1071987479
+2026,3.5k,plan_b0_a0,PLAYOFF,BMW Championship,519416.1875,288286.6666666667
+2026,3.5k,greedy_ev,PLAYOFF,BMW Championship,389587.3125,94870.0
+2026,3.5k,typical_entrant,PLAYOFF,BMW Championship,434261.5625,567703.6115023473
