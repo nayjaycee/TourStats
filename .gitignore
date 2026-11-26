@@ -57,3 +57,4 @@ Data/OAD/oad2027/skill_model.pkl
 Data/OAD/oad2027/rounds_cache.parquet
 Data/OAD/oad2027/report/w*.json
 Data/OAD/oad2027/report/batch.json
+Data/OAD/oad2027/report/ds_*.json
