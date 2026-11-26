@@ -1,0 +1,13 @@
+key,season,league,strategy,points,avg_rank,entries,avg_prize
+2024|1k|plan_b0_a0,2024,1k,Season planner,11253509,4.2,49,5833
+2024|1k|greedy_ev,2024,1k,Best player each week,6712732,23.0,49,0
+2024|3.5k|plan_b0_a0,2024,3.5k,Season planner,14688366,15.2,285,26465
+2024|3.5k|greedy_ev,2024,3.5k,Best player each week,8132682,145.9,285,0
+2025|1k|plan_b0_a0,2025,1k,Season planner,12426189,5.0,49,4333
+2025|1k|greedy_ev,2025,1k,Best player each week,12588289,4.7,49,4717
+2025|3.5k|plan_b0_a0,2025,3.5k,Season planner,12971205,26.7,285,6400
+2025|3.5k|greedy_ev,2025,3.5k,Best player each week,13938510,17.3,285,17643
+2026|1k|plan_b0_a0,2026,1k,Season planner,7875660,40.3,49,0
+2026|1k|greedy_ev,2026,1k,Best player each week,13007422,10.1,49,950
+2026|3.5k|plan_b0_a0,2026,3.5k,Season planner,6702955,217.0,285,0
+2026|3.5k|greedy_ev,2026,3.5k,Best player each week,10119942,91.9,285,0

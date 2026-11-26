@@ -34,6 +34,8 @@
   .oad .oad-pick { font-weight: var(--cds-font-weight-medium); }
   .oad-chip { display: inline-block; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--color-border-line); white-space: nowrap; }
   .oad-up { color: var(--color-ok); font-weight: var(--cds-font-weight-medium); }
+  .oad td.oad-neg { color: var(--color-bad); }
+  .oad td.oad-better { color: var(--color-ok); }
   .oad-heat { position: relative; min-height: 360px; }
   .oad ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; line-height: 1.5; }
   .oad details { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-md); }
@@ -102,6 +104,50 @@
       </table>
     </div>
     <p class="oad-muted">Sharp opponents match 2026 scoring and ownership in both leagues (the top pick each week held 20-30% of entries). Soft opponents use the fitted pick model alone. Upside tilts and ownership fades did not add value reliably, so the 2027 plan maximizes expected points. Use ownership only to break near-ties.</p>
+  </section>
+
+  <section class="oad-sec" id="picklog">
+    <h2>Backtest pick log: every week, 2024-2026</h2>
+    <p>Every pick the season planner and the best-player-each-week strategy made, scored with what actually happened. "Typical entrant" is the average points of the simulated league that week. For 2026, the last column shows your real league's most popular pick. Leave feedback by commenting on any row or section, or tell me in chat (for example, "I would never have used Scheffler there").</p>
+    <div class="oad-toggle" role="group" aria-label="Season" id="season-switch">
+      <button type="button" data-season="2024" aria-pressed="true">2024</button>
+      <button type="button" data-season="2025" aria-pressed="false">2025</button>
+      <button type="button" data-season="2026" aria-pressed="false">2026 (through BMW)</button>
+    </div>
+    <div class="oad-scroll">
+      <table data-source="seasons" data-row-key="key" id="season-table">
+        <thead><tr>
+          <th data-field="strategy">Strategy</th>
+          <th class="num" data-field="points">Season points</th>
+          <th class="num" data-field="avg_rank">Average finish in simulated league</th>
+          <th class="num" data-field="entries">Entries</th>
+          <th class="num" data-field="avg_prize">Average prize</th>
+        </tr></thead>
+        <tbody data-draw="pl-summ"></tbody>
+      </table>
+    </div>
+    <div class="oad-chart" data-draw="pl-chart" data-source="picklog" id="pl-chart"></div>
+    <div class="oad-scroll">
+      <table data-source="picklog" data-row-key="key" id="pl-table">
+        <thead><tr>
+          <th class="num" data-field="week">Wk</th>
+          <th data-field="event">Event</th>
+          <th data-field="winner">Winner</th>
+          <th data-field="plan_pick">Planner pick</th>
+          <th data-field="plan_finish">Finish</th>
+          <th class="num" data-field="plan_pts">Points</th>
+          <th data-field="greedy_pick">Best-each-week pick</th>
+          <th data-field="greedy_finish">Finish</th>
+          <th class="num" data-field="greedy_pts">Points</th>
+          <th class="num" data-field="typical_pts">Typical entrant</th>
+          <th class="num" data-field="plan_cum">Planner total</th>
+          <th class="num" data-field="greedy_cum">Best-each-week total</th>
+          <th data-field="real_top_pick">Your league's top pick</th>
+        </tr></thead>
+        <tbody data-draw="pl-rows"></tbody>
+      </table>
+    </div>
+    <p class="oad-muted">The 2026 data ends at the BMW, so the 3.5k season is missing the TOUR Championship, the week the planner saves players for. Shaded rows are majors, THE PLAYERS, the playoffs and the TOUR Championship. Green points beat the other strategy that week; red is a missed cut.</p>
   </section>
 
   <section class="oad-sec" id="edge">
@@ -188,18 +234,28 @@
 
 <script>
 (function () {
-  window.oadState = window.oadState || { league: '3.5k' };
+  window.oadState = window.oadState || { league: '3.5k', season: '2024' };
   var fmtUsd = function (v) { var a = Math.abs(v); var s = a >= 1e6 ? '$' + d3.format('.2f')(a / 1e6) + 'M' : a >= 1e3 ? '$' + d3.format(',.0f')(a / 1e3) + 'K' : '$' + d3.format(',.0f')(a); return (v < 0 ? '-' : '') + s; };
   var fmtPct = d3.format('.0%');
   var fmtPct1 = d3.format('.1%');
   var enc = function (v) { return String(v).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D'); };
   window.oadFmt = { usd: fmtUsd, pct: fmtPct, pct1: fmtPct1, enc: enc };
-  var DRAWS = ['t-planner', 't-greedy', 't-typical', 't-plan', 'bt-chart', 'bt-rows', 'elite-chart', 'plan-rows', 'heat'];
+  var DRAWS = ['t-planner', 't-greedy', 't-typical', 't-plan', 'bt-chart', 'bt-rows', 'elite-chart', 'plan-rows', 'heat', 'pl-summ', 'pl-chart', 'pl-rows'];
   function sync() {
     document.querySelectorAll('#league-switch button[data-league]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-league') === window.oadState.league ? 'true' : 'false');
     });
+    document.querySelectorAll('#season-switch button[data-season]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-season') === window.oadState.season ? 'true' : 'false');
+    });
   }
+  document.querySelectorAll('#season-switch button[data-season]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      window.oadState.season = b.getAttribute('data-season');
+      sync();
+      ['pl-summ', 'pl-chart', 'pl-rows'].forEach(function (n) { dash.draw(n); });
+    });
+  });
   document.querySelectorAll('#league-switch button[data-league]').forEach(function (b) {
     b.addEventListener('click', function () {
       window.oadState.league = b.getAttribute('data-league');
@@ -504,6 +560,99 @@ dash.calc('plan_total', {
           .text(r.player + ' at ' + r.event + ': ' + window.oadFmt.usd(+r.value) + (String(r.planned) === 'True' ? ' (planned)' : ''));
       })
       .on('pointerleave', function () { tip.style('opacity', 0); });
+  });
+})();
+</script>
+<script>
+(function () {
+  var BIG = ['MAJOR', 'PLAYERS', 'PLAYOFF', 'TC'];
+  function sel(rows) {
+    var lg = window.oadState.league, yr = window.oadState.season;
+    return rows.filter(function (r) { return r.league === lg && String(r.season) === yr; });
+  }
+  dash.draw('pl-summ', function (tb) {
+    var s = dash.data('seasons');
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    sel(s.data).forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-key', window.oadFmt.enc(r.key));
+      [r.strategy, window.oadFmt.usd(+r.points), d3.format('.1f')(+r.avg_rank), r.entries, window.oadFmt.usd(+r.avg_prize)]
+        .forEach(function (v, i) { var td = document.createElement('td'); if (i) td.className = 'num'; td.textContent = v; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+  });
+  dash.draw('pl-rows', function (tb) {
+    var p = dash.data('picklog');
+    tb.replaceChildren();
+    if (p.status !== 'ok') return;
+    sel(p.data).forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-key', window.oadFmt.enc(r.key));
+      if (BIG.indexOf(r.type) >= 0) tr.className = 'oad-hl';
+      var pp = +r.plan_pts, gp = +r.greedy_pts;
+      var real = r.real_top_pick ? r.real_top_pick + ' (' + window.oadFmt.pct(+r.real_top_share) + ')' : '';
+      var vals = [r.week, r.event, r.winner, r.plan_pick, r.plan_finish, window.oadFmt.usd(pp), r.greedy_pick, r.greedy_finish,
+        window.oadFmt.usd(gp), window.oadFmt.usd(+r.typical_pts), window.oadFmt.usd(+r.plan_cum), window.oadFmt.usd(+r.greedy_cum), real];
+      vals.forEach(function (v, i) {
+        var td = document.createElement('td');
+        if ([0, 9, 10, 11].indexOf(i) >= 0) td.className = 'num';
+        if (i === 3) td.className = 'oad-pick';
+        if (i === 5) td.className = 'num ' + (pp < 0 ? 'oad-neg' : (pp > gp ? 'oad-better' : ''));
+        if (i === 8) td.className = 'num ' + (gp < 0 ? 'oad-neg' : (gp > pp ? 'oad-better' : ''));
+        td.textContent = v;
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  });
+  dash.draw('pl-chart', function (el) {
+    var p = dash.data('picklog');
+    el.replaceChildren();
+    if (p.status === 'error') { el.textContent = 'The pick log did not load.'; return; }
+    if (p.status !== 'ok') { el.textContent = '—'; return; }
+    var rows = sel(p.data).map(function (r) { return { w: +r.week, ev: r.event, p: +r.plan_cum, g: +r.greedy_cum, t: +r.typical_cum }; });
+    if (!rows.length) { el.textContent = 'No weeks for this season.'; return; }
+    var series = [
+      { k: 'p', name: 'Season planner', color: dash.colors[0] },
+      { k: 'g', name: 'Best player each week', color: dash.colors[1] },
+      { k: 't', name: 'Typical entrant', color: 'var(--cds-chart-muted)' }];
+    var W = el.clientWidth || 600, H = 260, m = { l: 56, r: 12, t: 10, b: 26 };
+    var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Running season points by week for the planner, best player each week, and a typical entrant');
+    var x = d3.scaleLinear().domain(d3.extent(rows, function (d) { return d.w; })).range([m.l, W - m.r]);
+    var ymax = d3.max(rows, function (d) { return Math.max(d.p, d.g, d.t); });
+    var ymin = Math.min(0, d3.min(rows, function (d) { return Math.min(d.p, d.g, d.t); }));
+    var y = d3.scaleLinear().domain([ymin, ymax]).nice().range([H - m.b, m.t]);
+    svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1', m.l).attr('x2', W - m.r)
+      .attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(y.ticks(4)).join('text').attr('x', m.l - 6).attr('y', y)
+      .attr('text-anchor', 'end').attr('dominant-baseline', 'middle').text(function (d) { return window.oadFmt.usd(d); });
+    svg.append('g').selectAll('text').data(x.ticks(Math.min(rows.length, W < 500 ? 5 : 10))).join('text')
+      .attr('x', x).attr('y', H - 6).attr('text-anchor', 'middle').text(function (d) { return 'Wk ' + d; });
+    series.forEach(function (s) {
+      svg.append('path').datum(rows).attr('d', d3.line().x(function (d) { return x(d.w); }).y(function (d) { return y(d[s.k]); }))
+        .style('fill', 'none').style('stroke', s.color).style('stroke-width', 2);
+    });
+    var cross = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').style('opacity', 0);
+    var tip = d3.select(el).append('div').attr('class', 'oad-tip').style('opacity', 0);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b)
+      .style('fill', 'transparent')
+      .on('pointermove', function (ev) {
+        var px = d3.pointer(ev, this)[0];
+        var wk = Math.round(x.invert(px));
+        var d = rows.find(function (r) { return r.w === wk; }) || rows[rows.length - 1];
+        cross.attr('x1', x(d.w)).attr('x2', x(d.w)).style('opacity', 1);
+        var pp = d3.pointer(ev, el);
+        tip.style('opacity', 1).style('left', Math.max(0, Math.min(pp[0] + 12, W - 300)) + 'px').style('top', (pp[1] + 12) + 'px')
+          .text('Wk ' + d.w + ' ' + d.ev + ': planner ' + window.oadFmt.usd(d.p) + ', best-each-week ' + window.oadFmt.usd(d.g) + ', typical ' + window.oadFmt.usd(d.t));
+      })
+      .on('pointerleave', function () { cross.style('opacity', 0); tip.style('opacity', 0); });
+    var lgd = d3.select(el).append('div').attr('class', 'oad-legend');
+    series.forEach(function (s) {
+      var last = rows[rows.length - 1][s.k];
+      var sp = lgd.append('span'); sp.append('i').style('background', s.color); sp.append('text').text(s.name + ': ' + window.oadFmt.usd(last));
+    });
   });
 })();
 </script>
