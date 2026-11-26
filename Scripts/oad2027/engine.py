@@ -23,9 +23,10 @@ def season_schedule(results: pd.DataFrame, season: int) -> pd.DataFrame:
     return s
 
 
-def union_weeks(sched: pd.DataFrame) -> pd.DataFrame:
-    a = league_events(sched, "1k")
-    b = league_events(sched, "3.5k")
+def union_weeks(sched: pd.DataFrame, windows: dict | None = None) -> pd.DataFrame:
+    windows = windows or {}
+    a = league_events(sched, "1k", windows.get("1k"))
+    b = league_events(sched, "3.5k", windows.get("3.5k"))
     u = pd.concat([a, b]).drop_duplicates("event_key").sort_values("date").reset_index(drop=True)
     u["in_1k"] = u.event_key.isin(a.event_key)
     u["in_3.5k"] = u.event_key.isin(b.event_key)
@@ -141,15 +142,15 @@ class SeasonEngine:
                          "actual": self.actual, "season": self.season}, f)
 
 
-def build_backtest_season(pj: Projector, results: pd.DataFrame, season: int, verbose=True):
+def build_backtest_season(pj: Projector, results: pd.DataFrame, season: int, verbose=True, windows=None, tag=""):
     sched = season_schedule(results, season)
-    weeks = union_weeks(sched)
+    weeks = union_weeks(sched, windows)
     prev = results[results.date.dt.year == season - 1]
     prev_fields = prev.assign(c=prev.event_name.map(canon)).groupby("c").dg_id.apply(set).to_dict()
     course_map = {k: pj.course_of.get(k) for k in weeks.event_key}
     eng = SeasonEngine(pj, results, weeks, season, prev_fields=prev_fields, course_map=course_map)
     eng.run(verbose=verbose)
-    eng.save(OUT_DIR / f"season_{season}.pkl")
+    eng.save(OUT_DIR / f"season_{season}{tag}.pkl")
     return eng
 
 
@@ -159,5 +160,5 @@ class LoadedSeason:
         self.weeks, self.cur, self.proj, self.actual, self.season = d["weeks"], d["cur"], d["proj"], d["actual"], d["season"]
 
 
-def load_season(season: int) -> LoadedSeason:
-    return LoadedSeason(OUT_DIR / f"season_{season}.pkl")
+def load_season(season: int, tag: str = "") -> LoadedSeason:
+    return LoadedSeason(OUT_DIR / f"season_{season}{tag}.pkl")

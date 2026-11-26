@@ -8,8 +8,11 @@ from __future__ import annotations
 import numpy as np
 
 SIGMA = 2.72
-TAU = 0.45
-CAL_A, CAL_B = 0.0, 1.00   # slope 1.0 + tau 0.45 had best win/top-10 log-loss on 2024-26
+TAU = 0.60
+CAL_A, CAL_B = 0.0, 1.00
+# Superstar term, fitted on 2021-2025 events only: ratings above STAR_C gain STAR_GAMMA x the excess.
+# Without it the top two players in a field won 37-43 times against ~31 predicted.
+STAR_GAMMA, STAR_C = 1.0, 2.0
 CH_COEF, CH_K = 0.13, 8.0    # course-history term
 
 
@@ -50,6 +53,22 @@ def simulate(mu_field, cut, n_sims=4000, mu_ghost=None, rng=None, sigma=SIGMA, t
     final = np.where(made, t72, BIG)
     is_member = np.r_[np.ones(nf, bool), np.zeros(len(mu_ghost), bool)]
     pos, ntie = _ranks(final[:, :nf], final, is_member)
+    # Ties for 1st are settled by a playoff: one winner, the rest share 2nd onward.
+    first = (pos == 1) & made & (ntie > 1)
+    if first.any():
+        key = np.where(first[:, :nf], rng.random((n_sims, nf)), np.inf)
+        rows = np.where(first[:, :nf].any(1))[0]
+        win = key[rows].argmin(1)
+        lose = first[:, :nf].copy()
+        lose[rows, win] = False
+        pos[:, :nf] = np.where(lose, 2, pos[:, :nf])
+        ntie[:, :nf] = np.where(lose, ntie[:, :nf] - 1, ntie[:, :nf])
+        ntie[rows, win] = 1
+        if n > nf:   # ghosts tied for 1st win the playoff with probability 1/ntie
+            g = first[:, nf:]
+            wins = rng.random(g.shape) < 1.0 / np.maximum(ntie[:, nf:], 1)
+            pos[:, nf:] = np.where(g & ~wins, 2, pos[:, nf:])
+            ntie[:, nf:] = np.where(g, np.where(wins, 1, ntie[:, nf:] - 1), ntie[:, nf:])
     return {"pos": pos, "ntie": ntie, "made": made}
 
 

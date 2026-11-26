@@ -21,11 +21,12 @@ def ownership(opp_picks: list[np.ndarray], weeks: list[int]) -> dict[int, pd.Ser
     return own
 
 
-def run_strategy(eng, lg, *, plan=True, beta=0.0, alpha=0.0, own=None, fixed=None) -> list[int]:
+def run_strategy(eng, lg, *, plan=True, beta=0.0, alpha=0.0, own=None, fixed=None, disc=1.0) -> list[int]:
     """Return our pick (dg_id) for each league week.
 
     plan=False -> greedy (best value this week).  plan=True -> rolling assignment.
     value = (EV + beta * EV_top5) * (1 - alpha * ownership)
+    disc: future weeks count disc ** (weeks_ahead / 10) as much (1.0 = full saving).
     """
     weeks = league_weeks(eng, lg)
     used = set()
@@ -53,6 +54,9 @@ def run_strategy(eng, lg, *, plan=True, beta=0.0, alpha=0.0, own=None, fixed=Non
             V[ri, 0] = v_now[avail]
             if len(P):
                 vf = P.p.values * (P[f"ev_{lg}"].values + beta * P[f"evtop_{lg}"].values)
+                if disc != 1.0:
+                    ahead = P.u.map({u: j + 1 for j, u in enumerate(fut_weeks)}).values
+                    vf = vf * disc ** (ahead / 10.0)
                 if own is not None and alpha:
                     of = np.array([own.get(u, pd.Series(dtype=float)).get(d, 0.0) for u, d in zip(P.u.values, P.dg_id.values)])
                     vf = vf * (1 - alpha * of)

@@ -1,0 +1,7 @@
+key,league,strategy,strategy_label,weeks,through,points_M,rank,entrants,real_median_M,real_top_M,scoring_match
+1k|greedy,1k,greedy,Best player each week,18,THE CJ CUP Byron Nelson,11.82,7,49,7.8,16.16,0.667
+1k|plan_d1,1k,plan_d1,"Planner, full saving",18,THE CJ CUP Byron Nelson,5.49,41,49,7.8,16.16,0.667
+1k|plan_d0.55,1k,plan_d0.55,"Planner, moderate saving",18,THE CJ CUP Byron Nelson,12.17,4,49,7.8,16.16,0.667
+3.5k|greedy,3.5k,greedy,Best player each week,15,THE CJ CUP Byron Nelson,11.21,16,279,5.54,18.68,0.603
+3.5k|plan_d1,3.5k,plan_d1,"Planner, full saving",15,THE CJ CUP Byron Nelson,10.41,19,279,5.54,18.68,0.603
+3.5k|plan_d0.55,3.5k,plan_d0.55,"Planner, moderate saving",15,THE CJ CUP Byron Nelson,9.53,29,279,5.54,18.68,0.603

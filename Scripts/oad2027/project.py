@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 from .events import classify
-from .sim import CAL_A, CAL_B, CH_COEF, CH_K
+from .sim import CAL_A, CAL_B, CH_COEF, CH_K, STAR_GAMMA, STAR_C
 
 ALIASES = {"Wells Fargo Championship": "Truist Championship",
            "Rocket Mortgage Classic": "Rocket Classic",
@@ -89,7 +89,9 @@ class Projector:
     def mu(self, dg_ids, date, course=None, skill_snapshot=None) -> np.ndarray:
         s = skill_snapshot if skill_snapshot is not None else self.snapshot(date)
         sk = pd.Series(dg_ids).map(s.set_index("dg_id").skill).fillna(-2.0).values
-        return CAL_A + CAL_B * sk + self.course_hist(dg_ids, course, date)
+        base = CAL_A + CAL_B * sk
+        base = base + STAR_GAMMA * np.maximum(base - STAR_C, 0.0)
+        return base + self.course_hist(dg_ids, course, date)
 
     # ------------------------------------------------------------- participation
     def fit_participation(self, seasons=(2023, 2024, 2025, 2026)):

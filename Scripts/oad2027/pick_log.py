@@ -1,14 +1,16 @@
-"""Week-by-week backtest pick log (planner vs greedy vs typical entrant, plus 2026 real league picks)."""
-import json
+"""Week-by-week pick log and season results from the actual-results (walk-forward) runs, 2023-2026."""
+import re
 import numpy as np
 import pandas as pd
 
 from .common import OUT_DIR
 from .engine import load_season
-from .events import LEAGUES
-from . import opponents as op, league as L
+from .walk_forward import REAL
+from . import opponents as op
 
 R = OUT_DIR / "report"
+PLANNER = {"1k": "plan_d0.55", "3.5k": "plan_d1"}   # recommended setting per league
+LABEL = {"greedy": "Best player each week", "plan_d1": "Planner, full saving", "plan_d0.55": "Planner, moderate saving"}
 
 
 def fl(n):
@@ -19,64 +21,67 @@ def fl(n):
     return n
 
 
+def pos(f):
+    m = re.match(r"^T?(\d+)$", str(f))
+    return int(m.group(1)) if m else None
+
+
 def main():
     res = pd.read_parquet(OUT_DIR / "results_cache.parquet")
     names = res.drop_duplicates("dg_id", keep="last").set_index("dg_id").player_name.map(fl)
-    picks = pd.read_pickle(OUT_DIR / "backtest_picks.pkl")
-    bt = pd.read_csv(OUT_DIR / "backtest_results.csv")
+    wf = pd.read_pickle(OUT_DIR / "walk_forward_picks.pkl")
+    wfr = pd.read_csv(OUT_DIR / "walk_forward_results.csv")
     real = op.load_picks_2026(res)
-    rng = np.random.default_rng(4)
     rows, summ = [], []
-    for Y in (2024, 2025, 2026):
-        eng = load_season(Y)
+    for Y in (2023, 2024, 2025, 2026):
+        eng = load_season(Y, "_wf")
         for lg in ("1k", "3.5k"):
-            weeks, strat = picks[(Y, lg)]
-            cfg = json.load(open(OUT_DIR / f"opp_{lg}.json"))
-            opp, ow = op.simulate_opponents(eng, lg, np.array(cfg["b_sharp"]), LEAGUES[lg]["entries"] - 1, 5, rng,
-                                            herd=cfg["herd_sharp"])
-            cum = {"p": 0.0, "g": 0.0, "t": 0.0}
+            weeks, pp = wf[(Y, lg, PLANNER[lg])]
+            _, gp = wf[(Y, lg, "greedy")]
+            cum_p = cum_g = 0.0
             for k, t in enumerate(weeks):
                 w = eng.weeks.iloc[t]
-                cur = eng.cur[t]
-                fi = pd.Series(np.arange(len(cur["field"])), index=cur["field"])
-                s = cur["summ"][lg]
                 act = eng.actual[t][lg]
                 r = res[res.event_key == w.event_key].set_index("dg_id")
                 win = r[(r.status == "MADE") & (r.pos == 1)]
-
-                def info(d):
-                    x = r.loc[d] if d in r.index else None
-                    fin = "" if x is None else (str(x.fin_text) if x.status != "WD" else "WD")
-                    return names.get(d, str(d)), fin, float(act.get(d, 0.0)), float(s["ev"][fi[d]]), float(s["p_win"][fi[d]])
-                pp, pg = strat["plan_b0_a0"][k], strat["greedy_ev"][k]
-                a, b = info(pp), info(pg)
-                allp = np.concatenate([P[:, k] for P in opp])
-                tp = float(np.mean([act.get(d, 0.0) for d in allp]))
-                cum["p"] += a[2]; cum["g"] += b[2]; cum["t"] += tp
-                top_pick, top_share, real_avg = "", None, None
+                def fin(d):
+                    if d not in r.index:
+                        return ""
+                    x = r.loc[d]
+                    return "WD" if x.status == "WD" else str(x.fin_text)
+                a, b = float(act.get(pp[k], 0.0)), float(act.get(gp[k], 0.0))
+                cum_p += a; cum_g += b
+                top_pick, top_share = "", None
                 if Y == 2026:
                     rp = real[lg][real[lg].event_name == w.event_name].dropna(subset=["dg_id"])
                     if len(rp):
                         vc = rp.dg_id.astype(int).value_counts(normalize=True)
                         top_pick, top_share = names.get(vc.index[0], ""), round(float(vc.iloc[0]), 3)
-                        real_avg = round(float(np.mean([act.get(int(d), 0.0) for d in rp.dg_id])))
-                rows.append({
-                    "key": f"{Y}|{lg}|{k}", "season": Y, "league": lg, "week": k + 1,
-                    "date": w.date.strftime("%Y-%m-%d"), "event": w.event_name, "type": w.etype,
-                    "winner": ", ".join(win.player_name.map(fl)) if len(win) else "",
-                    "plan_pick": a[0], "plan_finish": a[1], "plan_pts": round(a[2]), "plan_ev": round(a[3]),
-                    "plan_pwin": round(a[4], 3), "greedy_pick": b[0], "greedy_finish": b[1], "greedy_pts": round(b[2]),
-                    "greedy_ev": round(b[3]), "typical_pts": round(tp), "plan_cum": round(cum["p"]),
-                    "greedy_cum": round(cum["g"]), "typical_cum": round(cum["t"]),
-                    "real_top_pick": top_pick, "real_top_share": top_share, "real_avg_pts": real_avg})
-            for sname, lab in (("plan_b0_a0", "Season planner"), ("greedy_ev", "Best player each week")):
-                x = bt[(bt.season == Y) & (bt.league == lg) & (bt.strategy == sname)].iloc[0]
-                summ.append({"key": f"{Y}|{lg}|{sname}", "season": Y, "league": lg, "strategy": lab,
-                             "points": round(x.act_points), "avg_rank": round(x.act_rank, 1),
-                             "entries": LEAGUES[lg]["entries"], "avg_prize": round(x.act_prize)})
+                rows.append({"key": f"{Y}|{lg}|{k}", "season": Y, "league": lg, "week": k + 1,
+                             "date": w.date.strftime("%Y-%m-%d"), "event": w.event_name, "type": w.etype,
+                             "winner": ", ".join(win.player_name.map(fl)) if len(win) else "",
+                             "plan_pick": names.get(pp[k], ""), "plan_finish": fin(pp[k]), "plan_pts": round(a),
+                             "greedy_pick": names.get(gp[k], ""), "greedy_finish": fin(gp[k]), "greedy_pts": round(b),
+                             "plan_cum": round(cum_p), "greedy_cum": round(cum_g),
+                             "real_top_pick": top_pick, "real_top_share": top_share})
+            realtop = REAL.get((lg, Y))
+            for s in ("greedy", "plan_d1", "plan_d0.55"):
+                x = wfr[(wfr.season == Y) & (wfr.league == lg) & (wfr.strategy == s)].iloc[0]
+                pts_m = x.points / 1e6
+                if realtop:
+                    better = sum(v > pts_m for v in realtop)
+                    rank = str(better + 1) if better < len(realtop) else f"below {len(realtop)}th"
+                    cash = realtop[6] if lg == "1k" else realtop[19]
+                else:
+                    rank, cash = "", None
+                summ.append({"key": f"{Y}|{lg}|{s}", "season": Y, "league": lg, "strategy": LABEL[s],
+                             "recommended": s == PLANNER[lg], "points": round(x.points), "wins": int(x.wins),
+                             "top5": int(x.top5), "top20": int(x.top20), "cuts": int(x.cuts), "weeks": int(x.weeks),
+                             "real_rank": rank, "real_cash_line": round(cash * 1e6) if cash else None,
+                             "real_winner": round(realtop[0] * 1e6) if realtop else None})
     pd.DataFrame(rows).to_csv(R / "pick_log.csv", index=False)
     pd.DataFrame(summ).to_csv(R / "season_results.csv", index=False)
-    print(pd.DataFrame(summ).to_string())
+    print(pd.DataFrame(summ)[["season", "league", "strategy", "points", "wins", "cuts", "real_rank"]].to_string())
 
 
 if __name__ == "__main__":

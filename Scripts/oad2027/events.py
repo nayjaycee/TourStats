@@ -22,14 +22,15 @@ PLAYOFFS = {"FedEx St. Jude Championship", "BMW Championship"}
 TC = {"TOUR Championship", "Tour Championship"}
 TEAM = {"Zurich Classic of New Orleans"}
 # opposite-field / non-pickable PGA-labelled events
-EXCLUDE = {"Puerto Rico Open", "Corales Puntacana Championship", "Myrtle Beach Classic",
+EXCLUDE = {"Puerto Rico Open", "Barbasol Championship", "World Wide Technology Championship at Mayakoba",
+           "World Golf Championships-Dell Technologies Match Play", "WGC-Dell Technologies Match Play", "Corales Puntacana Championship", "Myrtle Beach Classic",
            "ONEflight Myrtle Beach Classic", "ISCO Championship", "Barracuda Championship",
            "Olympic Men's Golf Competition", "Hero World Challenge",
            "PGA TOUR Q-School presented by Korn Ferry"}
 
 # 2026 real purses (winner share follows from payout table)
 PURSE = {
-    "The American Express": 9.2e6, "Farmers Insurance Open": 9.6e6, "The Sentry": 9.6e6,
+    "Sony Open in Hawaii": 9.1e6, "The American Express": 9.2e6, "Farmers Insurance Open": 9.6e6, "The Sentry": 9.6e6,
     "WM Phoenix Open": 9.6e6, "Mexico Open at Vidanta": 7.0e6, "Mexico Open at VidantaWorld": 7.0e6,
     "Cognizant Classic in The Palm Beaches": 9.6e6, "Valspar Championship": 9.1e6,
     "Texas Children's Houston Open": 9.9e6, "Valero Texas Open": 9.8e6,
@@ -148,9 +149,15 @@ def schedule_2027() -> pd.DataFrame:
     return d
 
 
-def league_events(sched: pd.DataFrame, league: str) -> pd.DataFrame:
+# Real 2026 league windows (used for the 2026 out-of-sample test and earlier backtest seasons)
+WINDOWS_2026 = {"1k": ("Sony Open in Hawaii", "BMW Championship"), "3.5k": ("WM Phoenix Open", "TOUR Championship")}
+
+
+def league_events(sched: pd.DataFrame, league: str, window: tuple[str, str] | None = None) -> pd.DataFrame:
     """Subset of a season schedule (one row per pickable week) for a league."""
-    L = LEAGUES[league]
+    L = dict(LEAGUES[league])
+    if window:
+        L["start"], L["end"] = window
     s = sched[~sched.etype.isin(["TEAM", "EXCLUDE"])].sort_values("date").reset_index(drop=True)
     names = s.event_name.tolist()
     i0 = names.index(L["start"])

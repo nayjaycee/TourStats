@@ -24,8 +24,10 @@ COURSE_2027 = {"The Sentry": "torrey pines", "U.S. Open": "pebble beach", "The O
                "Cadillac Championship": "trump national", "TOUR Championship": "east lake",
                "Truist Championship": "quail hollow"}
 FIELD_DEFAULT = {"REG": 144, "SIG": 72, "MAJOR": 156, "PLAYERS": 144, "PLAYOFF": 70, "TC": 30}
-# Strategy parameters chosen from the 2024-26 backtest (see backtest_results.csv / report)
+# Strategy parameters (see walk_forward_results.csv): the 3.5k rewards saving players for the
+# boosted majors and TOUR Championship (full saving); in the 1k moderate saving averaged best.
 DEFAULT_BETA = {"1k": 0.0, "3.5k": 0.0}
+DEFAULT_DISC = {"1k": 0.55, "3.5k": 1.0}
 
 
 def build_weeks(pj: Projector, res: pd.DataFrame) -> tuple[pd.DataFrame, dict, dict]:
@@ -68,10 +70,11 @@ def project(asof="2026-08-31", n_sims=4000, start=None):
     return weeks, P
 
 
-def value_matrix(P, weeks, lg, beta=0.0, used=()):
+def value_matrix(P, weeks, lg, beta=0.0, used=(), disc=1.0):
     w = weeks[weeks[f"in_{lg}"]].index.tolist()
     q = P[P.u.isin(w) & ~P.dg_id.isin(used)].copy()
-    q["val"] = q.p * (q[f"ev_{lg}"] + beta * q[f"evtop_{lg}"])
+    ahead = q.u.map({u: j for j, u in enumerate(w)})
+    q["val"] = q.p * (q[f"ev_{lg}"] + beta * q[f"evtop_{lg}"]) * disc ** (ahead / 10.0)
     q["ev_exp"] = q.p * q[f"ev_{lg}"]
     V = q.pivot_table(index="dg_id", columns="u", values="val", fill_value=0.0).reindex(columns=w, fill_value=0.0)
     return V, q
@@ -82,8 +85,8 @@ def solve(V: pd.DataFrame):
     return {V.columns[j]: V.index[i] for i, j in zip(r, c)}, V.values[r, c].sum()
 
 
-def plan_league(P, weeks, lg, beta=0.0, used=(), n_alt=6):
-    V, q = value_matrix(P, weeks, lg, beta, used)
+def plan_league(P, weeks, lg, beta=0.0, used=(), n_alt=6, disc=1.0):
+    V, q = value_matrix(P, weeks, lg, beta, used, disc)
     assign, total = solve(V)
     look = q.set_index(["dg_id", "u"])
     rows = []
@@ -154,7 +157,8 @@ def main():
     keymap = P.drop_duplicates("dg_id").assign(k=lambda d: d.player.map(name_key)).set_index("k").dg_id
     for lg, used_s in (("1k", a.used_1k), ("3.5k", a.used_35k)):
         used = [keymap.get(name_key(x)) for x in used_s.split(";") if x.strip()]
-        plan, total, V, q = plan_league(P, weeks, lg, DEFAULT_BETA[lg], used)
+        plan, total, V, q = plan_league(P, weeks, lg, DEFAULT_BETA[lg], used, disc=DEFAULT_DISC[lg])
+        total = plan.exp_value.sum()
         assign = dict(zip(plan.week, plan.dg_id))
         plan.to_csv(OUT_DIR / f"plan_{lg}.csv", index=False)
         windows(q, V, assign, lg).to_csv(OUT_DIR / f"windows_{lg}.csv", index=False)
