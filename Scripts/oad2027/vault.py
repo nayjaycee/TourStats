@@ -71,3 +71,36 @@ class Vault:
             recent |= set(p[p.in_vault].dg_id)
         holding = set(t[t.holds].dg_id) & recent
         return now | holding
+
+
+MAJORS = {"Masters Tournament", "PGA Championship", "U.S. Open", "The Open Championship"}
+LIV_MIN_STARTS, LIV_MIN_CUTS, LIV_MIN_TOP20, LIV_YEARS = 4, 0.75, 0.35, 3
+
+
+class LivMajorRule:
+    """LIV players may be picked at a major only with a solid recent major record:
+    over the last 3 years of majors, 4+ starts, 75%+ cuts made and 35%+ top-20 finishes."""
+
+    def __init__(self, pj):
+        self.pj = pj
+        r = pj.m.r
+        e = r[(r.tour == "PGA") & r.event_name.isin(MAJORS)].groupby(["event_key", "dg_id"]).agg(
+            date=("date", "first"), fin=("fin_text", "first")).reset_index()
+        e = e[~e.fin.astype(str).str.upper().isin(["WD", "DQ"])]
+        e["pos"] = e.fin.map(parse_pos)
+        e["made"] = e.pos.notna()
+        e["t20"] = e.pos.le(20).fillna(False)
+        self.e = e
+        self._cache = {}
+
+    def blocked(self, date) -> set:
+        key = pd.Timestamp(date).strftime("%Y-%m-%d")
+        if key not in self._cache:
+            d = pd.Timestamp(date)
+            snap = self.pj.snapshot(d)
+            liv = set(snap[snap.liv].dg_id)
+            w = self.e[(self.e.date < d) & (self.e.date >= d - pd.Timedelta(days=365 * LIV_YEARS))]
+            g = w.groupby("dg_id").agg(starts=("made", "size"), cuts=("made", "mean"), top20=("t20", "mean"))
+            ok = set(g[(g.starts >= LIV_MIN_STARTS) & (g.cuts >= LIV_MIN_CUTS) & (g.top20 >= LIV_MIN_TOP20)].index)
+            self._cache[key] = liv - ok
+        return self._cache[key]

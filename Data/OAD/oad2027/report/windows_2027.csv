@@ -1,16 +1,17 @@
 key,league,player,week,event,value,planned,rank
-1k|21891|0,1k,Kurt Kitayama,0,The American Express,60554,False,26
-1k|29767|0,1k,Ryan Gerard,0,The American Express,69199,False,29
+1k|21891|0,1k,Kurt Kitayama,0,The American Express,60554,False,25
+1k|29433|0,1k,Jacob Bridgeman,0,The American Express,76891,False,29
+1k|29767|0,1k,Ryan Gerard,0,The American Express,69199,False,28
 1k|15466|0,1k,Patrick Cantlay,0,The American Express,111854,False,10
 1k|14609|0,1k,Si Woo Kim,0,The American Express,100056,False,11
 1k|23323|0,1k,Robert MacIntyre,0,The American Express,84612,False,14
 1k|23604|0,1k,Wyndham Clark,0,The American Express,83558,False,17
 1k|10419|0,1k,Alex Noren,0,The American Express,71613,False,19
-1k|6093|0,1k,Justin Rose,0,The American Express,61077,False,23
-1k|6430|0,1k,Adam Scott,0,The American Express,70062,False,24
-1k|12965|0,1k,Rickie Fowler,0,The American Express,59216,False,25
-1k|14838|0,1k,Patrick Reed,0,The American Express,26269,False,27
-1k|13900|0,1k,Shane Lowry,0,The American Express,27762,False,28
+1k|6093|0,1k,Justin Rose,0,The American Express,61077,False,22
+1k|6430|0,1k,Adam Scott,0,The American Express,70062,False,23
+1k|12965|0,1k,Rickie Fowler,0,The American Express,59216,False,24
+1k|14838|0,1k,Patrick Reed,0,The American Express,26269,False,26
+1k|13900|0,1k,Shane Lowry,0,The American Express,27762,False,27
 1k|26651|0,1k,Cameron Young,0,The American Express,33861,False,12
 1k|13562|0,1k,Hideki Matsuyama,0,The American Express,39318,False,13
 1k|27774|0,1k,Chris Gotterup,0,The American Express,31233,False,16
@@ -18,9 +19,8 @@ key,league,player,week,event,value,planned,rank
 1k|18634|0,1k,Maverick McNealy,0,The American Express,30922,False,18
 1k|14139|0,1k,Justin Thomas,0,The American Express,33934,False,20
 1k|17536|0,1k,J.J. Spaun,0,The American Express,31566,False,21
-1k|19841|0,1k,Bryson DeChambeau,0,The American Express,1923,False,22
 1k|19195|0,1k,Jon Rahm,0,The American Express,1898,False,3
-1k|29767|1,1k,Ryan Gerard,1,The Sentry,85341,True,29
+1k|29767|1,1k,Ryan Gerard,1,The Sentry,85341,True,28
 1k|15466|1,1k,Patrick Cantlay,1,The Sentry,117760,False,10
 1k|26651|1,1k,Cameron Young,1,The Sentry,117836,False,12
 1k|13562|1,1k,Hideki Matsuyama,1,The Sentry,114097,False,13
@@ -30,16 +30,16 @@ key,league,player,week,event,value,planned,rank
 1k|18634|1,1k,Maverick McNealy,1,The Sentry,93144,False,18
 1k|10419|1,1k,Alex Noren,1,The Sentry,86306,False,19
 1k|17536|1,1k,J.J. Spaun,1,The Sentry,85247,False,21
-1k|6093|1,1k,Justin Rose,1,The Sentry,77468,False,23
-1k|6430|1,1k,Adam Scott,1,The Sentry,77959,False,24
-1k|14838|1,1k,Patrick Reed,1,The Sentry,38908,False,27
-1k|21891|1,1k,Kurt Kitayama,1,The Sentry,31959,False,26
-1k|13900|1,1k,Shane Lowry,1,The Sentry,34651,False,28
+1k|6093|1,1k,Justin Rose,1,The Sentry,77468,False,22
+1k|6430|1,1k,Adam Scott,1,The Sentry,77959,False,23
+1k|14838|1,1k,Patrick Reed,1,The Sentry,38908,False,26
+1k|21891|1,1k,Kurt Kitayama,1,The Sentry,31959,False,25
+1k|13900|1,1k,Shane Lowry,1,The Sentry,34651,False,27
+1k|29433|1,1k,Jacob Bridgeman,1,The Sentry,35792,False,29
 1k|23323|1,1k,Robert MacIntyre,1,The Sentry,39944,False,14
 1k|18841|1,1k,Viktor Hovland,1,The Sentry,40300,False,15
 1k|14139|1,1k,Justin Thomas,1,The Sentry,35316,False,20
-1k|12965|1,1k,Rickie Fowler,1,The Sentry,29964,False,25
-1k|19841|1,1k,Bryson DeChambeau,1,The Sentry,2252,False,22
+1k|12965|1,1k,Rickie Fowler,1,The Sentry,29964,False,24
 1k|19195|1,1k,Jon Rahm,1,The Sentry,2540,False,3
 1k|15466|2,1k,Patrick Cantlay,2,AT&T Pebble Beach Pro-Am,344964,False,10
 1k|26651|2,1k,Cameron Young,2,AT&T Pebble Beach Pro-Am,286435,False,12
@@ -52,11 +52,12 @@ key,league,player,week,event,value,planned,rank
 1k|18634|2,1k,Maverick McNealy,2,AT&T Pebble Beach Pro-Am,290074,False,18
 1k|10419|2,1k,Alex Noren,2,AT&T Pebble Beach Pro-Am,252052,False,19
 1k|17536|2,1k,J.J. Spaun,2,AT&T Pebble Beach Pro-Am,246108,False,21
-1k|6093|2,1k,Justin Rose,2,AT&T Pebble Beach Pro-Am,241220,False,23
-1k|12965|2,1k,Rickie Fowler,2,AT&T Pebble Beach Pro-Am,212708,False,25
-1k|21891|2,1k,Kurt Kitayama,2,AT&T Pebble Beach Pro-Am,220298,False,26
-1k|13900|2,1k,Shane Lowry,2,AT&T Pebble Beach Pro-Am,232151,False,28
-1k|29767|2,1k,Ryan Gerard,2,AT&T Pebble Beach Pro-Am,219112,False,29
+1k|6093|2,1k,Justin Rose,2,AT&T Pebble Beach Pro-Am,241220,False,22
+1k|12965|2,1k,Rickie Fowler,2,AT&T Pebble Beach Pro-Am,212708,False,24
+1k|21891|2,1k,Kurt Kitayama,2,AT&T Pebble Beach Pro-Am,220298,False,25
+1k|13900|2,1k,Shane Lowry,2,AT&T Pebble Beach Pro-Am,232151,False,27
+1k|29433|2,1k,Jacob Bridgeman,2,AT&T Pebble Beach Pro-Am,233049,False,29
+1k|29767|2,1k,Ryan Gerard,2,AT&T Pebble Beach Pro-Am,219112,False,28
 1k|18417|2,1k,Scottie Scheffler,2,AT&T Pebble Beach Pro-Am,1378735,False,0
 1k|10091|2,1k,Rory McIlroy,2,AT&T Pebble Beach Pro-Am,485296,False,1
 1k|12294|2,1k,Tommy Fleetwood,2,AT&T Pebble Beach Pro-Am,410759,False,2
@@ -67,11 +68,11 @@ key,league,player,week,event,value,planned,rank
 1k|22085|2,1k,Collin Morikawa,2,AT&T Pebble Beach Pro-Am,355491,False,8
 1k|14578|2,1k,Russell Henley,2,AT&T Pebble Beach Pro-Am,344714,False,9
 1k|14139|2,1k,Justin Thomas,2,AT&T Pebble Beach Pro-Am,132039,False,20
-1k|6430|2,1k,Adam Scott,2,AT&T Pebble Beach Pro-Am,132937,False,24
-1k|14838|2,1k,Patrick Reed,2,AT&T Pebble Beach Pro-Am,94645,False,27
+1k|6430|2,1k,Adam Scott,2,AT&T Pebble Beach Pro-Am,132937,False,23
+1k|14838|2,1k,Patrick Reed,2,AT&T Pebble Beach Pro-Am,94645,False,26
 1k|19195|2,1k,Jon Rahm,2,AT&T Pebble Beach Pro-Am,0,False,3
-1k|19841|2,1k,Bryson DeChambeau,2,AT&T Pebble Beach Pro-Am,0,False,22
-1k|21891|3,1k,Kurt Kitayama,3,WM Phoenix Open,80882,False,26
+1k|21891|3,1k,Kurt Kitayama,3,WM Phoenix Open,80882,False,25
+1k|29433|3,1k,Jacob Bridgeman,3,WM Phoenix Open,68685,False,29
 1k|26651|3,1k,Cameron Young,3,WM Phoenix Open,111316,False,12
 1k|13562|3,1k,Hideki Matsuyama,3,WM Phoenix Open,113436,False,13
 1k|14609|3,1k,Si Woo Kim,3,WM Phoenix Open,103700,False,11
@@ -79,18 +80,17 @@ key,league,player,week,event,value,planned,rank
 1k|18841|3,1k,Viktor Hovland,3,WM Phoenix Open,79401,False,15
 1k|23604|3,1k,Wyndham Clark,3,WM Phoenix Open,94098,False,17
 1k|18634|3,1k,Maverick McNealy,3,WM Phoenix Open,97700,True,18
-1k|12965|3,1k,Rickie Fowler,3,WM Phoenix Open,74567,False,25
-1k|14838|3,1k,Patrick Reed,3,WM Phoenix Open,33932,False,27
-1k|13900|3,1k,Shane Lowry,3,WM Phoenix Open,30995,False,28
-1k|29767|3,1k,Ryan Gerard,3,WM Phoenix Open,32629,False,29
+1k|12965|3,1k,Rickie Fowler,3,WM Phoenix Open,74567,False,24
+1k|14838|3,1k,Patrick Reed,3,WM Phoenix Open,33932,False,26
+1k|13900|3,1k,Shane Lowry,3,WM Phoenix Open,30995,False,27
+1k|29767|3,1k,Ryan Gerard,3,WM Phoenix Open,32629,False,28
 1k|15466|3,1k,Patrick Cantlay,3,WM Phoenix Open,49709,False,10
 1k|23323|3,1k,Robert MacIntyre,3,WM Phoenix Open,42165,False,14
 1k|10419|3,1k,Alex Noren,3,WM Phoenix Open,33398,False,19
 1k|14139|3,1k,Justin Thomas,3,WM Phoenix Open,37529,False,20
 1k|17536|3,1k,J.J. Spaun,3,WM Phoenix Open,34285,False,21
-1k|6093|3,1k,Justin Rose,3,WM Phoenix Open,30860,False,23
-1k|6430|3,1k,Adam Scott,3,WM Phoenix Open,31599,False,24
-1k|19841|3,1k,Bryson DeChambeau,3,WM Phoenix Open,2317,False,22
+1k|6093|3,1k,Justin Rose,3,WM Phoenix Open,30860,False,22
+1k|6430|3,1k,Adam Scott,3,WM Phoenix Open,31599,False,23
 1k|19195|3,1k,Jon Rahm,3,WM Phoenix Open,2288,False,3
 1k|15466|4,1k,Patrick Cantlay,4,The Genesis Invitational,387039,False,10
 1k|26651|4,1k,Cameron Young,4,The Genesis Invitational,398959,False,12
@@ -103,12 +103,13 @@ key,league,player,week,event,value,planned,rank
 1k|18634|4,1k,Maverick McNealy,4,The Genesis Invitational,282097,False,18
 1k|10419|4,1k,Alex Noren,4,The Genesis Invitational,282000,False,19
 1k|17536|4,1k,J.J. Spaun,4,The Genesis Invitational,243321,False,21
-1k|6093|4,1k,Justin Rose,4,The Genesis Invitational,246911,False,23
-1k|6430|4,1k,Adam Scott,4,The Genesis Invitational,265786,False,24
-1k|12965|4,1k,Rickie Fowler,4,The Genesis Invitational,259975,False,25
-1k|21891|4,1k,Kurt Kitayama,4,The Genesis Invitational,243987,False,26
-1k|13900|4,1k,Shane Lowry,4,The Genesis Invitational,222109,False,28
-1k|29767|4,1k,Ryan Gerard,4,The Genesis Invitational,209759,False,29
+1k|6093|4,1k,Justin Rose,4,The Genesis Invitational,246911,False,22
+1k|6430|4,1k,Adam Scott,4,The Genesis Invitational,265786,False,23
+1k|12965|4,1k,Rickie Fowler,4,The Genesis Invitational,259975,False,24
+1k|21891|4,1k,Kurt Kitayama,4,The Genesis Invitational,243987,False,25
+1k|13900|4,1k,Shane Lowry,4,The Genesis Invitational,222109,False,27
+1k|29433|4,1k,Jacob Bridgeman,4,The Genesis Invitational,242724,False,29
+1k|29767|4,1k,Ryan Gerard,4,The Genesis Invitational,209759,False,28
 1k|18417|4,1k,Scottie Scheffler,4,The Genesis Invitational,1513012,False,0
 1k|10091|4,1k,Rory McIlroy,4,The Genesis Invitational,528014,False,1
 1k|12294|4,1k,Tommy Fleetwood,4,The Genesis Invitational,432853,False,2
@@ -119,13 +120,13 @@ key,league,player,week,event,value,planned,rank
 1k|22085|4,1k,Collin Morikawa,4,The Genesis Invitational,362576,False,8
 1k|14578|4,1k,Russell Henley,4,The Genesis Invitational,366701,False,9
 1k|14139|4,1k,Justin Thomas,4,The Genesis Invitational,149315,False,20
-1k|14838|4,1k,Patrick Reed,4,The Genesis Invitational,92134,False,27
+1k|14838|4,1k,Patrick Reed,4,The Genesis Invitational,92134,False,26
 1k|19195|4,1k,Jon Rahm,4,The Genesis Invitational,0,False,3
-1k|19841|4,1k,Bryson DeChambeau,4,The Genesis Invitational,0,False,22
-1k|13900|5,1k,Shane Lowry,5,Cognizant Classic in The Palm Beaches,111979,True,28
-1k|29767|5,1k,Ryan Gerard,5,Cognizant Classic in The Palm Beaches,105220,False,29
-1k|14838|5,1k,Patrick Reed,5,Cognizant Classic in The Palm Beaches,42734,False,27
-1k|21891|5,1k,Kurt Kitayama,5,Cognizant Classic in The Palm Beaches,49727,False,26
+1k|13900|5,1k,Shane Lowry,5,Cognizant Classic in The Palm Beaches,111979,True,27
+1k|29767|5,1k,Ryan Gerard,5,Cognizant Classic in The Palm Beaches,105220,False,28
+1k|14838|5,1k,Patrick Reed,5,Cognizant Classic in The Palm Beaches,42734,False,26
+1k|21891|5,1k,Kurt Kitayama,5,Cognizant Classic in The Palm Beaches,49727,False,25
+1k|29433|5,1k,Jacob Bridgeman,5,Cognizant Classic in The Palm Beaches,51787,False,29
 1k|15466|5,1k,Patrick Cantlay,5,Cognizant Classic in The Palm Beaches,62970,False,10
 1k|26651|5,1k,Cameron Young,5,Cognizant Classic in The Palm Beaches,64952,False,12
 1k|13562|5,1k,Hideki Matsuyama,5,Cognizant Classic in The Palm Beaches,56626,False,13
@@ -138,10 +139,9 @@ key,league,player,week,event,value,planned,rank
 1k|10419|5,1k,Alex Noren,5,Cognizant Classic in The Palm Beaches,49652,False,19
 1k|14139|5,1k,Justin Thomas,5,Cognizant Classic in The Palm Beaches,47757,False,20
 1k|17536|5,1k,J.J. Spaun,5,Cognizant Classic in The Palm Beaches,45265,False,21
-1k|6093|5,1k,Justin Rose,5,Cognizant Classic in The Palm Beaches,39336,False,23
-1k|6430|5,1k,Adam Scott,5,Cognizant Classic in The Palm Beaches,45478,False,24
-1k|12965|5,1k,Rickie Fowler,5,Cognizant Classic in The Palm Beaches,45926,False,25
-1k|19841|5,1k,Bryson DeChambeau,5,Cognizant Classic in The Palm Beaches,2831,False,22
+1k|6093|5,1k,Justin Rose,5,Cognizant Classic in The Palm Beaches,39336,False,22
+1k|6430|5,1k,Adam Scott,5,Cognizant Classic in The Palm Beaches,45478,False,23
+1k|12965|5,1k,Rickie Fowler,5,Cognizant Classic in The Palm Beaches,45926,False,24
 1k|19195|5,1k,Jon Rahm,5,Cognizant Classic in The Palm Beaches,3078,False,3
 1k|26651|6,1k,Cameron Young,6,Cadillac Championship,393419,True,12
 1k|13562|6,1k,Hideki Matsuyama,6,Cadillac Championship,321735,False,13
@@ -152,12 +152,13 @@ key,league,player,week,event,value,planned,rank
 1k|10419|6,1k,Alex Noren,6,Cadillac Championship,279397,False,19
 1k|14139|6,1k,Justin Thomas,6,Cadillac Championship,278515,False,20
 1k|17536|6,1k,J.J. Spaun,6,Cadillac Championship,276756,False,21
-1k|6093|6,1k,Justin Rose,6,Cadillac Championship,230795,False,23
-1k|6430|6,1k,Adam Scott,6,Cadillac Championship,269931,False,24
-1k|12965|6,1k,Rickie Fowler,6,Cadillac Championship,250103,False,25
-1k|21891|6,1k,Kurt Kitayama,6,Cadillac Championship,248052,False,26
-1k|13900|6,1k,Shane Lowry,6,Cadillac Championship,245497,False,28
-1k|29767|6,1k,Ryan Gerard,6,Cadillac Championship,223276,False,29
+1k|6093|6,1k,Justin Rose,6,Cadillac Championship,230795,False,22
+1k|6430|6,1k,Adam Scott,6,Cadillac Championship,269931,False,23
+1k|12965|6,1k,Rickie Fowler,6,Cadillac Championship,250103,False,24
+1k|21891|6,1k,Kurt Kitayama,6,Cadillac Championship,248052,False,25
+1k|13900|6,1k,Shane Lowry,6,Cadillac Championship,245497,False,27
+1k|29433|6,1k,Jacob Bridgeman,6,Cadillac Championship,221688,False,29
+1k|29767|6,1k,Ryan Gerard,6,Cadillac Championship,223276,False,28
 1k|18417|6,1k,Scottie Scheffler,6,Cadillac Championship,1423295,False,0
 1k|12294|6,1k,Tommy Fleetwood,6,Cadillac Championship,429307,False,2
 1k|19483|6,1k,Sam Burns,6,Cadillac Championship,363331,False,6
@@ -170,12 +171,12 @@ key,league,player,week,event,value,planned,rank
 1k|15466|6,1k,Patrick Cantlay,6,Cadillac Championship,202676,False,10
 1k|23323|6,1k,Robert MacIntyre,6,Cadillac Championship,179664,False,14
 1k|23604|6,1k,Wyndham Clark,6,Cadillac Championship,170254,False,17
-1k|14838|6,1k,Patrick Reed,6,Cadillac Championship,106879,False,27
+1k|14838|6,1k,Patrick Reed,6,Cadillac Championship,106879,False,26
 1k|19195|6,1k,Jon Rahm,6,Cadillac Championship,0,False,3
-1k|19841|6,1k,Bryson DeChambeau,6,Cadillac Championship,0,False,22
-1k|21891|7,1k,Kurt Kitayama,7,THE PLAYERS Championship,250249,False,26
-1k|13900|7,1k,Shane Lowry,7,THE PLAYERS Championship,238429,False,28
-1k|29767|7,1k,Ryan Gerard,7,THE PLAYERS Championship,245191,False,29
+1k|21891|7,1k,Kurt Kitayama,7,THE PLAYERS Championship,250249,False,25
+1k|13900|7,1k,Shane Lowry,7,THE PLAYERS Championship,238429,False,27
+1k|29433|7,1k,Jacob Bridgeman,7,THE PLAYERS Championship,238845,False,29
+1k|29767|7,1k,Ryan Gerard,7,THE PLAYERS Championship,245191,False,28
 1k|15466|7,1k,Patrick Cantlay,7,THE PLAYERS Championship,359398,False,10
 1k|26651|7,1k,Cameron Young,7,THE PLAYERS Championship,376034,False,12
 1k|13562|7,1k,Hideki Matsuyama,7,THE PLAYERS Championship,391202,False,13
@@ -188,9 +189,9 @@ key,league,player,week,event,value,planned,rank
 1k|10419|7,1k,Alex Noren,7,THE PLAYERS Championship,283403,False,19
 1k|14139|7,1k,Justin Thomas,7,THE PLAYERS Championship,248387,False,20
 1k|17536|7,1k,J.J. Spaun,7,THE PLAYERS Championship,296201,False,21
-1k|6093|7,1k,Justin Rose,7,THE PLAYERS Championship,255821,False,23
-1k|6430|7,1k,Adam Scott,7,THE PLAYERS Championship,244609,False,24
-1k|12965|7,1k,Rickie Fowler,7,THE PLAYERS Championship,208005,False,25
+1k|6093|7,1k,Justin Rose,7,THE PLAYERS Championship,255821,False,22
+1k|6430|7,1k,Adam Scott,7,THE PLAYERS Championship,244609,False,23
+1k|12965|7,1k,Rickie Fowler,7,THE PLAYERS Championship,208005,False,24
 1k|18417|7,1k,Scottie Scheffler,7,THE PLAYERS Championship,1818062,False,0
 1k|10091|7,1k,Rory McIlroy,7,THE PLAYERS Championship,562088,False,1
 1k|12294|7,1k,Tommy Fleetwood,7,THE PLAYERS Championship,501344,False,2
@@ -200,9 +201,8 @@ key,league,player,week,event,value,planned,rank
 1k|23950|7,1k,Ludvig Aberg,7,THE PLAYERS Championship,448833,True,7
 1k|14578|7,1k,Russell Henley,7,THE PLAYERS Championship,387687,False,9
 1k|22085|7,1k,Collin Morikawa,7,THE PLAYERS Championship,309822,False,8
-1k|14838|7,1k,Patrick Reed,7,THE PLAYERS Championship,125017,False,27
+1k|14838|7,1k,Patrick Reed,7,THE PLAYERS Championship,125017,False,26
 1k|19195|7,1k,Jon Rahm,7,THE PLAYERS Championship,0,False,3
-1k|19841|7,1k,Bryson DeChambeau,7,THE PLAYERS Championship,0,False,22
 1k|15466|8,1k,Patrick Cantlay,8,Arnold Palmer Invitational presented by Mastercard,385190,False,10
 1k|26651|8,1k,Cameron Young,8,Arnold Palmer Invitational presented by Mastercard,355514,False,12
 1k|13562|8,1k,Hideki Matsuyama,8,Arnold Palmer Invitational presented by Mastercard,323551,False,13
@@ -214,12 +214,13 @@ key,league,player,week,event,value,planned,rank
 1k|10419|8,1k,Alex Noren,8,Arnold Palmer Invitational presented by Mastercard,256134,False,19
 1k|14139|8,1k,Justin Thomas,8,Arnold Palmer Invitational presented by Mastercard,235118,False,20
 1k|17536|8,1k,J.J. Spaun,8,Arnold Palmer Invitational presented by Mastercard,256950,False,21
-1k|6093|8,1k,Justin Rose,8,Arnold Palmer Invitational presented by Mastercard,238569,False,23
-1k|6430|8,1k,Adam Scott,8,Arnold Palmer Invitational presented by Mastercard,239688,False,24
-1k|12965|8,1k,Rickie Fowler,8,Arnold Palmer Invitational presented by Mastercard,265845,False,25
-1k|21891|8,1k,Kurt Kitayama,8,Arnold Palmer Invitational presented by Mastercard,243148,False,26
-1k|13900|8,1k,Shane Lowry,8,Arnold Palmer Invitational presented by Mastercard,241136,False,28
-1k|29767|8,1k,Ryan Gerard,8,Arnold Palmer Invitational presented by Mastercard,223672,False,29
+1k|6093|8,1k,Justin Rose,8,Arnold Palmer Invitational presented by Mastercard,238569,False,22
+1k|6430|8,1k,Adam Scott,8,Arnold Palmer Invitational presented by Mastercard,239688,False,23
+1k|12965|8,1k,Rickie Fowler,8,Arnold Palmer Invitational presented by Mastercard,265845,False,24
+1k|21891|8,1k,Kurt Kitayama,8,Arnold Palmer Invitational presented by Mastercard,243148,False,25
+1k|13900|8,1k,Shane Lowry,8,Arnold Palmer Invitational presented by Mastercard,241136,False,27
+1k|29433|8,1k,Jacob Bridgeman,8,Arnold Palmer Invitational presented by Mastercard,233736,False,29
+1k|29767|8,1k,Ryan Gerard,8,Arnold Palmer Invitational presented by Mastercard,223672,False,28
 1k|18417|8,1k,Scottie Scheffler,8,Arnold Palmer Invitational presented by Mastercard,1552842,False,0
 1k|10091|8,1k,Rory McIlroy,8,Arnold Palmer Invitational presented by Mastercard,546372,False,1
 1k|12294|8,1k,Tommy Fleetwood,8,Arnold Palmer Invitational presented by Mastercard,400715,False,2
@@ -230,17 +231,17 @@ key,league,player,week,event,value,planned,rank
 1k|22085|8,1k,Collin Morikawa,8,Arnold Palmer Invitational presented by Mastercard,374675,False,8
 1k|14578|8,1k,Russell Henley,8,Arnold Palmer Invitational presented by Mastercard,419520,True,9
 1k|23604|8,1k,Wyndham Clark,8,Arnold Palmer Invitational presented by Mastercard,178418,False,17
-1k|14838|8,1k,Patrick Reed,8,Arnold Palmer Invitational presented by Mastercard,101178,False,27
+1k|14838|8,1k,Patrick Reed,8,Arnold Palmer Invitational presented by Mastercard,101178,False,26
 1k|19195|8,1k,Jon Rahm,8,Arnold Palmer Invitational presented by Mastercard,0,False,3
-1k|19841|8,1k,Bryson DeChambeau,8,Arnold Palmer Invitational presented by Mastercard,0,False,22
-1k|21891|9,1k,Kurt Kitayama,9,Texas Children's Houston Open,86302,False,26
-1k|13900|9,1k,Shane Lowry,9,Texas Children's Houston Open,92966,False,28
-1k|29767|9,1k,Ryan Gerard,9,Texas Children's Houston Open,90004,False,29
+1k|21891|9,1k,Kurt Kitayama,9,Texas Children's Houston Open,86302,False,25
+1k|13900|9,1k,Shane Lowry,9,Texas Children's Houston Open,92966,False,27
+1k|29767|9,1k,Ryan Gerard,9,Texas Children's Houston Open,90004,False,28
 1k|27774|9,1k,Chris Gotterup,9,Texas Children's Houston Open,124328,True,16
 1k|23604|9,1k,Wyndham Clark,9,Texas Children's Houston Open,111372,False,17
-1k|6430|9,1k,Adam Scott,9,Texas Children's Houston Open,82735,False,24
-1k|12965|9,1k,Rickie Fowler,9,Texas Children's Houston Open,81097,False,25
-1k|14838|9,1k,Patrick Reed,9,Texas Children's Houston Open,35969,False,27
+1k|6430|9,1k,Adam Scott,9,Texas Children's Houston Open,82735,False,23
+1k|12965|9,1k,Rickie Fowler,9,Texas Children's Houston Open,81097,False,24
+1k|14838|9,1k,Patrick Reed,9,Texas Children's Houston Open,35969,False,26
+1k|29433|9,1k,Jacob Bridgeman,9,Texas Children's Houston Open,40147,False,29
 1k|15466|9,1k,Patrick Cantlay,9,Texas Children's Houston Open,59186,False,10
 1k|26651|9,1k,Cameron Young,9,Texas Children's Houston Open,55437,False,12
 1k|13562|9,1k,Hideki Matsuyama,9,Texas Children's Houston Open,54153,False,13
@@ -251,8 +252,7 @@ key,league,player,week,event,value,planned,rank
 1k|10419|9,1k,Alex Noren,9,Texas Children's Houston Open,43487,False,19
 1k|14139|9,1k,Justin Thomas,9,Texas Children's Houston Open,44150,False,20
 1k|17536|9,1k,J.J. Spaun,9,Texas Children's Houston Open,40086,False,21
-1k|6093|9,1k,Justin Rose,9,Texas Children's Houston Open,39387,False,23
-1k|19841|9,1k,Bryson DeChambeau,9,Texas Children's Houston Open,2473,False,22
+1k|6093|9,1k,Justin Rose,9,Texas Children's Houston Open,39387,False,22
 1k|19195|9,1k,Jon Rahm,9,Texas Children's Houston Open,2798,False,3
 1k|13562|10,1k,Hideki Matsuyama,10,Valero Texas Open,118739,False,13
 1k|14609|10,1k,Si Woo Kim,10,Valero Texas Open,135559,True,11
@@ -260,20 +260,20 @@ key,league,player,week,event,value,planned,rank
 1k|18634|10,1k,Maverick McNealy,10,Valero Texas Open,102377,False,18
 1k|10419|10,1k,Alex Noren,10,Valero Texas Open,100103,False,19
 1k|17536|10,1k,J.J. Spaun,10,Valero Texas Open,102671,False,21
-1k|12965|10,1k,Rickie Fowler,10,Valero Texas Open,79464,False,25
-1k|14838|10,1k,Patrick Reed,10,Valero Texas Open,41252,False,27
-1k|21891|10,1k,Kurt Kitayama,10,Valero Texas Open,36625,False,26
-1k|13900|10,1k,Shane Lowry,10,Valero Texas Open,42535,False,28
-1k|29767|10,1k,Ryan Gerard,10,Valero Texas Open,40641,False,29
+1k|12965|10,1k,Rickie Fowler,10,Valero Texas Open,79464,False,24
+1k|14838|10,1k,Patrick Reed,10,Valero Texas Open,41252,False,26
+1k|21891|10,1k,Kurt Kitayama,10,Valero Texas Open,36625,False,25
+1k|13900|10,1k,Shane Lowry,10,Valero Texas Open,42535,False,27
+1k|29433|10,1k,Jacob Bridgeman,10,Valero Texas Open,40230,False,29
+1k|29767|10,1k,Ryan Gerard,10,Valero Texas Open,40641,False,28
 1k|15466|10,1k,Patrick Cantlay,10,Valero Texas Open,54550,False,10
 1k|26651|10,1k,Cameron Young,10,Valero Texas Open,54693,False,12
 1k|27774|10,1k,Chris Gotterup,10,Valero Texas Open,44087,False,16
 1k|18841|10,1k,Viktor Hovland,10,Valero Texas Open,44688,False,15
 1k|23604|10,1k,Wyndham Clark,10,Valero Texas Open,43438,False,17
 1k|14139|10,1k,Justin Thomas,10,Valero Texas Open,41842,False,20
-1k|6093|10,1k,Justin Rose,10,Valero Texas Open,35745,False,23
-1k|6430|10,1k,Adam Scott,10,Valero Texas Open,37641,False,24
-1k|19841|10,1k,Bryson DeChambeau,10,Valero Texas Open,2233,False,22
+1k|6093|10,1k,Justin Rose,10,Valero Texas Open,35745,False,22
+1k|6430|10,1k,Adam Scott,10,Valero Texas Open,37641,False,23
 1k|19195|10,1k,Jon Rahm,10,Valero Texas Open,2673,False,3
 1k|19195|11,1k,Jon Rahm,11,Masters Tournament,493379,False,3
 1k|18417|11,1k,Scottie Scheffler,11,Masters Tournament,2013260,True,0
@@ -297,14 +297,14 @@ key,league,player,week,event,value,planned,rank
 1k|10419|11,1k,Alex Noren,11,Masters Tournament,245173,False,19
 1k|14139|11,1k,Justin Thomas,11,Masters Tournament,264284,False,20
 1k|17536|11,1k,J.J. Spaun,11,Masters Tournament,261816,False,21
-1k|6093|11,1k,Justin Rose,11,Masters Tournament,283407,False,23
-1k|6430|11,1k,Adam Scott,11,Masters Tournament,239187,False,24
-1k|14838|11,1k,Patrick Reed,11,Masters Tournament,246593,False,27
-1k|21891|11,1k,Kurt Kitayama,11,Masters Tournament,209468,False,26
-1k|13900|11,1k,Shane Lowry,11,Masters Tournament,233455,False,28
-1k|29767|11,1k,Ryan Gerard,11,Masters Tournament,206198,False,29
-1k|19841|11,1k,Bryson DeChambeau,11,Masters Tournament,289759,False,22
-1k|12965|11,1k,Rickie Fowler,11,Masters Tournament,204376,False,25
+1k|6093|11,1k,Justin Rose,11,Masters Tournament,283407,False,22
+1k|6430|11,1k,Adam Scott,11,Masters Tournament,239187,False,23
+1k|14838|11,1k,Patrick Reed,11,Masters Tournament,246593,False,26
+1k|21891|11,1k,Kurt Kitayama,11,Masters Tournament,209468,False,25
+1k|13900|11,1k,Shane Lowry,11,Masters Tournament,233455,False,27
+1k|29433|11,1k,Jacob Bridgeman,11,Masters Tournament,203561,False,29
+1k|29767|11,1k,Ryan Gerard,11,Masters Tournament,206198,False,28
+1k|12965|11,1k,Rickie Fowler,11,Masters Tournament,204376,False,24
 1k|15466|12,1k,Patrick Cantlay,12,RBC Heritage,380952,False,10
 1k|26651|12,1k,Cameron Young,12,RBC Heritage,314425,False,12
 1k|14609|12,1k,Si Woo Kim,12,RBC Heritage,329218,False,11
@@ -316,10 +316,11 @@ key,league,player,week,event,value,planned,rank
 1k|10419|12,1k,Alex Noren,12,RBC Heritage,274068,False,19
 1k|14139|12,1k,Justin Thomas,12,RBC Heritage,259345,False,20
 1k|17536|12,1k,J.J. Spaun,12,RBC Heritage,248417,False,21
-1k|12965|12,1k,Rickie Fowler,12,RBC Heritage,226413,False,25
-1k|21891|12,1k,Kurt Kitayama,12,RBC Heritage,219729,False,26
-1k|13900|12,1k,Shane Lowry,12,RBC Heritage,214966,False,28
-1k|29767|12,1k,Ryan Gerard,12,RBC Heritage,209992,False,29
+1k|12965|12,1k,Rickie Fowler,12,RBC Heritage,226413,False,24
+1k|21891|12,1k,Kurt Kitayama,12,RBC Heritage,219729,False,25
+1k|13900|12,1k,Shane Lowry,12,RBC Heritage,214966,False,27
+1k|29433|12,1k,Jacob Bridgeman,12,RBC Heritage,194710,False,29
+1k|29767|12,1k,Ryan Gerard,12,RBC Heritage,209992,False,28
 1k|18417|12,1k,Scottie Scheffler,12,RBC Heritage,1433197,False,0
 1k|12294|12,1k,Tommy Fleetwood,12,RBC Heritage,403706,False,2
 1k|17646|12,1k,Matt Fitzpatrick,12,RBC Heritage,403054,True,5
@@ -330,17 +331,17 @@ key,league,player,week,event,value,planned,rank
 1k|14578|12,1k,Russell Henley,12,RBC Heritage,349308,False,9
 1k|10091|12,1k,Rory McIlroy,12,RBC Heritage,273985,False,1
 1k|13562|12,1k,Hideki Matsuyama,12,RBC Heritage,156757,False,13
-1k|6093|12,1k,Justin Rose,12,RBC Heritage,129405,False,23
-1k|6430|12,1k,Adam Scott,12,RBC Heritage,128609,False,24
-1k|14838|12,1k,Patrick Reed,12,RBC Heritage,84919,False,27
+1k|6093|12,1k,Justin Rose,12,RBC Heritage,129405,False,22
+1k|6430|12,1k,Adam Scott,12,RBC Heritage,128609,False,23
+1k|14838|12,1k,Patrick Reed,12,RBC Heritage,84919,False,26
 1k|19195|12,1k,Jon Rahm,12,RBC Heritage,0,False,3
-1k|19841|12,1k,Bryson DeChambeau,12,RBC Heritage,0,False,22
 1k|14609|13,1k,Si Woo Kim,13,THE CJ CUP Byron Nelson,119056,False,11
 1k|23604|13,1k,Wyndham Clark,13,THE CJ CUP Byron Nelson,107356,True,17
-1k|14838|13,1k,Patrick Reed,13,THE CJ CUP Byron Nelson,39070,False,27
-1k|21891|13,1k,Kurt Kitayama,13,THE CJ CUP Byron Nelson,44951,False,26
-1k|13900|13,1k,Shane Lowry,13,THE CJ CUP Byron Nelson,42796,False,28
-1k|29767|13,1k,Ryan Gerard,13,THE CJ CUP Byron Nelson,40691,False,29
+1k|14838|13,1k,Patrick Reed,13,THE CJ CUP Byron Nelson,39070,False,26
+1k|21891|13,1k,Kurt Kitayama,13,THE CJ CUP Byron Nelson,44951,False,25
+1k|13900|13,1k,Shane Lowry,13,THE CJ CUP Byron Nelson,42796,False,27
+1k|29433|13,1k,Jacob Bridgeman,13,THE CJ CUP Byron Nelson,40837,False,29
+1k|29767|13,1k,Ryan Gerard,13,THE CJ CUP Byron Nelson,40691,False,28
 1k|15466|13,1k,Patrick Cantlay,13,THE CJ CUP Byron Nelson,61200,False,10
 1k|26651|13,1k,Cameron Young,13,THE CJ CUP Byron Nelson,54761,False,12
 1k|13562|13,1k,Hideki Matsuyama,13,THE CJ CUP Byron Nelson,51174,False,13
@@ -351,20 +352,20 @@ key,league,player,week,event,value,planned,rank
 1k|10419|13,1k,Alex Noren,13,THE CJ CUP Byron Nelson,42459,False,19
 1k|14139|13,1k,Justin Thomas,13,THE CJ CUP Byron Nelson,43617,False,20
 1k|17536|13,1k,J.J. Spaun,13,THE CJ CUP Byron Nelson,41153,False,21
-1k|6093|13,1k,Justin Rose,13,THE CJ CUP Byron Nelson,36869,False,23
-1k|6430|13,1k,Adam Scott,13,THE CJ CUP Byron Nelson,36525,False,24
-1k|12965|13,1k,Rickie Fowler,13,THE CJ CUP Byron Nelson,36816,False,25
-1k|19841|13,1k,Bryson DeChambeau,13,THE CJ CUP Byron Nelson,2636,False,22
+1k|6093|13,1k,Justin Rose,13,THE CJ CUP Byron Nelson,36869,False,22
+1k|6430|13,1k,Adam Scott,13,THE CJ CUP Byron Nelson,36525,False,23
+1k|12965|13,1k,Rickie Fowler,13,THE CJ CUP Byron Nelson,36816,False,24
 1k|19195|13,1k,Jon Rahm,13,THE CJ CUP Byron Nelson,2722,False,3
+1k|29433|14,1k,Jacob Bridgeman,14,Valspar Championship,84322,True,29
 1k|15466|14,1k,Patrick Cantlay,14,Valspar Championship,150713,False,10
-1k|18841|14,1k,Viktor Hovland,14,Valspar Championship,99079,True,15
+1k|18841|14,1k,Viktor Hovland,14,Valspar Championship,99079,False,15
 1k|23604|14,1k,Wyndham Clark,14,Valspar Championship,100460,False,17
 1k|14139|14,1k,Justin Thomas,14,Valspar Championship,82640,False,20
 1k|17536|14,1k,J.J. Spaun,14,Valspar Championship,78699,False,21
-1k|14838|14,1k,Patrick Reed,14,Valspar Championship,37751,False,27
-1k|21891|14,1k,Kurt Kitayama,14,Valspar Championship,33071,False,26
-1k|13900|14,1k,Shane Lowry,14,Valspar Championship,35372,False,28
-1k|29767|14,1k,Ryan Gerard,14,Valspar Championship,32463,False,29
+1k|14838|14,1k,Patrick Reed,14,Valspar Championship,37751,False,26
+1k|21891|14,1k,Kurt Kitayama,14,Valspar Championship,33071,False,25
+1k|13900|14,1k,Shane Lowry,14,Valspar Championship,35372,False,27
+1k|29767|14,1k,Ryan Gerard,14,Valspar Championship,32463,False,28
 1k|26651|14,1k,Cameron Young,14,Valspar Championship,46602,False,12
 1k|13562|14,1k,Hideki Matsuyama,14,Valspar Championship,47805,False,13
 1k|14609|14,1k,Si Woo Kim,14,Valspar Championship,45104,False,11
@@ -372,10 +373,9 @@ key,league,player,week,event,value,planned,rank
 1k|27774|14,1k,Chris Gotterup,14,Valspar Championship,41004,False,16
 1k|18634|14,1k,Maverick McNealy,14,Valspar Championship,38140,False,18
 1k|10419|14,1k,Alex Noren,14,Valspar Championship,39876,False,19
-1k|6093|14,1k,Justin Rose,14,Valspar Championship,31773,False,23
-1k|6430|14,1k,Adam Scott,14,Valspar Championship,34472,False,24
-1k|12965|14,1k,Rickie Fowler,14,Valspar Championship,31802,False,25
-1k|19841|14,1k,Bryson DeChambeau,14,Valspar Championship,2458,False,22
+1k|6093|14,1k,Justin Rose,14,Valspar Championship,31773,False,22
+1k|6430|14,1k,Adam Scott,14,Valspar Championship,34472,False,23
+1k|12965|14,1k,Rickie Fowler,14,Valspar Championship,31802,False,24
 1k|19195|14,1k,Jon Rahm,14,Valspar Championship,2645,False,3
 1k|15466|15,1k,Patrick Cantlay,15,Truist Championship,360389,False,10
 1k|26651|15,1k,Cameron Young,15,Truist Championship,340413,False,12
@@ -388,11 +388,12 @@ key,league,player,week,event,value,planned,rank
 1k|10419|15,1k,Alex Noren,15,Truist Championship,269246,False,19
 1k|14139|15,1k,Justin Thomas,15,Truist Championship,286783,False,20
 1k|17536|15,1k,J.J. Spaun,15,Truist Championship,296268,False,21
-1k|6093|15,1k,Justin Rose,15,Truist Championship,234226,False,23
-1k|6430|15,1k,Adam Scott,15,Truist Championship,247208,False,24
-1k|12965|15,1k,Rickie Fowler,15,Truist Championship,252993,False,25
-1k|21891|15,1k,Kurt Kitayama,15,Truist Championship,220244,False,26
-1k|29767|15,1k,Ryan Gerard,15,Truist Championship,212496,False,29
+1k|6093|15,1k,Justin Rose,15,Truist Championship,234226,False,22
+1k|6430|15,1k,Adam Scott,15,Truist Championship,247208,False,23
+1k|12965|15,1k,Rickie Fowler,15,Truist Championship,252993,False,24
+1k|21891|15,1k,Kurt Kitayama,15,Truist Championship,220244,False,25
+1k|29433|15,1k,Jacob Bridgeman,15,Truist Championship,211028,False,29
+1k|29767|15,1k,Ryan Gerard,15,Truist Championship,212496,False,28
 1k|10091|15,1k,Rory McIlroy,15,Truist Championship,504753,False,1
 1k|12294|15,1k,Tommy Fleetwood,15,Truist Championship,439133,True,2
 1k|17646|15,1k,Matt Fitzpatrick,15,Truist Championship,374208,False,5
@@ -403,10 +404,9 @@ key,league,player,week,event,value,planned,rank
 1k|22085|15,1k,Collin Morikawa,15,Truist Championship,201471,False,8
 1k|14578|15,1k,Russell Henley,15,Truist Championship,202695,False,9
 1k|23604|15,1k,Wyndham Clark,15,Truist Championship,163997,False,17
-1k|14838|15,1k,Patrick Reed,15,Truist Championship,108464,False,27
-1k|13900|15,1k,Shane Lowry,15,Truist Championship,92341,False,28
+1k|14838|15,1k,Patrick Reed,15,Truist Championship,108464,False,26
+1k|13900|15,1k,Shane Lowry,15,Truist Championship,92341,False,27
 1k|19195|15,1k,Jon Rahm,15,Truist Championship,0,False,3
-1k|19841|15,1k,Bryson DeChambeau,15,Truist Championship,0,False,22
 1k|19195|16,1k,Jon Rahm,16,PGA Championship,348877,False,3
 1k|18417|16,1k,Scottie Scheffler,16,PGA Championship,1525524,False,0
 1k|10091|16,1k,Rory McIlroy,16,PGA Championship,447347,False,1
@@ -429,23 +429,24 @@ key,league,player,week,event,value,planned,rank
 1k|10419|16,1k,Alex Noren,16,PGA Championship,193168,False,19
 1k|14139|16,1k,Justin Thomas,16,PGA Championship,180673,False,20
 1k|17536|16,1k,J.J. Spaun,16,PGA Championship,197092,False,21
-1k|6093|16,1k,Justin Rose,16,PGA Championship,172675,False,23
-1k|6430|16,1k,Adam Scott,16,PGA Championship,164852,False,24
-1k|12965|16,1k,Rickie Fowler,16,PGA Championship,164802,False,25
-1k|14838|16,1k,Patrick Reed,16,PGA Championship,157360,False,27
-1k|21891|16,1k,Kurt Kitayama,16,PGA Championship,143266,False,26
-1k|13900|16,1k,Shane Lowry,16,PGA Championship,162209,False,28
-1k|29767|16,1k,Ryan Gerard,16,PGA Championship,144864,False,29
-1k|19841|16,1k,Bryson DeChambeau,16,PGA Championship,222152,False,22
-1k|29767|17,1k,Ryan Gerard,17,Charles Schwab Challenge,87219,False,29
+1k|6093|16,1k,Justin Rose,16,PGA Championship,172675,False,22
+1k|6430|16,1k,Adam Scott,16,PGA Championship,164852,False,23
+1k|12965|16,1k,Rickie Fowler,16,PGA Championship,164802,False,24
+1k|14838|16,1k,Patrick Reed,16,PGA Championship,157360,False,26
+1k|21891|16,1k,Kurt Kitayama,16,PGA Championship,143266,False,25
+1k|13900|16,1k,Shane Lowry,16,PGA Championship,162209,False,27
+1k|29433|16,1k,Jacob Bridgeman,16,PGA Championship,153932,False,29
+1k|29767|16,1k,Ryan Gerard,16,PGA Championship,144864,False,28
+1k|29767|17,1k,Ryan Gerard,17,Charles Schwab Challenge,87219,False,28
 1k|13562|17,1k,Hideki Matsuyama,17,Charles Schwab Challenge,127996,False,13
 1k|23323|17,1k,Robert MacIntyre,17,Charles Schwab Challenge,123599,False,14
 1k|14139|17,1k,Justin Thomas,17,Charles Schwab Challenge,104179,True,20
 1k|17536|17,1k,J.J. Spaun,17,Charles Schwab Challenge,96089,False,21
-1k|12965|17,1k,Rickie Fowler,17,Charles Schwab Challenge,86774,False,25
-1k|14838|17,1k,Patrick Reed,17,Charles Schwab Challenge,41148,False,27
-1k|21891|17,1k,Kurt Kitayama,17,Charles Schwab Challenge,43370,False,26
-1k|13900|17,1k,Shane Lowry,17,Charles Schwab Challenge,44554,False,28
+1k|12965|17,1k,Rickie Fowler,17,Charles Schwab Challenge,86774,False,24
+1k|14838|17,1k,Patrick Reed,17,Charles Schwab Challenge,41148,False,26
+1k|21891|17,1k,Kurt Kitayama,17,Charles Schwab Challenge,43370,False,25
+1k|13900|17,1k,Shane Lowry,17,Charles Schwab Challenge,44554,False,27
+1k|29433|17,1k,Jacob Bridgeman,17,Charles Schwab Challenge,40383,False,29
 1k|15466|17,1k,Patrick Cantlay,17,Charles Schwab Challenge,60817,False,10
 1k|26651|17,1k,Cameron Young,17,Charles Schwab Challenge,56823,False,12
 1k|14609|17,1k,Si Woo Kim,17,Charles Schwab Challenge,50867,False,11
@@ -454,9 +455,8 @@ key,league,player,week,event,value,planned,rank
 1k|23604|17,1k,Wyndham Clark,17,Charles Schwab Challenge,45810,False,17
 1k|18634|17,1k,Maverick McNealy,17,Charles Schwab Challenge,41914,False,18
 1k|10419|17,1k,Alex Noren,17,Charles Schwab Challenge,42445,False,19
-1k|6093|17,1k,Justin Rose,17,Charles Schwab Challenge,37784,False,23
-1k|6430|17,1k,Adam Scott,17,Charles Schwab Challenge,35839,False,24
-1k|19841|17,1k,Bryson DeChambeau,17,Charles Schwab Challenge,2686,False,22
+1k|6093|17,1k,Justin Rose,17,Charles Schwab Challenge,37784,False,22
+1k|6430|17,1k,Adam Scott,17,Charles Schwab Challenge,35839,False,23
 1k|19195|17,1k,Jon Rahm,17,Charles Schwab Challenge,2836,False,3
 1k|15466|18,1k,Patrick Cantlay,18,the Memorial Tournament presented by Workday,402289,True,10
 1k|26651|18,1k,Cameron Young,18,the Memorial Tournament presented by Workday,363987,False,12
@@ -469,12 +469,13 @@ key,league,player,week,event,value,planned,rank
 1k|10419|18,1k,Alex Noren,18,the Memorial Tournament presented by Workday,273372,False,19
 1k|14139|18,1k,Justin Thomas,18,the Memorial Tournament presented by Workday,267007,False,20
 1k|17536|18,1k,J.J. Spaun,18,the Memorial Tournament presented by Workday,263377,False,21
-1k|6093|18,1k,Justin Rose,18,the Memorial Tournament presented by Workday,245919,False,23
-1k|6430|18,1k,Adam Scott,18,the Memorial Tournament presented by Workday,243627,False,24
-1k|12965|18,1k,Rickie Fowler,18,the Memorial Tournament presented by Workday,240248,False,25
-1k|21891|18,1k,Kurt Kitayama,18,the Memorial Tournament presented by Workday,234573,False,26
-1k|13900|18,1k,Shane Lowry,18,the Memorial Tournament presented by Workday,228985,False,28
-1k|29767|18,1k,Ryan Gerard,18,the Memorial Tournament presented by Workday,223461,False,29
+1k|6093|18,1k,Justin Rose,18,the Memorial Tournament presented by Workday,245919,False,22
+1k|6430|18,1k,Adam Scott,18,the Memorial Tournament presented by Workday,243627,False,23
+1k|12965|18,1k,Rickie Fowler,18,the Memorial Tournament presented by Workday,240248,False,24
+1k|21891|18,1k,Kurt Kitayama,18,the Memorial Tournament presented by Workday,234573,False,25
+1k|13900|18,1k,Shane Lowry,18,the Memorial Tournament presented by Workday,228985,False,27
+1k|29433|18,1k,Jacob Bridgeman,18,the Memorial Tournament presented by Workday,221266,False,29
+1k|29767|18,1k,Ryan Gerard,18,the Memorial Tournament presented by Workday,223461,False,28
 1k|18417|18,1k,Scottie Scheffler,18,the Memorial Tournament presented by Workday,1521880,False,0
 1k|10091|18,1k,Rory McIlroy,18,the Memorial Tournament presented by Workday,530440,False,1
 1k|12294|18,1k,Tommy Fleetwood,18,the Memorial Tournament presented by Workday,450281,False,2
@@ -485,18 +486,18 @@ key,league,player,week,event,value,planned,rank
 1k|14578|18,1k,Russell Henley,18,the Memorial Tournament presented by Workday,358909,False,9
 1k|22085|18,1k,Collin Morikawa,18,the Memorial Tournament presented by Workday,223006,False,8
 1k|18841|18,1k,Viktor Hovland,18,the Memorial Tournament presented by Workday,172242,False,15
-1k|14838|18,1k,Patrick Reed,18,the Memorial Tournament presented by Workday,103636,False,27
+1k|14838|18,1k,Patrick Reed,18,the Memorial Tournament presented by Workday,103636,False,26
 1k|19195|18,1k,Jon Rahm,18,the Memorial Tournament presented by Workday,0,False,3
-1k|19841|18,1k,Bryson DeChambeau,18,the Memorial Tournament presented by Workday,0,False,22
-1k|13900|19,1k,Shane Lowry,19,RBC Canadian Open,80424,False,28
+1k|13900|19,1k,Shane Lowry,19,RBC Canadian Open,80424,False,27
+1k|29433|19,1k,Jacob Bridgeman,19,RBC Canadian Open,78364,False,29
 1k|23323|19,1k,Robert MacIntyre,19,RBC Canadian Open,110466,False,14
 1k|18841|19,1k,Viktor Hovland,19,RBC Canadian Open,96652,False,15
 1k|23604|19,1k,Wyndham Clark,19,RBC Canadian Open,97291,False,17
-1k|10419|19,1k,Alex Noren,19,RBC Canadian Open,89238,True,19
-1k|6093|19,1k,Justin Rose,19,RBC Canadian Open,80786,False,23
-1k|14838|19,1k,Patrick Reed,19,RBC Canadian Open,35373,False,27
-1k|21891|19,1k,Kurt Kitayama,19,RBC Canadian Open,35391,False,26
-1k|29767|19,1k,Ryan Gerard,19,RBC Canadian Open,36434,False,29
+1k|10419|19,1k,Alex Noren,19,RBC Canadian Open,89238,False,19
+1k|6093|19,1k,Justin Rose,19,RBC Canadian Open,80786,True,22
+1k|14838|19,1k,Patrick Reed,19,RBC Canadian Open,35373,False,26
+1k|21891|19,1k,Kurt Kitayama,19,RBC Canadian Open,35391,False,25
+1k|29767|19,1k,Ryan Gerard,19,RBC Canadian Open,36434,False,28
 1k|15466|19,1k,Patrick Cantlay,19,RBC Canadian Open,54729,False,10
 1k|26651|19,1k,Cameron Young,19,RBC Canadian Open,48344,False,12
 1k|13562|19,1k,Hideki Matsuyama,19,RBC Canadian Open,47065,False,13
@@ -505,9 +506,8 @@ key,league,player,week,event,value,planned,rank
 1k|18634|19,1k,Maverick McNealy,19,RBC Canadian Open,38182,False,18
 1k|14139|19,1k,Justin Thomas,19,RBC Canadian Open,35254,False,20
 1k|17536|19,1k,J.J. Spaun,19,RBC Canadian Open,38248,False,21
-1k|6430|19,1k,Adam Scott,19,RBC Canadian Open,33476,False,24
-1k|12965|19,1k,Rickie Fowler,19,RBC Canadian Open,33075,False,25
-1k|19841|19,1k,Bryson DeChambeau,19,RBC Canadian Open,2292,False,22
+1k|6430|19,1k,Adam Scott,19,RBC Canadian Open,33476,False,23
+1k|12965|19,1k,Rickie Fowler,19,RBC Canadian Open,33075,False,24
 1k|19195|19,1k,Jon Rahm,19,RBC Canadian Open,2644,False,3
 1k|19195|20,1k,Jon Rahm,20,U.S. Open,406765,True,3
 1k|18417|20,1k,Scottie Scheffler,20,U.S. Open,1665163,False,0
@@ -531,14 +531,14 @@ key,league,player,week,event,value,planned,rank
 1k|10419|20,1k,Alex Noren,20,U.S. Open,201998,False,19
 1k|14139|20,1k,Justin Thomas,20,U.S. Open,190682,False,20
 1k|17536|20,1k,J.J. Spaun,20,U.S. Open,195177,False,21
-1k|6093|20,1k,Justin Rose,20,U.S. Open,202218,False,23
-1k|6430|20,1k,Adam Scott,20,U.S. Open,167803,False,24
-1k|12965|20,1k,Rickie Fowler,20,U.S. Open,173632,False,25
-1k|14838|20,1k,Patrick Reed,20,U.S. Open,176028,False,27
-1k|21891|20,1k,Kurt Kitayama,20,U.S. Open,153557,False,26
-1k|13900|20,1k,Shane Lowry,20,U.S. Open,180176,False,28
-1k|29767|20,1k,Ryan Gerard,20,U.S. Open,153838,False,29
-1k|19841|20,1k,Bryson DeChambeau,20,U.S. Open,231341,False,22
+1k|6093|20,1k,Justin Rose,20,U.S. Open,202218,False,22
+1k|6430|20,1k,Adam Scott,20,U.S. Open,167803,False,23
+1k|12965|20,1k,Rickie Fowler,20,U.S. Open,173632,False,24
+1k|14838|20,1k,Patrick Reed,20,U.S. Open,176028,False,26
+1k|21891|20,1k,Kurt Kitayama,20,U.S. Open,153557,False,25
+1k|13900|20,1k,Shane Lowry,20,U.S. Open,180176,False,27
+1k|29433|20,1k,Jacob Bridgeman,20,U.S. Open,171969,False,29
+1k|29767|20,1k,Ryan Gerard,20,U.S. Open,153838,False,28
 1k|15466|21,1k,Patrick Cantlay,21,Travelers Championship,383754,False,10
 1k|26651|21,1k,Cameron Young,21,Travelers Championship,326653,False,12
 1k|13562|21,1k,Hideki Matsuyama,21,Travelers Championship,343961,True,13
@@ -551,12 +551,13 @@ key,league,player,week,event,value,planned,rank
 1k|10419|21,1k,Alex Noren,21,Travelers Championship,274631,False,19
 1k|14139|21,1k,Justin Thomas,21,Travelers Championship,271553,False,20
 1k|17536|21,1k,J.J. Spaun,21,Travelers Championship,265441,False,21
-1k|6093|21,1k,Justin Rose,21,Travelers Championship,244593,False,23
-1k|6430|21,1k,Adam Scott,21,Travelers Championship,247605,False,24
-1k|12965|21,1k,Rickie Fowler,21,Travelers Championship,243690,False,25
-1k|21891|21,1k,Kurt Kitayama,21,Travelers Championship,238504,False,26
-1k|13900|21,1k,Shane Lowry,21,Travelers Championship,228023,False,28
-1k|29767|21,1k,Ryan Gerard,21,Travelers Championship,213913,False,29
+1k|6093|21,1k,Justin Rose,21,Travelers Championship,244593,False,22
+1k|6430|21,1k,Adam Scott,21,Travelers Championship,247605,False,23
+1k|12965|21,1k,Rickie Fowler,21,Travelers Championship,243690,False,24
+1k|21891|21,1k,Kurt Kitayama,21,Travelers Championship,238504,False,25
+1k|13900|21,1k,Shane Lowry,21,Travelers Championship,228023,False,27
+1k|29433|21,1k,Jacob Bridgeman,21,Travelers Championship,221505,False,29
+1k|29767|21,1k,Ryan Gerard,21,Travelers Championship,213913,False,28
 1k|18417|21,1k,Scottie Scheffler,21,Travelers Championship,1423210,False,0
 1k|12294|21,1k,Tommy Fleetwood,21,Travelers Championship,424767,False,2
 1k|17646|21,1k,Matt Fitzpatrick,21,Travelers Championship,398786,False,5
@@ -566,15 +567,15 @@ key,league,player,week,event,value,planned,rank
 1k|22085|21,1k,Collin Morikawa,21,Travelers Championship,353277,False,8
 1k|14578|21,1k,Russell Henley,21,Travelers Championship,334484,False,9
 1k|10091|21,1k,Rory McIlroy,21,Travelers Championship,315874,False,1
-1k|14838|21,1k,Patrick Reed,21,Travelers Championship,98098,False,27
+1k|14838|21,1k,Patrick Reed,21,Travelers Championship,98098,False,26
 1k|19195|21,1k,Jon Rahm,21,Travelers Championship,0,False,3
-1k|19841|21,1k,Bryson DeChambeau,21,Travelers Championship,0,False,22
+1k|29433|22,1k,Jacob Bridgeman,22,John Deere Classic,85019,False,29
 1k|27774|22,1k,Chris Gotterup,22,John Deere Classic,100360,False,16
-1k|12965|22,1k,Rickie Fowler,22,John Deere Classic,84621,True,25
-1k|14838|22,1k,Patrick Reed,22,John Deere Classic,38483,False,27
-1k|21891|22,1k,Kurt Kitayama,22,John Deere Classic,39886,False,26
-1k|13900|22,1k,Shane Lowry,22,John Deere Classic,38630,False,28
-1k|29767|22,1k,Ryan Gerard,22,John Deere Classic,35029,False,29
+1k|12965|22,1k,Rickie Fowler,22,John Deere Classic,84621,True,24
+1k|14838|22,1k,Patrick Reed,22,John Deere Classic,38483,False,26
+1k|21891|22,1k,Kurt Kitayama,22,John Deere Classic,39886,False,25
+1k|13900|22,1k,Shane Lowry,22,John Deere Classic,38630,False,27
+1k|29767|22,1k,Ryan Gerard,22,John Deere Classic,35029,False,28
 1k|15466|22,1k,Patrick Cantlay,22,John Deere Classic,52637,False,10
 1k|26651|22,1k,Cameron Young,22,John Deere Classic,50788,False,12
 1k|13562|22,1k,Hideki Matsuyama,22,John Deere Classic,50784,False,13
@@ -586,14 +587,13 @@ key,league,player,week,event,value,planned,rank
 1k|10419|22,1k,Alex Noren,22,John Deere Classic,38808,False,19
 1k|14139|22,1k,Justin Thomas,22,John Deere Classic,38886,False,20
 1k|17536|22,1k,J.J. Spaun,22,John Deere Classic,41240,False,21
-1k|6093|22,1k,Justin Rose,22,John Deere Classic,34487,False,23
-1k|6430|22,1k,Adam Scott,22,John Deere Classic,36123,False,24
-1k|19841|22,1k,Bryson DeChambeau,22,John Deere Classic,2380,False,22
+1k|6093|22,1k,Justin Rose,22,John Deere Classic,34487,False,22
+1k|6430|22,1k,Adam Scott,22,John Deere Classic,36123,False,23
 1k|19195|22,1k,Jon Rahm,22,John Deere Classic,2570,False,3
-1k|14838|23,1k,Patrick Reed,23,Genesis Scottish Open,58998,False,27
-1k|21891|23,1k,Kurt Kitayama,23,Genesis Scottish Open,61124,False,26
-1k|13900|23,1k,Shane Lowry,23,Genesis Scottish Open,59100,False,28
-1k|29767|23,1k,Ryan Gerard,23,Genesis Scottish Open,59601,False,29
+1k|14838|23,1k,Patrick Reed,23,Genesis Scottish Open,58998,False,26
+1k|21891|23,1k,Kurt Kitayama,23,Genesis Scottish Open,61124,False,25
+1k|13900|23,1k,Shane Lowry,23,Genesis Scottish Open,59100,False,27
+1k|29767|23,1k,Ryan Gerard,23,Genesis Scottish Open,59601,False,28
 1k|15466|23,1k,Patrick Cantlay,23,Genesis Scottish Open,91851,False,10
 1k|14609|23,1k,Si Woo Kim,23,Genesis Scottish Open,80563,False,11
 1k|23323|23,1k,Robert MacIntyre,23,Genesis Scottish Open,75916,False,14
@@ -603,13 +603,13 @@ key,league,player,week,event,value,planned,rank
 1k|10419|23,1k,Alex Noren,23,Genesis Scottish Open,63779,False,19
 1k|14139|23,1k,Justin Thomas,23,Genesis Scottish Open,62959,False,20
 1k|17536|23,1k,J.J. Spaun,23,Genesis Scottish Open,62065,False,21
-1k|6430|23,1k,Adam Scott,23,Genesis Scottish Open,53040,False,24
+1k|6430|23,1k,Adam Scott,23,Genesis Scottish Open,53040,False,23
+1k|29433|23,1k,Jacob Bridgeman,23,Genesis Scottish Open,27152,False,29
 1k|26651|23,1k,Cameron Young,23,Genesis Scottish Open,34701,False,12
 1k|13562|23,1k,Hideki Matsuyama,23,Genesis Scottish Open,36715,False,13
 1k|18634|23,1k,Maverick McNealy,23,Genesis Scottish Open,28317,False,18
-1k|6093|23,1k,Justin Rose,23,Genesis Scottish Open,24674,False,23
-1k|12965|23,1k,Rickie Fowler,23,Genesis Scottish Open,23692,False,25
-1k|19841|23,1k,Bryson DeChambeau,23,Genesis Scottish Open,1664,False,22
+1k|6093|23,1k,Justin Rose,23,Genesis Scottish Open,24674,False,22
+1k|12965|23,1k,Rickie Fowler,23,Genesis Scottish Open,23692,False,24
 1k|19195|23,1k,Jon Rahm,23,Genesis Scottish Open,1708,False,3
 1k|19195|24,1k,Jon Rahm,24,The Open Championship,259248,False,3
 1k|18417|24,1k,Scottie Scheffler,24,The Open Championship,1258264,False,0
@@ -627,26 +627,27 @@ key,league,player,week,event,value,planned,rank
 1k|14609|24,1k,Si Woo Kim,24,The Open Championship,217039,False,11
 1k|23323|24,1k,Robert MacIntyre,24,The Open Championship,198490,False,14
 1k|27774|24,1k,Chris Gotterup,24,The Open Championship,182613,False,16
-1k|18841|24,1k,Viktor Hovland,24,The Open Championship,193167,False,15
+1k|18841|24,1k,Viktor Hovland,24,The Open Championship,193167,True,15
 1k|23604|24,1k,Wyndham Clark,24,The Open Championship,164864,False,17
 1k|18634|24,1k,Maverick McNealy,24,The Open Championship,154545,False,18
 1k|10419|24,1k,Alex Noren,24,The Open Championship,171628,False,19
 1k|14139|24,1k,Justin Thomas,24,The Open Championship,138918,False,20
 1k|17536|24,1k,J.J. Spaun,24,The Open Championship,162503,False,21
-1k|6093|24,1k,Justin Rose,24,The Open Championship,134881,False,23
-1k|6430|24,1k,Adam Scott,24,The Open Championship,144738,False,24
-1k|12965|24,1k,Rickie Fowler,24,The Open Championship,130879,False,25
-1k|14838|24,1k,Patrick Reed,24,The Open Championship,131892,False,27
-1k|21891|24,1k,Kurt Kitayama,24,The Open Championship,119062,False,26
-1k|13900|24,1k,Shane Lowry,24,The Open Championship,120615,False,28
-1k|29767|24,1k,Ryan Gerard,24,The Open Championship,119840,False,29
-1k|19841|24,1k,Bryson DeChambeau,24,The Open Championship,200309,True,22
-1k|21891|25,1k,Kurt Kitayama,25,3M Open,76912,True,26
+1k|6093|24,1k,Justin Rose,24,The Open Championship,134881,False,22
+1k|6430|24,1k,Adam Scott,24,The Open Championship,144738,False,23
+1k|12965|24,1k,Rickie Fowler,24,The Open Championship,130879,False,24
+1k|14838|24,1k,Patrick Reed,24,The Open Championship,131892,False,26
+1k|21891|24,1k,Kurt Kitayama,24,The Open Championship,119062,False,25
+1k|13900|24,1k,Shane Lowry,24,The Open Championship,120615,False,27
+1k|29433|24,1k,Jacob Bridgeman,24,The Open Championship,110954,False,29
+1k|29767|24,1k,Ryan Gerard,24,The Open Championship,119840,False,28
+1k|21891|25,1k,Kurt Kitayama,25,3M Open,76912,False,25
 1k|13562|25,1k,Hideki Matsuyama,25,3M Open,102652,False,13
 1k|18634|25,1k,Maverick McNealy,25,3M Open,89283,False,18
-1k|14838|25,1k,Patrick Reed,25,3M Open,32743,False,27
-1k|13900|25,1k,Shane Lowry,25,3M Open,33877,False,28
-1k|29767|25,1k,Ryan Gerard,25,3M Open,33438,False,29
+1k|14838|25,1k,Patrick Reed,25,3M Open,32743,False,26
+1k|13900|25,1k,Shane Lowry,25,3M Open,33877,False,27
+1k|29433|25,1k,Jacob Bridgeman,25,3M Open,34250,False,29
+1k|29767|25,1k,Ryan Gerard,25,3M Open,33438,False,28
 1k|15466|25,1k,Patrick Cantlay,25,3M Open,51925,False,10
 1k|26651|25,1k,Cameron Young,25,3M Open,43952,False,12
 1k|14609|25,1k,Si Woo Kim,25,3M Open,43046,False,11
@@ -657,20 +658,20 @@ key,league,player,week,event,value,planned,rank
 1k|10419|25,1k,Alex Noren,25,3M Open,36055,False,19
 1k|14139|25,1k,Justin Thomas,25,3M Open,35891,False,20
 1k|17536|25,1k,J.J. Spaun,25,3M Open,35647,False,21
-1k|6093|25,1k,Justin Rose,25,3M Open,34137,False,23
-1k|6430|25,1k,Adam Scott,25,3M Open,31729,False,24
-1k|12965|25,1k,Rickie Fowler,25,3M Open,32068,False,25
-1k|19841|25,1k,Bryson DeChambeau,25,3M Open,2227,False,22
+1k|6093|25,1k,Justin Rose,25,3M Open,34137,False,22
+1k|6430|25,1k,Adam Scott,25,3M Open,31729,False,23
+1k|12965|25,1k,Rickie Fowler,25,3M Open,32068,False,24
 1k|19195|25,1k,Jon Rahm,25,3M Open,2363,False,3
 1k|15466|26,1k,Patrick Cantlay,26,Sompo Championship,117689,False,10
 1k|26651|26,1k,Cameron Young,26,Sompo Championship,113889,False,12
 1k|18634|26,1k,Maverick McNealy,26,Sompo Championship,94958,False,18
 1k|14139|26,1k,Justin Thomas,26,Sompo Championship,86289,False,20
 1k|17536|26,1k,J.J. Spaun,26,Sompo Championship,88322,True,21
-1k|14838|26,1k,Patrick Reed,26,Sompo Championship,35831,False,27
-1k|21891|26,1k,Kurt Kitayama,26,Sompo Championship,33438,False,26
-1k|13900|26,1k,Shane Lowry,26,Sompo Championship,33874,False,28
-1k|29767|26,1k,Ryan Gerard,26,Sompo Championship,32722,False,29
+1k|14838|26,1k,Patrick Reed,26,Sompo Championship,35831,False,26
+1k|21891|26,1k,Kurt Kitayama,26,Sompo Championship,33438,False,25
+1k|13900|26,1k,Shane Lowry,26,Sompo Championship,33874,False,27
+1k|29433|26,1k,Jacob Bridgeman,26,Sompo Championship,35867,False,29
+1k|29767|26,1k,Ryan Gerard,26,Sompo Championship,32722,False,28
 1k|13562|26,1k,Hideki Matsuyama,26,Sompo Championship,44082,False,13
 1k|14609|26,1k,Si Woo Kim,26,Sompo Championship,45384,False,11
 1k|23323|26,1k,Robert MacIntyre,26,Sompo Championship,45219,False,14
@@ -678,20 +679,20 @@ key,league,player,week,event,value,planned,rank
 1k|18841|26,1k,Viktor Hovland,26,Sompo Championship,42702,False,15
 1k|23604|26,1k,Wyndham Clark,26,Sompo Championship,42269,False,17
 1k|10419|26,1k,Alex Noren,26,Sompo Championship,35160,False,19
-1k|6093|26,1k,Justin Rose,26,Sompo Championship,33274,False,23
-1k|6430|26,1k,Adam Scott,26,Sompo Championship,33028,False,24
-1k|12965|26,1k,Rickie Fowler,26,Sompo Championship,36844,False,25
-1k|19841|26,1k,Bryson DeChambeau,26,Sompo Championship,2387,False,22
+1k|6093|26,1k,Justin Rose,26,Sompo Championship,33274,False,22
+1k|6430|26,1k,Adam Scott,26,Sompo Championship,33028,False,23
+1k|12965|26,1k,Rickie Fowler,26,Sompo Championship,36844,False,24
 1k|19195|26,1k,Jon Rahm,26,Sompo Championship,2264,False,3
-1k|29767|27,1k,Ryan Gerard,27,Wyndham Championship,74628,False,29
+1k|29767|27,1k,Ryan Gerard,27,Wyndham Championship,74628,False,28
 1k|26651|27,1k,Cameron Young,27,Wyndham Championship,111028,False,12
 1k|13562|27,1k,Hideki Matsuyama,27,Wyndham Championship,104054,False,13
 1k|18634|27,1k,Maverick McNealy,27,Wyndham Championship,83548,False,18
-1k|10419|27,1k,Alex Noren,27,Wyndham Championship,82203,False,19
+1k|10419|27,1k,Alex Noren,27,Wyndham Championship,82203,True,19
 1k|14139|27,1k,Justin Thomas,27,Wyndham Championship,81324,False,20
-1k|14838|27,1k,Patrick Reed,27,Wyndham Championship,33585,False,27
-1k|21891|27,1k,Kurt Kitayama,27,Wyndham Championship,34801,False,26
-1k|13900|27,1k,Shane Lowry,27,Wyndham Championship,34680,False,28
+1k|14838|27,1k,Patrick Reed,27,Wyndham Championship,33585,False,26
+1k|21891|27,1k,Kurt Kitayama,27,Wyndham Championship,34801,False,25
+1k|13900|27,1k,Shane Lowry,27,Wyndham Championship,34680,False,27
+1k|29433|27,1k,Jacob Bridgeman,27,Wyndham Championship,31557,False,29
 1k|15466|27,1k,Patrick Cantlay,27,Wyndham Championship,51490,False,10
 1k|14609|27,1k,Si Woo Kim,27,Wyndham Championship,45024,False,11
 1k|23323|27,1k,Robert MacIntyre,27,Wyndham Championship,43243,False,14
@@ -699,10 +700,9 @@ key,league,player,week,event,value,planned,rank
 1k|18841|27,1k,Viktor Hovland,27,Wyndham Championship,37482,False,15
 1k|23604|27,1k,Wyndham Clark,27,Wyndham Championship,39330,False,17
 1k|17536|27,1k,J.J. Spaun,27,Wyndham Championship,34508,False,21
-1k|6093|27,1k,Justin Rose,27,Wyndham Championship,31584,False,23
-1k|6430|27,1k,Adam Scott,27,Wyndham Championship,33942,False,24
-1k|12965|27,1k,Rickie Fowler,27,Wyndham Championship,29999,False,25
-1k|19841|27,1k,Bryson DeChambeau,27,Wyndham Championship,2180,False,22
+1k|6093|27,1k,Justin Rose,27,Wyndham Championship,31584,False,22
+1k|6430|27,1k,Adam Scott,27,Wyndham Championship,33942,False,23
+1k|12965|27,1k,Rickie Fowler,27,Wyndham Championship,29999,False,24
 1k|19195|27,1k,Jon Rahm,27,Wyndham Championship,2387,False,3
 1k|18417|28,1k,Scottie Scheffler,28,FedEx St. Jude Championship,1461619,False,0
 1k|10091|28,1k,Rory McIlroy,28,FedEx St. Jude Championship,522245,False,1
@@ -725,15 +725,15 @@ key,league,player,week,event,value,planned,rank
 1k|10419|28,1k,Alex Noren,28,FedEx St. Jude Championship,248673,False,19
 1k|14139|28,1k,Justin Thomas,28,FedEx St. Jude Championship,235373,False,20
 1k|17536|28,1k,J.J. Spaun,28,FedEx St. Jude Championship,246183,False,21
-1k|6093|28,1k,Justin Rose,28,FedEx St. Jude Championship,217222,False,23
-1k|6430|28,1k,Adam Scott,28,FedEx St. Jude Championship,224329,False,24
-1k|12965|28,1k,Rickie Fowler,28,FedEx St. Jude Championship,212294,False,25
-1k|21891|28,1k,Kurt Kitayama,28,FedEx St. Jude Championship,205658,False,26
-1k|13900|28,1k,Shane Lowry,28,FedEx St. Jude Championship,191104,False,28
-1k|29767|28,1k,Ryan Gerard,28,FedEx St. Jude Championship,194516,False,29
-1k|14838|28,1k,Patrick Reed,28,FedEx St. Jude Championship,75029,False,27
+1k|6093|28,1k,Justin Rose,28,FedEx St. Jude Championship,217222,False,22
+1k|6430|28,1k,Adam Scott,28,FedEx St. Jude Championship,224329,False,23
+1k|12965|28,1k,Rickie Fowler,28,FedEx St. Jude Championship,212294,False,24
+1k|21891|28,1k,Kurt Kitayama,28,FedEx St. Jude Championship,205658,False,25
+1k|13900|28,1k,Shane Lowry,28,FedEx St. Jude Championship,191104,False,27
+1k|29433|28,1k,Jacob Bridgeman,28,FedEx St. Jude Championship,190167,False,29
+1k|29767|28,1k,Ryan Gerard,28,FedEx St. Jude Championship,194516,False,28
+1k|14838|28,1k,Patrick Reed,28,FedEx St. Jude Championship,75029,False,26
 1k|19195|28,1k,Jon Rahm,28,FedEx St. Jude Championship,0,False,3
-1k|19841|28,1k,Bryson DeChambeau,28,FedEx St. Jude Championship,0,False,22
 1k|18417|29,1k,Scottie Scheffler,29,BMW Championship,1557017,False,0
 1k|10091|29,1k,Rory McIlroy,29,BMW Championship,609450,True,1
 1k|12294|29,1k,Tommy Fleetwood,29,BMW Championship,499446,False,2
@@ -755,15 +755,15 @@ key,league,player,week,event,value,planned,rank
 1k|10419|29,1k,Alex Noren,29,BMW Championship,302132,False,19
 1k|14139|29,1k,Justin Thomas,29,BMW Championship,299069,False,20
 1k|17536|29,1k,J.J. Spaun,29,BMW Championship,271727,False,21
-1k|6093|29,1k,Justin Rose,29,BMW Championship,272273,False,23
-1k|6430|29,1k,Adam Scott,29,BMW Championship,278437,False,24
-1k|12965|29,1k,Rickie Fowler,29,BMW Championship,252300,False,25
-1k|21891|29,1k,Kurt Kitayama,29,BMW Championship,243471,False,26
-1k|29767|29,1k,Ryan Gerard,29,BMW Championship,230956,False,29
-1k|14838|29,1k,Patrick Reed,29,BMW Championship,94638,False,27
-1k|13900|29,1k,Shane Lowry,29,BMW Championship,92622,False,28
+1k|6093|29,1k,Justin Rose,29,BMW Championship,272273,False,22
+1k|6430|29,1k,Adam Scott,29,BMW Championship,278437,False,23
+1k|12965|29,1k,Rickie Fowler,29,BMW Championship,252300,False,24
+1k|21891|29,1k,Kurt Kitayama,29,BMW Championship,243471,False,25
+1k|29433|29,1k,Jacob Bridgeman,29,BMW Championship,230168,False,29
+1k|29767|29,1k,Ryan Gerard,29,BMW Championship,230956,False,28
+1k|14838|29,1k,Patrick Reed,29,BMW Championship,94638,False,26
+1k|13900|29,1k,Shane Lowry,29,BMW Championship,92622,False,27
 1k|19195|29,1k,Jon Rahm,29,BMW Championship,0,False,3
-1k|19841|29,1k,Bryson DeChambeau,29,BMW Championship,0,False,22
 3.5k|15466|2,3.5k,Patrick Cantlay,2,AT&T Pebble Beach Pro-Am,344964,False,13
 3.5k|26651|2,3.5k,Cameron Young,2,AT&T Pebble Beach Pro-Am,286435,False,12
 3.5k|13562|2,3.5k,Hideki Matsuyama,2,AT&T Pebble Beach Pro-Am,301441,False,11
@@ -772,13 +772,14 @@ key,league,player,week,event,value,planned,rank
 3.5k|27774|2,3.5k,Chris Gotterup,2,AT&T Pebble Beach Pro-Am,274275,False,16
 3.5k|18841|2,3.5k,Viktor Hovland,2,AT&T Pebble Beach Pro-Am,284564,False,15
 3.5k|23604|2,3.5k,Wyndham Clark,2,AT&T Pebble Beach Pro-Am,285074,False,18
-3.5k|18634|2,3.5k,Maverick McNealy,2,AT&T Pebble Beach Pro-Am,290074,False,21
-3.5k|10419|2,3.5k,Alex Noren,2,AT&T Pebble Beach Pro-Am,252052,False,23
+3.5k|18634|2,3.5k,Maverick McNealy,2,AT&T Pebble Beach Pro-Am,290074,False,20
+3.5k|10419|2,3.5k,Alex Noren,2,AT&T Pebble Beach Pro-Am,252052,False,22
 3.5k|17536|2,3.5k,J.J. Spaun,2,AT&T Pebble Beach Pro-Am,246108,False,19
-3.5k|6093|2,3.5k,Justin Rose,2,AT&T Pebble Beach Pro-Am,241220,False,22
-3.5k|12965|2,3.5k,Rickie Fowler,2,AT&T Pebble Beach Pro-Am,212708,False,27
-3.5k|21891|2,3.5k,Kurt Kitayama,2,AT&T Pebble Beach Pro-Am,220298,False,25
-3.5k|29767|2,3.5k,Ryan Gerard,2,AT&T Pebble Beach Pro-Am,219112,False,29
+3.5k|6093|2,3.5k,Justin Rose,2,AT&T Pebble Beach Pro-Am,241220,False,21
+3.5k|12965|2,3.5k,Rickie Fowler,2,AT&T Pebble Beach Pro-Am,212708,False,26
+3.5k|21891|2,3.5k,Kurt Kitayama,2,AT&T Pebble Beach Pro-Am,220298,False,24
+3.5k|29767|2,3.5k,Ryan Gerard,2,AT&T Pebble Beach Pro-Am,219112,False,28
+3.5k|13872|2,3.5k,Keegan Bradley,2,AT&T Pebble Beach Pro-Am,178929,False,29
 3.5k|18417|2,3.5k,Scottie Scheffler,2,AT&T Pebble Beach Pro-Am,1378735,False,0
 3.5k|10091|2,3.5k,Rory McIlroy,2,AT&T Pebble Beach Pro-Am,485296,False,1
 3.5k|12294|2,3.5k,Tommy Fleetwood,2,AT&T Pebble Beach Pro-Am,410759,False,2
@@ -789,31 +790,30 @@ key,league,player,week,event,value,planned,rank
 3.5k|22085|2,3.5k,Collin Morikawa,2,AT&T Pebble Beach Pro-Am,355491,False,6
 3.5k|14578|2,3.5k,Russell Henley,2,AT&T Pebble Beach Pro-Am,344714,False,4
 3.5k|14139|2,3.5k,Justin Thomas,2,AT&T Pebble Beach Pro-Am,132039,False,17
-3.5k|14796|2,3.5k,Tyrrell Hatton,2,AT&T Pebble Beach Pro-Am,142595,False,28
-3.5k|6430|2,3.5k,Adam Scott,2,AT&T Pebble Beach Pro-Am,132937,False,24
-3.5k|14838|2,3.5k,Patrick Reed,2,AT&T Pebble Beach Pro-Am,94645,False,26
+3.5k|14796|2,3.5k,Tyrrell Hatton,2,AT&T Pebble Beach Pro-Am,142595,False,27
+3.5k|6430|2,3.5k,Adam Scott,2,AT&T Pebble Beach Pro-Am,132937,False,23
+3.5k|14838|2,3.5k,Patrick Reed,2,AT&T Pebble Beach Pro-Am,94645,False,25
 3.5k|19195|2,3.5k,Jon Rahm,2,AT&T Pebble Beach Pro-Am,0,False,5
-3.5k|19841|2,3.5k,Bryson DeChambeau,2,AT&T Pebble Beach Pro-Am,0,False,20
-3.5k|21891|3,3.5k,Kurt Kitayama,3,WM Phoenix Open,70472,False,25
+3.5k|21891|3,3.5k,Kurt Kitayama,3,WM Phoenix Open,70472,False,24
 3.5k|26651|3,3.5k,Cameron Young,3,WM Phoenix Open,103926,False,12
 3.5k|13562|3,3.5k,Hideki Matsuyama,3,WM Phoenix Open,106270,False,11
 3.5k|14609|3,3.5k,Si Woo Kim,3,WM Phoenix Open,95515,False,10
 3.5k|27774|3,3.5k,Chris Gotterup,3,WM Phoenix Open,86234,False,16
 3.5k|18841|3,3.5k,Viktor Hovland,3,WM Phoenix Open,70437,False,15
 3.5k|23604|3,3.5k,Wyndham Clark,3,WM Phoenix Open,85566,False,18
-3.5k|18634|3,3.5k,Maverick McNealy,3,WM Phoenix Open,89662,True,21
-3.5k|12965|3,3.5k,Rickie Fowler,3,WM Phoenix Open,65055,False,27
-3.5k|14838|3,3.5k,Patrick Reed,3,WM Phoenix Open,29173,False,26
-3.5k|29767|3,3.5k,Ryan Gerard,3,WM Phoenix Open,27504,False,29
+3.5k|18634|3,3.5k,Maverick McNealy,3,WM Phoenix Open,89662,True,20
+3.5k|12965|3,3.5k,Rickie Fowler,3,WM Phoenix Open,65055,False,26
+3.5k|14838|3,3.5k,Patrick Reed,3,WM Phoenix Open,29173,False,25
+3.5k|29767|3,3.5k,Ryan Gerard,3,WM Phoenix Open,27504,False,28
+3.5k|13872|3,3.5k,Keegan Bradley,3,WM Phoenix Open,24530,False,29
 3.5k|15466|3,3.5k,Patrick Cantlay,3,WM Phoenix Open,46697,False,13
 3.5k|23323|3,3.5k,Robert MacIntyre,3,WM Phoenix Open,38784,False,14
-3.5k|10419|3,3.5k,Alex Noren,3,WM Phoenix Open,29366,False,23
+3.5k|10419|3,3.5k,Alex Noren,3,WM Phoenix Open,29366,False,22
 3.5k|14139|3,3.5k,Justin Thomas,3,WM Phoenix Open,33847,False,17
 3.5k|17536|3,3.5k,J.J. Spaun,3,WM Phoenix Open,30345,False,19
-3.5k|14796|3,3.5k,Tyrrell Hatton,3,WM Phoenix Open,30750,False,28
-3.5k|6093|3,3.5k,Justin Rose,3,WM Phoenix Open,26512,False,22
-3.5k|6430|3,3.5k,Adam Scott,3,WM Phoenix Open,27596,False,24
-3.5k|19841|3,3.5k,Bryson DeChambeau,3,WM Phoenix Open,2174,False,20
+3.5k|14796|3,3.5k,Tyrrell Hatton,3,WM Phoenix Open,30750,False,27
+3.5k|6093|3,3.5k,Justin Rose,3,WM Phoenix Open,26512,False,21
+3.5k|6430|3,3.5k,Adam Scott,3,WM Phoenix Open,27596,False,23
 3.5k|19195|3,3.5k,Jon Rahm,3,WM Phoenix Open,2196,False,5
 3.5k|15466|4,3.5k,Patrick Cantlay,4,The Genesis Invitational,379527,False,13
 3.5k|26651|4,3.5k,Cameron Young,4,The Genesis Invitational,391331,False,12
@@ -823,14 +823,15 @@ key,league,player,week,event,value,planned,rank
 3.5k|27774|4,3.5k,Chris Gotterup,4,The Genesis Invitational,287721,False,16
 3.5k|18841|4,3.5k,Viktor Hovland,4,The Genesis Invitational,297719,False,15
 3.5k|23604|4,3.5k,Wyndham Clark,4,The Genesis Invitational,292379,False,18
-3.5k|18634|4,3.5k,Maverick McNealy,4,The Genesis Invitational,271999,False,21
-3.5k|10419|4,3.5k,Alex Noren,4,The Genesis Invitational,272338,False,23
+3.5k|18634|4,3.5k,Maverick McNealy,4,The Genesis Invitational,271999,False,20
+3.5k|10419|4,3.5k,Alex Noren,4,The Genesis Invitational,272338,False,22
 3.5k|17536|4,3.5k,J.J. Spaun,4,The Genesis Invitational,231671,False,19
-3.5k|6093|4,3.5k,Justin Rose,4,The Genesis Invitational,235559,False,22
-3.5k|6430|4,3.5k,Adam Scott,4,The Genesis Invitational,254446,False,24
-3.5k|12965|4,3.5k,Rickie Fowler,4,The Genesis Invitational,248991,False,27
-3.5k|21891|4,3.5k,Kurt Kitayama,4,The Genesis Invitational,233390,False,25
-3.5k|29767|4,3.5k,Ryan Gerard,4,The Genesis Invitational,198472,False,29
+3.5k|6093|4,3.5k,Justin Rose,4,The Genesis Invitational,235559,False,21
+3.5k|6430|4,3.5k,Adam Scott,4,The Genesis Invitational,254446,False,23
+3.5k|12965|4,3.5k,Rickie Fowler,4,The Genesis Invitational,248991,False,26
+3.5k|21891|4,3.5k,Kurt Kitayama,4,The Genesis Invitational,233390,False,24
+3.5k|29767|4,3.5k,Ryan Gerard,4,The Genesis Invitational,198472,False,28
+3.5k|13872|4,3.5k,Keegan Bradley,4,The Genesis Invitational,165628,False,29
 3.5k|18417|4,3.5k,Scottie Scheffler,4,The Genesis Invitational,1511984,False,0
 3.5k|10091|4,3.5k,Rory McIlroy,4,The Genesis Invitational,522898,False,1
 3.5k|12294|4,3.5k,Tommy Fleetwood,4,The Genesis Invitational,426342,False,2
@@ -841,13 +842,13 @@ key,league,player,week,event,value,planned,rank
 3.5k|22085|4,3.5k,Collin Morikawa,4,The Genesis Invitational,355091,False,6
 3.5k|14578|4,3.5k,Russell Henley,4,The Genesis Invitational,359379,False,4
 3.5k|14139|4,3.5k,Justin Thomas,4,The Genesis Invitational,143345,False,17
-3.5k|14796|4,3.5k,Tyrrell Hatton,4,The Genesis Invitational,134164,False,28
-3.5k|14838|4,3.5k,Patrick Reed,4,The Genesis Invitational,87253,False,26
+3.5k|14796|4,3.5k,Tyrrell Hatton,4,The Genesis Invitational,134164,False,27
+3.5k|14838|4,3.5k,Patrick Reed,4,The Genesis Invitational,87253,False,25
 3.5k|19195|4,3.5k,Jon Rahm,4,The Genesis Invitational,0,False,5
-3.5k|19841|4,3.5k,Bryson DeChambeau,4,The Genesis Invitational,0,False,20
-3.5k|29767|5,3.5k,Ryan Gerard,5,Cognizant Classic in The Palm Beaches,95646,False,29
-3.5k|14838|5,3.5k,Patrick Reed,5,Cognizant Classic in The Palm Beaches,38194,False,26
-3.5k|21891|5,3.5k,Kurt Kitayama,5,Cognizant Classic in The Palm Beaches,45403,False,25
+3.5k|29767|5,3.5k,Ryan Gerard,5,Cognizant Classic in The Palm Beaches,95646,False,28
+3.5k|14838|5,3.5k,Patrick Reed,5,Cognizant Classic in The Palm Beaches,38194,False,25
+3.5k|21891|5,3.5k,Kurt Kitayama,5,Cognizant Classic in The Palm Beaches,45403,False,24
+3.5k|13872|5,3.5k,Keegan Bradley,5,Cognizant Classic in The Palm Beaches,33336,False,29
 3.5k|15466|5,3.5k,Patrick Cantlay,5,Cognizant Classic in The Palm Beaches,60140,False,13
 3.5k|26651|5,3.5k,Cameron Young,5,Cognizant Classic in The Palm Beaches,62175,False,12
 3.5k|13562|5,3.5k,Hideki Matsuyama,5,Cognizant Classic in The Palm Beaches,53600,False,11
@@ -856,30 +857,30 @@ key,league,player,week,event,value,planned,rank
 3.5k|27774|5,3.5k,Chris Gotterup,5,Cognizant Classic in The Palm Beaches,51133,False,16
 3.5k|18841|5,3.5k,Viktor Hovland,5,Cognizant Classic in The Palm Beaches,42995,False,15
 3.5k|23604|5,3.5k,Wyndham Clark,5,Cognizant Classic in The Palm Beaches,54260,False,18
-3.5k|18634|5,3.5k,Maverick McNealy,5,Cognizant Classic in The Palm Beaches,47034,False,21
-3.5k|10419|5,3.5k,Alex Noren,5,Cognizant Classic in The Palm Beaches,46179,False,23
+3.5k|18634|5,3.5k,Maverick McNealy,5,Cognizant Classic in The Palm Beaches,47034,False,20
+3.5k|10419|5,3.5k,Alex Noren,5,Cognizant Classic in The Palm Beaches,46179,False,22
 3.5k|14139|5,3.5k,Justin Thomas,5,Cognizant Classic in The Palm Beaches,44191,False,17
 3.5k|17536|5,3.5k,J.J. Spaun,5,Cognizant Classic in The Palm Beaches,41679,False,19
-3.5k|14796|5,3.5k,Tyrrell Hatton,5,Cognizant Classic in The Palm Beaches,41210,False,28
-3.5k|6093|5,3.5k,Justin Rose,5,Cognizant Classic in The Palm Beaches,35396,False,22
-3.5k|6430|5,3.5k,Adam Scott,5,Cognizant Classic in The Palm Beaches,41869,False,24
-3.5k|12965|5,3.5k,Rickie Fowler,5,Cognizant Classic in The Palm Beaches,42258,False,27
-3.5k|19841|5,3.5k,Bryson DeChambeau,5,Cognizant Classic in The Palm Beaches,2694,False,20
+3.5k|14796|5,3.5k,Tyrrell Hatton,5,Cognizant Classic in The Palm Beaches,41210,False,27
+3.5k|6093|5,3.5k,Justin Rose,5,Cognizant Classic in The Palm Beaches,35396,False,21
+3.5k|6430|5,3.5k,Adam Scott,5,Cognizant Classic in The Palm Beaches,41869,False,23
+3.5k|12965|5,3.5k,Rickie Fowler,5,Cognizant Classic in The Palm Beaches,42258,False,26
 3.5k|19195|5,3.5k,Jon Rahm,5,Cognizant Classic in The Palm Beaches,2994,False,5
 3.5k|26651|6,3.5k,Cameron Young,6,Cadillac Championship,393419,True,12
 3.5k|13562|6,3.5k,Hideki Matsuyama,6,Cadillac Championship,321735,False,11
 3.5k|14609|6,3.5k,Si Woo Kim,6,Cadillac Championship,337626,False,10
 3.5k|27774|6,3.5k,Chris Gotterup,6,Cadillac Championship,296364,False,16
 3.5k|18841|6,3.5k,Viktor Hovland,6,Cadillac Championship,288819,False,15
-3.5k|18634|6,3.5k,Maverick McNealy,6,Cadillac Championship,276918,False,21
-3.5k|10419|6,3.5k,Alex Noren,6,Cadillac Championship,279397,False,23
+3.5k|18634|6,3.5k,Maverick McNealy,6,Cadillac Championship,276918,False,20
+3.5k|10419|6,3.5k,Alex Noren,6,Cadillac Championship,279397,False,22
 3.5k|14139|6,3.5k,Justin Thomas,6,Cadillac Championship,278515,False,17
 3.5k|17536|6,3.5k,J.J. Spaun,6,Cadillac Championship,276756,False,19
-3.5k|6093|6,3.5k,Justin Rose,6,Cadillac Championship,230795,False,22
-3.5k|6430|6,3.5k,Adam Scott,6,Cadillac Championship,269931,False,24
-3.5k|12965|6,3.5k,Rickie Fowler,6,Cadillac Championship,250103,False,27
-3.5k|21891|6,3.5k,Kurt Kitayama,6,Cadillac Championship,248052,False,25
-3.5k|29767|6,3.5k,Ryan Gerard,6,Cadillac Championship,223276,False,29
+3.5k|6093|6,3.5k,Justin Rose,6,Cadillac Championship,230795,False,21
+3.5k|6430|6,3.5k,Adam Scott,6,Cadillac Championship,269931,False,23
+3.5k|12965|6,3.5k,Rickie Fowler,6,Cadillac Championship,250103,False,26
+3.5k|21891|6,3.5k,Kurt Kitayama,6,Cadillac Championship,248052,False,24
+3.5k|29767|6,3.5k,Ryan Gerard,6,Cadillac Championship,223276,False,28
+3.5k|13872|6,3.5k,Keegan Bradley,6,Cadillac Championship,193004,False,29
 3.5k|18417|6,3.5k,Scottie Scheffler,6,Cadillac Championship,1423295,False,0
 3.5k|12294|6,3.5k,Tommy Fleetwood,6,Cadillac Championship,429307,False,2
 3.5k|19483|6,3.5k,Sam Burns,6,Cadillac Championship,363331,False,3
@@ -892,12 +893,12 @@ key,league,player,week,event,value,planned,rank
 3.5k|15466|6,3.5k,Patrick Cantlay,6,Cadillac Championship,202676,False,13
 3.5k|23323|6,3.5k,Robert MacIntyre,6,Cadillac Championship,179664,False,14
 3.5k|23604|6,3.5k,Wyndham Clark,6,Cadillac Championship,170254,False,18
-3.5k|14796|6,3.5k,Tyrrell Hatton,6,Cadillac Championship,143650,False,28
-3.5k|14838|6,3.5k,Patrick Reed,6,Cadillac Championship,106879,False,26
+3.5k|14796|6,3.5k,Tyrrell Hatton,6,Cadillac Championship,143650,False,27
+3.5k|14838|6,3.5k,Patrick Reed,6,Cadillac Championship,106879,False,25
 3.5k|19195|6,3.5k,Jon Rahm,6,Cadillac Championship,0,False,5
-3.5k|19841|6,3.5k,Bryson DeChambeau,6,Cadillac Championship,0,False,20
-3.5k|21891|7,3.5k,Kurt Kitayama,7,THE PLAYERS Championship,260113,False,25
-3.5k|29767|7,3.5k,Ryan Gerard,7,THE PLAYERS Championship,254677,False,29
+3.5k|21891|7,3.5k,Kurt Kitayama,7,THE PLAYERS Championship,260113,False,24
+3.5k|29767|7,3.5k,Ryan Gerard,7,THE PLAYERS Championship,254677,False,28
+3.5k|13872|7,3.5k,Keegan Bradley,7,THE PLAYERS Championship,249234,False,29
 3.5k|15466|7,3.5k,Patrick Cantlay,7,THE PLAYERS Championship,385953,False,13
 3.5k|26651|7,3.5k,Cameron Young,7,THE PLAYERS Championship,404527,False,12
 3.5k|13562|7,3.5k,Hideki Matsuyama,7,THE PLAYERS Championship,421992,False,11
@@ -906,26 +907,25 @@ key,league,player,week,event,value,planned,rank
 3.5k|27774|7,3.5k,Chris Gotterup,7,THE PLAYERS Championship,332942,False,16
 3.5k|18841|7,3.5k,Viktor Hovland,7,THE PLAYERS Championship,325647,False,15
 3.5k|23604|7,3.5k,Wyndham Clark,7,THE PLAYERS Championship,331781,False,18
-3.5k|18634|7,3.5k,Maverick McNealy,7,THE PLAYERS Championship,274134,False,21
-3.5k|10419|7,3.5k,Alex Noren,7,THE PLAYERS Championship,298723,False,23
+3.5k|18634|7,3.5k,Maverick McNealy,7,THE PLAYERS Championship,274134,False,20
+3.5k|10419|7,3.5k,Alex Noren,7,THE PLAYERS Championship,298723,False,22
 3.5k|14139|7,3.5k,Justin Thomas,7,THE PLAYERS Championship,259663,False,17
 3.5k|17536|7,3.5k,J.J. Spaun,7,THE PLAYERS Championship,314524,False,19
-3.5k|6093|7,3.5k,Justin Rose,7,THE PLAYERS Championship,266930,False,22
-3.5k|6430|7,3.5k,Adam Scott,7,THE PLAYERS Championship,254714,False,24
-3.5k|12965|7,3.5k,Rickie Fowler,7,THE PLAYERS Championship,212870,False,27
+3.5k|6093|7,3.5k,Justin Rose,7,THE PLAYERS Championship,266930,False,21
+3.5k|6430|7,3.5k,Adam Scott,7,THE PLAYERS Championship,254714,False,23
+3.5k|12965|7,3.5k,Rickie Fowler,7,THE PLAYERS Championship,212870,False,26
 3.5k|18417|7,3.5k,Scottie Scheffler,7,THE PLAYERS Championship,2018067,False,0
-3.5k|10091|7,3.5k,Rory McIlroy,7,THE PLAYERS Championship,615188,True,1
+3.5k|10091|7,3.5k,Rory McIlroy,7,THE PLAYERS Championship,615188,False,1
 3.5k|12294|7,3.5k,Tommy Fleetwood,7,THE PLAYERS Championship,546237,False,2
 3.5k|17646|7,3.5k,Matt Fitzpatrick,7,THE PLAYERS Championship,500130,False,9
 3.5k|19895|7,3.5k,Xander Schauffele,7,THE PLAYERS Championship,493755,False,7
 3.5k|19483|7,3.5k,Sam Burns,7,THE PLAYERS Championship,418902,False,3
-3.5k|23950|7,3.5k,Ludvig Aberg,7,THE PLAYERS Championship,487539,False,8
+3.5k|23950|7,3.5k,Ludvig Aberg,7,THE PLAYERS Championship,487539,True,8
 3.5k|14578|7,3.5k,Russell Henley,7,THE PLAYERS Championship,418340,False,4
 3.5k|22085|7,3.5k,Collin Morikawa,7,THE PLAYERS Championship,334140,False,6
-3.5k|14796|7,3.5k,Tyrrell Hatton,7,THE PLAYERS Championship,208887,False,28
-3.5k|14838|7,3.5k,Patrick Reed,7,THE PLAYERS Championship,130788,False,26
+3.5k|14796|7,3.5k,Tyrrell Hatton,7,THE PLAYERS Championship,208887,False,27
+3.5k|14838|7,3.5k,Patrick Reed,7,THE PLAYERS Championship,130788,False,25
 3.5k|19195|7,3.5k,Jon Rahm,7,THE PLAYERS Championship,0,False,5
-3.5k|19841|7,3.5k,Bryson DeChambeau,7,THE PLAYERS Championship,0,False,20
 3.5k|15466|8,3.5k,Patrick Cantlay,8,Arnold Palmer Invitational presented by Mastercard,376711,False,13
 3.5k|26651|8,3.5k,Cameron Young,8,Arnold Palmer Invitational presented by Mastercard,347495,False,12
 3.5k|13562|8,3.5k,Hideki Matsuyama,8,Arnold Palmer Invitational presented by Mastercard,314394,False,11
@@ -933,15 +933,16 @@ key,league,player,week,event,value,planned,rank
 3.5k|23323|8,3.5k,Robert MacIntyre,8,Arnold Palmer Invitational presented by Mastercard,319876,False,14
 3.5k|27774|8,3.5k,Chris Gotterup,8,Arnold Palmer Invitational presented by Mastercard,287755,False,16
 3.5k|18841|8,3.5k,Viktor Hovland,8,Arnold Palmer Invitational presented by Mastercard,271588,False,15
-3.5k|18634|8,3.5k,Maverick McNealy,8,Arnold Palmer Invitational presented by Mastercard,253942,False,21
-3.5k|10419|8,3.5k,Alex Noren,8,Arnold Palmer Invitational presented by Mastercard,245335,False,23
+3.5k|18634|8,3.5k,Maverick McNealy,8,Arnold Palmer Invitational presented by Mastercard,253942,False,20
+3.5k|10419|8,3.5k,Alex Noren,8,Arnold Palmer Invitational presented by Mastercard,245335,False,22
 3.5k|14139|8,3.5k,Justin Thomas,8,Arnold Palmer Invitational presented by Mastercard,223870,False,17
 3.5k|17536|8,3.5k,J.J. Spaun,8,Arnold Palmer Invitational presented by Mastercard,245967,False,19
-3.5k|6093|8,3.5k,Justin Rose,8,Arnold Palmer Invitational presented by Mastercard,227034,False,22
-3.5k|6430|8,3.5k,Adam Scott,8,Arnold Palmer Invitational presented by Mastercard,228313,False,24
-3.5k|12965|8,3.5k,Rickie Fowler,8,Arnold Palmer Invitational presented by Mastercard,255483,False,27
-3.5k|21891|8,3.5k,Kurt Kitayama,8,Arnold Palmer Invitational presented by Mastercard,232617,False,25
-3.5k|29767|8,3.5k,Ryan Gerard,8,Arnold Palmer Invitational presented by Mastercard,212518,False,29
+3.5k|6093|8,3.5k,Justin Rose,8,Arnold Palmer Invitational presented by Mastercard,227034,False,21
+3.5k|6430|8,3.5k,Adam Scott,8,Arnold Palmer Invitational presented by Mastercard,228313,False,23
+3.5k|12965|8,3.5k,Rickie Fowler,8,Arnold Palmer Invitational presented by Mastercard,255483,False,26
+3.5k|21891|8,3.5k,Kurt Kitayama,8,Arnold Palmer Invitational presented by Mastercard,232617,False,24
+3.5k|29767|8,3.5k,Ryan Gerard,8,Arnold Palmer Invitational presented by Mastercard,212518,False,28
+3.5k|13872|8,3.5k,Keegan Bradley,8,Arnold Palmer Invitational presented by Mastercard,212447,False,29
 3.5k|18417|8,3.5k,Scottie Scheffler,8,Arnold Palmer Invitational presented by Mastercard,1551889,False,0
 3.5k|10091|8,3.5k,Rory McIlroy,8,Arnold Palmer Invitational presented by Mastercard,541354,False,1
 3.5k|12294|8,3.5k,Tommy Fleetwood,8,Arnold Palmer Invitational presented by Mastercard,393630,False,2
@@ -952,51 +953,50 @@ key,league,player,week,event,value,planned,rank
 3.5k|22085|8,3.5k,Collin Morikawa,8,Arnold Palmer Invitational presented by Mastercard,367655,False,6
 3.5k|14578|8,3.5k,Russell Henley,8,Arnold Palmer Invitational presented by Mastercard,412944,True,4
 3.5k|23604|8,3.5k,Wyndham Clark,8,Arnold Palmer Invitational presented by Mastercard,173163,False,18
-3.5k|14796|8,3.5k,Tyrrell Hatton,8,Arnold Palmer Invitational presented by Mastercard,157964,False,28
-3.5k|14838|8,3.5k,Patrick Reed,8,Arnold Palmer Invitational presented by Mastercard,96459,False,26
+3.5k|14796|8,3.5k,Tyrrell Hatton,8,Arnold Palmer Invitational presented by Mastercard,157964,False,27
+3.5k|14838|8,3.5k,Patrick Reed,8,Arnold Palmer Invitational presented by Mastercard,96459,False,25
 3.5k|19195|8,3.5k,Jon Rahm,8,Arnold Palmer Invitational presented by Mastercard,0,False,5
-3.5k|19841|8,3.5k,Bryson DeChambeau,8,Arnold Palmer Invitational presented by Mastercard,0,False,20
-3.5k|21891|9,3.5k,Kurt Kitayama,9,Texas Children's Houston Open,74947,False,25
-3.5k|29767|9,3.5k,Ryan Gerard,9,Texas Children's Houston Open,78666,False,29
+3.5k|21891|9,3.5k,Kurt Kitayama,9,Texas Children's Houston Open,74947,False,24
+3.5k|29767|9,3.5k,Ryan Gerard,9,Texas Children's Houston Open,78666,False,28
 3.5k|27774|9,3.5k,Chris Gotterup,9,Texas Children's Houston Open,115403,True,16
 3.5k|23604|9,3.5k,Wyndham Clark,9,Texas Children's Houston Open,102740,False,18
-3.5k|6430|9,3.5k,Adam Scott,9,Texas Children's Houston Open,72344,False,24
-3.5k|12965|9,3.5k,Rickie Fowler,9,Texas Children's Houston Open,70466,False,27
-3.5k|14838|9,3.5k,Patrick Reed,9,Texas Children's Houston Open,30572,False,26
+3.5k|6430|9,3.5k,Adam Scott,9,Texas Children's Houston Open,72344,False,23
+3.5k|12965|9,3.5k,Rickie Fowler,9,Texas Children's Houston Open,70466,False,26
+3.5k|14838|9,3.5k,Patrick Reed,9,Texas Children's Houston Open,30572,False,25
+3.5k|13872|9,3.5k,Keegan Bradley,9,Texas Children's Houston Open,28261,False,29
 3.5k|15466|9,3.5k,Patrick Cantlay,9,Texas Children's Houston Open,55882,False,13
 3.5k|26651|9,3.5k,Cameron Young,9,Texas Children's Houston Open,52139,False,12
 3.5k|13562|9,3.5k,Hideki Matsuyama,9,Texas Children's Houston Open,50571,False,11
 3.5k|14609|9,3.5k,Si Woo Kim,9,Texas Children's Houston Open,47074,False,10
 3.5k|23323|9,3.5k,Robert MacIntyre,9,Texas Children's Houston Open,42094,False,14
 3.5k|18841|9,3.5k,Viktor Hovland,9,Texas Children's Houston Open,45086,False,15
-3.5k|18634|9,3.5k,Maverick McNealy,9,Texas Children's Houston Open,39885,False,21
-3.5k|10419|9,3.5k,Alex Noren,9,Texas Children's Houston Open,39332,False,23
+3.5k|18634|9,3.5k,Maverick McNealy,9,Texas Children's Houston Open,39885,False,20
+3.5k|10419|9,3.5k,Alex Noren,9,Texas Children's Houston Open,39332,False,22
 3.5k|14139|9,3.5k,Justin Thomas,9,Texas Children's Houston Open,39998,False,17
 3.5k|17536|9,3.5k,J.J. Spaun,9,Texas Children's Houston Open,35865,False,19
-3.5k|14796|9,3.5k,Tyrrell Hatton,9,Texas Children's Houston Open,40388,False,28
-3.5k|6093|9,3.5k,Justin Rose,9,Texas Children's Houston Open,35043,False,22
-3.5k|19841|9,3.5k,Bryson DeChambeau,9,Texas Children's Houston Open,2317,False,20
+3.5k|14796|9,3.5k,Tyrrell Hatton,9,Texas Children's Houston Open,40388,False,27
+3.5k|6093|9,3.5k,Justin Rose,9,Texas Children's Houston Open,35043,False,21
 3.5k|19195|9,3.5k,Jon Rahm,9,Texas Children's Houston Open,2694,False,5
 3.5k|13562|10,3.5k,Hideki Matsuyama,10,Valero Texas Open,110385,False,11
-3.5k|14609|10,3.5k,Si Woo Kim,10,Valero Texas Open,128162,True,10
+3.5k|14609|10,3.5k,Si Woo Kim,10,Valero Texas Open,128162,False,10
 3.5k|23323|10,3.5k,Robert MacIntyre,10,Valero Texas Open,113331,False,14
-3.5k|18634|10,3.5k,Maverick McNealy,10,Valero Texas Open,93343,False,21
-3.5k|10419|10,3.5k,Alex Noren,10,Valero Texas Open,91031,False,23
+3.5k|18634|10,3.5k,Maverick McNealy,10,Valero Texas Open,93343,False,20
+3.5k|10419|10,3.5k,Alex Noren,10,Valero Texas Open,91031,True,22
 3.5k|17536|10,3.5k,J.J. Spaun,10,Valero Texas Open,93476,False,19
-3.5k|12965|10,3.5k,Rickie Fowler,10,Valero Texas Open,69057,False,27
-3.5k|14838|10,3.5k,Patrick Reed,10,Valero Texas Open,36259,False,26
-3.5k|21891|10,3.5k,Kurt Kitayama,10,Valero Texas Open,31134,False,25
-3.5k|29767|10,3.5k,Ryan Gerard,10,Valero Texas Open,35636,False,29
+3.5k|12965|10,3.5k,Rickie Fowler,10,Valero Texas Open,69057,False,26
+3.5k|14838|10,3.5k,Patrick Reed,10,Valero Texas Open,36259,False,25
+3.5k|21891|10,3.5k,Kurt Kitayama,10,Valero Texas Open,31134,False,24
+3.5k|29767|10,3.5k,Ryan Gerard,10,Valero Texas Open,35636,False,28
+3.5k|13872|10,3.5k,Keegan Bradley,10,Valero Texas Open,26853,False,29
 3.5k|15466|10,3.5k,Patrick Cantlay,10,Valero Texas Open,51157,False,13
 3.5k|26651|10,3.5k,Cameron Young,10,Valero Texas Open,51260,False,12
 3.5k|27774|10,3.5k,Chris Gotterup,10,Valero Texas Open,40141,False,16
 3.5k|18841|10,3.5k,Viktor Hovland,10,Valero Texas Open,40950,False,15
 3.5k|23604|10,3.5k,Wyndham Clark,10,Valero Texas Open,39452,False,18
 3.5k|14139|10,3.5k,Justin Thomas,10,Valero Texas Open,37776,False,17
-3.5k|14796|10,3.5k,Tyrrell Hatton,10,Valero Texas Open,33810,False,28
-3.5k|6093|10,3.5k,Justin Rose,10,Valero Texas Open,31335,False,22
-3.5k|6430|10,3.5k,Adam Scott,10,Valero Texas Open,33235,False,24
-3.5k|19841|10,3.5k,Bryson DeChambeau,10,Valero Texas Open,2059,False,20
+3.5k|14796|10,3.5k,Tyrrell Hatton,10,Valero Texas Open,33810,False,27
+3.5k|6093|10,3.5k,Justin Rose,10,Valero Texas Open,31335,False,21
+3.5k|6430|10,3.5k,Adam Scott,10,Valero Texas Open,33235,False,23
 3.5k|19195|10,3.5k,Jon Rahm,10,Valero Texas Open,2571,False,5
 3.5k|19195|11,3.5k,Jon Rahm,11,Masters Tournament,534728,False,5
 3.5k|18417|11,3.5k,Scottie Scheffler,11,Masters Tournament,2234863,True,0
@@ -1016,35 +1016,36 @@ key,league,player,week,event,value,planned,rank
 3.5k|27774|11,3.5k,Chris Gotterup,11,Masters Tournament,321037,False,16
 3.5k|18841|11,3.5k,Viktor Hovland,11,Masters Tournament,352066,False,15
 3.5k|23604|11,3.5k,Wyndham Clark,11,Masters Tournament,307707,False,18
-3.5k|18634|11,3.5k,Maverick McNealy,11,Masters Tournament,296465,False,21
-3.5k|10419|11,3.5k,Alex Noren,11,Masters Tournament,252970,False,23
+3.5k|18634|11,3.5k,Maverick McNealy,11,Masters Tournament,296465,False,20
+3.5k|10419|11,3.5k,Alex Noren,11,Masters Tournament,252970,False,22
 3.5k|14139|11,3.5k,Justin Thomas,11,Masters Tournament,274794,False,17
 3.5k|17536|11,3.5k,J.J. Spaun,11,Masters Tournament,271676,False,19
-3.5k|14796|11,3.5k,Tyrrell Hatton,11,Masters Tournament,234289,False,28
-3.5k|6093|11,3.5k,Justin Rose,11,Masters Tournament,297112,False,22
-3.5k|6430|11,3.5k,Adam Scott,11,Masters Tournament,245462,False,24
-3.5k|14838|11,3.5k,Patrick Reed,11,Masters Tournament,256976,False,26
-3.5k|21891|11,3.5k,Kurt Kitayama,11,Masters Tournament,214227,False,25
-3.5k|29767|11,3.5k,Ryan Gerard,11,Masters Tournament,210138,False,29
-3.5k|19841|11,3.5k,Bryson DeChambeau,11,Masters Tournament,308498,False,20
-3.5k|12965|11,3.5k,Rickie Fowler,11,Masters Tournament,212357,False,27
+3.5k|14796|11,3.5k,Tyrrell Hatton,11,Masters Tournament,234289,False,27
+3.5k|6093|11,3.5k,Justin Rose,11,Masters Tournament,297112,False,21
+3.5k|6430|11,3.5k,Adam Scott,11,Masters Tournament,245462,False,23
+3.5k|14838|11,3.5k,Patrick Reed,11,Masters Tournament,256976,False,25
+3.5k|21891|11,3.5k,Kurt Kitayama,11,Masters Tournament,214227,False,24
+3.5k|29767|11,3.5k,Ryan Gerard,11,Masters Tournament,210138,False,28
+3.5k|13872|11,3.5k,Keegan Bradley,11,Masters Tournament,207712,False,29
+3.5k|12965|11,3.5k,Rickie Fowler,11,Masters Tournament,212357,False,26
 3.5k|15466|12,3.5k,Patrick Cantlay,12,RBC Heritage,380952,False,13
 3.5k|26651|12,3.5k,Cameron Young,12,RBC Heritage,314425,False,12
-3.5k|14609|12,3.5k,Si Woo Kim,12,RBC Heritage,329218,False,10
+3.5k|14609|12,3.5k,Si Woo Kim,12,RBC Heritage,329218,True,10
 3.5k|23323|12,3.5k,Robert MacIntyre,12,RBC Heritage,276132,False,14
 3.5k|27774|12,3.5k,Chris Gotterup,12,RBC Heritage,281424,False,16
 3.5k|18841|12,3.5k,Viktor Hovland,12,RBC Heritage,264404,False,15
 3.5k|23604|12,3.5k,Wyndham Clark,12,RBC Heritage,296350,False,18
-3.5k|18634|12,3.5k,Maverick McNealy,12,RBC Heritage,279129,False,21
-3.5k|10419|12,3.5k,Alex Noren,12,RBC Heritage,274068,False,23
+3.5k|18634|12,3.5k,Maverick McNealy,12,RBC Heritage,279129,False,20
+3.5k|10419|12,3.5k,Alex Noren,12,RBC Heritage,274068,False,22
 3.5k|14139|12,3.5k,Justin Thomas,12,RBC Heritage,259345,False,17
 3.5k|17536|12,3.5k,J.J. Spaun,12,RBC Heritage,248417,False,19
-3.5k|12965|12,3.5k,Rickie Fowler,12,RBC Heritage,226413,False,27
-3.5k|21891|12,3.5k,Kurt Kitayama,12,RBC Heritage,219729,False,25
-3.5k|29767|12,3.5k,Ryan Gerard,12,RBC Heritage,209992,False,29
+3.5k|12965|12,3.5k,Rickie Fowler,12,RBC Heritage,226413,False,26
+3.5k|21891|12,3.5k,Kurt Kitayama,12,RBC Heritage,219729,False,24
+3.5k|29767|12,3.5k,Ryan Gerard,12,RBC Heritage,209992,False,28
+3.5k|13872|12,3.5k,Keegan Bradley,12,RBC Heritage,188310,False,29
 3.5k|18417|12,3.5k,Scottie Scheffler,12,RBC Heritage,1433197,False,0
 3.5k|12294|12,3.5k,Tommy Fleetwood,12,RBC Heritage,403706,False,2
-3.5k|17646|12,3.5k,Matt Fitzpatrick,12,RBC Heritage,403054,True,9
+3.5k|17646|12,3.5k,Matt Fitzpatrick,12,RBC Heritage,403054,False,9
 3.5k|19895|12,3.5k,Xander Schauffele,12,RBC Heritage,347467,False,7
 3.5k|19483|12,3.5k,Sam Burns,12,RBC Heritage,368257,False,3
 3.5k|23950|12,3.5k,Ludvig Aberg,12,RBC Heritage,360549,False,8
@@ -1052,53 +1053,52 @@ key,league,player,week,event,value,planned,rank
 3.5k|14578|12,3.5k,Russell Henley,12,RBC Heritage,349308,False,4
 3.5k|10091|12,3.5k,Rory McIlroy,12,RBC Heritage,273985,False,1
 3.5k|13562|12,3.5k,Hideki Matsuyama,12,RBC Heritage,156757,False,11
-3.5k|14796|12,3.5k,Tyrrell Hatton,12,RBC Heritage,137313,False,28
-3.5k|6093|12,3.5k,Justin Rose,12,RBC Heritage,129405,False,22
-3.5k|6430|12,3.5k,Adam Scott,12,RBC Heritage,128609,False,24
-3.5k|14838|12,3.5k,Patrick Reed,12,RBC Heritage,84919,False,26
+3.5k|14796|12,3.5k,Tyrrell Hatton,12,RBC Heritage,137313,False,27
+3.5k|6093|12,3.5k,Justin Rose,12,RBC Heritage,129405,False,21
+3.5k|6430|12,3.5k,Adam Scott,12,RBC Heritage,128609,False,23
+3.5k|14838|12,3.5k,Patrick Reed,12,RBC Heritage,84919,False,25
 3.5k|19195|12,3.5k,Jon Rahm,12,RBC Heritage,0,False,5
-3.5k|19841|12,3.5k,Bryson DeChambeau,12,RBC Heritage,0,False,20
 3.5k|14609|13,3.5k,Si Woo Kim,13,THE CJ CUP Byron Nelson,109715,False,10
 3.5k|23604|13,3.5k,Wyndham Clark,13,THE CJ CUP Byron Nelson,97690,True,18
-3.5k|14838|13,3.5k,Patrick Reed,13,THE CJ CUP Byron Nelson,33718,False,26
-3.5k|21891|13,3.5k,Kurt Kitayama,13,THE CJ CUP Byron Nelson,39599,False,25
-3.5k|29767|13,3.5k,Ryan Gerard,13,THE CJ CUP Byron Nelson,35124,False,29
+3.5k|14838|13,3.5k,Patrick Reed,13,THE CJ CUP Byron Nelson,33718,False,25
+3.5k|21891|13,3.5k,Kurt Kitayama,13,THE CJ CUP Byron Nelson,39599,False,24
+3.5k|29767|13,3.5k,Ryan Gerard,13,THE CJ CUP Byron Nelson,35124,False,28
+3.5k|13872|13,3.5k,Keegan Bradley,13,THE CJ CUP Byron Nelson,32863,False,29
 3.5k|15466|13,3.5k,Patrick Cantlay,13,THE CJ CUP Byron Nelson,57747,False,13
 3.5k|26651|13,3.5k,Cameron Young,13,THE CJ CUP Byron Nelson,51076,False,12
 3.5k|13562|13,3.5k,Hideki Matsuyama,13,THE CJ CUP Byron Nelson,47493,False,11
 3.5k|23323|13,3.5k,Robert MacIntyre,13,THE CJ CUP Byron Nelson,47231,False,14
 3.5k|27774|13,3.5k,Chris Gotterup,13,THE CJ CUP Byron Nelson,41973,False,16
 3.5k|18841|13,3.5k,Viktor Hovland,13,THE CJ CUP Byron Nelson,40531,False,15
-3.5k|18634|13,3.5k,Maverick McNealy,13,THE CJ CUP Byron Nelson,37944,False,21
-3.5k|10419|13,3.5k,Alex Noren,13,THE CJ CUP Byron Nelson,38112,False,23
+3.5k|18634|13,3.5k,Maverick McNealy,13,THE CJ CUP Byron Nelson,37944,False,20
+3.5k|10419|13,3.5k,Alex Noren,13,THE CJ CUP Byron Nelson,38112,False,22
 3.5k|14139|13,3.5k,Justin Thomas,13,THE CJ CUP Byron Nelson,39194,False,17
 3.5k|17536|13,3.5k,J.J. Spaun,13,THE CJ CUP Byron Nelson,36604,False,19
-3.5k|14796|13,3.5k,Tyrrell Hatton,13,THE CJ CUP Byron Nelson,36680,False,28
-3.5k|6093|13,3.5k,Justin Rose,13,THE CJ CUP Byron Nelson,32228,False,22
-3.5k|6430|13,3.5k,Adam Scott,13,THE CJ CUP Byron Nelson,31754,False,24
-3.5k|12965|13,3.5k,Rickie Fowler,13,THE CJ CUP Byron Nelson,32032,False,27
-3.5k|19841|13,3.5k,Bryson DeChambeau,13,THE CJ CUP Byron Nelson,2465,False,20
+3.5k|14796|13,3.5k,Tyrrell Hatton,13,THE CJ CUP Byron Nelson,36680,False,27
+3.5k|6093|13,3.5k,Justin Rose,13,THE CJ CUP Byron Nelson,32228,False,21
+3.5k|6430|13,3.5k,Adam Scott,13,THE CJ CUP Byron Nelson,31754,False,23
+3.5k|12965|13,3.5k,Rickie Fowler,13,THE CJ CUP Byron Nelson,32032,False,26
 3.5k|19195|13,3.5k,Jon Rahm,13,THE CJ CUP Byron Nelson,2611,False,5
+3.5k|13872|14,3.5k,Keegan Bradley,14,Valspar Championship,62212,False,29
 3.5k|15466|14,3.5k,Patrick Cantlay,14,Valspar Championship,143887,False,13
 3.5k|18841|14,3.5k,Viktor Hovland,14,Valspar Championship,89984,True,15
 3.5k|23604|14,3.5k,Wyndham Clark,14,Valspar Championship,91604,False,18
 3.5k|14139|14,3.5k,Justin Thomas,14,Valspar Championship,72928,False,17
 3.5k|17536|14,3.5k,J.J. Spaun,14,Valspar Championship,68254,False,19
-3.5k|14838|14,3.5k,Patrick Reed,14,Valspar Championship,32444,False,26
-3.5k|21891|14,3.5k,Kurt Kitayama,14,Valspar Championship,27485,False,25
-3.5k|29767|14,3.5k,Ryan Gerard,14,Valspar Championship,26825,False,29
+3.5k|14838|14,3.5k,Patrick Reed,14,Valspar Championship,32444,False,25
+3.5k|21891|14,3.5k,Kurt Kitayama,14,Valspar Championship,27485,False,24
+3.5k|29767|14,3.5k,Ryan Gerard,14,Valspar Championship,26825,False,28
 3.5k|26651|14,3.5k,Cameron Young,14,Valspar Championship,42963,False,12
 3.5k|13562|14,3.5k,Hideki Matsuyama,14,Valspar Championship,44156,False,11
 3.5k|14609|14,3.5k,Si Woo Kim,14,Valspar Championship,41350,False,10
 3.5k|23323|14,3.5k,Robert MacIntyre,14,Valspar Championship,43086,False,14
 3.5k|27774|14,3.5k,Chris Gotterup,14,Valspar Championship,37055,False,16
-3.5k|18634|14,3.5k,Maverick McNealy,14,Valspar Championship,33946,False,21
-3.5k|10419|14,3.5k,Alex Noren,14,Valspar Championship,35721,False,23
-3.5k|14796|14,3.5k,Tyrrell Hatton,14,Valspar Championship,28259,False,28
-3.5k|6093|14,3.5k,Justin Rose,14,Valspar Championship,27174,False,22
-3.5k|6430|14,3.5k,Adam Scott,14,Valspar Championship,30085,False,24
-3.5k|12965|14,3.5k,Rickie Fowler,14,Valspar Championship,27199,False,27
-3.5k|19841|14,3.5k,Bryson DeChambeau,14,Valspar Championship,2299,False,20
+3.5k|18634|14,3.5k,Maverick McNealy,14,Valspar Championship,33946,False,20
+3.5k|10419|14,3.5k,Alex Noren,14,Valspar Championship,35721,False,22
+3.5k|14796|14,3.5k,Tyrrell Hatton,14,Valspar Championship,28259,False,27
+3.5k|6093|14,3.5k,Justin Rose,14,Valspar Championship,27174,False,21
+3.5k|6430|14,3.5k,Adam Scott,14,Valspar Championship,30085,False,23
+3.5k|12965|14,3.5k,Rickie Fowler,14,Valspar Championship,27199,False,26
 3.5k|19195|14,3.5k,Jon Rahm,14,Valspar Championship,2545,False,5
 3.5k|15466|15,3.5k,Patrick Cantlay,15,Truist Championship,360389,False,13
 3.5k|26651|15,3.5k,Cameron Young,15,Truist Championship,340413,False,12
@@ -1107,15 +1107,16 @@ key,league,player,week,event,value,planned,rank
 3.5k|23323|15,3.5k,Robert MacIntyre,15,Truist Championship,296187,False,14
 3.5k|27774|15,3.5k,Chris Gotterup,15,Truist Championship,306715,False,16
 3.5k|18841|15,3.5k,Viktor Hovland,15,Truist Championship,295170,False,15
-3.5k|18634|15,3.5k,Maverick McNealy,15,Truist Championship,275985,False,21
-3.5k|10419|15,3.5k,Alex Noren,15,Truist Championship,269246,False,23
+3.5k|18634|15,3.5k,Maverick McNealy,15,Truist Championship,275985,False,20
+3.5k|10419|15,3.5k,Alex Noren,15,Truist Championship,269246,False,22
 3.5k|14139|15,3.5k,Justin Thomas,15,Truist Championship,286783,False,17
 3.5k|17536|15,3.5k,J.J. Spaun,15,Truist Championship,296268,True,19
-3.5k|6093|15,3.5k,Justin Rose,15,Truist Championship,234226,False,22
-3.5k|6430|15,3.5k,Adam Scott,15,Truist Championship,247208,False,24
-3.5k|12965|15,3.5k,Rickie Fowler,15,Truist Championship,252993,False,27
-3.5k|21891|15,3.5k,Kurt Kitayama,15,Truist Championship,220244,False,25
-3.5k|29767|15,3.5k,Ryan Gerard,15,Truist Championship,212496,False,29
+3.5k|6093|15,3.5k,Justin Rose,15,Truist Championship,234226,False,21
+3.5k|6430|15,3.5k,Adam Scott,15,Truist Championship,247208,False,23
+3.5k|12965|15,3.5k,Rickie Fowler,15,Truist Championship,252993,False,26
+3.5k|21891|15,3.5k,Kurt Kitayama,15,Truist Championship,220244,False,24
+3.5k|29767|15,3.5k,Ryan Gerard,15,Truist Championship,212496,False,28
+3.5k|13872|15,3.5k,Keegan Bradley,15,Truist Championship,209227,False,29
 3.5k|10091|15,3.5k,Rory McIlroy,15,Truist Championship,504753,False,1
 3.5k|12294|15,3.5k,Tommy Fleetwood,15,Truist Championship,439133,False,2
 3.5k|17646|15,3.5k,Matt Fitzpatrick,15,Truist Championship,374208,False,9
@@ -1126,10 +1127,9 @@ key,league,player,week,event,value,planned,rank
 3.5k|22085|15,3.5k,Collin Morikawa,15,Truist Championship,201471,False,6
 3.5k|14578|15,3.5k,Russell Henley,15,Truist Championship,202695,False,4
 3.5k|23604|15,3.5k,Wyndham Clark,15,Truist Championship,163997,False,18
-3.5k|14796|15,3.5k,Tyrrell Hatton,15,Truist Championship,148663,False,28
-3.5k|14838|15,3.5k,Patrick Reed,15,Truist Championship,108464,False,26
+3.5k|14796|15,3.5k,Tyrrell Hatton,15,Truist Championship,148663,False,27
+3.5k|14838|15,3.5k,Patrick Reed,15,Truist Championship,108464,False,25
 3.5k|19195|15,3.5k,Jon Rahm,15,Truist Championship,0,False,5
-3.5k|19841|15,3.5k,Bryson DeChambeau,15,Truist Championship,0,False,20
 3.5k|19195|16,3.5k,Jon Rahm,16,PGA Championship,453732,False,5
 3.5k|18417|16,3.5k,Scottie Scheffler,16,PGA Championship,2062675,False,0
 3.5k|10091|16,3.5k,Rory McIlroy,16,PGA Championship,590801,False,1
@@ -1148,38 +1148,38 @@ key,league,player,week,event,value,planned,rank
 3.5k|27774|16,3.5k,Chris Gotterup,16,PGA Championship,272796,False,16
 3.5k|18841|16,3.5k,Viktor Hovland,16,PGA Championship,267734,False,15
 3.5k|23604|16,3.5k,Wyndham Clark,16,PGA Championship,249700,False,18
-3.5k|18634|16,3.5k,Maverick McNealy,16,PGA Championship,225848,False,21
-3.5k|10419|16,3.5k,Alex Noren,16,PGA Championship,236282,False,23
+3.5k|18634|16,3.5k,Maverick McNealy,16,PGA Championship,225848,False,20
+3.5k|10419|16,3.5k,Alex Noren,16,PGA Championship,236282,False,22
 3.5k|14139|16,3.5k,Justin Thomas,16,PGA Championship,218014,False,17
 3.5k|17536|16,3.5k,J.J. Spaun,16,PGA Championship,241092,False,19
-3.5k|14796|16,3.5k,Tyrrell Hatton,16,PGA Championship,222950,False,28
-3.5k|6093|16,3.5k,Justin Rose,16,PGA Championship,208318,False,22
-3.5k|6430|16,3.5k,Adam Scott,16,PGA Championship,196528,False,24
-3.5k|12965|16,3.5k,Rickie Fowler,16,PGA Championship,196460,False,27
-3.5k|14838|16,3.5k,Patrick Reed,16,PGA Championship,188751,False,26
-3.5k|21891|16,3.5k,Kurt Kitayama,16,PGA Championship,169236,False,25
-3.5k|29767|16,3.5k,Ryan Gerard,16,PGA Championship,170156,False,29
-3.5k|19841|16,3.5k,Bryson DeChambeau,16,PGA Championship,283724,False,20
-3.5k|29767|17,3.5k,Ryan Gerard,17,Charles Schwab Challenge,75889,False,29
+3.5k|14796|16,3.5k,Tyrrell Hatton,16,PGA Championship,222950,False,27
+3.5k|6093|16,3.5k,Justin Rose,16,PGA Championship,208318,False,21
+3.5k|6430|16,3.5k,Adam Scott,16,PGA Championship,196528,False,23
+3.5k|12965|16,3.5k,Rickie Fowler,16,PGA Championship,196460,False,26
+3.5k|14838|16,3.5k,Patrick Reed,16,PGA Championship,188751,False,25
+3.5k|21891|16,3.5k,Kurt Kitayama,16,PGA Championship,169236,False,24
+3.5k|29767|16,3.5k,Ryan Gerard,16,PGA Championship,170156,False,28
+3.5k|13872|16,3.5k,Keegan Bradley,16,PGA Championship,142910,False,29
+3.5k|29767|17,3.5k,Ryan Gerard,17,Charles Schwab Challenge,75889,False,28
+3.5k|13872|17,3.5k,Keegan Bradley,17,Charles Schwab Challenge,72585,False,29
 3.5k|13562|17,3.5k,Hideki Matsuyama,17,Charles Schwab Challenge,120197,False,11
 3.5k|23323|17,3.5k,Robert MacIntyre,17,Charles Schwab Challenge,114890,False,14
 3.5k|14139|17,3.5k,Justin Thomas,17,Charles Schwab Challenge,94977,True,17
 3.5k|17536|17,3.5k,J.J. Spaun,17,Charles Schwab Challenge,86971,False,19
-3.5k|12965|17,3.5k,Rickie Fowler,17,Charles Schwab Challenge,76707,False,27
-3.5k|14838|17,3.5k,Patrick Reed,17,Charles Schwab Challenge,36038,False,26
-3.5k|21891|17,3.5k,Kurt Kitayama,17,Charles Schwab Challenge,38419,False,25
+3.5k|12965|17,3.5k,Rickie Fowler,17,Charles Schwab Challenge,76707,False,26
+3.5k|14838|17,3.5k,Patrick Reed,17,Charles Schwab Challenge,36038,False,25
+3.5k|21891|17,3.5k,Kurt Kitayama,17,Charles Schwab Challenge,38419,False,24
 3.5k|15466|17,3.5k,Patrick Cantlay,17,Charles Schwab Challenge,57675,False,13
 3.5k|26651|17,3.5k,Cameron Young,17,Charles Schwab Challenge,53330,False,12
 3.5k|14609|17,3.5k,Si Woo Kim,17,Charles Schwab Challenge,47162,False,10
 3.5k|27774|17,3.5k,Chris Gotterup,17,Charles Schwab Challenge,44426,False,16
 3.5k|18841|17,3.5k,Viktor Hovland,17,Charles Schwab Challenge,42355,False,15
 3.5k|23604|17,3.5k,Wyndham Clark,17,Charles Schwab Challenge,41914,False,18
-3.5k|18634|17,3.5k,Maverick McNealy,17,Charles Schwab Challenge,37945,False,21
-3.5k|10419|17,3.5k,Alex Noren,17,Charles Schwab Challenge,38508,False,23
-3.5k|14796|17,3.5k,Tyrrell Hatton,17,Charles Schwab Challenge,40953,False,28
-3.5k|6093|17,3.5k,Justin Rose,17,Charles Schwab Challenge,33526,False,22
-3.5k|6430|17,3.5k,Adam Scott,17,Charles Schwab Challenge,31545,False,24
-3.5k|19841|17,3.5k,Bryson DeChambeau,17,Charles Schwab Challenge,2535,False,20
+3.5k|18634|17,3.5k,Maverick McNealy,17,Charles Schwab Challenge,37945,False,20
+3.5k|10419|17,3.5k,Alex Noren,17,Charles Schwab Challenge,38508,False,22
+3.5k|14796|17,3.5k,Tyrrell Hatton,17,Charles Schwab Challenge,40953,False,27
+3.5k|6093|17,3.5k,Justin Rose,17,Charles Schwab Challenge,33526,False,21
+3.5k|6430|17,3.5k,Adam Scott,17,Charles Schwab Challenge,31545,False,23
 3.5k|19195|17,3.5k,Jon Rahm,17,Charles Schwab Challenge,2737,False,5
 3.5k|15466|18,3.5k,Patrick Cantlay,18,the Memorial Tournament presented by Workday,394568,True,13
 3.5k|26651|18,3.5k,Cameron Young,18,the Memorial Tournament presented by Workday,355531,False,12
@@ -1188,15 +1188,16 @@ key,league,player,week,event,value,planned,rank
 3.5k|23323|18,3.5k,Robert MacIntyre,18,the Memorial Tournament presented by Workday,322379,False,14
 3.5k|27774|18,3.5k,Chris Gotterup,18,the Memorial Tournament presented by Workday,307074,False,16
 3.5k|23604|18,3.5k,Wyndham Clark,18,the Memorial Tournament presented by Workday,288138,False,18
-3.5k|18634|18,3.5k,Maverick McNealy,18,the Memorial Tournament presented by Workday,273886,False,21
-3.5k|10419|18,3.5k,Alex Noren,18,the Memorial Tournament presented by Workday,262549,False,23
+3.5k|18634|18,3.5k,Maverick McNealy,18,the Memorial Tournament presented by Workday,273886,False,20
+3.5k|10419|18,3.5k,Alex Noren,18,the Memorial Tournament presented by Workday,262549,False,22
 3.5k|14139|18,3.5k,Justin Thomas,18,the Memorial Tournament presented by Workday,256541,False,17
 3.5k|17536|18,3.5k,J.J. Spaun,18,the Memorial Tournament presented by Workday,253038,False,19
-3.5k|6093|18,3.5k,Justin Rose,18,the Memorial Tournament presented by Workday,234395,False,22
-3.5k|6430|18,3.5k,Adam Scott,18,the Memorial Tournament presented by Workday,232574,False,24
-3.5k|12965|18,3.5k,Rickie Fowler,18,the Memorial Tournament presented by Workday,229046,False,27
-3.5k|21891|18,3.5k,Kurt Kitayama,18,the Memorial Tournament presented by Workday,223052,False,25
-3.5k|29767|18,3.5k,Ryan Gerard,18,the Memorial Tournament presented by Workday,212685,False,29
+3.5k|6093|18,3.5k,Justin Rose,18,the Memorial Tournament presented by Workday,234395,False,21
+3.5k|6430|18,3.5k,Adam Scott,18,the Memorial Tournament presented by Workday,232574,False,23
+3.5k|12965|18,3.5k,Rickie Fowler,18,the Memorial Tournament presented by Workday,229046,False,26
+3.5k|21891|18,3.5k,Kurt Kitayama,18,the Memorial Tournament presented by Workday,223052,False,24
+3.5k|29767|18,3.5k,Ryan Gerard,18,the Memorial Tournament presented by Workday,212685,False,28
+3.5k|13872|18,3.5k,Keegan Bradley,18,the Memorial Tournament presented by Workday,182385,False,29
 3.5k|18417|18,3.5k,Scottie Scheffler,18,the Memorial Tournament presented by Workday,1520841,False,0
 3.5k|10091|18,3.5k,Rory McIlroy,18,the Memorial Tournament presented by Workday,525346,False,1
 3.5k|12294|18,3.5k,Tommy Fleetwood,18,the Memorial Tournament presented by Workday,444581,False,2
@@ -1207,30 +1208,29 @@ key,league,player,week,event,value,planned,rank
 3.5k|14578|18,3.5k,Russell Henley,18,the Memorial Tournament presented by Workday,351435,False,4
 3.5k|22085|18,3.5k,Collin Morikawa,18,the Memorial Tournament presented by Workday,218390,False,6
 3.5k|18841|18,3.5k,Viktor Hovland,18,the Memorial Tournament presented by Workday,166768,False,15
-3.5k|14796|18,3.5k,Tyrrell Hatton,18,the Memorial Tournament presented by Workday,151740,False,28
-3.5k|14838|18,3.5k,Patrick Reed,18,the Memorial Tournament presented by Workday,99084,False,26
+3.5k|14796|18,3.5k,Tyrrell Hatton,18,the Memorial Tournament presented by Workday,151740,False,27
+3.5k|14838|18,3.5k,Patrick Reed,18,the Memorial Tournament presented by Workday,99084,False,25
 3.5k|19195|18,3.5k,Jon Rahm,18,the Memorial Tournament presented by Workday,0,False,5
-3.5k|19841|18,3.5k,Bryson DeChambeau,18,the Memorial Tournament presented by Workday,0,False,20
 3.5k|23323|19,3.5k,Robert MacIntyre,19,RBC Canadian Open,101110,False,14
 3.5k|18841|19,3.5k,Viktor Hovland,19,RBC Canadian Open,86561,False,15
 3.5k|23604|19,3.5k,Wyndham Clark,19,RBC Canadian Open,87440,False,18
-3.5k|10419|19,3.5k,Alex Noren,19,RBC Canadian Open,79040,True,23
-3.5k|6093|19,3.5k,Justin Rose,19,RBC Canadian Open,69546,False,22
-3.5k|14838|19,3.5k,Patrick Reed,19,RBC Canadian Open,29614,False,26
-3.5k|21891|19,3.5k,Kurt Kitayama,19,RBC Canadian Open,29507,False,25
-3.5k|29767|19,3.5k,Ryan Gerard,19,RBC Canadian Open,30569,False,29
+3.5k|10419|19,3.5k,Alex Noren,19,RBC Canadian Open,79040,False,22
+3.5k|6093|19,3.5k,Justin Rose,19,RBC Canadian Open,69546,True,21
+3.5k|14838|19,3.5k,Patrick Reed,19,RBC Canadian Open,29614,False,25
+3.5k|21891|19,3.5k,Kurt Kitayama,19,RBC Canadian Open,29507,False,24
+3.5k|29767|19,3.5k,Ryan Gerard,19,RBC Canadian Open,30569,False,28
+3.5k|13872|19,3.5k,Keegan Bradley,19,RBC Canadian Open,26266,False,29
 3.5k|15466|19,3.5k,Patrick Cantlay,19,RBC Canadian Open,51085,False,13
 3.5k|26651|19,3.5k,Cameron Young,19,RBC Canadian Open,44341,False,12
 3.5k|13562|19,3.5k,Hideki Matsuyama,19,RBC Canadian Open,42867,False,11
 3.5k|14609|19,3.5k,Si Woo Kim,19,RBC Canadian Open,44972,False,10
 3.5k|27774|19,3.5k,Chris Gotterup,19,RBC Canadian Open,36750,False,16
-3.5k|18634|19,3.5k,Maverick McNealy,19,RBC Canadian Open,33490,False,21
+3.5k|18634|19,3.5k,Maverick McNealy,19,RBC Canadian Open,33490,False,20
 3.5k|14139|19,3.5k,Justin Thomas,19,RBC Canadian Open,30628,False,17
 3.5k|17536|19,3.5k,J.J. Spaun,19,RBC Canadian Open,33556,False,19
-3.5k|14796|19,3.5k,Tyrrell Hatton,19,RBC Canadian Open,33937,False,28
-3.5k|6430|19,3.5k,Adam Scott,19,RBC Canadian Open,28699,False,24
-3.5k|12965|19,3.5k,Rickie Fowler,19,RBC Canadian Open,28112,False,27
-3.5k|19841|19,3.5k,Bryson DeChambeau,19,RBC Canadian Open,2109,False,20
+3.5k|14796|19,3.5k,Tyrrell Hatton,19,RBC Canadian Open,33937,False,27
+3.5k|6430|19,3.5k,Adam Scott,19,RBC Canadian Open,28699,False,23
+3.5k|12965|19,3.5k,Rickie Fowler,19,RBC Canadian Open,28112,False,26
 3.5k|19195|19,3.5k,Jon Rahm,19,RBC Canadian Open,2534,False,5
 3.5k|19195|20,3.5k,Jon Rahm,20,U.S. Open,454150,True,5
 3.5k|18417|20,3.5k,Scottie Scheffler,20,U.S. Open,1931135,False,0
@@ -1250,18 +1250,18 @@ key,league,player,week,event,value,planned,rank
 3.5k|27774|20,3.5k,Chris Gotterup,20,U.S. Open,258513,False,16
 3.5k|18841|20,3.5k,Viktor Hovland,20,U.S. Open,229903,False,15
 3.5k|23604|20,3.5k,Wyndham Clark,20,U.S. Open,226440,False,18
-3.5k|18634|20,3.5k,Maverick McNealy,20,U.S. Open,231313,False,21
-3.5k|10419|20,3.5k,Alex Noren,20,U.S. Open,209129,False,23
+3.5k|18634|20,3.5k,Maverick McNealy,20,U.S. Open,231313,False,20
+3.5k|10419|20,3.5k,Alex Noren,20,U.S. Open,209129,False,22
 3.5k|14139|20,3.5k,Justin Thomas,20,U.S. Open,195425,False,17
 3.5k|17536|20,3.5k,J.J. Spaun,20,U.S. Open,200890,False,19
-3.5k|14796|20,3.5k,Tyrrell Hatton,20,U.S. Open,203757,False,28
-3.5k|6093|20,3.5k,Justin Rose,20,U.S. Open,209539,False,22
-3.5k|6430|20,3.5k,Adam Scott,20,U.S. Open,168636,False,24
-3.5k|12965|20,3.5k,Rickie Fowler,20,U.S. Open,174505,False,27
-3.5k|14838|20,3.5k,Patrick Reed,20,U.S. Open,180304,False,26
-3.5k|21891|20,3.5k,Kurt Kitayama,20,U.S. Open,152848,False,25
-3.5k|29767|20,3.5k,Ryan Gerard,20,U.S. Open,153548,False,29
-3.5k|19841|20,3.5k,Bryson DeChambeau,20,U.S. Open,251079,False,20
+3.5k|14796|20,3.5k,Tyrrell Hatton,20,U.S. Open,203757,False,27
+3.5k|6093|20,3.5k,Justin Rose,20,U.S. Open,209539,False,21
+3.5k|6430|20,3.5k,Adam Scott,20,U.S. Open,168636,False,23
+3.5k|12965|20,3.5k,Rickie Fowler,20,U.S. Open,174505,False,26
+3.5k|14838|20,3.5k,Patrick Reed,20,U.S. Open,180304,False,25
+3.5k|21891|20,3.5k,Kurt Kitayama,20,U.S. Open,152848,False,24
+3.5k|29767|20,3.5k,Ryan Gerard,20,U.S. Open,153548,False,28
+3.5k|13872|20,3.5k,Keegan Bradley,20,U.S. Open,118381,False,29
 3.5k|15466|21,3.5k,Patrick Cantlay,21,Travelers Championship,383754,False,13
 3.5k|26651|21,3.5k,Cameron Young,21,Travelers Championship,326653,False,12
 3.5k|13562|21,3.5k,Hideki Matsuyama,21,Travelers Championship,343961,True,11
@@ -1270,15 +1270,16 @@ key,league,player,week,event,value,planned,rank
 3.5k|27774|21,3.5k,Chris Gotterup,21,Travelers Championship,297932,False,16
 3.5k|18841|21,3.5k,Viktor Hovland,21,Travelers Championship,286552,False,15
 3.5k|23604|21,3.5k,Wyndham Clark,21,Travelers Championship,286480,False,18
-3.5k|18634|21,3.5k,Maverick McNealy,21,Travelers Championship,284318,False,21
-3.5k|10419|21,3.5k,Alex Noren,21,Travelers Championship,274631,False,23
+3.5k|18634|21,3.5k,Maverick McNealy,21,Travelers Championship,284318,False,20
+3.5k|10419|21,3.5k,Alex Noren,21,Travelers Championship,274631,False,22
 3.5k|14139|21,3.5k,Justin Thomas,21,Travelers Championship,271553,False,17
 3.5k|17536|21,3.5k,J.J. Spaun,21,Travelers Championship,265441,False,19
-3.5k|6093|21,3.5k,Justin Rose,21,Travelers Championship,244593,False,22
-3.5k|6430|21,3.5k,Adam Scott,21,Travelers Championship,247605,False,24
-3.5k|12965|21,3.5k,Rickie Fowler,21,Travelers Championship,243690,False,27
-3.5k|21891|21,3.5k,Kurt Kitayama,21,Travelers Championship,238504,False,25
-3.5k|29767|21,3.5k,Ryan Gerard,21,Travelers Championship,213913,False,29
+3.5k|6093|21,3.5k,Justin Rose,21,Travelers Championship,244593,False,21
+3.5k|6430|21,3.5k,Adam Scott,21,Travelers Championship,247605,False,23
+3.5k|12965|21,3.5k,Rickie Fowler,21,Travelers Championship,243690,False,26
+3.5k|21891|21,3.5k,Kurt Kitayama,21,Travelers Championship,238504,False,24
+3.5k|29767|21,3.5k,Ryan Gerard,21,Travelers Championship,213913,False,28
+3.5k|13872|21,3.5k,Keegan Bradley,21,Travelers Championship,200442,False,29
 3.5k|18417|21,3.5k,Scottie Scheffler,21,Travelers Championship,1423210,False,0
 3.5k|12294|21,3.5k,Tommy Fleetwood,21,Travelers Championship,424767,False,2
 3.5k|17646|21,3.5k,Matt Fitzpatrick,21,Travelers Championship,398786,False,9
@@ -1288,15 +1289,15 @@ key,league,player,week,event,value,planned,rank
 3.5k|22085|21,3.5k,Collin Morikawa,21,Travelers Championship,353277,False,6
 3.5k|14578|21,3.5k,Russell Henley,21,Travelers Championship,334484,False,4
 3.5k|10091|21,3.5k,Rory McIlroy,21,Travelers Championship,315874,False,1
-3.5k|14796|21,3.5k,Tyrrell Hatton,21,Travelers Championship,156248,False,28
-3.5k|14838|21,3.5k,Patrick Reed,21,Travelers Championship,98098,False,26
+3.5k|14796|21,3.5k,Tyrrell Hatton,21,Travelers Championship,156248,False,27
+3.5k|14838|21,3.5k,Patrick Reed,21,Travelers Championship,98098,False,25
 3.5k|19195|21,3.5k,Jon Rahm,21,Travelers Championship,0,False,5
-3.5k|19841|21,3.5k,Bryson DeChambeau,21,Travelers Championship,0,False,20
+3.5k|13872|22,3.5k,Keegan Bradley,22,John Deere Classic,64863,False,29
 3.5k|27774|22,3.5k,Chris Gotterup,22,John Deere Classic,90973,False,16
-3.5k|12965|22,3.5k,Rickie Fowler,22,John Deere Classic,74423,True,27
-3.5k|14838|22,3.5k,Patrick Reed,22,John Deere Classic,33188,False,26
-3.5k|21891|22,3.5k,Kurt Kitayama,22,John Deere Classic,34606,False,25
-3.5k|29767|22,3.5k,Ryan Gerard,22,John Deere Classic,29424,False,29
+3.5k|12965|22,3.5k,Rickie Fowler,22,John Deere Classic,74423,True,26
+3.5k|14838|22,3.5k,Patrick Reed,22,John Deere Classic,33188,False,25
+3.5k|21891|22,3.5k,Kurt Kitayama,22,John Deere Classic,34606,False,24
+3.5k|29767|22,3.5k,Ryan Gerard,22,John Deere Classic,29424,False,28
 3.5k|15466|22,3.5k,Patrick Cantlay,22,John Deere Classic,49118,False,13
 3.5k|26651|22,3.5k,Cameron Young,22,John Deere Classic,47176,False,12
 3.5k|13562|22,3.5k,Hideki Matsuyama,22,John Deere Classic,47027,False,11
@@ -1304,39 +1305,38 @@ key,league,player,week,event,value,planned,rank
 3.5k|23323|22,3.5k,Robert MacIntyre,22,John Deere Classic,42713,False,14
 3.5k|18841|22,3.5k,Viktor Hovland,22,John Deere Classic,38727,False,15
 3.5k|23604|22,3.5k,Wyndham Clark,22,John Deere Classic,37372,False,18
-3.5k|18634|22,3.5k,Maverick McNealy,22,John Deere Classic,37116,False,21
-3.5k|10419|22,3.5k,Alex Noren,22,John Deere Classic,34511,False,23
+3.5k|18634|22,3.5k,Maverick McNealy,22,John Deere Classic,37116,False,20
+3.5k|10419|22,3.5k,Alex Noren,22,John Deere Classic,34511,False,22
 3.5k|14139|22,3.5k,Justin Thomas,22,John Deere Classic,34483,False,17
 3.5k|17536|22,3.5k,J.J. Spaun,22,John Deere Classic,36936,False,19
-3.5k|14796|22,3.5k,Tyrrell Hatton,22,John Deere Classic,38457,False,28
-3.5k|6093|22,3.5k,Justin Rose,22,John Deere Classic,29954,False,22
-3.5k|6430|22,3.5k,Adam Scott,22,John Deere Classic,31441,False,24
-3.5k|19841|22,3.5k,Bryson DeChambeau,22,John Deere Classic,2208,False,20
+3.5k|14796|22,3.5k,Tyrrell Hatton,22,John Deere Classic,38457,False,27
+3.5k|6093|22,3.5k,Justin Rose,22,John Deere Classic,29954,False,21
+3.5k|6430|22,3.5k,Adam Scott,22,John Deere Classic,31441,False,23
 3.5k|19195|22,3.5k,Jon Rahm,22,John Deere Classic,2464,False,5
-3.5k|14838|23,3.5k,Patrick Reed,23,Genesis Scottish Open,44657,False,26
-3.5k|21891|23,3.5k,Kurt Kitayama,23,Genesis Scottish Open,46942,False,25
-3.5k|29767|23,3.5k,Ryan Gerard,23,Genesis Scottish Open,45227,False,29
+3.5k|14838|23,3.5k,Patrick Reed,23,Genesis Scottish Open,44657,False,25
+3.5k|21891|23,3.5k,Kurt Kitayama,23,Genesis Scottish Open,46942,False,24
+3.5k|29767|23,3.5k,Ryan Gerard,23,Genesis Scottish Open,45227,False,28
 3.5k|15466|23,3.5k,Patrick Cantlay,23,Genesis Scottish Open,81645,False,13
 3.5k|14609|23,3.5k,Si Woo Kim,23,Genesis Scottish Open,69655,False,10
 3.5k|23323|23,3.5k,Robert MacIntyre,23,Genesis Scottish Open,64831,False,14
 3.5k|27774|23,3.5k,Chris Gotterup,23,Genesis Scottish Open,63533,False,16
 3.5k|18841|23,3.5k,Viktor Hovland,23,Genesis Scottish Open,63134,False,15
 3.5k|23604|23,3.5k,Wyndham Clark,23,Genesis Scottish Open,56917,False,18
-3.5k|10419|23,3.5k,Alex Noren,23,Genesis Scottish Open,51235,False,23
+3.5k|10419|23,3.5k,Alex Noren,23,Genesis Scottish Open,51235,False,22
 3.5k|14139|23,3.5k,Justin Thomas,23,Genesis Scottish Open,50786,False,17
 3.5k|17536|23,3.5k,J.J. Spaun,23,Genesis Scottish Open,50139,False,19
-3.5k|14796|23,3.5k,Tyrrell Hatton,23,Genesis Scottish Open,53529,True,28
-3.5k|6430|23,3.5k,Adam Scott,23,Genesis Scottish Open,40326,False,24
+3.5k|14796|23,3.5k,Tyrrell Hatton,23,Genesis Scottish Open,53529,True,27
+3.5k|6430|23,3.5k,Adam Scott,23,Genesis Scottish Open,40326,False,23
+3.5k|13872|23,3.5k,Keegan Bradley,23,Genesis Scottish Open,16429,False,29
 3.5k|26651|23,3.5k,Cameron Young,23,Genesis Scottish Open,30122,False,12
 3.5k|13562|23,3.5k,Hideki Matsuyama,23,Genesis Scottish Open,32037,False,11
-3.5k|18634|23,3.5k,Maverick McNealy,23,Genesis Scottish Open,23060,False,21
-3.5k|6093|23,3.5k,Justin Rose,23,Genesis Scottish Open,19142,False,22
-3.5k|12965|23,3.5k,Rickie Fowler,23,Genesis Scottish Open,18166,False,27
-3.5k|19841|23,3.5k,Bryson DeChambeau,23,Genesis Scottish Open,1456,False,20
+3.5k|18634|23,3.5k,Maverick McNealy,23,Genesis Scottish Open,23060,False,20
+3.5k|6093|23,3.5k,Justin Rose,23,Genesis Scottish Open,19142,False,21
+3.5k|12965|23,3.5k,Rickie Fowler,23,Genesis Scottish Open,18166,False,26
 3.5k|19195|23,3.5k,Jon Rahm,23,Genesis Scottish Open,1579,False,5
 3.5k|19195|24,3.5k,Jon Rahm,24,The Open Championship,399078,False,5
 3.5k|18417|24,3.5k,Scottie Scheffler,24,The Open Championship,2051203,False,0
-3.5k|10091|24,3.5k,Rory McIlroy,24,The Open Championship,597329,False,1
+3.5k|10091|24,3.5k,Rory McIlroy,24,The Open Championship,597329,True,1
 3.5k|12294|24,3.5k,Tommy Fleetwood,24,The Open Championship,494958,False,2
 3.5k|17646|24,3.5k,Matt Fitzpatrick,24,The Open Championship,439229,False,9
 3.5k|19895|24,3.5k,Xander Schauffele,24,The Open Championship,421538,False,7
@@ -1352,23 +1352,24 @@ key,league,player,week,event,value,planned,rank
 3.5k|27774|24,3.5k,Chris Gotterup,24,The Open Championship,270162,False,16
 3.5k|18841|24,3.5k,Viktor Hovland,24,The Open Championship,287840,False,15
 3.5k|23604|24,3.5k,Wyndham Clark,24,The Open Championship,239033,False,18
-3.5k|18634|24,3.5k,Maverick McNealy,24,The Open Championship,220461,False,21
-3.5k|10419|24,3.5k,Alex Noren,24,The Open Championship,250539,False,23
+3.5k|18634|24,3.5k,Maverick McNealy,24,The Open Championship,220461,False,20
+3.5k|10419|24,3.5k,Alex Noren,24,The Open Championship,250539,False,22
 3.5k|14139|24,3.5k,Justin Thomas,24,The Open Championship,195400,False,17
 3.5k|17536|24,3.5k,J.J. Spaun,24,The Open Championship,234409,False,19
-3.5k|14796|24,3.5k,Tyrrell Hatton,24,The Open Championship,255286,False,28
-3.5k|6093|24,3.5k,Justin Rose,24,The Open Championship,188981,False,22
-3.5k|6430|24,3.5k,Adam Scott,24,The Open Championship,203591,False,24
-3.5k|12965|24,3.5k,Rickie Fowler,24,The Open Championship,181084,False,27
-3.5k|14838|24,3.5k,Patrick Reed,24,The Open Championship,185782,False,26
-3.5k|21891|24,3.5k,Kurt Kitayama,24,The Open Championship,164582,False,25
-3.5k|29767|24,3.5k,Ryan Gerard,24,The Open Championship,164590,False,29
-3.5k|19841|24,3.5k,Bryson DeChambeau,24,The Open Championship,306856,True,20
-3.5k|21891|25,3.5k,Kurt Kitayama,25,3M Open,65113,True,25
+3.5k|14796|24,3.5k,Tyrrell Hatton,24,The Open Championship,255286,False,27
+3.5k|6093|24,3.5k,Justin Rose,24,The Open Championship,188981,False,21
+3.5k|6430|24,3.5k,Adam Scott,24,The Open Championship,203591,False,23
+3.5k|12965|24,3.5k,Rickie Fowler,24,The Open Championship,181084,False,26
+3.5k|14838|24,3.5k,Patrick Reed,24,The Open Championship,185782,False,25
+3.5k|21891|24,3.5k,Kurt Kitayama,24,The Open Championship,164582,False,24
+3.5k|29767|24,3.5k,Ryan Gerard,24,The Open Championship,164590,False,28
+3.5k|13872|24,3.5k,Keegan Bradley,24,The Open Championship,121101,False,29
+3.5k|21891|25,3.5k,Kurt Kitayama,25,3M Open,65113,True,24
 3.5k|13562|25,3.5k,Hideki Matsuyama,25,3M Open,93981,False,11
-3.5k|18634|25,3.5k,Maverick McNealy,25,3M Open,79525,False,21
-3.5k|14838|25,3.5k,Patrick Reed,25,3M Open,27255,False,26
-3.5k|29767|25,3.5k,Ryan Gerard,25,3M Open,27709,False,29
+3.5k|18634|25,3.5k,Maverick McNealy,25,3M Open,79525,False,20
+3.5k|14838|25,3.5k,Patrick Reed,25,3M Open,27255,False,25
+3.5k|29767|25,3.5k,Ryan Gerard,25,3M Open,27709,False,28
+3.5k|13872|25,3.5k,Keegan Bradley,25,3M Open,22673,False,29
 3.5k|15466|25,3.5k,Patrick Cantlay,25,3M Open,48432,False,13
 3.5k|26651|25,3.5k,Cameron Young,25,3M Open,40280,False,12
 3.5k|14609|25,3.5k,Si Woo Kim,25,3M Open,39176,False,10
@@ -1376,44 +1377,44 @@ key,league,player,week,event,value,planned,rank
 3.5k|27774|25,3.5k,Chris Gotterup,25,3M Open,35807,False,16
 3.5k|18841|25,3.5k,Viktor Hovland,25,3M Open,34565,False,15
 3.5k|23604|25,3.5k,Wyndham Clark,25,3M Open,34944,False,18
-3.5k|10419|25,3.5k,Alex Noren,25,3M Open,31860,False,23
+3.5k|10419|25,3.5k,Alex Noren,25,3M Open,31860,False,22
 3.5k|14139|25,3.5k,Justin Thomas,25,3M Open,31593,False,17
 3.5k|17536|25,3.5k,J.J. Spaun,25,3M Open,31386,False,19
-3.5k|14796|25,3.5k,Tyrrell Hatton,25,3M Open,28975,False,28
-3.5k|6093|25,3.5k,Justin Rose,25,3M Open,29478,False,22
-3.5k|6430|25,3.5k,Adam Scott,25,3M Open,27200,False,24
-3.5k|12965|25,3.5k,Rickie Fowler,25,3M Open,27490,False,27
-3.5k|19841|25,3.5k,Bryson DeChambeau,25,3M Open,2054,False,20
+3.5k|14796|25,3.5k,Tyrrell Hatton,25,3M Open,28975,False,27
+3.5k|6093|25,3.5k,Justin Rose,25,3M Open,29478,False,21
+3.5k|6430|25,3.5k,Adam Scott,25,3M Open,27200,False,23
+3.5k|12965|25,3.5k,Rickie Fowler,25,3M Open,27490,False,26
 3.5k|19195|25,3.5k,Jon Rahm,25,3M Open,2257,False,5
 3.5k|15466|26,3.5k,Patrick Cantlay,26,Sompo Championship,108764,False,13
 3.5k|26651|26,3.5k,Cameron Young,26,Sompo Championship,105573,False,12
-3.5k|18634|26,3.5k,Maverick McNealy,26,Sompo Championship,84906,False,21
+3.5k|18634|26,3.5k,Maverick McNealy,26,Sompo Championship,84906,False,20
 3.5k|14139|26,3.5k,Justin Thomas,26,Sompo Championship,75551,False,17
 3.5k|17536|26,3.5k,J.J. Spaun,26,Sompo Championship,77653,False,19
-3.5k|14838|26,3.5k,Patrick Reed,26,Sompo Championship,30506,False,26
-3.5k|21891|26,3.5k,Kurt Kitayama,26,Sompo Championship,27655,False,25
-3.5k|29767|26,3.5k,Ryan Gerard,26,Sompo Championship,26638,False,29
+3.5k|14838|26,3.5k,Patrick Reed,26,Sompo Championship,30506,False,25
+3.5k|21891|26,3.5k,Kurt Kitayama,26,Sompo Championship,27655,False,24
+3.5k|29767|26,3.5k,Ryan Gerard,26,Sompo Championship,26638,False,28
+3.5k|13872|26,3.5k,Keegan Bradley,26,Sompo Championship,25733,False,29
 3.5k|13562|26,3.5k,Hideki Matsuyama,26,Sompo Championship,40049,False,11
 3.5k|14609|26,3.5k,Si Woo Kim,26,Sompo Championship,41435,False,10
 3.5k|23323|26,3.5k,Robert MacIntyre,26,Sompo Championship,41127,False,14
 3.5k|27774|26,3.5k,Chris Gotterup,26,Sompo Championship,33498,False,16
 3.5k|18841|26,3.5k,Viktor Hovland,26,Sompo Championship,38412,False,15
 3.5k|23604|26,3.5k,Wyndham Clark,26,Sompo Championship,37915,False,18
-3.5k|10419|26,3.5k,Alex Noren,26,Sompo Championship,30531,False,23
-3.5k|14796|26,3.5k,Tyrrell Hatton,26,Sompo Championship,32216,False,28
-3.5k|6093|26,3.5k,Justin Rose,26,Sompo Championship,28282,False,22
-3.5k|6430|26,3.5k,Adam Scott,26,Sompo Championship,28137,False,24
-3.5k|12965|26,3.5k,Rickie Fowler,26,Sompo Championship,32232,False,27
-3.5k|19841|26,3.5k,Bryson DeChambeau,26,Sompo Championship,2217,False,20
+3.5k|10419|26,3.5k,Alex Noren,26,Sompo Championship,30531,False,22
+3.5k|14796|26,3.5k,Tyrrell Hatton,26,Sompo Championship,32216,False,27
+3.5k|6093|26,3.5k,Justin Rose,26,Sompo Championship,28282,False,21
+3.5k|6430|26,3.5k,Adam Scott,26,Sompo Championship,28137,False,23
+3.5k|12965|26,3.5k,Rickie Fowler,26,Sompo Championship,32232,False,26
 3.5k|19195|26,3.5k,Jon Rahm,26,Sompo Championship,2141,False,5
-3.5k|29767|27,3.5k,Ryan Gerard,27,Wyndham Championship,61860,True,29
+3.5k|29767|27,3.5k,Ryan Gerard,27,Wyndham Championship,61860,True,28
+3.5k|13872|27,3.5k,Keegan Bradley,27,Wyndham Championship,52788,False,29
 3.5k|26651|27,3.5k,Cameron Young,27,Wyndham Championship,101926,False,12
 3.5k|13562|27,3.5k,Hideki Matsuyama,27,Wyndham Championship,94790,False,11
-3.5k|18634|27,3.5k,Maverick McNealy,27,Wyndham Championship,72879,False,21
-3.5k|10419|27,3.5k,Alex Noren,27,Wyndham Championship,71688,False,23
+3.5k|18634|27,3.5k,Maverick McNealy,27,Wyndham Championship,72879,False,20
+3.5k|10419|27,3.5k,Alex Noren,27,Wyndham Championship,71688,False,22
 3.5k|14139|27,3.5k,Justin Thomas,27,Wyndham Championship,70463,False,17
-3.5k|14838|27,3.5k,Patrick Reed,27,Wyndham Championship,28044,False,26
-3.5k|21891|27,3.5k,Kurt Kitayama,27,Wyndham Championship,29260,False,25
+3.5k|14838|27,3.5k,Patrick Reed,27,Wyndham Championship,28044,False,25
+3.5k|21891|27,3.5k,Kurt Kitayama,27,Wyndham Championship,29260,False,24
 3.5k|15466|27,3.5k,Patrick Cantlay,27,Wyndham Championship,48077,False,13
 3.5k|14609|27,3.5k,Si Woo Kim,27,Wyndham Championship,40949,False,10
 3.5k|23323|27,3.5k,Robert MacIntyre,27,Wyndham Championship,39072,False,14
@@ -1421,11 +1422,10 @@ key,league,player,week,event,value,planned,rank
 3.5k|18841|27,3.5k,Viktor Hovland,27,Wyndham Championship,33158,False,15
 3.5k|23604|27,3.5k,Wyndham Clark,27,Wyndham Championship,34924,False,18
 3.5k|17536|27,3.5k,J.J. Spaun,27,Wyndham Championship,30121,False,19
-3.5k|14796|27,3.5k,Tyrrell Hatton,27,Wyndham Championship,29802,False,28
-3.5k|6093|27,3.5k,Justin Rose,27,Wyndham Championship,26900,False,22
-3.5k|6430|27,3.5k,Adam Scott,27,Wyndham Championship,29234,False,24
-3.5k|12965|27,3.5k,Rickie Fowler,27,Wyndham Championship,25112,False,27
-3.5k|19841|27,3.5k,Bryson DeChambeau,27,Wyndham Championship,2007,False,20
+3.5k|14796|27,3.5k,Tyrrell Hatton,27,Wyndham Championship,29802,False,27
+3.5k|6093|27,3.5k,Justin Rose,27,Wyndham Championship,26900,False,21
+3.5k|6430|27,3.5k,Adam Scott,27,Wyndham Championship,29234,False,23
+3.5k|12965|27,3.5k,Rickie Fowler,27,Wyndham Championship,25112,False,26
 3.5k|19195|27,3.5k,Jon Rahm,27,Wyndham Championship,2272,False,5
 3.5k|18417|28,3.5k,Scottie Scheffler,28,FedEx St. Jude Championship,1461619,False,0
 3.5k|10091|28,3.5k,Rory McIlroy,28,FedEx St. Jude Championship,522245,False,1
@@ -1444,26 +1444,26 @@ key,league,player,week,event,value,planned,rank
 3.5k|27774|28,3.5k,Chris Gotterup,28,FedEx St. Jude Championship,266633,False,16
 3.5k|18841|28,3.5k,Viktor Hovland,28,FedEx St. Jude Championship,240802,False,15
 3.5k|23604|28,3.5k,Wyndham Clark,28,FedEx St. Jude Championship,253971,False,18
-3.5k|18634|28,3.5k,Maverick McNealy,28,FedEx St. Jude Championship,243589,False,21
-3.5k|10419|28,3.5k,Alex Noren,28,FedEx St. Jude Championship,248673,False,23
+3.5k|18634|28,3.5k,Maverick McNealy,28,FedEx St. Jude Championship,243589,False,20
+3.5k|10419|28,3.5k,Alex Noren,28,FedEx St. Jude Championship,248673,False,22
 3.5k|14139|28,3.5k,Justin Thomas,28,FedEx St. Jude Championship,235373,False,17
 3.5k|17536|28,3.5k,J.J. Spaun,28,FedEx St. Jude Championship,246183,False,19
-3.5k|6093|28,3.5k,Justin Rose,28,FedEx St. Jude Championship,217222,False,22
-3.5k|6430|28,3.5k,Adam Scott,28,FedEx St. Jude Championship,224329,False,24
-3.5k|12965|28,3.5k,Rickie Fowler,28,FedEx St. Jude Championship,212294,False,27
-3.5k|21891|28,3.5k,Kurt Kitayama,28,FedEx St. Jude Championship,205658,False,25
-3.5k|29767|28,3.5k,Ryan Gerard,28,FedEx St. Jude Championship,194516,False,29
-3.5k|14796|28,3.5k,Tyrrell Hatton,28,FedEx St. Jude Championship,141241,False,28
-3.5k|14838|28,3.5k,Patrick Reed,28,FedEx St. Jude Championship,75029,False,26
+3.5k|6093|28,3.5k,Justin Rose,28,FedEx St. Jude Championship,217222,False,21
+3.5k|6430|28,3.5k,Adam Scott,28,FedEx St. Jude Championship,224329,False,23
+3.5k|12965|28,3.5k,Rickie Fowler,28,FedEx St. Jude Championship,212294,False,26
+3.5k|21891|28,3.5k,Kurt Kitayama,28,FedEx St. Jude Championship,205658,False,24
+3.5k|29767|28,3.5k,Ryan Gerard,28,FedEx St. Jude Championship,194516,False,28
+3.5k|14796|28,3.5k,Tyrrell Hatton,28,FedEx St. Jude Championship,141241,False,27
+3.5k|14838|28,3.5k,Patrick Reed,28,FedEx St. Jude Championship,75029,False,25
+3.5k|13872|28,3.5k,Keegan Bradley,28,FedEx St. Jude Championship,67843,False,29
 3.5k|19195|28,3.5k,Jon Rahm,28,FedEx St. Jude Championship,0,False,5
-3.5k|19841|28,3.5k,Bryson DeChambeau,28,FedEx St. Jude Championship,0,False,20
 3.5k|18417|29,3.5k,Scottie Scheffler,29,BMW Championship,1557017,False,0
 3.5k|10091|29,3.5k,Rory McIlroy,29,BMW Championship,609450,False,1
 3.5k|12294|29,3.5k,Tommy Fleetwood,29,BMW Championship,499446,False,2
-3.5k|17646|29,3.5k,Matt Fitzpatrick,29,BMW Championship,466781,False,9
+3.5k|17646|29,3.5k,Matt Fitzpatrick,29,BMW Championship,466781,True,9
 3.5k|19895|29,3.5k,Xander Schauffele,29,BMW Championship,448367,False,7
 3.5k|19483|29,3.5k,Sam Burns,29,BMW Championship,464143,False,3
-3.5k|23950|29,3.5k,Ludvig Aberg,29,BMW Championship,442691,True,8
+3.5k|23950|29,3.5k,Ludvig Aberg,29,BMW Championship,442691,False,8
 3.5k|22085|29,3.5k,Collin Morikawa,29,BMW Championship,391112,False,6
 3.5k|14578|29,3.5k,Russell Henley,29,BMW Championship,406690,False,4
 3.5k|15466|29,3.5k,Patrick Cantlay,29,BMW Championship,378942,False,13
@@ -1474,19 +1474,19 @@ key,league,player,week,event,value,planned,rank
 3.5k|27774|29,3.5k,Chris Gotterup,29,BMW Championship,315004,False,16
 3.5k|18841|29,3.5k,Viktor Hovland,29,BMW Championship,298386,False,15
 3.5k|23604|29,3.5k,Wyndham Clark,29,BMW Championship,312336,False,18
-3.5k|18634|29,3.5k,Maverick McNealy,29,BMW Championship,305964,False,21
-3.5k|10419|29,3.5k,Alex Noren,29,BMW Championship,302132,False,23
+3.5k|18634|29,3.5k,Maverick McNealy,29,BMW Championship,305964,False,20
+3.5k|10419|29,3.5k,Alex Noren,29,BMW Championship,302132,False,22
 3.5k|14139|29,3.5k,Justin Thomas,29,BMW Championship,299069,False,17
 3.5k|17536|29,3.5k,J.J. Spaun,29,BMW Championship,271727,False,19
-3.5k|6093|29,3.5k,Justin Rose,29,BMW Championship,272273,False,22
-3.5k|6430|29,3.5k,Adam Scott,29,BMW Championship,278437,False,24
-3.5k|12965|29,3.5k,Rickie Fowler,29,BMW Championship,252300,False,27
-3.5k|21891|29,3.5k,Kurt Kitayama,29,BMW Championship,243471,False,25
-3.5k|29767|29,3.5k,Ryan Gerard,29,BMW Championship,230956,False,29
-3.5k|14796|29,3.5k,Tyrrell Hatton,29,BMW Championship,159881,False,28
-3.5k|14838|29,3.5k,Patrick Reed,29,BMW Championship,94638,False,26
+3.5k|6093|29,3.5k,Justin Rose,29,BMW Championship,272273,False,21
+3.5k|6430|29,3.5k,Adam Scott,29,BMW Championship,278437,False,23
+3.5k|12965|29,3.5k,Rickie Fowler,29,BMW Championship,252300,False,26
+3.5k|21891|29,3.5k,Kurt Kitayama,29,BMW Championship,243471,False,24
+3.5k|29767|29,3.5k,Ryan Gerard,29,BMW Championship,230956,False,28
+3.5k|14796|29,3.5k,Tyrrell Hatton,29,BMW Championship,159881,False,27
+3.5k|14838|29,3.5k,Patrick Reed,29,BMW Championship,94638,False,25
+3.5k|13872|29,3.5k,Keegan Bradley,29,BMW Championship,85151,False,29
 3.5k|19195|29,3.5k,Jon Rahm,29,BMW Championship,0,False,5
-3.5k|19841|29,3.5k,Bryson DeChambeau,29,BMW Championship,0,False,20
 3.5k|18417|30,3.5k,Scottie Scheffler,30,TOUR Championship,1806701,False,0
 3.5k|10091|30,3.5k,Rory McIlroy,30,TOUR Championship,718590,False,1
 3.5k|12294|30,3.5k,Tommy Fleetwood,30,TOUR Championship,644470,True,2
@@ -1500,20 +1500,20 @@ key,league,player,week,event,value,planned,rank
 3.5k|23323|30,3.5k,Robert MacIntyre,30,TOUR Championship,352971,False,14
 3.5k|27774|30,3.5k,Chris Gotterup,30,TOUR Championship,349448,False,16
 3.5k|18841|30,3.5k,Viktor Hovland,30,TOUR Championship,331852,False,15
-3.5k|18634|30,3.5k,Maverick McNealy,30,TOUR Championship,304742,False,21
+3.5k|18634|30,3.5k,Maverick McNealy,30,TOUR Championship,304742,False,20
 3.5k|14139|30,3.5k,Justin Thomas,30,TOUR Championship,344752,False,17
 3.5k|17536|30,3.5k,J.J. Spaun,30,TOUR Championship,307752,False,19
-3.5k|6093|30,3.5k,Justin Rose,30,TOUR Championship,302133,False,22
+3.5k|6093|30,3.5k,Justin Rose,30,TOUR Championship,302133,False,21
 3.5k|17646|30,3.5k,Matt Fitzpatrick,30,TOUR Championship,442212,False,9
 3.5k|19895|30,3.5k,Xander Schauffele,30,TOUR Championship,503972,False,7
 3.5k|14609|30,3.5k,Si Woo Kim,30,TOUR Championship,243573,False,10
 3.5k|23604|30,3.5k,Wyndham Clark,30,TOUR Championship,231865,False,18
-3.5k|10419|30,3.5k,Alex Noren,30,TOUR Championship,199901,False,23
-3.5k|14796|30,3.5k,Tyrrell Hatton,30,TOUR Championship,213661,False,28
-3.5k|6430|30,3.5k,Adam Scott,30,TOUR Championship,197021,False,24
-3.5k|12965|30,3.5k,Rickie Fowler,30,TOUR Championship,176786,False,27
-3.5k|14838|30,3.5k,Patrick Reed,30,TOUR Championship,50190,False,26
-3.5k|21891|30,3.5k,Kurt Kitayama,30,TOUR Championship,50735,False,25
-3.5k|29767|30,3.5k,Ryan Gerard,30,TOUR Championship,47300,False,29
+3.5k|10419|30,3.5k,Alex Noren,30,TOUR Championship,199901,False,22
+3.5k|14796|30,3.5k,Tyrrell Hatton,30,TOUR Championship,213661,False,27
+3.5k|6430|30,3.5k,Adam Scott,30,TOUR Championship,197021,False,23
+3.5k|12965|30,3.5k,Rickie Fowler,30,TOUR Championship,176786,False,26
+3.5k|13872|30,3.5k,Keegan Bradley,30,TOUR Championship,145416,False,29
+3.5k|14838|30,3.5k,Patrick Reed,30,TOUR Championship,50190,False,25
+3.5k|21891|30,3.5k,Kurt Kitayama,30,TOUR Championship,50735,False,24
+3.5k|29767|30,3.5k,Ryan Gerard,30,TOUR Championship,47300,False,28
 3.5k|19195|30,3.5k,Jon Rahm,30,TOUR Championship,0,False,5
-3.5k|19841|30,3.5k,Bryson DeChambeau,30,TOUR Championship,0,False,20

@@ -49,7 +49,7 @@
 <div class="oad">
   <header class="oad-head" id="top">
     <h1>2027 One-and-Done Plan</h1>
-    <p class="oad-lede">The plan now keeps a dynamic elite shortlist: the few players with a top-tier rating, a high floor (cuts made), a high ceiling (top 10s) and current form. They are saved for majors, THE PLAYERS, signature events and the playoffs, and the planner places each where his expected value is highest. Tested on actual results from 2023 to 2026, this had the best worst-season in both leagues. No strategy wins reliably, because one-and-done seasons swing on a few results.</p>
+    <p class="oad-lede">The plan now keeps a dynamic elite shortlist: the few players with a top-tier rating, a high floor (cuts made), a high ceiling (top 10s) and current form. They are saved for majors, THE PLAYERS, signature events and the playoffs, and the planner places each where his expected value is highest. LIV players are only used at majors where their recent major record holds up, and picks lean slightly toward upside because the goal is a $15M season. On 2023-2026 actual results this averaged $12.9M in the 1k and $14.5M in the 3.5k, and in simulation it reached $15M about 1 season in 5 in the 1k and 1 in 4 in the 3.5k, against about 1 in 7 for best-player-each-week.</p>
     <p class="oad-muted">The model was tuned only on events through 2025, so 2026 is a true out-of-sample test. Every season is played week by week with only the information available that week, scored with real finishes, and compared with your real league standings where you sent them.</p>
   </header>
 
@@ -63,7 +63,7 @@
 
   <section class="oad-sec" id="results">
     <h2>Season totals on actual results, 2023-2026</h2>
-    <p>Each strategy's real season total, next to your real league's last paid place where you sent the standings. "Full saving" holds stars for their single best event with no shortlist. "Planner + elite shortlist" is the recommended version (in bold): shortlisted players only at premium events, and slightly less saving so good weeks early in the season are not wasted.</p>
+    <p>Each strategy's real season total, next to your real league's last paid place where you sent the standings. "Full saving" holds stars for their single best event with no shortlist. "Planner + shortlist + LIV rule + upside" is the recommended version (in bold). "Chance of $15M" is how often the same picks reach $15M across 3,000 simulated versions of that season's real fields.</p>
     <div class="oad-chart" data-draw="res-chart" data-source="seasons" id="res-chart"></div>
     <div class="oad-scroll">
       <table data-source="seasons" data-row-key="key" id="res-table">
@@ -78,6 +78,7 @@
           <th data-field="real_rank">Place in your real league</th>
           <th class="num" data-field="real_cash_line">Real last paid place</th>
           <th class="num" data-field="real_winner">Real winner</th>
+          <th class="num" data-field="p_15m">Chance of $15M</th>
         </tr></thead>
         <tbody data-draw="res-rows"></tbody>
       </table>
@@ -106,7 +107,7 @@
 
   <section class="oad-sec" id="shortlist">
     <h2>Elite shortlist</h2>
-    <p>Recomputed every week from data available that week. A player joins when he has a top-12 rating among PGA TOUR players, has made at least 85% of cuts and finished top 10 in at least 30% of starts over the last 24 months, and is averaging at least +1.0 strokes gained over his last 12 rounds. He stays on while he clears looser lines (rank 16, 80% cuts, 25% top 10s, +0.5 recent), so the list does not flicker week to week. Shortlisted players can only be picked at premium events. LIV players are left off because they can only play majors anyway.</p>
+    <p>Recomputed every week from data available that week. A player joins when he has a top-12 rating among PGA TOUR players, has made at least 85% of cuts and finished top 10 in at least 30% of starts over the last 24 months, and is averaging at least +1.0 strokes gained over his last 12 rounds. He stays on while he clears looser lines (rank 16, 80% cuts, 25% top 10s, +0.5 recent), so the list does not flicker week to week. Shortlisted players can only be picked at premium events. LIV players are left off because they can only play majors anyway. They have their own rule: a LIV player can be picked at a major only if, over the last three years of majors, he has 4+ starts, made 75%+ of cuts and finished top 20 in 35%+ of them. That ruled out Niemann throughout 2026, and Bryson after his 2026 missed cuts.</p>
     <div class="oad-scroll">
       <table data-source="shortlist" data-row-key="key" id="sl-table">
         <thead><tr>
@@ -130,7 +131,7 @@
 
   <section class="oad-sec" id="picklog">
     <h2>Pick log: every week, 2023-2026</h2>
-    <p>Every pick by the planner with the elite shortlist and by best-player-each-week, scored with what actually happened. For 2026, the last column shows your real league's most popular pick. Comment on any row, or tell me in chat what you would have done differently.</p>
+    <p>Every pick by the recommended planner (shortlist, LIV rule, upside tilt) and by best-player-each-week, scored with what actually happened. For 2026, the last column shows your real league's most popular pick. Comment on any row, or tell me in chat what you would have done differently.</p>
     <div class="oad-toggle" role="group" aria-label="Season" id="season-switch">
       <button type="button" data-season="2023" aria-pressed="false">2023</button>
       <button type="button" data-season="2024" aria-pressed="false">2024</button>
@@ -217,7 +218,8 @@
       <li>Never use a shortlisted player at a regular event. Their value is in the $3.6M+ weeks, and in the 3.5k the $5M majors, THE PLAYERS and the TOUR Championship.</li>
       <li>Use everyone else freely, especially players in hot form. Recent form is a short-lived edge, so a hot non-shortlist player is worth more now than later.</li>
       <li>Check the shortlist every week. A player who falls off (slump, injury, missed cuts) becomes usable anywhere, and a breakout player who qualifies gets saved.</li>
-      <li>Use LIV players at majors. They have no other window.</li>
+      <li>Use LIV players at majors only when their recent major record clears the rule (4+ starts, 75% cuts, 35% top 20s over three years).</li>
+      <li>Aim for $15M: that is roughly the last paid place in both leagues. It takes two or three wins or near-wins, so in close calls prefer the player with real win equity over a safe top 20.</li>
       <li>In the 3.5k, prefer no-cut weeks and reliable cut-makers in full-field events. A missed cut costs $50K, more at the boosted events.</li>
       <li>Use the week's betting odds for the current pick. They pick up injuries, form and course fit faster than any model. Use this plan to decide which weeks to save players for.</li>
       <li>Re-plan every Tuesday once the field is out: <code>python -m Scripts.oad2027.plan_2027 --asof YYYY-MM-DD --start "Event" --used-35k "Player A;Player B"</code></li>
@@ -273,7 +275,7 @@
 </script>
 <script>
 (function () {
-  var STRATS = ['Best player each week', 'Planner, full saving (no shortlist)', 'Planner + elite shortlist'];
+  var STRATS = ['Best player each week', 'Planner + elite shortlist', 'Planner + shortlist + LIV rule + upside'];
   var BIG = ['MAJOR', 'PLAYERS', 'PLAYOFF', 'TC'];
   function lgRows(rows) { return rows.filter(function (r) { return r.league === window.oadState.league; }); }
   function td(tr, v, cls) { var c = document.createElement('td'); if (cls) c.className = cls; c.textContent = v; tr.appendChild(c); }
@@ -292,6 +294,7 @@
       td(tr, rank);
       td(tr, r.real_cash_line ? window.oadFmt.usd(+r.real_cash_line) : '', 'num');
       td(tr, r.real_winner ? window.oadFmt.usd(+r.real_winner) : '', 'num');
+      td(tr, r.p_15m !== '' && r.p_15m != null ? window.oadFmt.pct(+r.p_15m) : '', 'num');
       tb.appendChild(tr);
     });
   });
@@ -308,7 +311,7 @@
       .attr('aria-label', 'Season points on actual results by strategy and season, with the real last paid place');
     var x0 = d3.scaleBand().domain(seasons).range([m.l, W - m.r]).paddingInner(0.25).paddingOuter(0.1);
     var x1 = d3.scaleBand().domain(STRATS).range([0, x0.bandwidth()]).padding(0.08);
-    var ymax = d3.max(rows, function (r) { return Math.max(+r.points, r.real_cash_line ? +r.real_cash_line : 0); });
+    var ymax = d3.max(rows, function (r) { return Math.max(+r.points, r.real_cash_line ? +r.real_cash_line : 0, 15e6); });
     var y = d3.scaleLinear().domain([0, ymax]).nice().range([H - m.b, m.t]);
     svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1', m.l).attr('x2', W - m.r)
       .attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
@@ -333,9 +336,12 @@
       .attr('x1', function (d) { return x0(d.s) - 3; }).attr('x2', function (d) { return x0(d.s) + x0.bandwidth() + 3; })
       .attr('y1', function (d) { return y(d.v); }).attr('y2', function (d) { return y(d.v); })
       .style('stroke', 'var(--color-fg)').style('stroke-width', 2).style('stroke-dasharray', '5 3');
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(15e6)).attr('y2', y(15e6))
+      .style('stroke', 'var(--color-ok)').style('stroke-width', 1.5).style('stroke-dasharray', '2 3');
     var lgd = d3.select(el).append('div').attr('class', 'oad-legend');
     STRATS.forEach(function (st, i) { var sp = lgd.append('span'); sp.append('i').style('background', dash.colors[i]); sp.append('text').text(st); });
     var c = lgd.append('span'); c.append('i').style('background', 'var(--color-fg)').style('height', '2px'); c.append('text').text('Your real league, last paid place');
+    var tg = lgd.append('span'); tg.append('i').style('background', 'var(--color-ok)').style('height', '2px'); tg.append('text').text('$15M target');
   });
 
   dash.draw('mid-rows', function (tb) {
@@ -381,7 +387,7 @@
     if (p.status !== 'ok') { el.textContent = '—'; return; }
     var rows = sel(p.data).map(function (r) { return { w: +r.week, ev: r.event, p: +r.plan_cum, g: +r.greedy_cum }; });
     if (!rows.length) { el.textContent = 'No weeks for this season.'; return; }
-    var series = [{ k: 'p', name: 'Planner + shortlist', color: dash.colors[2] }, { k: 'g', name: 'Best player each week', color: dash.colors[0] }];
+    var series = [{ k: 'p', name: 'Recommended planner', color: dash.colors[2] }, { k: 'g', name: 'Best player each week', color: dash.colors[0] }];
     var W = el.clientWidth || 600, H = 240, m = { l: 56, r: 12, t: 10, b: 26 };
     var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('height', H).attr('role', 'img')
       .attr('aria-label', 'Running season points by week for the planner and best player each week');

@@ -1,32 +1,32 @@
 player,dg_id,skill,liv,best_event,best_value,2nd,2nd_value,3rd,plan_event,plan_value
 "Scheffler, Scottie",18417,2.8798529591476107,False,Masters Tournament,2234863.3171768705,PGA Championship,2062675.0680697279,The Open Championship,Masters Tournament,2234863.3171768705
-"McIlroy, Rory",10091,2.078846317003065,False,TOUR Championship,718590.4961419753,Masters Tournament,651800.809460034,THE PLAYERS Championship,THE PLAYERS Championship,615188.0812807882
+"McIlroy, Rory",10091,2.078846317003065,False,TOUR Championship,718590.4961419753,Masters Tournament,651800.809460034,THE PLAYERS Championship,The Open Championship,597328.7838435374
 "Fleetwood, Tommy",12294,1.9310837703218535,False,TOUR Championship,644469.6640211641,THE PLAYERS Championship,546236.8571428572,Masters Tournament,TOUR Championship,644469.6640211641
 "Rahm, Jon",19195,1.9165295242194114,True,Masters Tournament,534727.8125,U.S. Open,454149.90625,PGA Championship,U.S. Open,454149.90625
-"Fitzpatrick, Matt",17646,1.8445339845790165,False,THE PLAYERS Championship,500130.29802955664,Masters Tournament,489574.47390518704,BMW Championship,RBC Heritage,403054.2040711462
+"Fitzpatrick, Matt",17646,1.8445339845790165,False,THE PLAYERS Championship,500130.29802955664,Masters Tournament,489574.47390518704,BMW Championship,BMW Championship,466781.48308722524
 "Schauffele, Xander",19895,1.7850738748425614,False,Masters Tournament,515748.6276785714,TOUR Championship,503972.4344135803,THE PLAYERS Championship,PGA Championship,474968.07965561224
 "Burns, Sam",19483,1.7567071962410197,False,TOUR Championship,554676.5599647267,BMW Championship,464143.2293097527,Masters Tournament,AT&T Pebble Beach Pro-Am,392579.24990118574
-"Aberg, Ludvig",23950,1.7171992784266392,False,TOUR Championship,508172.2247574956,THE PLAYERS Championship,487538.5344827586,Masters Tournament,BMW Championship,442690.55588942306
+"Aberg, Ludvig",23950,1.7171992784266392,False,TOUR Championship,508172.2247574956,THE PLAYERS Championship,487538.5344827586,Masters Tournament,THE PLAYERS Championship,487538.5344827586
 "Morikawa, Collin",22085,1.6621705054467097,False,TOUR Championship,517573.3525132275,Masters Tournament,470092.0618303571,BMW Championship,FedEx St. Jude Championship,385477.7047561813
 "Henley, Russell",14578,1.6620789839562076,False,TOUR Championship,544472.1641313933,Masters Tournament,462071.0934204932,THE PLAYERS Championship,Arnold Palmer Invitational presented by Mastercard,412943.74720026343
 "Cantlay, Patrick",15466,1.6542866652051538,False,TOUR Championship,396623.35701650946,the Memorial Tournament presented by Workday,394568.4298184181,Masters Tournament,the Memorial Tournament presented by Workday,394568.4298184181
-"DeChambeau, Bryson",19841,1.591799224665139,True,Masters Tournament,308497.87647804053,The Open Championship,306856.27449324325,PGA Championship,The Open Championship,306856.27449324325
+"DeChambeau, Bryson",19841,1.591799224665139,True,Masters Tournament,308497.87647804053,The Open Championship,306856.27449324325,PGA Championship,(not used),0.0
 "Young, Cameron",26651,1.5587934811946307,False,Masters Tournament,409035.32507482753,THE PLAYERS Championship,404527.377281746,Cadillac Championship,Cadillac Championship,393419.0374666092
 "Matsuyama, Hideki",13562,1.5019152119142618,False,THE PLAYERS Championship,421992.3525793651,Masters Tournament,394864.08061079547,TOUR Championship,Travelers Championship,343960.9166380321
-"Kim, Si Woo",14609,1.48627672229143,False,THE PLAYERS Championship,431506.10069444444,Masters Tournament,359023.95059481537,Cadillac Championship,Valero Texas Open,128161.56507521677
+"Kim, Si Woo",14609,1.48627672229143,False,THE PLAYERS Championship,431506.10069444444,Masters Tournament,359023.95059481537,Cadillac Championship,RBC Heritage,329217.52759472694
 "MacIntyre, Robert",23323,1.4642581377739863,False,THE PLAYERS Championship,376647.44980158727,The Genesis Invitational,357568.45792152965,TOUR Championship,The Genesis Invitational,357568.45792152965
 "Niemann, Joaquin",18079,1.4237121970987028,True,PGA Championship,213586.25548986485,U.S. Open,212042.37119932432,Masters Tournament,(not used),0.0
 "Gotterup, Chris",27774,1.37792844645519,False,TOUR Championship,349448.2869988208,THE PLAYERS Championship,332942.3353174603,Masters Tournament,Texas Children's Houston Open,115403.32539342446
 "Hovland, Viktor",18841,1.3587703520311982,False,Masters Tournament,352065.52032708505,TOUR Championship,331851.515182783,THE PLAYERS Championship,Valspar Championship,89984.09730980662
 "Clark, Wyndham",23604,1.3574390011981565,False,THE PLAYERS Championship,331780.94523809524,BMW Championship,312336.05299165123,Masters Tournament,THE CJ CUP Byron Nelson,97690.35237923931
 "McNealy, Maverick",18634,1.2930492688557402,False,BMW Championship,305964.1172309833,TOUR Championship,304741.9929245283,Masters Tournament,WM Phoenix Open,89661.77464913332
-"Noren, Alex",10419,1.2687128023791692,False,BMW Championship,302132.1820500928,THE PLAYERS Championship,298723.18710317457,Cadillac Championship,RBC Canadian Open,79040.27143146431
+"Noren, Alex",10419,1.2687128023791692,False,BMW Championship,302132.1820500928,THE PLAYERS Championship,298723.18710317457,Cadillac Championship,Valero Texas Open,91031.05531337584
 "Thomas, Justin",14139,1.2546899366130622,False,TOUR Championship,344752.16509433964,BMW Championship,299068.7918599258,Truist Championship,Charles Schwab Challenge,94976.6029043343
 "Spaun, J.J.",17536,1.2514643363700424,False,THE PLAYERS Championship,314523.51666666666,TOUR Championship,307752.3478773585,Truist Championship,Truist Championship,296268.16514782223
 "Hatton, Tyrrell",14796,1.250959270629116,False,The Open Championship,255286.10623287846,Masters Tournament,234288.63706910764,PGA Championship,Genesis Scottish Open,53529.24527549705
 "Koivun, Jackson",32319,1.2392788279414946,False,FedEx St. Jude Championship,230951.6354359926,THE PLAYERS Championship,209194.84285714282,Masters Tournament,Sompo Championship,79247.31492244371
 "Lindell, Oliver",20085,1.217908038537404,False,Masters Tournament,204821.1115743172,THE PLAYERS Championship,198098.78571428568,TOUR Championship,(not used),0.0
-"Rose, Justin",6093,1.1454061249785346,False,TOUR Championship,302133.27623820753,Masters Tournament,297111.7262803115,BMW Championship,(not used),0.0
+"Rose, Justin",6093,1.1454061249785346,False,TOUR Championship,302133.27623820753,Masters Tournament,297111.7262803115,BMW Championship,RBC Canadian Open,69546.15500274509
 "Scott, Adam",6430,1.1437500331688097,False,BMW Championship,278436.6422773655,Cadillac Championship,269931.29552165355,THE PLAYERS Championship,(not used),0.0
 "Fowler, Rickie",12965,1.1250391278313598,False,Arnold Palmer Invitational presented by Mastercard,255482.6954647727,Truist Championship,252993.13618931416,BMW Championship,John Deere Classic,74422.53765098023
 "Reed, Patrick",14838,1.1105719681253694,False,Masters Tournament,256975.9590289447,PGA Championship,188751.48057182756,The Open Championship,(not used),0.0

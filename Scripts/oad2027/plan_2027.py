@@ -26,7 +26,7 @@ COURSE_2027 = {"The Sentry": "torrey pines", "U.S. Open": "pebble beach", "The O
 FIELD_DEFAULT = {"REG": 144, "SIG": 72, "MAJOR": 156, "PLAYERS": 144, "PLAYOFF": 70, "TC": 30}
 # Strategy parameters (see walk_forward_results.csv): the 3.5k rewards saving players for the
 # boosted majors and TOUR Championship (full saving); in the 1k moderate saving averaged best.
-DEFAULT_BETA = {"1k": 0.0, "3.5k": 0.0}
+DEFAULT_BETA = {"1k": 0.5, "3.5k": 0.5}   # light upside tilt (target: $15M seasons)
 DEFAULT_DISC = {"1k": 0.85, "3.5k": 0.85}
 USE_VAULT = True   # elite shortlist players may only be used at premium events (see vault.py)
 
@@ -83,7 +83,7 @@ def project(asof="2026-08-31", n_sims=4000, start=None):
     return weeks, P
 
 
-def value_matrix(P, weeks, lg, beta=0.0, used=(), disc=1.0, vault_members=()):
+def value_matrix(P, weeks, lg, beta=0.0, used=(), disc=1.0, vault_members=(), liv_blocked=()):
     from .vault import PREMIUM
     w = weeks[weeks[f"in_{lg}"]].index.tolist()
     q = P[P.u.isin(w) & ~P.dg_id.isin(used)].copy()
@@ -92,6 +92,9 @@ def value_matrix(P, weeks, lg, beta=0.0, used=(), disc=1.0, vault_members=()):
     if len(vault_members):
         nonprem = ~q.u.map(lambda u: weeks.etype[u] in PREMIUM)
         q.loc[q.dg_id.isin(list(vault_members)) & nonprem, "val"] = -1e9
+    if len(liv_blocked):
+        maj = q.u.map(lambda u: weeks.etype[u] == "MAJOR")
+        q.loc[q.dg_id.isin(list(liv_blocked)) & maj, "val"] = -1e9
     q["ev_exp"] = q.p * q[f"ev_{lg}"]
     V = q.pivot_table(index="dg_id", columns="u", values="val", fill_value=0.0).reindex(columns=w, fill_value=0.0)
     return V, q
@@ -102,8 +105,8 @@ def solve(V: pd.DataFrame):
     return {V.columns[j]: V.index[i] for i, j in zip(r, c)}, V.values[r, c].sum()
 
 
-def plan_league(P, weeks, lg, beta=0.0, used=(), n_alt=6, disc=1.0, vault_members=()):
-    V, q = value_matrix(P, weeks, lg, beta, used, disc, vault_members)
+def plan_league(P, weeks, lg, beta=0.0, used=(), n_alt=6, disc=1.0, vault_members=(), liv_blocked=()):
+    V, q = value_matrix(P, weeks, lg, beta, used, disc, vault_members, liv_blocked)
     assign, total = solve(V)
     look = q.set_index(["dg_id", "u"])
     rows = []
@@ -176,10 +179,13 @@ def main():
     sl.to_csv(OUT_DIR / "shortlist_2027.csv", index=False)
     members = set(sl[sl.on_list].dg_id) if USE_VAULT else set()
     print("Elite shortlist as of", a.asof, ":", ", ".join(sl[sl.on_list].player))
+    from .vault import LivMajorRule
+    m = pickle.load(open(OUT_DIR / "skill_model.pkl", "rb"))
+    blocked = LivMajorRule(Projector(m, pd.read_parquet(OUT_DIR / "results_cache.parquet"))).blocked(a.asof)
     for lg, used_s in (("1k", a.used_1k), ("3.5k", a.used_35k)):
         used = [keymap.get(name_key(x)) for x in used_s.split(";") if x.strip()]
         plan, total, V, q = plan_league(P, weeks, lg, DEFAULT_BETA[lg], used, disc=DEFAULT_DISC[lg],
-                                        vault_members=members - set(used))
+                                        vault_members=members - set(used), liv_blocked=blocked)
         total = plan.exp_value.sum()
         assign = dict(zip(plan.week, plan.dg_id))
         plan.to_csv(OUT_DIR / f"plan_{lg}.csv", index=False)

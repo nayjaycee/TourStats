@@ -9,9 +9,9 @@ from .walk_forward import REAL
 from . import opponents as op
 
 R = OUT_DIR / "report"
-PLANNER = {"1k": "plan_d0.85_vault", "3.5k": "plan_d0.85_vault"}   # recommended: shortlist + 0.85 saving
-LABEL = {"greedy": "Best player each week", "plan_d1": "Planner, full saving (no shortlist)",
-         "plan_d0.85_vault": "Planner + elite shortlist"}
+PLANNER = {"1k": "shortlist_liv_b0.5", "3.5k": "shortlist_liv_b0.5"}   # recommended final setting
+LABEL = {"greedy": "Best player each week", "shortlist_b0": "Planner + elite shortlist",
+         "shortlist_liv_b0.5": "Planner + shortlist + LIV rule + upside"}
 
 
 def fl(n):
@@ -30,8 +30,9 @@ def pos(f):
 def main():
     res = pd.read_parquet(OUT_DIR / "results_cache.parquet")
     names = res.drop_duplicates("dg_id", keep="last").set_index("dg_id").player_name.map(fl)
-    wf = pd.read_pickle(OUT_DIR / "walk_forward_picks_v2.pkl")
-    wfr = pd.read_csv(OUT_DIR / "walk_forward_results_v2.csv")
+    wf = pd.read_pickle(OUT_DIR / "target_picks.pkl")
+    wfr = pd.read_csv(OUT_DIR / "target_results.csv")
+    wfs = pd.read_csv(OUT_DIR / "walk_forward_results_v2.csv")
     real = op.load_picks_2026(res)
     rows, summ = [], []
     for Y in (2023, 2024, 2025, 2026):
@@ -66,8 +67,16 @@ def main():
                              "plan_cum": round(cum_p), "greedy_cum": round(cum_g),
                              "real_top_pick": top_pick, "real_top_share": top_share})
             realtop = REAL.get((lg, Y))
-            for s in ("greedy", "plan_d1", "plan_d0.85_vault"):
-                x = wfr[(wfr.season == Y) & (wfr.league == lg) & (wfr.strategy == s)].iloc[0]
+            for s in ("greedy", "shortlist_b0", "shortlist_liv_b0.5"):
+                x = wfr[(wfr.season == Y) & (wfr.league == lg) & (wfr.strategy == s)].iloc[0].copy()
+                w2, pk2 = wf[(Y, lg, s)]
+                fins = []
+                for t2, d2 in zip(w2, pk2):
+                    rr = res[(res.event_key == eng.weeks.event_key.iloc[t2]) & (res.dg_id == d2)]
+                    fins.append(pos(rr.fin_text.iloc[0]) if len(rr) and rr.status.iloc[0] == "MADE" else None)
+                f = pd.Series(fins, dtype=float)
+                x["points"], x["wins"], x["top5"], x["top20"], x["cuts"], x["weeks"] = (
+                    x.actual, int((f == 1).sum()), int((f <= 5).sum()), int((f <= 20).sum()), int(f.notna().sum()), len(w2))
                 pts_m = x.points / 1e6
                 if realtop:
                     better = sum(v > pts_m for v in realtop)
@@ -79,7 +88,8 @@ def main():
                              "recommended": s == PLANNER[lg], "points": round(x.points), "wins": int(x.wins),
                              "top5": int(x.top5), "top20": int(x.top20), "cuts": int(x.cuts), "weeks": int(x.weeks),
                              "real_rank": rank, "real_cash_line": round(cash * 1e6) if cash else None,
-                             "real_winner": round(realtop[0] * 1e6) if realtop else None})
+                             "real_winner": round(realtop[0] * 1e6) if realtop else None,
+                             "p_15m": round(float(x.p_target), 3)})
     pd.DataFrame(rows).to_csv(R / "pick_log.csv", index=False)
     pd.DataFrame(summ).to_csv(R / "season_results.csv", index=False)
     print(pd.DataFrame(summ)[["season", "league", "strategy", "points", "wins", "cuts", "real_rank"]].to_string())

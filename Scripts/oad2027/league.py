@@ -21,7 +21,7 @@ def ownership(opp_picks: list[np.ndarray], weeks: list[int]) -> dict[int, pd.Ser
     return own
 
 
-def run_strategy(eng, lg, *, plan=True, beta=0.0, alpha=0.0, own=None, fixed=None, disc=1.0, vault=None) -> list[int]:
+def run_strategy(eng, lg, *, plan=True, beta=0.0, alpha=0.0, own=None, fixed=None, disc=1.0, vault=None, liv_rule=None) -> list[int]:
     """Return our pick (dg_id) for each league week.
 
     plan=False -> greedy (best value this week).  plan=True -> rolling assignment.
@@ -45,6 +45,11 @@ def run_strategy(eng, lg, *, plan=True, beta=0.0, alpha=0.0, own=None, fixed=Non
             members = vault.members(eng.weeks.date.iloc[t] - pd.Timedelta(days=3))
             if eng.weeks.etype.iloc[t] not in PREMIUM:
                 v_now = np.where(np.isin(field, list(members)), -BIG, v_now)
+        blocked = set()
+        if liv_rule is not None:
+            blocked = liv_rule.blocked(eng.weeks.date.iloc[t] - pd.Timedelta(days=3))
+            if eng.weeks.etype.iloc[t] == "MAJOR":
+                v_now = np.where(np.isin(field, list(blocked)), -BIG, v_now)
         if not plan or k == len(weeks) - 1:
             i = np.argmax(np.where(avail, v_now, -BIG))
             pick = int(field[i])
@@ -70,6 +75,9 @@ def run_strategy(eng, lg, *, plan=True, beta=0.0, alpha=0.0, own=None, fixed=Non
                 if members:
                     prem = P.u.map(lambda u: eng.weeks.etype.iloc[u] in PREMIUM).values
                     vf = np.where(P.dg_id.isin(list(members)).values & ~prem, -BIG, vf)
+                if blocked:
+                    maj = P.u.map(lambda u: eng.weeks.etype.iloc[u] == "MAJOR").values
+                    vf = np.where(P.dg_id.isin(list(blocked)).values & maj, -BIG, vf)
                 V[players.get_indexer(P.dg_id.values), P.u.map(col).values] = vf
             r, c = linear_sum_assignment(-V)
             pick = int(players[r[c == 0][0]])
