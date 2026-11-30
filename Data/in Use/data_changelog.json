@@ -1,6 +1,30 @@
 {
   "events": [
     {
+      "timestamp": "2026-11-30 16:00:25 ET",
+      "type": "field_odds_refresh",
+      "event_name": "Hero World Challenge",
+      "details": "Field updated: 478"
+    },
+    {
+      "timestamp": "2026-11-30 10:36:28 ET",
+      "type": "approach_refresh",
+      "event_name": "",
+      "details": "Approach skill refreshed \u2014 1,215 rows (l12/l24/ytd)"
+    },
+    {
+      "timestamp": "2026-11-30 10:36:28 ET",
+      "type": "rounds_refresh",
+      "event_name": "",
+      "details": "Rounds refreshed \u2014 36,361 rows across 98 events. Finishes rebuilt."
+    },
+    {
+      "timestamp": "2026-11-30 10:36:15 ET",
+      "type": "field_odds_refresh",
+      "event_name": "Hero World Challenge",
+      "details": "Field updated: 478"
+    },
+    {
       "timestamp": "2026-11-30 06:00:13 ET",
       "type": "field_odds_refresh",
       "event_name": "Hero World Challenge",
@@ -92,30 +116,6 @@
     },
     {
       "timestamp": "2026-11-28 22:00:04 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 66 players"
-    },
-    {
-      "timestamp": "2026-11-28 21:30:04 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 66 players"
-    },
-    {
-      "timestamp": "2026-11-28 21:00:04 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 66 players"
-    },
-    {
-      "timestamp": "2026-11-28 20:30:05 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 66 players"
-    },
-    {
-      "timestamp": "2026-11-28 20:00:04 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 66 players"
