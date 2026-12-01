@@ -25,8 +25,14 @@
       "Woods, Tiger",
       "Young, Cameron"
     ],
-    "last_updated": "2026-11-30 18:01:42 ET",
+    "last_updated": "2026-11-30 20:00:04 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-11-30 20:00:04 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-11-30 18:01:42 ET",
         "added": [],
@@ -320,17 +326,6 @@
         "added": [],
         "withdrawn": [],
         "note": "No changes"
-      },
-      {
-        "timestamp": "2026-11-09 20:00:04 ET",
-        "added": [
-          "Hardy, Nick",
-          "Harris, Frankie",
-          "Rosenmueller, Thomas",
-          "Sides, William"
-        ],
-        "withdrawn": [],
-        "note": "+4 / -0"
       }
     ]
   },
