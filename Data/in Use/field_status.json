@@ -25,8 +25,14 @@
       "Woods, Tiger",
       "Young, Cameron"
     ],
-    "last_updated": "2026-12-01 18:00:11 ET",
+    "last_updated": "2026-12-02 06:00:04 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-12-02 06:00:04 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-12-01 18:00:11 ET",
         "added": [],
@@ -243,16 +249,6 @@
         "added": [],
         "withdrawn": [],
         "note": "No changes"
-      },
-      {
-        "timestamp": "2026-11-20 18:03:02 ET",
-        "added": [
-          "Haas, Bill"
-        ],
-        "withdrawn": [
-          "Van Rooyen, Erik"
-        ],
-        "note": "+1 / -1"
       }
     ]
   },
