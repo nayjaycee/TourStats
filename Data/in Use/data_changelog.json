@@ -1,6 +1,90 @@
 {
   "events": [
     {
+      "timestamp": "2026-12-06 06:00:04 ET",
+      "type": "field_odds_refresh",
+      "event_name": "Hero World Challenge",
+      "details": "Field updated: 478"
+    },
+    {
+      "timestamp": "2026-12-05 23:30:05 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 19 players"
+    },
+    {
+      "timestamp": "2026-12-05 23:00:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 19 players"
+    },
+    {
+      "timestamp": "2026-12-05 22:30:03 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 19 players"
+    },
+    {
+      "timestamp": "2026-12-05 22:00:04 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 19 players"
+    },
+    {
+      "timestamp": "2026-12-05 21:30:26 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 19 players"
+    },
+    {
+      "timestamp": "2026-12-05 21:00:03 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 19 players"
+    },
+    {
+      "timestamp": "2026-12-05 20:01:06 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 19 players"
+    },
+    {
+      "timestamp": "2026-12-05 19:30:25 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 19 players"
+    },
+    {
+      "timestamp": "2026-12-05 19:06:34 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 19 players"
+    },
+    {
+      "timestamp": "2026-12-05 17:02:51 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 20 players"
+    },
+    {
+      "timestamp": "2026-12-05 16:31:34 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 20 players"
+    },
+    {
+      "timestamp": "2026-12-05 15:05:45 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 20 players"
+    },
+    {
+      "timestamp": "2026-12-05 11:00:32 ET",
+      "type": "live_odds_refresh",
+      "event_name": "",
+      "details": "Live odds refreshed \u2014 20 players"
+    },
+    {
       "timestamp": "2026-12-05 06:00:04 ET",
       "type": "field_odds_refresh",
       "event_name": "Hero World Challenge",
@@ -32,90 +116,6 @@
     },
     {
       "timestamp": "2026-12-04 21:30:04 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 20 players"
-    },
-    {
-      "timestamp": "2026-12-04 20:06:55 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 20 players"
-    },
-    {
-      "timestamp": "2026-12-04 19:00:03 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 20 players"
-    },
-    {
-      "timestamp": "2026-12-04 18:31:53 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 20 players"
-    },
-    {
-      "timestamp": "2026-12-04 17:31:39 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 20 players"
-    },
-    {
-      "timestamp": "2026-12-04 17:04:19 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 20 players"
-    },
-    {
-      "timestamp": "2026-12-04 14:03:14 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 20 players"
-    },
-    {
-      "timestamp": "2026-12-04 13:03:26 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 20 players"
-    },
-    {
-      "timestamp": "2026-12-03 23:30:03 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 20 players"
-    },
-    {
-      "timestamp": "2026-12-03 23:00:04 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 20 players"
-    },
-    {
-      "timestamp": "2026-12-03 22:30:03 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 20 players"
-    },
-    {
-      "timestamp": "2026-12-03 22:00:02 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 20 players"
-    },
-    {
-      "timestamp": "2026-12-03 21:30:18 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 20 players"
-    },
-    {
-      "timestamp": "2026-12-03 18:35:49 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 20 players"
-    },
-    {
-      "timestamp": "2026-12-03 17:35:13 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 20 players"
