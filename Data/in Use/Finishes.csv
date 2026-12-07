@@ -3298,6 +3298,26 @@ year,event_name,event_id,event_completed,player_name,dg_id,finish_text,finish_nu
 2026,Valspar Championship,475,2026-03-22,"Wilkes, Tyler",34969,CUT,,0,0,0,0,0,1
 2026,Valspar Championship,475,2026-03-22,"Willett, Danny",12920,CUT,,0,0,0,0,0,1
 2026,Valspar Championship,475,2026-03-22,"van Rooyen, Erik",17550,CUT,,0,0,0,0,0,1
+2026,Hero World Challenge,478,2026-12-06,"Scheffler, Scottie",18417,1,1.0,1,1,1,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"Young, Cameron",26651,2,2.0,0,1,1,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"Burns, Sam",19483,T3,3.0,0,1,1,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"Kim, Si Woo",14609,T3,3.0,0,1,1,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"Schauffele, Xander",19895,T3,3.0,0,1,1,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"Fitzpatrick, Matt",17646,T6,6.0,0,0,1,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"Spaun, J.J.",17536,T6,6.0,0,0,1,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"Bridgeman, Jacob",29433,8,8.0,0,0,1,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"Brennan, Michael",29197,T9,9.0,0,0,1,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"Gerard, Ryan",29767,T9,9.0,0,0,1,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"Straka, Sepp",17511,11,11.0,0,0,0,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"Bradley, Keegan",13872,12,12.0,0,0,0,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"Kim, Tom",24766,13,13.0,0,0,0,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"Fowler, Rickie",12965,14,14.0,0,0,0,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"Gotterup, Chris",27774,T15,15.0,0,0,0,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"Matsuyama, Hideki",13562,T15,15.0,0,0,0,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"Bhatia, Akshay",26096,17,17.0,0,0,0,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"MacIntyre, Robert",23323,18,18.0,0,0,0,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"Woods, Tiger",5321,19,19.0,0,0,0,1,1,0
+2026,Hero World Challenge,478,2026-12-06,"Thomas, Justin",14139,WD,,0,0,0,0,0,1
 2026,Truist Championship,480,2026-05-10,"Reitan, Kristoffer",21407,1,1.0,1,1,1,1,1,0
 2026,Truist Championship,480,2026-05-10,"Fowler, Rickie",12965,T2,2.0,0,1,1,1,1,0
 2026,Truist Championship,480,2026-05-10,"Hojgaard, Nicolai",23602,T2,2.0,0,1,1,1,1,0
@@ -3490,6 +3510,153 @@ year,event_name,event_id,event_completed,player_name,dg_id,finish_text,finish_nu
 2026,Puerto Rico Open,483,2026-03-08,"Zhou, Yanhan",29119,CUT,,0,0,0,0,0,1
 2026,Puerto Rico Open,483,2026-03-08,"van Rooyen, Erik",17550,CUT,,0,0,0,0,0,1
 2026,Puerto Rico Open,483,2026-03-08,"van Wyk, Kieron",27300,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Penge, Marco",22465,1,1.0,1,1,1,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Greyserman, Max",23465,T2,2.0,0,1,1,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Li, Haotong",15310,T2,2.0,0,1,1,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Thorbjornsen, Michael",26649,T2,2.0,0,1,1,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Hojgaard, Rasmus",23838,T5,5.0,0,1,1,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Koivun, Jackson",32319,T5,5.0,0,1,1,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Dumont de Chassart, Adrien",22002,T7,7.0,0,0,1,1,1,0
+2026,The RSM Classic,493,2026-11-22,"English, Harris",14577,T7,7.0,0,0,1,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Dunlap, Nick",28270,9,9.0,0,0,1,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Castillo, Ricky",27819,T10,10.0,0,0,1,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Koepka, Brooks",16243,T10,10.0,0,0,1,1,1,0
+2026,The RSM Classic,493,2026-11-22,"McGreevy, Max",23505,T10,10.0,0,0,1,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Neergaard-Petersen, Rasmus",23841,T10,10.0,0,0,1,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Valimaki, Sami",23816,T10,10.0,0,0,1,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Bezuidenhout, Christiaan",18103,T15,15.0,0,0,0,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Ghim, Doug",24550,T15,15.0,0,0,0,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Grillo, Emiliano",12808,T15,15.0,0,0,0,1,1,0
+2026,The RSM Classic,493,2026-11-22,"McNealy, Maverick",18634,T15,15.0,0,0,0,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Pendrith, Taylor",17780,T15,15.0,0,0,0,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Young, Carson",23656,T15,15.0,0,0,0,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Hall, Harry",27194,T21,21.0,0,0,0,1,1,0
+2026,The RSM Classic,493,2026-11-22,"McCarthy, Denny",19870,T21,21.0,0,0,0,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Poston, J.T.",21554,T21,21.0,0,0,0,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Riley, Davis",19872,T21,21.0,0,0,0,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Walker, Danny",25003,T21,21.0,0,0,0,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Whaley, Vince",25908,T21,21.0,0,0,0,1,1,0
+2026,The RSM Classic,493,2026-11-22,"Brennan, Michael",29197,T27,27.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Coody, Pierceson",28309,T27,27.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Dahmen, Joel",14509,T27,27.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Hubbard, Mark",16333,T27,27.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"James, Ben",29827,T27,27.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Pavon, Matthieu",19960,T27,27.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Ramey, Chad",19840,T27,27.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Shipley, Neal",32055,T27,27.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Hodges, Lee",25157,T35,35.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Kohles, Ben",16395,T35,35.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Mitchell, Keith",17365,T35,35.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Moore, Taylor",21944,T35,35.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Svensson, Jesper",26850,T35,35.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Hardy, Nick",19865,T40,40.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Hisatsune, Ryo",22760,T40,40.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Kizzire, Patton",13470,T40,40.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Phillips, Chandler",27164,T40,40.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"VanDerLaan, John",25319,T40,40.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Bradley, Keegan",13872,T45,45.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Fisk, Steven",26657,T45,45.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Lebioda, Hank",21943,T45,45.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Smith, Jordan",18586,T45,45.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Springer, Hayden",21995,T45,45.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Thompson, Davis",27364,T45,45.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Ventura, Kristoffer",15651,T45,45.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Ford, David",31343,T52,52.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Paul, Jeremy",22087,T52,52.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Putnam, Andrew",14704,T52,52.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Novak, Andrew",23475,T55,55.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Vilips, Karl",24304,T55,55.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Kirk, Chris",12423,57,57.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Chatfield, Davis",30620,T58,58.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Dou, Zecheng",16757,T58,58.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Blair, Zac",17639,T60,60.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Hirata, Kensei",20954,T60,60.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Garnett, Brice",11451,T62,62.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Higgo, Garrick",24342,T62,62.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Nyholm, Pontus",25475,T62,62.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Noh, S.Y.",11117,65,65.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Silverman, Ben",17381,66,66.0,0,0,0,0,1,0
+2026,The RSM Classic,493,2026-11-22,"Atkins, Matt",19360,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Bauchou, Zach",19846,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Bide, Francisco",16776,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Blanchet, Chandler",24956,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Brehm, Ryan",10423,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Brown, Blades",32152,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Byrd, Jonathan",6931,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Campos, Rafael",12909,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Cauley, Bud",14502,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Champ, Cameron",23542,WD,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Clanton, Luke",32330,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Cole, Eric",21756,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Collet, Tyler",28077,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Cook, Austin",18579,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Crowe, Trace",27780,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Davis, Cam",17786,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Donohue, Muzzy",33994,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Duncan, Tyler",18187,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Eckroat, Austin",26653,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Ewart, A.J.",21883,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Finau, Tony",11676,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Fishburn, Patrick",25094,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Glover, Lucas",7399,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Gordon, Will",26660,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Haas, Bill",7900,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Hadwin, Adam",13965,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Harman, Brian",8825,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Higgs, Harry",14140,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Highsmith, Joe",28469,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Hoey, Rico",23504,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Horschel, Billy",11276,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Hoshino, Rikuya",19190,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Hughes, Mackenzie",15556,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Johnson, Michael",15120,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Kanaya, Takumi",19729,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Kang, Jeffrey",21889,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Keefer, Johnny",32457,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Kisner, Kevin",11328,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Kuchar, Matt",6169,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Laird, Martin",9586,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Lamprecht, Christo",24343,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Lindheim, Nicholas",16713,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Lingmerth, David",14815,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Lipsky, David",15980,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"List, Luke",7960,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Lower, Justin",17723,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Malnati, Peter",14926,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Martin, Ben",14007,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Mazzoli, Stefano",20844,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Meissner, Mac",28159,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Merritt, Troy",13367,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Norlander, Henrik",11657,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Overton, Jeff",10498,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Parry, John",13764,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Peterson, Paul",16341,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Rodgers, Patrick",16283,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Roy, Kevin",18424,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Rozo, Marcelo",16591,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Saddier, Adrien",14792,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Sanderson, Calen",35395,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Sargent, Gordon",30814,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Schenk, Adam",19477,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Sigg, Greyson",23482,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Simpson, Webb",11049,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Skinns, David",10873,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Smalley, Alex",18474,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Smotherman, Austin",22985,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Stanger, Jimmy",23048,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Stevens, Sam",25569,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Straka, Sepp",17511,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Streb, Robert",14852,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Streelman, Kevin",8480,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Suber, Jackson",29279,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Svensson, Adam",13997,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Todd, Brendon",12425,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Tosti, Alejandro",17032,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Tuten, Shad",22986,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Villegas, Camilo",9171,WD,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Wallace, Matt",20706,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Wise, Aaron",22051,CUT,,0,0,0,0,0,1
+2026,The RSM Classic,493,2026-11-22,"Wu, Dylan",25002,CUT,,0,0,0,0,0,1
 2026,ISCO Championship,518,2026-07-12,"Fisk, Steven",26657,1,1.0,1,1,1,1,1,0
 2026,ISCO Championship,518,2026-07-12,"Pendrith, Taylor",17780,2,2.0,0,1,1,1,1,0
 2026,ISCO Championship,518,2026-07-12,"Silverman, Ben",17381,T3,3.0,0,1,1,1,1,0
@@ -4982,6 +5149,126 @@ year,event_name,event_id,event_completed,player_name,dg_id,finish_text,finish_nu
 2026,Biltmore Championship Asheville,557,2026-09-20,"Wise, Aaron",22051,CUT,,0,0,0,0,0,1
 2026,Biltmore Championship Asheville,557,2026-09-20,"Yribarren, Phillip",26502,CUT,,0,0,0,0,0,1
 2026,Biltmore Championship Asheville,557,2026-09-20,"van Rooyen, Erik",17550,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Ramey, Chad",19840,1,1.0,1,1,1,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Kohles, Ben",16395,2,2.0,0,1,1,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Crowe, Trace",27780,3,3.0,0,1,1,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Brown, Blades",32152,T4,4.0,0,1,1,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Springer, Hayden",21995,T4,4.0,0,1,1,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"van Rooyen, Erik",17550,T4,4.0,0,1,1,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Smith, Jordan",18586,T7,7.0,0,0,1,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Smotherman, Austin",22985,T7,7.0,0,0,1,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Valimaki, Sami",23816,T7,7.0,0,0,1,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Dahmen, Joel",14509,T10,10.0,0,0,1,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Meissner, Mac",28159,T10,10.0,0,0,1,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Ventura, Kristoffer",15651,T10,10.0,0,0,1,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Yu, Kevin",17881,T10,10.0,0,0,1,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Campos, Rafael",12909,T14,14.0,0,0,0,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Gordon, Will",26660,T14,14.0,0,0,0,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Homa, Max",17538,T14,14.0,0,0,0,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"VanDerLaan, John",25319,T14,14.0,0,0,0,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Blair, Zac",17639,T18,18.0,0,0,0,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Coody, Pierceson",28309,T18,18.0,0,0,0,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Greyserman, Max",23465,T18,18.0,0,0,0,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Morrison, Tommy",32593,T18,18.0,0,0,0,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Gonzalez, Emilio",28016,T22,22.0,0,0,0,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Harman, Brian",8825,T22,22.0,0,0,0,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Maas, Christiaan",27947,T22,22.0,0,0,0,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Russell, Miles",32064,T22,22.0,0,0,0,1,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Ewart, A.J.",21883,T26,26.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Hodges, Lee",25157,T26,26.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Neergaard-Petersen, Rasmus",23841,T26,26.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Shipley, Neal",32055,T26,26.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Yellamaraju, Sudarshan",29925,T26,26.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Grillo, Emiliano",12808,T31,31.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Hojgaard, Rasmus",23838,T31,31.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Hubbard, Mark",16333,T31,31.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Streelman, Kevin",8480,T31,31.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Eckroat, Austin",26653,T35,35.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Ghim, Doug",24550,T35,35.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Horschel, Billy",11276,T35,35.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Stevens, Sam",25569,T35,35.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Dou, Zecheng",16757,T39,39.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Martin, Ben",14007,T39,39.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Todd, Brendon",12425,T39,39.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Keefer, Johnny",32457,T42,42.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Li, Haotong",15310,T42,42.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Lower, Justin",17723,T42,42.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Wise, Aaron",22051,T42,42.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Wu, Dylan",25002,T42,42.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Blanchet, Chandler",24956,T47,47.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Garnett, Brice",11451,T47,47.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Kang, Jeffrey",21889,T47,47.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Lebioda, Hank",21943,T47,47.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"McCarty, Matt",28635,T47,47.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"McGreevy, Max",23505,T47,47.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Whaley, Vince",25908,T47,47.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Duncan, Tyler",18187,T54,54.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Phillips, Chandler",27164,T54,54.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Sargent, Gordon",30814,T54,54.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Bauchou, Zach",19846,T57,57.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Chatfield, Davis",30620,T57,57.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Lipsky, David",15980,T59,59.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Salinda, Isaiah",27183,T59,59.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Kizzire, Patton",13470,T61,61.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Rozo, Marcelo",16591,T61,61.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Penge, Marco",22465,63,63.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Parry, John",13764,64,64.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Svensson, Jesper",26850,65,65.0,0,0,0,0,1,0
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Berger, Daniel",17606,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Bezuidenhout, Christiaan",18103,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Castillo, Ricky",27819,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Clanton, Luke",32330,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Cole, Eric",21756,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Davis, Cam",17786,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Dumont de Chassart, Adrien",22002,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Dunlap, Nick",28270,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Fishburn, Patrick",25094,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Ford, David",31343,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Glover, Lucas",7399,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Hardy, Nick",19865,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Harris, Frankie",33758,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Highsmith, Joe",28469,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Hirata, Kensei",20954,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Hoey, Rico",23504,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Hoshino, Rikuya",19190,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Hughes, Mackenzie",15556,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Jaeger, Stephan",16394,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Kanaya, Takumi",19729,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Kirk, Chris",12423,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Koivun, Jackson",32319,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Kuchar, Matt",6169,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Lindheim, Nicholas",16713,WD,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Malnati, Peter",14926,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Moore, Taylor",21944,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Mouw, William",29770,WD,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Novak, Andrew",23475,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Nyholm, Pontus",25475,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Ortiz, Alvaro",26190,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Pan, C.T.",15475,WD,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Pavon, Matthieu",19960,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Pendrith, Taylor",17780,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Peterson, Paul",16341,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Power, Seamus",10104,WD,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Putnam, Andrew",14704,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Riley, Davis",19872,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Rodgers, Patrick",16283,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Rosenmueller, Thomas",22736,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Roy, Kevin",18424,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Russell, Casey",23133,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Saddier, Adrien",14792,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Schenk, Adam",19477,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Sherwood, Cole",32312,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Sides, William",35308,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Skinns, David",10873,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Stanger, Jimmy",23048,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Suber, Jackson",29279,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Svensson, Adam",13997,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Taylor, Nick",13126,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Thompson, Davis",27364,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Thompson, Michael",12946,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Tosti, Alejandro",17032,CUT,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Vilips, Karl",24304,WD,,0,0,0,0,0,1
+2026,Austin Championship presented by Compliance Solutions,558,2026-11-15,"Walker, Danny",25003,CUT,,0,0,0,0,0,1
 2026,Adelaide,1012,2026-02-15,"Kim, Anthony",11641,1,1.0,1,1,1,1,1,0
 2026,Adelaide,1012,2026-02-15,"Rahm, Jon",19195,2,2.0,0,1,1,1,1,0
 2026,Adelaide,1012,2026-02-15,"DeChambeau, Bryson",19841,T3,3.0,0,1,1,1,1,0
@@ -10622,6 +10909,56 @@ year,event_name,event_id,event_completed,player_name,dg_id,finish_text,finish_nu
 2026,Abu Dhabi Aldar Championship,2026142,2026-11-08,"Migliozzi, Guido",17357,T67,67.0,0,0,0,0,1,0
 2026,Abu Dhabi Aldar Championship,2026142,2026-11-08,"Winther, Jeff",15680,69,69.0,0,0,0,0,1,0
 2026,Abu Dhabi Aldar Championship,2026142,2026-11-08,"Premlall, Yurav",25890,70,70.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Hatton, Tyrrell",14796,1,1.0,1,1,1,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"McIlroy, Rory",10091,2,2.0,0,1,1,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Lindell, Oliver",20085,T3,3.0,0,1,1,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Lopez-Chacarra, Eugenio",26745,T3,3.0,0,1,1,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Laporta, Francesco",14987,T5,5.0,0,1,1,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Lindberg, Mikael",20084,T5,5.0,0,1,1,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Olesen, Jacob Skov",25611,T5,5.0,0,1,1,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Perez, Victor",20730,T5,5.0,0,1,1,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Reitan, Kristoffer",21407,T5,5.0,0,1,1,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Bradbury, Dan",29971,10,10.0,0,0,1,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Du Plessis, Hennie",19421,T11,11.0,0,0,0,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Elvira Mijares, Ignacio",12988,T11,11.0,0,0,0,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Hill, Calum",25131,T11,11.0,0,0,0,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Meronk, Adrian",14196,T11,11.0,0,0,0,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Sullivan, Andy",15326,T11,11.0,0,0,0,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Schott, Freddy",27588,T16,16.0,0,0,0,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Scott, Adam",6430,T16,16.0,0,0,0,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Wallace, Matt",20706,T16,16.0,0,0,0,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Hillier, Daniel",21362,T19,19.0,0,0,0,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Kaneko, Kota",28268,T19,19.0,0,0,0,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Puig, David",28984,T19,19.0,0,0,0,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Rahm, Jon",19195,T19,19.0,0,0,0,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Schaper, Jayden Trey",26991,T19,19.0,0,0,0,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Ayora, Angel",30445,T24,24.0,0,0,0,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Elvira, Manuel",26008,T24,24.0,0,0,0,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Winther, Jeff",15680,T24,24.0,0,0,0,1,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Dean, Joe",16497,T27,27.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Forrest, Grant",16475,T27,27.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Luiten, Joost",10158,T27,27.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Moller, Niklas Norgaard",15676,T27,27.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Campillo, Jorge",14016,T31,31.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Fleetwood, Tommy",12294,T31,31.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Fox, Ryan",11889,T31,31.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Norris, Shaun",7677,T31,31.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Reed, Patrick",14838,T31,31.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Armitage, Marcus",17813,T36,36.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Couvra, Martin",27811,T36,36.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Rai, Aaron",18554,T36,36.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Guerrier, Julien",10201,39,39.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Bryant, Davis",32550,T40,40.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Lacroix, Frederic",23733,T40,40.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Wiesberger, Bernd",9531,T40,40.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Katsuragawa, Yuto",20448,T43,43.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Otaegui, Adrian",14975,T43,43.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Ferguson, Ewen",21646,T45,45.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Jordan, Matthew",25601,T45,45.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"De Leo, Gregorio",26506,T47,47.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Jarvis, Casey",26947,T47,47.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Hidalgo, Angel",24127,49,49.0,0,0,0,0,1,0
+2026,DP World Tour Championship,2026143,2026-11-15,"Lawrence, Thriston",18105,50,50.0,0,0,0,0,1,0
 2026,Alfred Dunhill Links Championship,2026144,2026-10-04,"Meronk, Adrian",14196,1,1.0,1,1,1,1,1,0
 2026,Alfred Dunhill Links Championship,2026144,2026-10-04,"Jarvis, Casey",26947,T2,2.0,0,1,1,1,1,0
 2026,Alfred Dunhill Links Championship,2026144,2026-10-04,"Moller, Niklas Norgaard",15676,T2,2.0,0,1,1,1,1,0
@@ -10934,3 +11271,159 @@ year,event_name,event_id,event_completed,player_name,dg_id,finish_text,finish_nu
 2026,Qatar Masters,2026145,2026-02-08,"Young, Daniel",19908,CUT,,0,0,0,0,0,1
 2026,Qatar Masters,2026145,2026-02-08,"Yule, Jack",22496,CUT,,0,0,0,0,0,1
 2026,Qatar Masters,2026145,2026-02-08,"Zhou, Yanhan",29119,CUT,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Adam, Cameron",34024,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Aiken, Thomas",7679,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Akesson, Bjorn",11530,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Albers, Anton",25305,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"An, Byeong Hun",14459,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Arnaus, Adri",23236,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Axelsen, John",19637,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Baig, Ahmed",24239,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Ballester, Jose Luis",28473,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Baltl, Timon",17586,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Banke, Christian",31149,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Barron, Haydn",19068,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Bautista, Austin",21152,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Beauvy , Paul",25536,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Bekker, Oliver",12819,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Bergstrom, Albin",23620,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Blomme, Adam",23784,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Bloor, George",26594,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Boandl, Lukas",26456,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Boneta, Albert",29948,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Bonte, Louis",31156,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Bressum, Kristian Hjorth",25394,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Brown, Barclay",29947,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Brun, Julien",16363,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Buchanan, Jack",27379,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Burke, Christiaan",26199,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Cantero Gutierrez, Ivan",19635,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Carrera, Luis",29579,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Catlin, John",18524,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Comotti, Mattia",29293,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Cover, Patrick",26102,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Cristoni, Matteo",25648,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Dantorp, Jens",14018,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"De Bruyn, Jannik",23112,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Debove , Quentin",25325,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"DuBois, John",32522,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Easton, Bryce",15181,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Etulain, Julian",11911,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Evans, Giles",28834,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Figueiredo, Pedro",10033,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Fisher, Ross",9396,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Florimo, Will",25780,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Foos, Dominic",17022,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Forsstrom, Simon",19806,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Forster, Charlie",34924,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Gavins, Daniel",18241,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Gillberg, Oliver",21652,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Goddard, Harry",25097,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Goff, Alex",32554,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Goth-Rasmussen, Jonathan",23835,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Greaser, Austin",29327,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Greco, John",26518,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Greyserman, Dean",20109640,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Hack, Jhared",14457,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Hanna, Chase",23781,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Hawksby, Jack",28376,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Helligkilde, Marcus",20190,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Hirmer, Michael",20713,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Horsey, David",11230,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Hougaard Sidal Svendsen, Victor",23444,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Hurley, Gary",18657,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Ji, Jerry",24053,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Johannessen, Kristian Krogh",16421,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"John, Cameron",19390,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Jones, Sam",27554,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Katich, Philipp",27503,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Kaul, Kshitij Naveed",23825,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Kearney, Niall",14396,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Kennedy, Frank",28693,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Kho, Taichi",24298,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Kjettrup, Frederik",24660,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Kleu, Ronan",27066,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Knight, Evan",30542,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Kochhar, Karandeep",23056,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Kozuma, Jinichiro",14209,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Larrazabal, Pablo",9133,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Lee, Joshua",24493,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Lee, Soomin",14614,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Legros, Maxime",23700,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Lemke, Niklas",10418,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Levy, Alexander",14973,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Lewis, Tom",15164,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Lilliedahl, Oliver",28687,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Limbhasut, KK",22904,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Lindh, Charlie",20413,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Lombard, Zander",16897,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Long, Hurly",25138,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Lumsden, Ryan",25082,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Lundgren, David",22342,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Macionga, Philipp",31862,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Masaveu, Luis",30428,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Mjaaseth, Michael",27717,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Molinari, Edoardo",7033,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Moolman, Pieter",15995,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Mullarney , Ronan",25476,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Mun, Doyeob",17386,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Naidoo, Dylan",19429,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Nielsen, Jamie",22389,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Nienaber, Wilco",25889,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Nodari, Alessandro",28185,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Nyfjall, David",23622,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"O'Hagan, Aidan",32197,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Obtmeier, Martin",29953,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Oliva Pinto, Segundo",33356,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Orrin, Max",17903,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Paratore, Renato",16549,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Park, Eunshin",13221,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Paul, Yannik",19898,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Perico, Julian",22812,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Pieters, Thomas",13944,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Pouguet, Antoine",29287,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Preston, Jansen",35616,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Pulcini, Mateo",35013,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Quayle, Anthony",18900,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Quintero, Nicolas",28482,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Repetto Taylor, Rocco Paolo",31235,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Robertson, Graeme",17792,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Robison, Brandon",20109681,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Rowe, Lyle",11956,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Ruiter, Nevill",33707,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Samooja, Kalle",14120,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Sandborg, Jesper",20454,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Sanders, Michael",33363,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Sandhu, Yuvraj Singh",23060,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Scalise, Lorenzo",20846,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Schmidt, Ben",27258,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Schmidt, Thomas",31390,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Schmitt, Max",23017,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Scott, Alexander",26999,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Scrivener, Jason",12734,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Senior, Jack",15115,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Skogen, Baard",22489,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Smylie, Elvis",24200,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Snyman, Ian",26000,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Springer, Jake",33960,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Sullivan, Oliver",29627,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Tarren, Callum",20519,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Tarrio Ben, Santiago",20704,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Tetak, Tadeáš",27808,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Thurloway, Thomas",26891,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Torres, Joseba",31232,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Townsend, Hugo",31165,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Truslow, Austen",18239,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Van Meijel, Lars",17858,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Vandermoten, Alexandre",34944,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Vidal, Quim",29712,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Vincent, Kieran",19538,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Vogelpohl, John",30045,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Wang, Charles",21376,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Wang, Nathan",20109641,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Whitnell, Dale",13821,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Yonezawa, Ren",25739,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Yuan, Kevin",22668,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Yule, Jack",22496,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Zanotti, Fabrizio",9842,NAN,,0,0,0,0,0,1
+2026,DP World Tour Qualifying (Final Stage),2026714,2026-11-11,"Zuska, Jiri",21598,NAN,,0,0,0,0,0,1
