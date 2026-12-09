@@ -1,6 +1,12 @@
 {
   "events": [
     {
+      "timestamp": "2026-12-09 12:00:08 ET",
+      "type": "field_odds_refresh",
+      "event_name": "PGA TOUR Q-School presented by Korn Ferry",
+      "details": "Field updated: 88"
+    },
+    {
       "timestamp": "2026-12-08 12:00:04 ET",
       "type": "field_odds_refresh",
       "event_name": "PGA TOUR Q-School presented by Korn Ferry",
@@ -110,12 +116,6 @@
     },
     {
       "timestamp": "2026-12-06 18:01:54 ET",
-      "type": "live_odds_refresh",
-      "event_name": "",
-      "details": "Live odds refreshed \u2014 19 players"
-    },
-    {
-      "timestamp": "2026-12-06 17:00:04 ET",
       "type": "live_odds_refresh",
       "event_name": "",
       "details": "Live odds refreshed \u2014 19 players"
