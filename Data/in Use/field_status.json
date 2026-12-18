@@ -166,8 +166,14 @@
       "Wu, Dylan",
       "Yuan, Carl"
     ],
-    "last_updated": "2026-12-18 12:00:22 ET",
+    "last_updated": "2026-12-18 18:00:12 ET",
     "recent_changes": [
+      {
+        "timestamp": "2026-12-18 18:00:12 ET",
+        "added": [],
+        "withdrawn": [],
+        "note": "No changes"
+      },
       {
         "timestamp": "2026-12-18 12:00:22 ET",
         "added": [],
@@ -218,12 +224,6 @@
       },
       {
         "timestamp": "2026-12-15 06:00:03 ET",
-        "added": [],
-        "withdrawn": [],
-        "note": "No changes"
-      },
-      {
-        "timestamp": "2026-12-14 18:00:03 ET",
         "added": [],
         "withdrawn": [],
         "note": "No changes"
