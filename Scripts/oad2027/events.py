@@ -81,7 +81,7 @@ LEAGUES = {
     # 2027: $5,000 entry, guaranteed pool, ~260 entries expected (max 334; ~270 at $3.5K in 2026).
     # Overall prizes only: 6 segment payouts (~$139K total) are not modeled yet.
     # Key stays "3.5k" (league name used across the toolkit and the OAD Board).
-    "3.5k": {"entries": 260,
+    "3.5k": {"entries": 330,   # planning for a near-full field (max 334); update when entries lock Feb 4
              "prizes": [300648.74, 222000, 148000, 90000, 78000, 68000, 59000, 51000, 44000, 37500,
                         32000, 28000, 24500, 21000, 18000, 15500, 13500, 12000, 11000, 10000,
                         8000, 8000, 8000, 8000, 8000],

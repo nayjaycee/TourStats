@@ -141,7 +141,7 @@ def evaluate(eng, lg, our_picks: dict[str, list[int]], opp_picks: list[np.ndarra
         rows[name] = {
             "act_points": ours_act, "act_rank": np.mean(ranks), "act_prize": np.mean(prize),
             "act_p_cash": np.mean(np.array(ranks) <= len(LEAGUES[lg]["prizes"])),
-            "sim_points": ours_sim.mean(), "sim_prize": sp.mean(), "sim_p_win": (sr == 1).mean(),
+            "sim_points": ours_sim.mean(), "sim_prize": sp.mean(), "sim_p_win": (sr == 1).mean(), "sim_p_top3": (sr <= 3).mean(),
             "sim_p_cash": (sr <= len(LEAGUES[lg]["prizes"])).mean(), "sim_rank": sr.mean(),
         }
     # opponents' own benchmark (typical entrant)

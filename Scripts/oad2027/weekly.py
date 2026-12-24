@@ -170,13 +170,19 @@ def main():
     P["etype"] = P.u.map(weeks.etype)
     snap = pj.snapshot(asof)
     P["liv"] = P.dg_id.map(snap.set_index("dg_id").liv).fillna(False)
+    # watchlist inputs: recent form (last 12 rounds vs long rating) and course-history edge per week
+    P["form_gap"] = P.dg_id.map(snap.set_index("dg_id").form_gap).fillna(0.0)
+    P["course_edge"] = 0.0
+    for u, wk in weeks.iterrows():
+        rows_u = P.u == u
+        P.loc[rows_u, "course_edge"] = pj.course_hist(P.loc[rows_u, "dg_id"].values, course_map.get(wk.event_key), asof)
     sl = v.table(asof)
     sl["on_list"] = sl.dg_id.isin(v.members(asof))
     sl["player"] = sl.dg_id.map(names)
     meta["shortlist"] = sl[["dg_id", "player", "on_list", "rating_rank", "starts", "cut_rate", "top10_rate", "wins",
                             "recent12"]].round(3).to_dict("records")
     meta["liv_blocked"] = sorted(int(x) for x in LivMajorRule(pj).blocked(asof))
-    # share of each league's season (by winner's money) already played, for the $15M pace
+    # share of each league's season (by winner's money) already played, for the pace line
     from .events import schedule_2027, league_events
     full = schedule_2027()
     tabs_ = load_tables()
@@ -185,6 +191,13 @@ def main():
         win = np.array([league_payout_vector(tabs_[x.table], x.purse, x.etype, lg)[0][0] for x in le.itertuples()])
         done = (le.date < w0.date).values
         meta[f"done_share_{lg}"] = float(win[done].sum() / win.sum())
+    if (WEEKLY / "board.parquet").exists():   # keep last week's board for risers and fallers
+        import shutil
+        shutil.copy(WEEKLY / "board.parquet", WEEKLY / "board_prev.parquet")
+        try:
+            meta["prev_asof"] = json.load(open(WEEKLY / "board_meta.json")).get("asof")
+        except Exception:
+            pass
     P.to_parquet(WEEKLY / "board.parquet")
     weeks.drop(columns=["date"]).assign(date=weeks.date.dt.strftime("%Y-%m-%d")).to_csv(WEEKLY / "board_weeks.csv", index=False)
     json.dump(meta, open(WEEKLY / "board_meta.json", "w"), indent=1, default=str)

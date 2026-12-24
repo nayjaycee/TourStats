@@ -40,3 +40,15 @@ estimate, drop this season's league exports at `Data/OAD/solo_OaD_2027.csv` (1k)
 
 Requirements: `pip install scipy pyarrow` (added to requirements.txt). The board needs the model
 caches; rebuild them with the commands above if `Data/OAD/oad2027/skill_model.pkl` is missing.
+
+## December 2026 changes (play to win)
+- Goal is winning both leagues, with ~$16M as the floor. `decision.py` scores strategies on P(1st),
+  P(top 3), P($16M+) and P($20M+). Settings: 1k upside 2; 5k upside 1 + fade chalk (ownership 0.5).
+- The 5k league ($5,000 entry, keyed "3.5k") is planned at 330 entries; update `events.py` when
+  entries lock on Feb 4.
+- LIV folded into the DP World Tour for 2027. Eligibility is membership-based (`project.py`): players
+  with LIV rounds in the last two years and fewer than 3 non-major PGA TOUR starts in the last year are
+  expected at majors only. The major-record rule applies to them. Field strength is measured from
+  the players in each field, so stronger DP World Tour events are rated harder automatically.
+- The OAD Board has a weekly watchlist (top options for each of the next six league weeks, with
+  reason tags) and a $16M pace line.

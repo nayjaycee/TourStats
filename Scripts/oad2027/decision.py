@@ -1,24 +1,27 @@
-"""Strategy decision table for both leagues (final model, 2027 prize tables).
+"""Strategy decision table for both leagues, scored on winning (final model, 2027 prize tables).
 
     python -m Scripts.oad2027.decision
 
+Goal (user, Dec 2026): play to win in both leagues; ~$16M is the floor, not the target.
 For each league and strategy, over the 2023-2026 seasons played week by week:
-  actual   : real season total
-  p15      : chance of a $15M season (3,000 simulated versions of each season's real fields)
-  prize    : expected prize vs simulated rivals (2027 prize table and entry count in events.py)
-  cash     : chance of finishing in the money vs simulated rivals
+  actual       : real season total
+  p16 / p20    : chance of a $16M+ / $20M+ season (3,000 simulated versions of each season's real fields)
+  p_win / top3 : chance of finishing 1st / top 3 against simulated rivals (entries from events.py)
+  prize        : expected prize against simulated rivals (2027 prize tables)
 
-Decision rule (agreed before running): choose each league's setting by simulated chance of $15M
-and expected prize; actual results override only if an alternative beats that choice in at
-least 3 of the 4 seasons.
-Writes Data/OAD/oad2027/decision_table.csv and decision_gap_3.5k.csv.
+Decision rule (set before running): pick the strategy with the highest P(1st) + P(top 3), among those
+within 2 points of the best P($16M+). Actual results override only if an alternative beats that
+pick in at least 3 of the 4 seasons and also stays within 2 points of the best P($16M+).
+All planner variants use the elite shortlist and the major-record rule for non-members (ex-LIV).
 
-Result (Dec 2026, data through 2026-12-13): 1k keeps shortlist + LIV rule + upside 0.5 (it beat the
-simulation's pick in 3 of 4 seasons). 3.5k moves to shortlist + LIV rule, no upside: it beats the
-previous setting (upside 1) in 3 of 4 seasons. The mechanical override picked plain shortlist (no LIV
-rule), but in 2024 and 2025 the LIV rule's own picks were better (Morikawa over Koepka, Rahm over
-Niemann at the U.S. Open); its apparent cost came from later reshuffles (a Memorial 2nd, a TOUR
-Championship win), which is luck, so the rule stays.
+History: the Dec 24 run (cash-line goal) kept the 1k at shortlist + LIV rule + upside 0.5 and moved the
+3.5k (5k league) to shortlist + LIV rule with no upside.
+Writes Data/OAD/oad2027/decision_table.csv.
+
+Result (Dec 2026, 5k at 330 entries): 1k -> upside 2 (best on every win metric; no override).
+5k -> the rule's override picked upside 2 (it beat upside 1 + fade chalk in 3 of 4 seasons), but the
+averages were equal ($14.86M vs $14.89M) and fading chalk had clearly better win chances
+(P(1st) 4.2% vs 3.3%, top 3 8.5% vs 7.2%), so the 5k uses upside 1 + fade chalk.
 """
 from __future__ import annotations
 import json
@@ -31,74 +34,61 @@ from .engine import load_season
 from .events import LEAGUES
 from .project import Projector
 from .vault import Vault, LivMajorRule
-from .target import season_dist, TARGET
+from .target import season_dist
 from . import league as L, opponents as op
 
 SEASONS = (2023, 2024, 2025, 2026)
-LABEL = {"greedy": "Best player each week", "shortlist_b0": "Shortlist", "shortlist_b0.5": "Shortlist, upside 0.5",
-         "shortlist_b1": "Shortlist, upside 1", "shortlist_liv_b0": "Shortlist + LIV rule",
-         "shortlist_liv_b0.5": "Shortlist + LIV rule, upside 0.5", "shortlist_liv_b1": "Shortlist + LIV rule, upside 1"}
-CURRENT = {"1k": "shortlist_liv_b0.5", "3.5k": "shortlist_liv_b1"}
-
-
-def strategies(vault, liv):
-    out = {"greedy": dict(plan=False)}
-    for b in (0.0, 0.5, 1.0):
-        out[f"shortlist_b{b:g}"] = dict(plan=True, disc=0.85, vault=vault, beta=b)
-        out[f"shortlist_liv_b{b:g}"] = dict(plan=True, disc=0.85, vault=vault, liv_rule=liv, beta=b)
-    return out
+FLOOR, WIN_LINE = 16e6, 20e6
+VARIANTS = {  # name: (upside beta, ownership fade alpha)
+    "up0": (0.0, 0.0), "up0.5": (0.5, 0.0), "up1": (1.0, 0.0), "up2": (2.0, 0.0),
+    "up1_fade": (1.0, 0.5), "up2_fade": (2.0, 0.5),
+}
+LABEL = {"greedy": "Best player each week", "up0": "Planner, no upside", "up0.5": "Planner, upside 0.5",
+         "up1": "Planner, upside 1", "up2": "Planner, upside 2", "up1_fade": "Planner, upside 1 + fade chalk",
+         "up2_fade": "Planner, upside 2 + fade chalk"}
 
 
 def run(n_rep=10, seed=21):
     m = pickle.load(open(OUT_DIR / "skill_model.pkl", "rb"))
-    res = pd.read_parquet(OUT_DIR / "results_cache.parquet")
-    pj = Projector(m, res)
+    pj = Projector(m, pd.read_parquet(OUT_DIR / "results_cache.parquet"))
     vault, liv = Vault(pj), LivMajorRule(pj)
-    names = res.drop_duplicates("dg_id", keep="last").set_index("dg_id").player_name
     rng = np.random.default_rng(seed)
-    rows, gap_rows = [], []
+    rows = []
     for Y in SEASONS:
         eng = load_season(Y, "_wf2")
         for lg in ("1k", "3.5k"):
             weeks = L.league_weeks(eng, lg)
-            picks = {name: L.run_strategy(eng, lg, **kw) for name, kw in strategies(vault, liv).items()}
             cfg = json.load(open(OUT_DIR / f"opp_{lg}.json"))
-            opp, _ = op.simulate_opponents(eng, lg, np.array(cfg["b_sharp"]), LEAGUES[lg]["entries"] - 1, n_rep, rng,
-                                           herd=cfg["herd_sharp"])
+            opp, ow = op.simulate_opponents(eng, lg, np.array(cfg["b_sharp"]), LEAGUES[lg]["entries"] - 1, n_rep, rng,
+                                            herd=cfg["herd_sharp"])
+            own = L.ownership(opp, ow)
+            picks = {"greedy": L.run_strategy(eng, lg, plan=False)}
+            for name, (b, a) in VARIANTS.items():
+                picks[name] = L.run_strategy(eng, lg, plan=True, disc=0.85, vault=vault, liv_rule=liv, beta=b,
+                                             alpha=a, own=own)
             ev = L.evaluate(eng, lg, picks, opp)
             for name, pk in picks.items():
                 dist = season_dist(eng, lg, weeks, pk)
                 rows.append({"league": lg, "season": Y, "strategy": name, "label": LABEL[name],
-                             "actual": ev.loc[name, "act_points"], "p15": (dist >= TARGET).mean(),
-                             "prize": ev.loc[name, "sim_prize"], "cash": ev.loc[name, "sim_p_cash"],
-                             "win": ev.loc[name, "sim_p_win"]})
-            if lg == "3.5k":
-                a, b = picks["shortlist_b0"], picks[CURRENT["3.5k"]]
-                for t, x, y in zip(weeks, a, b):
-                    if x == y:
-                        continue
-                    pa, pb = eng.actual[t][lg].get(x, 0.0), eng.actual[t][lg].get(y, 0.0)
-                    gap_rows.append({"season": Y, "event": eng.weeks.event_name.iloc[t], "etype": eng.weeks.etype.iloc[t],
-                                     "shortlist_pick": names.get(x, x), "shortlist_pts": pa,
-                                     "recommended_pick": names.get(y, y), "recommended_pts": pb, "diff": pa - pb})
+                             "actual": ev.loc[name, "act_points"], "p16": (dist >= FLOOR).mean(),
+                             "p20": (dist >= WIN_LINE).mean(), "p_win": ev.loc[name, "sim_p_win"],
+                             "p_top3": ev.loc[name, "sim_p_top3"], "prize": ev.loc[name, "sim_prize"]})
             print(Y, lg, "done", flush=True)
     d = pd.DataFrame(rows)
-    g = pd.DataFrame(gap_rows)
     d.to_csv(OUT_DIR / "decision_table.csv", index=False)
-    g.to_csv(OUT_DIR / "decision_gap_3.5k.csv", index=False)
-    return d, g
+    return d
 
 
 def decide(d: pd.DataFrame) -> dict:
     out = {}
     for lg in ("1k", "3.5k"):
         x = d[(d.league == lg) & (d.strategy != "greedy")]
-        s = x.groupby("strategy").agg(p15=("p15", "mean"), prize=("prize", "mean"))
-        s["rank"] = s.p15.rank(ascending=False) + s.prize.rank(ascending=False)
-        pick = s["rank"].idxmin()
+        s = x.groupby("strategy").agg(p16=("p16", "mean"), p_win=("p_win", "mean"), p_top3=("p_top3", "mean"))
+        ok = s[s.p16 >= s.p16.max() - 0.02]
+        pick = (ok.p_win + ok.p_top3).idxmax()
         act = x.pivot_table(index="season", columns="strategy", values="actual")
         override = None
-        for alt in act.columns:
+        for alt in ok.index:
             if alt != pick and (act[alt] > act[pick]).sum() >= 3:
                 if override is None or act[alt].mean() > act[override].mean():
                     override = alt
@@ -108,15 +98,12 @@ def decide(d: pd.DataFrame) -> dict:
 
 if __name__ == "__main__":
     pd.set_option("display.width", 250)
-    d, g = run()
+    d = run()
     for lg in ("1k", "3.5k"):
         x = d[d.league == lg]
         t = x.pivot_table(index="label", columns="season", values="actual") / 1e6
-        t["avg actual $M"] = t.mean(axis=1)
-        s = x.groupby("label").agg(p15=("p15", "mean"), prize=("prize", "mean"), cash=("cash", "mean"))
-        print(f"\n{lg}"); print(t.round(2).join(s.round(3)).sort_values("p15", ascending=False).to_string())
-    print("\n3.5k weeks where Shortlist and the current recommendation differ (actual points):")
-    if len(g):
-        print(g.assign(diff=(g["diff"] / 1e3).round(0)).sort_values("diff", ascending=False).to_string(index=False))
-        print(g.groupby("season")["diff"].sum().div(1e6).round(2).to_string())
+        t["avg $M"] = t.mean(axis=1)
+        s = x.groupby("label").agg(p16=("p16", "mean"), p20=("p20", "mean"), p_win=("p_win", "mean"),
+                                   p_top3=("p_top3", "mean"), prize=("prize", "mean"))
+        print(f"\n{lg}"); print(t.round(2).join(s.round(3)).sort_values("p_win", ascending=False).to_string())
     print("\nDecision:", decide(d))

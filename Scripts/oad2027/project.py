@@ -58,11 +58,17 @@ class Projector:
         self.big_et = et[et.event_name.isin(big) & (et.tour == "PGA")][["dg_id", "date", "res", "n"]].copy()
         self.results = results
         self._snap = {}
-        # LIV flag by date: share of rounds on LIV in trailing year
+        # Tour of every round (imputed rounds mapped back to their tour by event name)
         tr = r[["dg_id", "date", "tour", "event_name"]].copy()
         liv_names = set(r.loc[r.tour == "LIV", "event_name"])
-        tr.loc[(tr.tour == "IMP") & tr.event_name.isin(liv_names), "tour"] = "LIV"   # imputed late-2026 LIV events
-        self.tour_rounds = tr[["dg_id", "date", "tour"]]
+        pga_names = set(r.loc[r.tour == "PGA", "event_name"])
+        imp = tr.tour == "IMP"
+        tr.loc[imp & tr.event_name.isin(liv_names), "tour"] = "LIV"
+        tr.loc[imp & tr.event_name.isin(pga_names), "tour"] = "PGA"
+        tr.loc[tr.tour == "IMP", "tour"] = "EURO"
+        majors = {"Masters Tournament", "PGA Championship", "U.S. Open", "The Open Championship"}
+        tr["pga_nonmajor"] = (tr.tour == "PGA") & ~tr.event_name.isin(majors)
+        self.tour_rounds = tr[["dg_id", "date", "tour", "event_name", "pga_nonmajor"]]
         self.part_table = None
 
     # ------------------------------------------------------------- strength
@@ -72,9 +78,16 @@ class Projector:
             s = self.m.snapshot(key)
             tr = self.tour_rounds[(self.tour_rounds.date < key) &
                                   (self.tour_rounds.date >= pd.Timestamp(key) - pd.Timedelta(days=365))]
-            liv = tr.assign(l=tr.tour.eq("LIV")).groupby("dg_id").l.mean()
-            pga = tr.assign(p=tr.tour.isin(["PGA", "IMP"])).groupby("dg_id").p.sum()
-            s["liv"] = s.dg_id.map(liv).fillna(0) > 0.5
+            pga = tr.assign(p=tr.tour.eq("PGA")).groupby("dg_id").p.sum()
+            # "liv" = former/current LIV player who is not a PGA TOUR member: LIV rounds in the last two
+            # years and fewer than 3 non-major PGA TOUR starts in the last year. With LIV folded into the
+            # DP World Tour for 2027, these players are expected at majors only (user, Dec 2026); players
+            # who came back to the PGA TOUR (3+ starts) count as members.
+            tr2 = self.tour_rounds[(self.tour_rounds.date < key) &
+                                   (self.tour_rounds.date >= pd.Timestamp(key) - pd.Timedelta(days=730))]
+            liv_hist = set(tr2.loc[tr2.tour == "LIV", "dg_id"])
+            starts = tr[tr.pga_nonmajor].groupby("dg_id").event_name.nunique()
+            s["liv"] = s.dg_id.isin(liv_hist) & (s.dg_id.map(starts).fillna(0) < 3)
             s["recent_rounds"] = s.dg_id.map(tr.groupby("dg_id").size()).fillna(0)
             s["pga_rounds"] = s.dg_id.map(pga).fillna(0)
             prior = self.m.r[self.m.r.date < key][["dg_id", "adj_sg"]]

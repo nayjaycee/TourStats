@@ -28,7 +28,7 @@ ROOT = Path(__file__).parent.parent
 WEEKLY = ROOT / "Data" / "OAD" / "oad2027" / "weekly"
 PICKS_PATH = ROOT / "Data" / "in Use" / "oad_picks_2027.json"
 PREMIUM = {"MAJOR", "PLAYERS", "SIG", "PLAYOFF", "TC"}
-TARGET = 15_000_000
+TARGET = 16_000_000   # floor, not the goal: we play to win (user, Dec 2026)
 DISC = 0.85
 LEAGUE_KEY = {"1k": "league1", "3.5k": "league2"}
 LEAGUE_LABEL = {"1k": "1k (Amex to BMW, real money)", "3.5k": "5k ($5,000 entry, Pebble to TOUR Championship, majors scaled to $5M)"}
@@ -36,8 +36,8 @@ LEAGUE_SHORT = {"1k": "1k", "3.5k": "5k"}
 # Pace modes (backtest: Scripts/oad2027/pace.py). Both are manual: with real 2026 data, chasing when
 # behind did not help, and switching to "protect" when ahead never helped.
 MODES = {
-    # Normal-mode upside weight per league (matches plan_2027.DEFAULT_BETA, chosen by decision.py in Dec 2026).
-    "Normal": {"beta": {"1k": 0.5, "3.5k": 0.0}, "alpha": 0.0, "note": "Standard planner (the default, ahead of or behind pace)."},
+    # Normal mode per league (decision.py, scored on winning, Dec 2026): upside weight and chalk fade.
+    "Normal": {"beta": {"1k": 2.0, "3.5k": 1.0}, "alpha": {"1k": 0.0, "3.5k": 0.5}, "note": "Standard planner, tuned to win (decision.py, Dec 2026). The 5k also fades this week's chalk."},
     "Chase": {"beta": 3.0, "alpha": 0.5, "note": "Behind pace. Weight win equity heavily and fade the players the league is piling onto."},
     "Protect": {"beta": 0.0, "alpha": 0.0, "note": "Manual only: pure expected value. In backtests, protecting a lead never raised the chance of $15M."},
 }
@@ -118,6 +118,73 @@ def _force(V, u, d):
     return _solve(V2)
 
 
+# ── watchlist ────────────────────────────────────────────────────────────────
+def _render_watchlist(P, W, q, weeks, lg, assign, shortlist, used, names, horizon=6, per_week=3):
+    """Who could be a good pick over the next few league weeks, and why.
+
+    For each of the next `horizon` league weeks: the top `per_week` available non-shortlist players by
+    value (same valuation and rules as the planner), plus any shortlisted player the plan uses that
+    week. Tags: hot or cold form (last 12 rounds vs long rating), course fit (history at that
+    course), win equity (top-5 win chance that week), low league ownership (this week only),
+    planned (the plan uses him there), riser or faller versus last week's board.
+    """
+    window = weeks[:horizon]
+    c = q[q.u.isin(window) & (q.val > BIG / 2)].copy()
+    if c.empty:
+        return
+    c["win_rank"] = c.groupby("u").pwin.rank(ascending=False)
+    prev_best = {}
+    prev_path = WEEKLY / "board_prev.parquet"
+    if prev_path.exists():
+        try:
+            Pp = pd.read_parquet(prev_path)
+            prev_best = (Pp.p * Pp[f"ev_{lg}"]).groupby(Pp.dg_id).max().to_dict()
+        except Exception:
+            prev_best = {}
+    now_best = (P.p * P[f"ev_{lg}"]).groupby(P.dg_id).max().to_dict()
+    planned = {(u, d) for u, d in assign.items()}
+    rows = []
+    for u in window:
+        cu = c[c.u == u].sort_values("val", ascending=False)
+        pick_rows = cu[~cu.dg_id.isin(shortlist)].head(per_week)
+        sl_rows = cu[cu.dg_id.isin(shortlist) & cu.dg_id.map(lambda d: (u, d) in planned)]
+        for x in pd.concat([pick_rows, sl_rows]).itertuples():
+            d = int(x.dg_id)
+            tags = []
+            fg = getattr(x, "form_gap", 0.0)
+            if fg >= 0.5:
+                tags.append("hot form")
+            elif fg <= -0.75:
+                tags.append("cold form")
+            if getattr(x, "course_edge", 0.0) >= 0.08:
+                tags.append("course fit")
+            if x.win_rank <= 5:
+                tags.append("win equity")
+            own = getattr(x, f"own_{lg}", np.nan)
+            if u == weeks[0] and pd.notna(own) and own < 0.05:
+                tags.append("low owned")
+            if d in shortlist:
+                tags.append("shortlist")
+            if (u, d) in planned:
+                tags.append("planned")
+            change = ""
+            if d in prev_best and prev_best[d] > 0:
+                r = now_best.get(d, 0) / prev_best[d] - 1
+                if r >= 0.15:
+                    tags.append("riser")
+                elif r <= -0.15:
+                    tags.append("faller")
+                if abs(r) >= 0.01:
+                    change = f"{r:+.0%}"
+            rows.append({"Week": W.event_name[u], "Player": names.get(d, d), "Value": _usd(x.val),
+                         "Win": f"{x.pwin:.1%}", "Why": ", ".join(tags), "vs last week": change})
+    st.markdown(f"#### Watchlist: next {len(window)} weeks")
+    st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+    st.caption("Top available non-shortlist options each week, plus shortlisted players where the plan uses them. "
+               "Same rules as the plan (used players removed). Recomputed every week; \"vs last week\" compares each "
+               "player's best projected value with last week's board.")
+
+
 # ── render ───────────────────────────────────────────────────────────────────
 def render_oad_board_tab(selected_row=None) -> None:
     st.markdown("### OAD Decision Board")
@@ -157,7 +224,7 @@ def render_oad_board_tab(selected_row=None) -> None:
         _save_picks(picks)
         st.success("Saved to oad_picks_2027.json")
 
-    # ---- pace toward $15M
+    # ---- pace toward the $16M floor
     lw = W[W[f"in_{lg}"]]
     done_share = float(meta.get(f"done_share_{lg}", 0.0))
     pace = TARGET * done_share
@@ -166,7 +233,7 @@ def render_oad_board_tab(selected_row=None) -> None:
     mode = st.radio("Mode", list(MODES), index=0, horizontal=True, key=f"oadb_mode_{lg}",
                     help="Normal by default. Chase or Protect only when you choose them.")
     behind = done_share >= 0.25 and pace > 0 and points / pace < 0.95
-    st.caption(f"Pace: {_usd(points)} vs {_usd(pace)} needed by now for a $15M season "
+    st.caption(f"Pace: {_usd(points)} vs {_usd(pace)} needed by now for a $16M season (the floor; winners land around $20M+) "
                f"({done_share:.0%} of the season's winner money has been played)"
                f"{' - behind pace' if behind else ''}. {MODES[mode]['note']}")
 
@@ -180,6 +247,8 @@ def render_oad_board_tab(selected_row=None) -> None:
     beta, alpha = MODES[mode]["beta"], MODES[mode]["alpha"]
     if isinstance(beta, dict):
         beta = beta[lg]
+    if isinstance(alpha, dict):
+        alpha = alpha[lg]
     V, q, weeks = _value_matrix(P, W, lg, set(used), shortlist, liv_blocked if USE_LIV[lg] else set(), beta, alpha)
     assign, total = _solve(V)
     rec = assign[cur_u]
@@ -218,6 +287,9 @@ def render_oad_board_tab(selected_row=None) -> None:
         held = [names.get(d) for d in shortlist if d not in used]
         if held:
             st.caption("Held for premium weeks (shortlist): " + ", ".join(sorted(held)))
+
+    # ---- watchlist: who could be a good pick over the next six league weeks
+    _render_watchlist(P, W, q, weeks, lg, assign, shortlist, set(used), names)
 
     # ---- shortlist
     with st.expander("Elite shortlist this week", expanded=False):
