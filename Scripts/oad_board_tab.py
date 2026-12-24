@@ -36,7 +36,7 @@ LEAGUE_LABEL = {"1k": "1k (Amex to BMW, real money)", "3.5k": "3.5k (Pebble to T
 # behind did not help, and switching to "protect" when ahead never helped.
 MODES = {
     # Normal-mode upside weight per league (matches plan_2027.DEFAULT_BETA): 3.5k raised to 1.0 in Dec 2026.
-    "Normal": {"beta": {"1k": 0.5, "3.5k": 1.0}, "alpha": 0.0, "note": "Standard planner (the default, ahead of or behind pace)."},
+    "Normal": {"beta": {"1k": 0.5, "3.5k": 0.0}, "alpha": 0.0, "note": "Standard planner (the default, ahead of or behind pace)."},
     "Chase": {"beta": 3.0, "alpha": 0.5, "note": "Behind pace. Weight win equity heavily and fade the players the league is piling onto."},
     "Protect": {"beta": 0.0, "alpha": 0.0, "note": "Manual only: pure expected value. In backtests, protecting a lead never raised the chance of $15M."},
 }
@@ -128,6 +128,7 @@ def render_oad_board_tab(selected_row=None) -> None:
     names = P.drop_duplicates("dg_id").set_index("dg_id").player.map(_fl).to_dict()
     shortlist = {int(r["dg_id"]) for r in meta["shortlist"] if r["on_list"]}
     liv_blocked = set(meta.get("liv_blocked", []))
+    USE_LIV = {"1k": True, "3.5k": True}   # per decision.py (Dec 2026)
 
     lg = st.radio("League", ["1k", "3.5k"], horizontal=True, format_func=lambda x: LEAGUE_LABEL[x], key="oadb_league")
     if not W[f"in_{lg}"].any() or not bool(W[f"in_{lg}"].iloc[0]):
@@ -178,7 +179,7 @@ def render_oad_board_tab(selected_row=None) -> None:
     beta, alpha = MODES[mode]["beta"], MODES[mode]["alpha"]
     if isinstance(beta, dict):
         beta = beta[lg]
-    V, q, weeks = _value_matrix(P, W, lg, set(used), shortlist, liv_blocked, beta, alpha)
+    V, q, weeks = _value_matrix(P, W, lg, set(used), shortlist, liv_blocked if USE_LIV[lg] else set(), beta, alpha)
     assign, total = _solve(V)
     rec = assign[cur_u]
 

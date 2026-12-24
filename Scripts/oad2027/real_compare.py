@@ -47,7 +47,7 @@ def main():
         chk = chk.dropna(subset=["ours"])
         match = (np.abs(chk.ours - chk.earn) <= np.maximum(2.0, 0.01 * np.abs(chk.earn))).mean()
         tot = real[lg][real[lg].event_name.isin([names.iloc[x] for x in wk])].groupby("user").earn.sum()
-        rec = {"1k": "shortlist_liv_b0.5", "3.5k": "shortlist_liv_b1"}[lg]   # recommended (plan_2027.DEFAULT_BETA)
+        rec = {"1k": "shortlist_liv_b0.5", "3.5k": "shortlist_liv_b0"}[lg]   # recommended (decision.py, Dec 2026)
         for sname in ("greedy", "shortlist_b0", rec):
             w2, pk = wf[(2026, lg, sname)]
             p = dict(zip(w2, pk))

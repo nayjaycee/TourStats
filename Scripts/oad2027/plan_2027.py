@@ -26,7 +26,8 @@ COURSE_2027 = {"The Sentry": "torrey pines", "U.S. Open": "pebble beach", "The O
 FIELD_DEFAULT = {"REG": 144, "SIG": 72, "MAJOR": 156, "PLAYERS": 144, "PLAYOFF": 70, "TC": 30}
 # Strategy parameters (see walk_forward_results.csv): the 3.5k rewards saving players for the
 # boosted majors and TOUR Championship (full saving); in the 1k moderate saving averaged best.
-DEFAULT_BETA = {"1k": 0.5, "3.5k": 1.0}   # upside tilt (target: $15M seasons); 3.5k raised to 1.0 Dec 2026
+DEFAULT_BETA = {"1k": 0.5, "3.5k": 0.0}   # chosen by decision.py (Dec 2026): 1k shortlist + LIV + upside 0.5, 3.5k shortlist + LIV, no upside
+USE_LIV = {"1k": True, "3.5k": True}       # LIV major-record rule (in the 3.5k its own picks were better; its apparent cost was knock-on luck)
 DEFAULT_DISC = {"1k": 0.85, "3.5k": 0.85}
 USE_VAULT = True   # elite shortlist players may only be used at premium events (see vault.py)
 
@@ -185,7 +186,7 @@ def main():
     for lg, used_s in (("1k", a.used_1k), ("3.5k", a.used_35k)):
         used = [keymap.get(name_key(x)) for x in used_s.split(";") if x.strip()]
         plan, total, V, q = plan_league(P, weeks, lg, DEFAULT_BETA[lg], used, disc=DEFAULT_DISC[lg],
-                                        vault_members=members - set(used), liv_blocked=blocked)
+                                        vault_members=members - set(used), liv_blocked=blocked if USE_LIV[lg] else set())
         total = plan.exp_value.sum()
         assign = dict(zip(plan.week, plan.dg_id))
         plan.to_csv(OUT_DIR / f"plan_{lg}.csv", index=False)
