@@ -28,6 +28,15 @@ LEAGUES = {
 }
 
 
+# Big-league entries renamed late in 2026 (paired by their TOUR Championship pick in the two exports).
+RENAMES_5K = {"frogfaders(1)": "wcolyer(1)", "warchildsnipe(1)": "warchild-dbkk(1)", "c_holmes(1)": "sund(1)"}
+
+
+def _entry_5k(u) -> str:
+    u = str(u).lower()          # the same entry appears as e.g. "InOne(1)" and "inone(1)"
+    return RENAMES_5K.get(u, u)
+
+
 def _money(x) -> float:
     s = str(x).replace("$", "").replace(",", "").strip()
     try:
@@ -50,7 +59,7 @@ def _load_raw() -> pd.DataFrame:
         d = pd.read_csv(f)
         stem = f.split("/")[-1][:-4]
         ev = fmap.get(stem, d.Tournament.dropna().iloc[0])
-        rows.append(pd.DataFrame({"league": "5k_2026", "entry": d.Username.astype(str), "user": d.Username.astype(str),
+        rows.append(pd.DataFrame({"league": "5k_2026", "entry": d.Username.map(_entry_5k), "user": d.Username.astype(str),
                                   "event": ev, "start": pd.NaT, "pick": d.Player, "pts": d.Earnings.map(_money),
                                   "dg_hint": d.dg_id}))
     return pd.concat(rows, ignore_index=True)
