@@ -18,15 +18,20 @@ from typing import List, Optional
 # Both directions are handled automatically - no need to add reverse entries.
 SAME_VENUE_COURSE_NUMS: dict[int, list[int]] = {
     872: [241],   # Quail Hollow Club - Truist(872) + PGA Championship setup(241)
+    688: [933],   # East Lake Golf Club - Tour Championship (688 most years, 933 in 2024)
 }
 
 # ── Rotating major event IDs ───────────────────────────────────────────────────
 # These events change venue each year, so course-specific history is limited.
 # We supplement with event-specific (all-time) performance for these event_ids.
+# NOTE: Tour Championship (60) is included here despite having a fixed venue (East Lake)
+# because course_num has changed across years (688, 933, possibly others), making
+# event_id-based lookup more reliable than course_num filtering.
 ROTATING_MAJOR_EVENT_IDS: dict[int, str] = {
     33:  "PGA Championship",
     26:  "U.S. Open",
     100: "The Open Championship",
+    60:  "Tour Championship",
 }
 
 
@@ -158,10 +163,16 @@ def render_course_history_demo(
             season_year=season_year,
             years_back=9,
             extra_course_nums=extra_course_nums or [],
+            event_id_override=_eid if _is_rotating_major else None,
         )
 
     # ── pre-compute wins directly from rounds_df (single source of truth) ─────
-    cr_all = _course_rounds(rounds_df, int(course_num))
+    if _is_rotating_major and rounds_df is not None and not rounds_df.empty:
+        cr_all = rounds_df[
+            pd.to_numeric(rounds_df.get("event_id", pd.Series(dtype=float)), errors="coerce") == _eid
+        ].copy()
+    else:
+        cr_all = _course_rounds(rounds_df, int(course_num))
     # Cancelled/incomplete events where finish_num == 1 should not count as wins
     CANCELLED_EVENT_EXCLUSIONS = {
         # (player_name_substring, year) - The Players 2020 was cancelled mid-round (COVID)
@@ -227,9 +238,9 @@ def render_course_history_demo(
                     f"<img src='{img}' style='width:100%;border-radius:6px;display:block;"
                     f"transition:opacity .15s' onmouseover=\"this.style.opacity='0.75'\" onmouseout=\"this.style.opacity='1'\" />"
                     if img else
-                    f"<div style='width:100%;aspect-ratio:200/220;background:rgba(80,80,80,0.25);"
-                    f"border-radius:6px;display:flex;align-items:center;justify-content:center;"
-                    f"font-size:28px;font-weight:700;color:rgba(255,255,255,0.25)'>{initials}</div>"
+                    f"<div style='width:100%;aspect-ratio:200/220;"
+                    f"display:flex;align-items:center;justify-content:center;"
+                    f"font-size:28px;font-weight:700;color:rgba(255,255,255,0.18)'>{initials}</div>"
                 )
 
                 sg_val = r.get("SG")
@@ -242,7 +253,7 @@ def render_course_history_demo(
                     f"{img_html}"
                     f"<div style='text-align:center;margin-top:8px'>"
                     f"<div style='font-weight:700;font-size:14px'>{name}</div>"
-                    f"<div style='font-size:20px;font-weight:800;color:#00CC96;margin:4px 0'>{sg_txt}</div>"
+                    f"<div style='font-size:20px;font-weight:800;color:#34d399;margin:4px 0'>{sg_txt}</div>"
                     f"<div style='font-size:11px;color:#888'>{int(rounds_val)} rounds</div>"
                     f"</div></div>{_nav_close}",
                     unsafe_allow_html=True,
@@ -282,7 +293,7 @@ def render_course_history_demo(
                                 <span style='font-weight: 600;'>{player['PLAYER']}</span>
                             </div>
                             <div>
-                                <span style='color: #00CC96; font-weight: 700; margin-right: 8px;'>{player['SG']:+.1f}</span>
+                                <span style='color: #34d399; font-weight: 700; margin-right: 8px;'>{player['SG']:+.1f}</span>
                                 <span style='color: #888; font-size: 11px;'>({int(player['ROUNDS'])}R)</span>
                             </div>
                         </div>
@@ -298,7 +309,7 @@ def render_course_history_demo(
 
             for idx, (_, player) in enumerate(most_rounds.iterrows(), 1):
                 sg_val = player["SG"]
-                sg_color = "#00CC96" if sg_val > 0 else "#EF553B" if sg_val < 0 else "#888"
+                sg_color = "#34d399" if sg_val > 0 else "#f87171" if sg_val < 0 else "#888"
 
                 st.markdown(
                     f"""
@@ -309,7 +320,7 @@ def render_course_history_demo(
                                 <span style='font-weight: 600;'>{player['PLAYER']}</span>
                             </div>
                             <div>
-                                <span style='color: #636EFA; font-weight: 700; margin-right: 8px;'>{int(player['ROUNDS'])} rounds</span>
+                                <span style='color: #22d3ee; font-weight: 700; margin-right: 8px;'>{int(player['ROUNDS'])} rounds</span>
                                 <span style='color: {sg_color}; font-size: 11px;'>({sg_val:+.1f})</span>
                             </div>
                         </div>
@@ -337,7 +348,7 @@ def render_course_history_demo(
                                 </div>
                                 <div>
                                     <span style='color: #FFD700; font-weight: 700; margin-right: 8px;'>{int(player['wins'])} {win_text}</span>
-                                    <span style='color: #00CC96; font-size: 11px;'>({player['SG']:+.1f})</span>
+                                    <span style='color: #34d399; font-size: 11px;'>({player['SG']:+.1f})</span>
                                 </div>
                             </div>
                         </div>
@@ -456,9 +467,9 @@ def render_course_history_demo(
                     if fn == 1:    return "#FFD700"
                     if fn <= 3:    return "#C0C0C0"
                     if fn <= 5:    return "#CD7F32"
-                    if fn <= 10:   return "#00CC96"
+                    if fn <= 10:   return "#34d399"
                     if fn <= 25:   return "#66D9A6"
-                    if fn == 999:  return "#EF553B"
+                    if fn == 999:  return "#f87171"
                     return "#888888"
 
                 pos_df["color"] = pos_df["finish_num"].apply(get_finish_color)
@@ -602,7 +613,7 @@ def render_course_history_demo(
                     fn = player_data["finish_num"]
                     if fn == 1:      color = "#FFD700"
                     elif fn <= 3:    color = "#C0C0C0"
-                    elif fn <= 10:   color = "#00CC96"
+                    elif fn <= 10:   color = "#34d399"
                     else:            color = "#888"
 
                     st.markdown(
@@ -625,9 +636,12 @@ def render_course_history_demo(
     # SECTION 5: COMPLETE COURSE HISTORY TABLE
     # =========================================================================
     st.markdown("### Complete Course History")
-    _hist_caption = "Full finish history for all players in this week's field"
-    if _alias_course_nums:
-        _hist_caption += " · Includes rounds from other events played at this venue (e.g. a major held here)"
+    if _is_rotating_major:
+        _hist_caption = f"Full finish history for all players in this week's field — all editions of the {_major_name} (all venues)"
+    else:
+        _hist_caption = "Full finish history for all players in this week's field"
+        if _alias_course_nums:
+            _hist_caption += " · Includes rounds from other events played at this venue (e.g. a major held here)"
     st.caption(_hist_caption)
 
     if course_hist is not None and not course_hist.empty:
@@ -647,7 +661,7 @@ def render_course_history_demo(
                 if val in ["DNP", "WD"]:
                     return "background-color: #111111; color: #444444;"
                 if val == "CUT":
-                    return "background-color: rgba(239,85,59,0.3); color: #EF553B;"
+                    return "background-color: rgba(239,85,59,0.3); color: #f87171;"
                 try:
                     fin_num = int(str(val).replace("T", ""))
                 except Exception:
@@ -659,9 +673,9 @@ def render_course_history_demo(
                 elif fin_num <= 5:
                     return "background-color: rgba(205,127,50,0.3); color: #CD7F32; font-weight: 500;"
                 elif fin_num <= 10:
-                    return "background-color: rgba(0,204,150,0.3); color: #00CC96;"
+                    return "background-color: rgba(52,211,153,0.3); color: #34d399;"
                 elif fin_num <= 25:
-                    return "background-color: rgba(0,204,150,0.15); color: #00CC96;"
+                    return "background-color: rgba(52,211,153,0.15); color: #34d399;"
                 return ""
 
             styled = df.style

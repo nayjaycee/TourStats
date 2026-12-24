@@ -14,12 +14,14 @@ We bootstrap player skill ratings from the round data itself using
 alternating optimization (similar to an iterative least-squares approach):
 
     1. Initialize: each player's skill = their career mean sg_total
-    2. For each event: field_quality = mean skill of all players in that event
+    2. For each event: field_quality = mean skill of UNIQUE players in that event
+       (not round-weighted, to avoid cut/survivorship bias)
     3. For each round:  adj_sg = raw_sg + (field_quality - reference_quality)
        where reference_quality = mean field_quality of PGA Tour events
     4. Re-estimate skill ratings using recency-weighted mean of adj_sg
-       (exponential decay: recent rounds count more)
-    5. Repeat 2-4 for n_iter iterations until convergence
+       (exponential decay: recent rounds count more). Players below min_rounds
+       get a tour-level fallback derived from trusted players' ratings.
+    5. Repeat 2-4 for n_iter iterations until convergence (or early-stop)
 
 Component Adjustments
 ---------------------
@@ -42,37 +44,38 @@ Controls how fast older rounds lose influence in skill estimation.
 Weight for a round that is i positions back from the player's most
 recent round: exp(-decay_lambda * i)
 
-    decay_lambda = 0.00  →  all rounds equal weight
-    decay_lambda = 0.03  →  half-life ≈ 23 rounds  (default)
-    decay_lambda = 0.05  →  half-life ≈ 14 rounds
-    decay_lambda = 0.10  →  half-life ≈  7 rounds
+    decay_lambda = 0.00  ->  all rounds equal weight
+    decay_lambda = 0.03  ->  half-life ~ 23 rounds  (default)
+    decay_lambda = 0.05  ->  half-life ~ 14 rounds
+    decay_lambda = 0.10  ->  half-life ~  7 rounds
 
 Public API
 ----------
     compute_field_adjusted_sg(rounds_df, n_iter, decay_lambda, min_rounds, reference_tour)
-        → rounds_df with added columns:
+        -> rounds_df with added columns:
             field_quality, field_adj,
             adj_sg_total, adj_sg_putt, adj_sg_app, adj_sg_arg, adj_sg_ott, adj_sg_t2g
 
     get_field_quality_summary(rounds_df_adjusted)
-        → per-event field quality table (diagnostic helper)
+        -> per-event field quality table (diagnostic helper)
 """
 
 from __future__ import annotations
+
+import logging
 
 import numpy as np
 import pandas as pd
 
 
-# ── constants ─────────────────────────────────────────────────────────────────
+log = logging.getLogger("tourstats.field_adjusted_sg")
+
+# -- constants ----------------------------------------------------------------
 
 SG_COMPONENTS = ["sg_putt", "sg_app", "sg_arg", "sg_ott"]
 SG_TOTAL      = "sg_total"
 SG_T2G        = "sg_t2g"
 
-# Component weights that sum adj_components → adj_total
-# putt (1/4) + app (1/4) + arg (1/4) + ott (1/4) = total (4/4)
-# t2g = app + arg + ott → weight is 3/4
 _COMPONENT_WEIGHT: dict[str, float] = {
     "sg_putt": 1 / 4,
     "sg_app":  1 / 4,
@@ -83,41 +86,15 @@ _COMPONENT_WEIGHT: dict[str, float] = {
 }
 
 
-# ── helpers ───────────────────────────────────────────────────────────────────
+# -- helpers ------------------------------------------------------------------
 
-def _weighted_mean(values: np.ndarray, decay_lambda: float) -> float:
-    """Recency-weighted mean.  values[0] is most recent, values[-1] is oldest."""
-    n = len(values)
-    if n == 0:
-        return np.nan
-    weights = np.exp(-decay_lambda * np.arange(n))
-    weights /= weights.sum()
-    return float(np.dot(weights, values))
-
-
-def _estimate_skill_ratings(
-    rounds: pd.DataFrame,
-    adj_col: str,
-    date_col: str,
-    decay_lambda: float,
-    min_rounds: int,
-    fallback_by_tour: dict[str, float],
-) -> dict[int, float]:
-    """
-    For each player, compute recency-weighted mean of adj_col as their skill rating.
-    Players with fewer than min_rounds rounds get the fallback value for their tour.
-    """
-    ratings: dict[int, float] = {}
-    for dg_id, grp in rounds.groupby("dg_id", sort=False):
-        grp_sorted = grp.sort_values(date_col, ascending=False, na_position="last")
-        vals = grp_sorted[adj_col].dropna().values
-        if len(vals) >= min_rounds:
-            ratings[int(dg_id)] = _weighted_mean(vals, decay_lambda)
-        else:
-            # fall back to tour-average for this player's primary tour
-            primary_tour = grp["tour"].mode().iloc[0] if "tour" in grp.columns else "PGA"
-            ratings[int(dg_id)] = fallback_by_tour.get(str(primary_tour).upper(), 0.0)
-    return ratings
+# Extra per-round adjustment by tour, applied after the field-strength solve.
+# Nov 10 2026 audit: golfers whose recent rounds were mostly on the DP World
+# Tour scored ~0.4 SG/round worse in PGA Tour events than their field-adjusted
+# rating implied (61 predicted top-10s vs 46 actual, 2025-26). Solving the
+# adjustment to convergence removed only ~30% of that, so the rest is corrected
+# directly. Sized on 2024, checked on 2025-26.
+TOUR_OFFSETS: dict[str, float] = {"EURO": -0.4}
 
 
 def _compute_event_field_quality(
@@ -126,17 +103,68 @@ def _compute_event_field_quality(
     fallback: float = 0.0,
 ) -> pd.Series:
     """
-    For each (event_id, season) pair return the mean skill rating of the field.
-    Returns a Series indexed by the rounds DataFrame's index.
+    For each (event_id, season) pair return the mean skill rating of UNIQUE
+    players in the field (not round-weighted, avoiding cut/survivorship bias).
+    Returns a Series aligned to rounds.index.
     """
-    # Vectorised lookup
-    player_skill = rounds["dg_id"].map(skill_ratings).fillna(fallback)
     group_keys = ["event_id", "season"] if "season" in rounds.columns else ["event_id"]
-    event_means = player_skill.groupby([rounds[k] for k in group_keys]).transform("mean")
-    return event_means
+
+    # Deduplicate to one row per player per event
+    uniq = rounds.drop_duplicates(subset=group_keys + ["dg_id"])[group_keys + ["dg_id"]].copy()
+    uniq["_skill"] = uniq["dg_id"].map(skill_ratings).fillna(fallback)
+    ev_mean = uniq.groupby(group_keys)["_skill"].mean()
+
+    # Broadcast back to all rounds
+    if len(group_keys) > 1:
+        idx = pd.MultiIndex.from_frame(rounds[group_keys])
+        return pd.Series(idx.map(ev_mean).values, index=rounds.index)
+    else:
+        return rounds[group_keys[0]].map(ev_mean)
 
 
-# ── main public function ───────────────────────────────────────────────────────
+def _estimate_skill_ratings_vectorized(
+    valid: pd.DataFrame,
+    adj_col: str,
+    decay_lambda: float,
+    min_rounds: int,
+    fallback_by_tour: dict[str, float],
+    global_fallback: float,
+    primary_tour_map: dict[int, str],
+) -> tuple[dict[int, float], set[int]]:
+    """
+    Vectorized skill rating estimation.
+    Returns (ratings dict, set of trusted dg_ids).
+    """
+    notna_mask = valid[adj_col].notna()
+    w = np.exp(-decay_lambda * valid["_recency_i"].to_numpy())
+    adj_vals = valid[adj_col].to_numpy(dtype=float, na_value=0.0)
+
+    # Zero out weight for NaN rows
+    w_valid = np.where(notna_mask.to_numpy(), w, 0.0)
+    num_vals = np.where(notna_mask.to_numpy(), w * adj_vals, 0.0)
+
+    num = pd.Series(num_vals, index=valid.index).groupby(valid["dg_id"]).sum()
+    den = pd.Series(w_valid, index=valid.index).groupby(valid["dg_id"]).sum()
+    counts = valid.groupby("dg_id")[adj_col].count()
+
+    # Avoid division by zero
+    rating = (num / den).where(den > 0, 0.0)
+    trusted_ids = set(counts[counts >= min_rounds].index)
+
+    # Apply fallback for non-trusted players
+    ratings: dict[int, float] = {}
+    for dg_id in rating.index:
+        did = int(dg_id)
+        if did in trusted_ids:
+            ratings[did] = float(rating[dg_id])
+        else:
+            tour = primary_tour_map.get(did, "PGA")
+            ratings[did] = fallback_by_tour.get(tour, global_fallback)
+
+    return ratings, trusted_ids
+
+
+# -- main public function ----------------------------------------------------
 
 def compute_field_adjusted_sg(
     rounds_df: pd.DataFrame,
@@ -144,6 +172,7 @@ def compute_field_adjusted_sg(
     decay_lambda: float = 0.03,
     min_rounds: int = 15,
     reference_tour: str = "PGA",
+    tour_offsets: dict[str, float] | None = None,
 ) -> pd.DataFrame:
     """
     Compute field-strength-adjusted SG for every round.
@@ -157,12 +186,15 @@ def compute_field_adjusted_sg(
         Number of alternating-optimization iterations (default 8; converges by ~5).
     decay_lambda : float
         Exponential decay rate per round for recency weighting (default 0.03,
-        half-life ≈ 23 rounds).  0.0 = no decay.
+        half-life ~ 23 rounds).  0.0 = no decay.
     min_rounds : int
         Minimum rounds a player needs for a "trusted" skill estimate.
         Players below this threshold get the tour-average fallback.
     reference_tour : str
         Tour whose average field quality is used as the 0-point (default "PGA").
+    tour_offsets : dict
+        Extra SG/round added to every round of a tour after the solve
+        (default TOUR_OFFSETS; pass {} for none).
 
     Returns
     -------
@@ -173,7 +205,7 @@ def compute_field_adjusted_sg(
     """
     df = rounds_df.copy()
 
-    # ── date column ──────────────────────────────────────────────────────────
+    # -- date column ----------------------------------------------------------
     if "round_date" in df.columns and df["round_date"].notna().any():
         date_col = "round_date"
     elif "event_completed" in df.columns:
@@ -183,14 +215,12 @@ def compute_field_adjusted_sg(
 
     df[date_col] = pd.to_datetime(df[date_col], errors="coerce")
 
-    # ── filter to rounds with valid sg_total ─────────────────────────────────
-    # Preserve original index so we can align results back without a merge key collision
+    # -- filter to rounds with valid sg_total ---------------------------------
     df = df.reset_index(drop=True)
     valid_mask = df[SG_TOTAL].notna()
     valid = df[valid_mask].copy()
 
     if valid.empty:
-        # Return with NaN adj columns if no valid data
         for col in [f"adj_{c}" for c in SG_COMPONENTS + [SG_T2G, SG_TOTAL]]:
             df[col] = np.nan
         df["field_quality"] = np.nan
@@ -201,7 +231,20 @@ def compute_field_adjusted_sg(
     valid = valid.dropna(subset=["dg_id"])
     valid["dg_id"] = valid["dg_id"].astype(int)
 
-    # ── fallback skill per tour (mean raw sg_total) ───────────────────────────
+    global_fallback = float(valid[SG_TOTAL].mean())
+
+    # -- precompute primary tour per player (mode, computed once) --------------
+    if "tour" in valid.columns:
+        primary_tour_map: dict[int, str] = (
+            valid.groupby("dg_id")["tour"]
+            .agg(lambda x: x.mode().iloc[0] if not x.mode().empty else "PGA")
+            .str.upper()
+            .to_dict()
+        )
+    else:
+        primary_tour_map = {}
+
+    # -- initial fallback from raw SG (seed only, will be updated) ------------
     if "tour" in valid.columns:
         fallback_by_tour: dict[str, float] = (
             valid.groupby("tour")[SG_TOTAL].mean().to_dict()
@@ -210,48 +253,60 @@ def compute_field_adjusted_sg(
     else:
         fallback_by_tour = {"PGA": 0.0}
 
-    global_fallback = float(valid[SG_TOTAL].mean())
-
-    # ── Step 1: initialize skill ratings from career mean sg_total ───────────
+    # -- Step 1: initialize skill ratings from career mean sg_total -----------
     skill_ratings: dict[int, float] = (
         valid.groupby("dg_id")[SG_TOTAL].mean().to_dict()
     )
 
-    # ── working adj column (iteratively refined) ──────────────────────────────
-    valid = valid.sort_values(date_col, na_position="last").copy()
+    # -- precompute recency index (sort once, outside the loop) ---------------
+    valid = valid.sort_values(["dg_id", date_col], ascending=[True, False], na_position="last").copy()
+    valid["_recency_i"] = valid.groupby("dg_id").cumcount()
     valid["_adj_sg"] = valid[SG_TOTAL].copy()
 
+    prev_ratings = None
+
     for _iter in range(n_iter):
-        # Step 2: field quality per event
+        # Step 2: field quality per event (unique-player mean, no cut bias)
         valid["_field_quality"] = _compute_event_field_quality(
             valid, skill_ratings, fallback=global_fallback
         )
 
-        # Step 3: reference quality = median of per-event field quality for reference_tour events
-        # Using per-event median (not per-round mean) so that sub-tour outlier events
-        # tagged as the reference tour (e.g. Chinese Tour tagged as "PGA") don't contaminate
-        # the reference anchor.
+        # Step 3: reference quality
         ref_mask = valid["tour"].str.upper() == reference_tour.upper() if "tour" in valid.columns else pd.Series(True, index=valid.index)
         ref_rounds = valid.loc[ref_mask]
         _ref_group_keys = ["event_id", "season"] if "season" in ref_rounds.columns else ["event_id"]
         ref_event_means = ref_rounds.groupby(_ref_group_keys)["_field_quality"].mean()
         reference_quality = float(ref_event_means.median())
 
-        # Step 3 continued: adjusted sg
         valid["_field_adj"] = valid["_field_quality"] - reference_quality
         valid["_adj_sg"] = valid[SG_TOTAL] + valid["_field_adj"]
 
-        # Step 4: re-estimate skill ratings
-        skill_ratings = _estimate_skill_ratings(
-            valid,
-            adj_col="_adj_sg",
-            date_col=date_col,
-            decay_lambda=decay_lambda,
-            min_rounds=min_rounds,
-            fallback_by_tour=fallback_by_tour,
+        # Step 4: re-estimate skill ratings (vectorized)
+        skill_ratings, trusted_ids = _estimate_skill_ratings_vectorized(
+            valid, "_adj_sg", decay_lambda, min_rounds,
+            fallback_by_tour, global_fallback, primary_tour_map,
         )
 
-    # ── Final pass: compute definitive field_quality and field_adj ────────────
+        # Update fallback_by_tour from trusted ratings (fixes dead-fallback bug)
+        tour_sums: dict[str, list[float]] = {}
+        for did, rating in skill_ratings.items():
+            if did in trusted_ids:
+                tour = primary_tour_map.get(did, "PGA")
+                tour_sums.setdefault(tour, []).append(rating)
+        for tour, vals in tour_sums.items():
+            fallback_by_tour[tour] = float(np.mean(vals))
+
+        # Early-stop convergence check
+        if prev_ratings is not None:
+            shared = set(skill_ratings.keys()) & set(prev_ratings.keys()) & trusted_ids
+            if shared:
+                max_delta = max(abs(skill_ratings[k] - prev_ratings[k]) for k in shared)
+                if max_delta < 1e-4:
+                    log.info(f"Field-adjusted SG converged at iteration {_iter + 1} (max delta={max_delta:.2e})")
+                    break
+        prev_ratings = dict(skill_ratings)
+
+    # -- Final pass: compute definitive field_quality and field_adj -----------
     valid["_field_quality"] = _compute_event_field_quality(
         valid, skill_ratings, fallback=global_fallback
     )
@@ -262,16 +317,20 @@ def compute_field_adjusted_sg(
     reference_quality = float(ref_event_means.median())
     valid["field_quality"] = valid["_field_quality"]
     valid["field_adj"]     = valid["_field_quality"] - reference_quality
+    if tour_offsets is None:
+        tour_offsets = TOUR_OFFSETS
+    if tour_offsets and "tour" in valid.columns:
+        valid["field_adj"] = valid["field_adj"] + valid["tour"].str.upper().map(tour_offsets).fillna(0.0)
 
-    # ── Apply adjustment to all SG components ────────────────────────────────
+    # -- Apply adjustment to all SG components --------------------------------
     for sg_col, weight in _COMPONENT_WEIGHT.items():
         if sg_col in valid.columns:
             valid[f"adj_{sg_col}"] = valid[sg_col] + valid["field_adj"] * weight
 
-    # ── Drop working columns ─────────────────────────────────────────────────
-    valid = valid.drop(columns=["_adj_sg", "_field_quality", "_field_adj"], errors="ignore")
+    # -- Drop working columns -------------------------------------------------
+    valid = valid.drop(columns=["_adj_sg", "_field_quality", "_field_adj", "_recency_i"], errors="ignore")
 
-    # ── Assign adj columns back via index alignment ───────────────────────────
+    # -- Assign adj columns back via index alignment --------------------------
     adj_cols = ["field_quality", "field_adj"] + [
         f"adj_{c}" for c in SG_COMPONENTS + [SG_T2G, SG_TOTAL]
         if f"adj_{c}" in valid.columns
@@ -280,14 +339,17 @@ def compute_field_adjusted_sg(
         df[col] = np.nan
         df.loc[valid.index, col] = valid[col].values
 
+    # Log final tour fallbacks for diagnostics
+    log.info(f"Final tour fallbacks: {fallback_by_tour}")
+
     return df
 
 
-# ── diagnostic helper ─────────────────────────────────────────────────────────
+# -- diagnostic helper -------------------------------------------------------
 
 def get_field_quality_summary(rounds_df_adjusted: pd.DataFrame) -> pd.DataFrame:
     """
-    Returns a per-event summary of field quality, sorted strongest → weakest.
+    Returns a per-event summary of field quality, sorted strongest -> weakest.
     Useful for validating the adjustment.
     """
     if "field_quality" not in rounds_df_adjusted.columns:

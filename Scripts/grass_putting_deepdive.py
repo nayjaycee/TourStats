@@ -49,8 +49,8 @@ MIN_ROUNDS    = 4
 COL_PLAYER    = "rgba(255,165,0,1)"
 COL_FIELD_TK  = "rgba(200,200,200,0.6)"
 COL_FIELD     = "rgba(150,150,150,0.5)"
-GREEN_STRONG  = "#00CC96"
-RED_STRONG    = "#EF553B"
+GREEN_STRONG  = "#34d399"
+RED_STRONG    = "#f87171"
 SURFACE_ORDER = ["Bermuda", "Bentgrass", "Poa Annua", "Fescue", "Ryegrass",
                  "Paspalum", "Zoysia"]
 

@@ -26,19 +26,27 @@ ROOT       = Path(__file__).parent.parent
 INUSE      = ROOT / "Data" / "in Use"
 OAD_DIR    = ROOT / "Data" / "OAD"
 
-LEADERBOARD_PATH = OAD_DIR / "OaD_Leaderboard.csv"
-EVENTS_DIR       = OAD_DIR / "OAD_events"
+LEADERBOARD_PATH   = OAD_DIR / "OaD_Leaderboard.csv"
+EF_SNAPSHOT_PATH   = OAD_DIR / "oad_ef_predictions.csv"
+EVENTS_DIR         = OAD_DIR / "OAD_events"
+SOLO_PATH          = OAD_DIR / "solo_OaD.csv"
 OAD_SAVE_PATH    = INUSE / "oad_picks_2026.json"
 THIS_WEEK_PATH   = INUSE / "this_week_field.csv"
 NEXT_WEEK_PATH   = INUSE / "next_week_field.csv"
 ODDS_PATH        = INUSE / "this_week_odds.csv"
-SCHEDULE_PATH    = INUSE / "OAD_2026_Schedule.xlsx"
+try:
+    from season_config import cfg as _scfg
+    SCHEDULE_PATH = _scfg.SCHED_PATH
+except ImportError:
+    SCHEDULE_PATH = INUSE / "OAD_2026_Schedule.xlsx"
 ROUNDS_PATH      = INUSE / "combined_roundlevel_2024_present.csv"
 
 OUR_TEAM     = "McKenzie Scotts Tots(1)"
 OUR_USERNAME = "mckenzie scotts tots(1)"
 
 MAJOR_TYPES = {"MAJOR"}
+
+_3K_LEAGUE_SIZE = 278  # always 278 teams in this league
 
 # Known PGA Tour event IDs for field-size filtering
 _MAJOR_EVENT_IDS = {14, 26, 33, 100}          # Masters, US Open, PGA Championship, Open Championship
@@ -56,14 +64,15 @@ def _to_slug(s: str) -> str:
 
 @st.cache_data(ttl=300)
 def _load_events() -> pd.DataFrame:
+    """Load all OAD event CSVs. event_id column must already be written by oad_build_lookup.py."""
     dfs = []
     for f in sorted(EVENTS_DIR.glob("*.csv")):
         df = pd.read_csv(f)
         if "dg_id" not in df.columns:
             continue
-        df["dg_id"] = pd.to_numeric(df["dg_id"], errors="coerce")
-        df["_file"] = f.stem
-        df["_slug"] = f.stem
+        df["dg_id"]     = pd.to_numeric(df["dg_id"], errors="coerce")
+        df["_event_id"] = pd.to_numeric(df["event_id"], errors="coerce") if "event_id" in df.columns else np.nan
+        df["_file"]     = f.stem
         dfs.append(df)
     if not dfs:
         return pd.DataFrame()
@@ -230,7 +239,7 @@ def _model_tier(pct: float) -> str:
 
 
 def _tier_style(val):
-    colors = {"Elite": "#00CC96", "Contender": "#66D9A6", "Fringe": "#FFA07A", "Long Shot": "#EF553B"}
+    colors = {"Elite": "#34d399", "Contender": "#66D9A6", "Fringe": "#FFA07A", "Long Shot": "#f87171"}
     c = colors.get(val, "")
     return f"color:{c};font-weight:600;" if c else ""
 
@@ -245,40 +254,33 @@ def _render_standings_chart_3k(events_df: pd.DataFrame, sched: pd.DataFrame, lb:
     """Line chart: rank over time for our team + current top 3."""
     today = pd.Timestamp.now().normalize()
 
-    slug_info: dict[str, tuple] = {}
+    # Build event_id → (date, name) from schedule
+    eid_info: dict[int, tuple] = {}
     for _, row in sched.iterrows():
-        if pd.notna(row.get("start_date")) and pd.notna(row.get("_slug")):
-            slug_info[row["_slug"]] = (row["start_date"], str(row["event_name"]))
+        eid = pd.to_numeric(row.get("event_id"), errors="coerce")
+        if pd.notna(eid) and pd.notna(row.get("start_date")):
+            eid_info[int(eid)] = (row["start_date"], str(row["event_name"]))
 
-    def _resolve_slug(stem: str) -> str | None:
-        if stem in slug_info:
-            return stem
-        for sslug in slug_info:
-            if stem in sslug or sslug in stem:
-                return sslug
-        return None
-
-    filed_slugs: list[str] = []
-    stem_to_sched: dict[str, str] = {}
-    for stem in events_df["_slug"].unique():
-        sslug = _resolve_slug(stem)
-        if sslug and slug_info[sslug][0] <= today:
-            stem_to_sched[stem] = sslug
-            filed_slugs.append(stem)
-    filed_slugs.sort(key=lambda s: slug_info[stem_to_sched[s]][0])
-    if not filed_slugs:
+    # Ordered event_ids that are filed and already completed
+    edf = events_df.dropna(subset=["_event_id"]).copy()
+    edf["_event_id"] = edf["_event_id"].astype(int)
+    filed_eids: list[int] = sorted(
+        {eid for eid in edf["_event_id"].unique() if eid in eid_info and eid_info[eid][0] <= today},
+        key=lambda e: eid_info[e][0],
+    )
+    if not filed_eids:
         return
 
-    picks = events_df.groupby(["_username", "_slug"])["_earnings_num"].max().reset_index()
+    picks = edf.groupby(["_username", "_event_id"])["_earnings_num"].max().reset_index()
     all_users = list(picks["_username"].unique())
     pivot = (
-        picks.pivot(index="_username", columns="_slug", values="_earnings_num")
-        .reindex(columns=filed_slugs, fill_value=0).fillna(0)
+        picks.pivot(index="_username", columns="_event_id", values="_earnings_num")
+        .reindex(columns=filed_eids, fill_value=0).fillna(0)
     )
     ranks = pivot.cumsum(axis=1).rank(method="min", ascending=False, axis=0).astype(int)
 
-    last_slug     = filed_slugs[-1]
-    current_ranks = ranks[last_slug].sort_values()
+    last_eid      = filed_eids[-1]
+    current_ranks = ranks[last_eid].sort_values()
     top3_users    = list(current_ranks.index[:3])
     highlight     = list(dict.fromkeys([OUR_USERNAME] + top3_users))
 
@@ -289,19 +291,19 @@ def _render_standings_chart_3k(events_df: pd.DataFrame, sched: pd.DataFrame, lb:
 
     disp_names: dict[str, str] = {}
     for u in highlight:
-        rows = events_df[events_df["_username"] == u]["Username"]
+        rows = edf[edf["_username"] == u]["Username"]
         disp_names[u] = str(rows.iloc[0]) if not rows.empty else u
 
     short_labels = []
-    for s in filed_slugs:
-        name = slug_info[stem_to_sched[s]][1]
+    for eid in filed_eids:
+        name = eid_info[eid][1]
         name = name.replace("THE ", "").replace("The ", "").replace("presented by", "").strip()
         short_labels.append(name[:22] + "\u2026" if len(name) > 22 else name)
 
     fig = go.Figure()
     line_colors = ["#c084fc", "#818cf8", "#94a3b8"]
     for user in highlight:
-        y_vals   = [int(ranks.loc[user, s]) if user in ranks.index and s in ranks.columns else None for s in filed_slugs]
+        y_vals   = [int(ranks.loc[user, e]) if user in ranks.index and e in ranks.columns else None for e in filed_eids]
         rank_now = lb_rank.get(user, int(current_ranks.get(user, len(all_users))))
         if user == OUR_USERNAME:
             color, width, label = "#facc15", 3, f"Us (#{rank_now})"
@@ -329,12 +331,138 @@ def _render_standings_chart_3k(events_df: pd.DataFrame, sched: pd.DataFrame, lb:
         height=400, margin=dict(t=10, b=80, l=50, r=110),
         legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0, font=dict(size=10), bgcolor="rgba(0,0,0,0)"),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, use_container_width=True, key="gt3k_rank_chart")
+
+
+def _render_distance_chart_3k(events_df: pd.DataFrame, sched: pd.DataFrame) -> None:
+    """Line chart: distance from the money (top-20 cutline) week over week."""
+    CUTLINE = 20
+    today = pd.Timestamp.now().normalize()
+
+    eid_info: dict[int, tuple] = {}
+    for _, row in sched.iterrows():
+        eid = pd.to_numeric(row.get("event_id"), errors="coerce")
+        if pd.notna(eid) and pd.notna(row.get("start_date")):
+            eid_info[int(eid)] = (row["start_date"], str(row["event_name"]))
+
+    edf = events_df.dropna(subset=["_event_id"]).copy()
+    edf["_event_id"] = edf["_event_id"].astype(int)
+    filed_eids: list[int] = sorted(
+        {eid for eid in edf["_event_id"].unique() if eid in eid_info and eid_info[eid][0] <= today},
+        key=lambda e: eid_info[e][0],
+    )
+    if not filed_eids:
+        return
+
+    picks = edf.groupby(["_username", "_event_id"])["_earnings_num"].max().reset_index()
+    all_users = list(picks["_username"].unique())
+    pivot = (
+        picks.pivot(index="_username", columns="_event_id", values="_earnings_num")
+        .reindex(columns=filed_eids, fill_value=0).fillna(0)
+    )
+    cum = pivot.cumsum(axis=1)
+
+    # At each event, find the cutline earnings (rank CUTLINE)
+    cutline_series = cum.rank(method="min", ascending=False, axis=0)
+    cutline_earn: dict[int, float] = {}
+    for eid in filed_eids:
+        col = cum[eid]
+        rank_col = cutline_series[eid]
+        # earnings of the team exactly at CUTLINE (or just above)
+        cutline_teams = col[rank_col == CUTLINE]
+        if cutline_teams.empty:
+            # nearest rank
+            nearest = col[rank_col <= CUTLINE + 2].nsmallest(1)
+            cutline_earn[eid] = float(nearest.iloc[0]) if not nearest.empty else 0.0
+        else:
+            cutline_earn[eid] = float(cutline_teams.iloc[0])
+
+    # Distance = team cumulative - cutline cumulative
+    dist = cum.copy()
+    for eid in filed_eids:
+        dist[eid] = cum[eid] - cutline_earn[eid]
+
+    last_eid = filed_eids[-1]
+    final_ranks = cum[last_eid].rank(method="min", ascending=False).astype(int)
+    our_rank = int(final_ranks.get(OUR_USERNAME, 999)) if OUR_USERNAME in final_ranks.index else 999
+
+    short_labels = []
+    for eid in filed_eids:
+        name = eid_info[eid][1]
+        name = name.replace("THE ", "").replace("The ", "").replace("presented by", "").strip()
+        short_labels.append(name[:20] + "…" if len(name) > 20 else name)
+
+    fig = go.Figure()
+    if OUR_USERNAME in dist.index:
+        y_vals = [int(dist.loc[OUR_USERNAME, e]) for e in filed_eids]
+        fig.add_trace(go.Scatter(
+            x=short_labels, y=y_vals,
+            mode="lines+markers", name=f"Us (#{our_rank})",
+            line=dict(color="#facc15", width=3),
+            marker=dict(size=6),
+            hovertemplate="<b>Us</b><br>%{x}<br>Distance: $%{y:,.0f}<extra></extra>",
+        ))
+
+    fig.add_hline(
+        y=0, line_dash="dash",
+        line_color="rgba(74,222,128,0.5)", line_width=1.5,
+        annotation_text=" Money line (Top 20)",
+        annotation_position="right",
+        annotation_font_color="rgba(74,222,128,0.8)",
+        annotation_font_size=11,
+    )
+    fig.update_layout(
+        yaxis=dict(
+            title="Distance from Money ($)",
+            tickformat="$,.0f",
+            gridcolor="rgba(128,128,128,0.2)",
+            zeroline=False,
+        ),
+        xaxis=dict(tickangle=-30, gridcolor="rgba(128,128,128,0.1)"),
+        plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
+        height=380, margin=dict(t=10, b=80, l=80, r=130),
+        legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0,
+                    font=dict(size=10), bgcolor="rgba(0,0,0,0)"),
+    )
+    st.plotly_chart(fig, use_container_width=True, key="gt3k_distance_chart")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
 
-def render_oad_game_theory_tab(selected_row=None) -> None:
+def _save_ef_snapshot(ef_scores: pd.DataFrame, event_id: int, event_name: str,
+                      win_pct_map: dict, dg_hist_map: dict) -> None:
+    """Append EF scores for this event to the predictions history file (once per event_id)."""
+    if ef_scores is None or ef_scores.empty or not event_id:
+        return
+    today_str = pd.Timestamp.now().strftime("%Y-%m-%d")
+
+    existing = pd.read_csv(EF_SNAPSHOT_PATH) if EF_SNAPSHOT_PATH.exists() else pd.DataFrame()
+    if not existing.empty and int(event_id) in existing["event_id"].values:
+        return  # already saved for this event
+
+    rows = []
+    for _, r in ef_scores.iterrows():
+        did = int(r["dg_id"])
+        rows.append({
+            "saved_date":  today_str,
+            "event_id":    int(event_id),
+            "event_name":  event_name,
+            "dg_id":       did,
+            "player_name": r["player_name"],
+            "ef_score":    r["ef_score"],
+            "momentum":    r["momentum"],
+            "composite":   r["composite"],
+            "ef_rank":     r["ef_rank"],
+            "dg_fit_pct":  dg_hist_map.get(did, np.nan),
+            "win_odds_pct": win_pct_map.get(did, np.nan),
+        })
+
+    new_rows = pd.DataFrame(rows)
+    combined = pd.concat([existing, new_rows], ignore_index=True) if not existing.empty else new_rows
+    combined.to_csv(EF_SNAPSHOT_PATH, index=False)
+
+
+def render_oad_game_theory_tab(selected_row=None, ef_scores=None) -> None:
     events_df         = _load_events()
     lb                = _load_leaderboard()
     sched             = _load_schedule()
@@ -347,10 +475,12 @@ def render_oad_game_theory_tab(selected_row=None) -> None:
     # -- Standings over time ───────────────────────────────────────────────────
     st.markdown("### Season Standings")
     _render_standings_chart_3k(events_df, sched, lb)
+    st.markdown("#### Distance from the Money")
+    _render_distance_chart_3k(events_df, sched)
     st.divider()
 
     today       = pd.Timestamp.now().normalize()
-    filed_slugs: set[str] = set(events_df["_slug"].unique())
+    filed_event_ids: set[int] = set(events_df["_event_id"].dropna().astype(int).unique())
 
     if selected_row is None:
         st.info("No event selected.")
@@ -391,36 +521,40 @@ def render_oad_game_theory_tab(selected_row=None) -> None:
     rank40_earnings = int(rank40_row["EARNINGS"].iloc[0]) if not rank40_row.empty else None
     gap_to_40       = (rank40_earnings - our_earnings) if rank40_earnings is not None else None
 
-    # Team rank lookup (teams ahead only)
+    # Team rank/earnings lookup (teams ahead only)
     team_rank: dict[str, int] = {
         row["_username"]: int(row["PLACE"])
         for _, row in teams_ahead.iterrows() if pd.notna(row.get("_username"))
     }
+    team_earn_ahead: dict[str, int] = {
+        row["_username"]: int(row["EARNINGS"])
+        for _, row in teams_ahead.iterrows() if pd.notna(row.get("_username"))
+    }
 
-    all_usernames = set(events_df["_username"].dropna().unique())
-    n_league = len(lb)  # total teams in league from leaderboard
+    n_league = _3K_LEAGUE_SIZE  # always 278
 
     # -- Cutoff: team_used = only events before selected event ─────────────────
-    slug_to_date: dict[str, pd.Timestamp] = {}
+    eid_to_date: dict[int, pd.Timestamp] = {}
     if not sched.empty:
         for _, row in sched.iterrows():
-            if pd.notna(row["start_date"]):
-                slug_to_date[row["_slug"]] = row["start_date"]
+            eid = pd.to_numeric(row.get("event_id"), errors="coerce")
+            if pd.notna(eid) and pd.notna(row.get("start_date")):
+                eid_to_date[int(eid)] = row["start_date"]
 
     cutoff_date = sel_start if pd.notna(sel_start) else today
-    prior_slugs = {
-        s for s in filed_slugs
-        if s in slug_to_date and slug_to_date[s] < cutoff_date
+    prior_event_ids = {
+        eid for eid in filed_event_ids
+        if eid_to_date.get(eid, pd.Timestamp.max) < cutoff_date
     }
-    prior_events = events_df[events_df["_slug"].isin(prior_slugs)]
+    prior_events = events_df[events_df["_event_id"].isin(prior_event_ids)]
 
     # team_used[username] = set of dg_ids burned in prior events
     team_used: dict[str, set[int]] = {}
     for uname, grp in prior_events.groupby("_username"):
         team_used[uname] = set(grp["dg_id"].dropna().astype(int).tolist())
 
-    # This week's picks and ownership (from filed event data if available)
-    this_week_events = events_df[events_df["_slug"] == sel_slug]
+    # This week's picks and ownership — match on event_id
+    this_week_events = events_df[events_df["_event_id"] == sel_event_id] if sel_event_id else pd.DataFrame()
     this_week_ownership: dict[int, int] = {}
     this_week_picks: dict[str, int] = {}  # username -> dg_id picked this week
     if not this_week_events.empty:
@@ -454,6 +588,12 @@ def render_oad_game_theory_tab(selected_row=None) -> None:
         field_ids      = set(matched_field["dg_id"].dropna().astype(int).tolist())
         field_name_map = {int(r["dg_id"]): str(r["player_name"]) for _, r in matched_field.iterrows()}
         st.info(f"Using live field ({len(field_ids)} players).")
+    elif not this_week_events.empty:
+        # Past event with a filed CSV — use the actual players from that event
+        valid = this_week_events.dropna(subset=["dg_id"])
+        field_ids      = set(valid["dg_id"].astype(int).tolist())
+        field_name_map = {int(r["dg_id"]): str(r["Player"]) for _, r in valid.iterrows() if pd.notna(r.get("Player"))}
+        st.info(f"Using filed event picks as field ({len(field_ids)} players).")
     else:
         if sel_is_major:
             pool      = _get_major_player_pool()
@@ -488,6 +628,48 @@ def render_oad_game_theory_tab(selected_row=None) -> None:
                 dg_model_map[did] = round(_dec_to_pct(float(row["datagolf_baseline"])), 1)
             if pd.notna(row.get("datagolf_base_history_fit")):
                 dg_hist_map[did]  = round(_dec_to_pct(float(row["datagolf_base_history_fit"])), 1)
+
+    # -- EF score lookup and snapshot ─────────────────────────────────────────
+    ef_map: dict[int, dict] = {}  # dg_id → {ef_score, composite, ef_rank}
+    if ef_scores is not None and not ef_scores.empty:
+        for _, r in ef_scores.iterrows():
+            ef_map[int(r["dg_id"])] = {
+                "ef_score":  r["ef_score"],
+                "composite": r["composite"],
+                "ef_rank":   r["ef_rank"],
+            }
+        _save_ef_snapshot(ef_scores, sel_event_id, sel_name, win_pct_map, dg_hist_map)
+
+    # -- EV simulation model ─────────────────────────────────────────────────
+    ev_map: dict[int, dict] = {}
+    try:
+        from ev_model import simulate_event_ev, PayoutTable as _EVPayout, build_rounds_lookup as _ev_build_lookup, build_league_payout as _ev_build_league
+        from season_config import cfg as _ev_cfg
+        if field_ids and ROUNDS_PATH.exists():
+            _ev_rdf = pd.read_csv(ROUNDS_PATH, low_memory=False)
+            _ev_rdf["dg_id"] = pd.to_numeric(_ev_rdf["dg_id"], errors="coerce")
+            _ev_rdf["round_date"] = pd.to_datetime(_ev_rdf["round_date"], errors="coerce")
+            _ev_cutoff = sel_start if pd.notna(sel_start) else pd.Timestamp.now()
+            _ev_lookup = _ev_build_lookup(_ev_rdf, field_ids, cutoff=_ev_cutoff)
+            if _ev_lookup:
+                _sel_season = int(selected_row.get("season", 2026)) if selected_row is not None else 2026
+                _earn_path = ROOT / "Data" / "earnings" / "earnings_combined.csv"
+                _earn_df = pd.read_csv(_earn_path) if _earn_path.exists() else None
+                _league_cfg = _ev_cfg.LEAGUES.get("oad_3_5k", {})
+                _ev_payout = _ev_build_league(sel_event_id or 0, _sel_season, _league_cfg, _earn_df)
+                _ev_stats = pd.DataFrame([
+                    {"dg_id": did, "player_name": field_name_map.get(did, str(did))}
+                    for did in field_ids if did in _ev_lookup
+                ])
+                if not _ev_stats.empty:
+                    _ev_result = simulate_event_ev(_ev_stats, _ev_lookup, _ev_payout, n_sims=4000, field_seed=42, event_id=sel_event_id)
+                    for _, r in _ev_result.iterrows():
+                        ev_map[int(r["dg_id"])] = {
+                            "ev_dollars": r["ev_dollars"], "p_win": r["p_win"],
+                            "p_top5": r["p_top5"], "p_cut": r["p_cut"],
+                        }
+    except Exception:
+        pass
 
     # -- Our used players (from events CSVs, supplemented by JSON excluded list) ─
     our_used: set[int] = team_used.get(OUR_USERNAME, set())
@@ -541,15 +723,11 @@ def render_oad_game_theory_tab(selected_row=None) -> None:
     # -- Our season ────────────────────────────────────────────────────────────
     with st.expander("Our Season - McKenzie Scotts Tots", expanded=False):
         our_picks_df = events_df[events_df["_username"] == OUR_USERNAME].copy()
-        all_our_slugs = prior_slugs | ({sel_slug} if sel_slug in filed_slugs else set())
-        our_picks_df  = our_picks_df[our_picks_df["_slug"].isin(all_our_slugs)]
+        all_our_event_ids = prior_event_ids | ({sel_event_id} if sel_event_id and sel_event_id in filed_event_ids else set())
+        our_picks_df = our_picks_df[our_picks_df["_event_id"].isin(all_our_event_ids)]
 
-        if not our_picks_df.empty and not sched.empty:
-            slug_order = {
-                row["_slug"]: row["start_date"]
-                for _, row in sched.iterrows() if pd.notna(row["start_date"])
-            }
-            our_picks_df["_sort_date"] = our_picks_df["_slug"].map(lambda s: slug_order.get(s, pd.NaT))
+        if not our_picks_df.empty:
+            our_picks_df["_sort_date"] = our_picks_df["_event_id"].map(eid_to_date)
             our_picks_df = our_picks_df.sort_values("_sort_date")
 
         if not our_picks_df.empty:
@@ -596,6 +774,13 @@ def render_oad_game_theory_tab(selected_row=None) -> None:
         ranks    = [team_rank[u] for u in burned_ahead if u in team_rank]
         avg_rank = round(float(np.mean(ranks)), 1) if ranks else np.nan
 
+        # Ahead Used Jumpable: teams ahead who burned this player AND we'd pass them by picking the winner
+        # (they can't pick this player; if we do and win, we jump them)
+        ahead_used_jumpable = sum(
+            1 for u in burned_ahead
+            if winner_share > (team_earn_ahead.get(u, float("inf")) - our_earnings)
+        )
+
         # Own % this week (filed event data)
         own_week = round(this_week_ownership.get(did, 0) / n_league * 100) if n_league > 0 else 0
 
@@ -631,8 +816,12 @@ def render_oad_game_theory_tab(selected_row=None) -> None:
         else:
             new_rank = np.nan
 
-        we_can_use = did not in our_used and did not in our_excluded
-        we_used    = did in our_used
+        we_can_use  = did not in our_used and did not in our_excluded
+        we_used     = did in our_used
+        ef_info     = ef_map.get(did, {})
+        ef_score_v  = ef_info.get("ef_score",  np.nan)
+        ef_comp_v   = ef_info.get("composite", np.nan)
+        ef_rank_v   = ef_info.get("ef_rank",   np.nan)
 
         rows.append({
             "dg_id":              did,
@@ -642,15 +831,16 @@ def render_oad_game_theory_tab(selected_row=None) -> None:
             "DG Model %":         dg_model,
             "Win % (odds)":       win_pct,
             "Best Odds":          f"{best_dec:.1f}" if pd.notna(best_dec) else "-",
-            "Used":               f"{n_used} ({league_pct}%)",
-            "Ahead Used":         f"{n_ahead_used} ({burned_ahead_pct}%)",
-            "Behind Used":        f"{n_behind_used} ({chaser_pct}%)",
-            "% Used":             league_pct,
+            "Used":               n_used,
+            "Ahead Used":         n_ahead_used,
+            "Ahead Jumpable":     ahead_used_jumpable,
+            "Behind Used":        n_behind_used,
+            "% Used League":      league_pct,
             "% Ahead Used":       burned_ahead_pct,
             "% Behind Used":      chaser_pct,
-            "Used (wk)":          f"{n_used_wk} ({used_wk_pct}%)"        if have_this_week else "-",
-            "Ahead Used (wk)":    f"{n_ahead_used_wk} ({ahead_used_wk_pct}%)"  if have_this_week else "-",
-            "Behind Used (wk)":   f"{n_behind_used_wk} ({behind_used_wk_pct}%)" if have_this_week else "-",
+            "Used (wk)":          n_used_wk          if have_this_week else np.nan,
+            "Ahead Used (wk)":    n_ahead_used_wk    if have_this_week else np.nan,
+            "Behind Used (wk)":   n_behind_used_wk   if have_this_week else np.nan,
             "% Used (wk)":        used_wk_pct        if have_this_week else 0,
             "% Ahead Used (wk)":  ahead_used_wk_pct  if have_this_week else 0,
             "% Behind Used (wk)": behind_used_wk_pct if have_this_week else 0,
@@ -658,17 +848,61 @@ def render_oad_game_theory_tab(selected_row=None) -> None:
             "Own % this week":    own_week,
             "Avg Rank (users)":   avg_rank,
             "New Rank":           new_rank,
+            "EF Score":           ef_score_v,
+            "EF Composite":       ef_comp_v,
+            "EF Rank":            ef_rank_v,
+            "EV $":               ev_map.get(did, {}).get("ev_dollars", np.nan),
+            "P(Win)":             ev_map.get(did, {}).get("p_win", np.nan),
+            "P(Top5)":            ev_map.get(did, {}).get("p_top5", np.nan),
             "We Can Use":         we_can_use,
             "We Used":            we_used,
         })
 
-    gt_df    = pd.DataFrame(rows)
-    sort_col = "DG w/ Fit" if odds_available else "% Used"
+    gt_df = pd.DataFrame(rows)
+
+    # Score (ahead): model × ahead-usage — differentiates from teams above you
+    # Score (league): model × league-wide burn — classic popularity-weighted score
+    if odds_available:
+        gt_df["Score (ahead)"]  = gt_df["DG w/ Fit"] * (1 + gt_df["% Ahead Used"]  / 100)
+        gt_df["Score (league)"] = gt_df["DG w/ Fit"] * (1 + gt_df["% Used League"] / 100)
+    else:
+        gt_df["Score (ahead)"]  = gt_df["% Ahead Used"]
+        gt_df["Score (league)"] = gt_df["% Used League"]
+
+    # Score (combined): normalize DG, EF Composite, Win % odds to 0-1, blend, then leverage
+    _has_ef = bool(ef_map)
+
+    def _norm(s: pd.Series) -> pd.Series:
+        mn, mx = s.min(), s.max()
+        return (s - mn) / (mx - mn) if mx > mn else pd.Series(0.5, index=s.index)
+
+    _signals, _weights = [], []
+    if odds_available and gt_df["DG w/ Fit"].notna().any():
+        _signals.append(_norm(gt_df["DG w/ Fit"].fillna(0)));      _weights.append(0.40)
+    if odds_available and gt_df["Win % (odds)"].notna().any():
+        _signals.append(_norm(gt_df["Win % (odds)"].fillna(0)));   _weights.append(0.25)
+    if _has_ef and gt_df["EF Composite"].notna().any():
+        _signals.append(_norm(gt_df["EF Composite"].fillna(0)));   _weights.append(0.35)
+
+    if _signals:
+        total_w = sum(_weights)
+        _blend  = sum(s * (w / total_w) for s, w in zip(_signals, _weights))
+        gt_df["Score (combined)"] = _blend * (1 + gt_df["% Ahead Used"] / 100)
+    else:
+        gt_df["Score (combined)"] = gt_df["Score (ahead)"]
+
+    # Rename legacy blend and add EV-based primary sort
+    gt_df["Legacy Score"] = gt_df["Score (combined)"]
+    _has_ev = bool(ev_map) and gt_df["EV $"].notna().any()
+    if _has_ev:
+        gt_df["Score (combined)"] = gt_df["EV $"] * (1 + gt_df["% Ahead Used"] / 100)
+
+    sort_col = "Score (combined)"
     gt_df    = gt_df.sort_values(sort_col, ascending=False, na_position="last").reset_index(drop=True)
 
     # -- Differentiation scatter ───────────────────────────────────────────────
     st.markdown(f"### Differentiation - {sel_name}")
-    y_col   = "DG w/ Fit" if odds_available else "% Used"
+    y_col   = "DG w/ Fit" if odds_available else "% Used League"
     y_title = "DG w/ Fit Win %  ->  higher is better" if odds_available else "% Used  ->  popularity proxy"
     st.caption(
         "X = % of teams ahead that have used this player.  "
@@ -768,36 +1002,57 @@ def render_oad_game_theory_tab(selected_row=None) -> None:
     if min_model > 0 and odds_available:
         disp = disp[disp["DG w/ Fit"].notna() & (disp["DG w/ Fit"] >= min_model)]
 
-    show_cols = [
-        "Player", "Tier",
-        "DG w/ Fit", "DG Model %", "Win % (odds)", "Best Odds",
-        "Used", "Ahead Used", "Behind Used",
-        "Used (wk)", "Ahead Used (wk)", "Behind Used (wk)",
-        "Picking Now (ahead)", "Own % this week",
-        "Avg Rank (users)", "New Rank",
-        "We Can Use", "We Used",
-    ]
+    _ef_cols   = ["EF Score", "EF Composite", "EF Rank"] if _has_ef else []
+    _ev_cols   = ["EV $", "P(Win)", "P(Top5)"] if _has_ev else []
+    _base_cols = ["Score (combined)", "Legacy Score", "Player", "Tier"] + _ev_cols + ["DG w/ Fit", "Win % (odds)"] + _ef_cols + ["Used", "Ahead Used", "Ahead Jumpable", "Behind Used"]
+    _wk_cols   = ["Used (wk)", "Ahead Used (wk)", "Behind Used (wk)"]
+    _meta_cols = ["We Can Use", "We Used"]
+    show_cols  = _base_cols + (_wk_cols if have_this_week else []) + _meta_cols
     if not odds_available:
-        show_cols = [c for c in show_cols if c not in ("DG w/ Fit", "DG Model %", "Win % (odds)", "Best Odds")]
-    if not have_this_week:
-        show_cols = [c for c in show_cols if c not in ("Picking Now (ahead)", "New Rank")]
+        show_cols = [c for c in show_cols if c not in ("DG w/ Fit", "Win % (odds)")]
     if n_chasers == 0:
-        show_cols = [c for c in show_cols if c not in ("Behind Used", "Behind Used (wk)")]
+        show_cols = [c for c in show_cols if "Behind" not in c]
+
+    def _fmt_ev(v):
+        if pd.isna(v): return "-"
+        if abs(v) >= 1_000_000: return f"${v/1_000_000:.1f}M"
+        if abs(v) >= 1_000: return f"${v/1_000:.0f}k"
+        return f"${v:,.0f}"
+
+    def _fmt_count_pct(total):
+        def _fn(v):
+            if pd.isna(v): return "-"
+            pct = round(int(v) / total * 100) if total > 0 else 0
+            return f"{int(v)} ({pct}%)"
+        return _fn
 
     fmt = {
-        "DG w/ Fit":           "{:.1f}%",
-        "DG Model %":          "{:.1f}%",
-        "Win % (odds)":        "{:.1f}%",
-        "Picking Now (ahead)": "{:.0f}%",
-        "Own % this week":     "{:.0f}%",
-        "Avg Rank (users)":    "{:.1f}",
-        "New Rank":            "{:.0f}",
+        "DG w/ Fit":      "{:.1f}%",
+        "Win % (odds)":   "{:.1f}%",
+        "Score (ahead)":  "{:.2f}",
+        "Score (league)": "{:.2f}",
+        "Legacy Score":   "{:.3f}",
+        "P(Win)":         "{:.1%}",
+        "P(Top5)":        "{:.1%}",
+        "EF Score":       "{:.2f}",
+        "EF Composite":   "{:.2f}",
+        "EF Rank":        "{:.0f}",
     }
+    _fmt_all = {k: v for k, v in fmt.items() if k in disp.columns}
+    _fmt_all["Used"]             = _fmt_count_pct(n_league)
+    _fmt_all["Ahead Used"]       = _fmt_count_pct(n_ahead)
+    _fmt_all["Ahead Jumpable"]   = _fmt_count_pct(n_ahead)
+    _fmt_all["Behind Used"]      = _fmt_count_pct(n_chasers)
+    _fmt_all["Used (wk)"]        = _fmt_count_pct(n_league)
+    _fmt_all["Ahead Used (wk)"]  = _fmt_count_pct(n_ahead)
+    _fmt_all["Behind Used (wk)"] = _fmt_count_pct(n_chasers)
+    if "EV $" in disp.columns:
+        _fmt_all["EV $"] = _fmt_ev
     styled = (
         disp[[c for c in show_cols if c in disp.columns]].style
         .applymap(_style_avail, subset=["We Can Use", "We Used"])
         .applymap(_tier_style, subset=["Tier"])
-        .format({k: v for k, v in fmt.items() if k in disp.columns}, na_rep="-")
+        .format(_fmt_all, na_rep="-")
     )
     st.dataframe(styled, use_container_width=True, hide_index=True, height=500)
 
@@ -806,37 +1061,35 @@ def render_oad_game_theory_tab(selected_row=None) -> None:
     # -- Recommendation ────────────────────────────────────────────────────────
     st.markdown("### Recommendation - Available to Us")
     if odds_available:
-        st.caption("Score = DG w/ Fit % x (1 + % Used / 100)")
-        score_col = "DG w/ Fit"
+        st.caption("Score = DG w/ Fit % × (1 + % Ahead Used / 100)")
     else:
-        st.caption("Score = % Used  -  odds not yet available")
-        score_col = "% Used"
+        st.caption("Score = % Ahead Used  —  odds not yet available")
 
-    avail = gt_df[gt_df["We Can Use"] & gt_df[score_col].notna()].copy()
-    avail["Score"] = avail[score_col] * (1 + avail["% Used"] / 100)
-    avail = avail.sort_values("Score", ascending=False).head(15)
+    _rec_sort = "Score (combined)" if gt_df["Score (combined)"].notna().any() else "Score (ahead)"
+    avail = gt_df[gt_df["We Can Use"] & gt_df[_rec_sort].notna()].copy()
+    avail = avail.sort_values(_rec_sort, ascending=False).head(15)
 
     if not avail.empty:
-        rec_cols = [
-            "Player", "Tier",
-            "DG w/ Fit", "DG Model %", "Win % (odds)", "Best Odds",
-            "Used", "Ahead Used", "Behind Used",
-            "Used (wk)", "Ahead Used (wk)", "Behind Used (wk)",
-            "Picking Now (ahead)", "Own % this week",
-            "Avg Rank (users)", "New Rank", "Score",
-        ]
+        rec_cols = _base_cols + (_wk_cols if have_this_week else [])
         if not odds_available:
-            rec_cols = [c for c in rec_cols if c not in ("DG w/ Fit", "DG Model %", "Win % (odds)", "Best Odds")]
-        if not have_this_week:
-            rec_cols = [c for c in rec_cols if c not in ("Picking Now (ahead)", "New Rank")]
+            rec_cols = [c for c in rec_cols if c not in ("DG w/ Fit", "Win % (odds)")]
         if n_chasers == 0:
-            rec_cols = [c for c in rec_cols if c not in ("Behind Used", "Behind Used (wk)", "% Behind Used")]
+            rec_cols = [c for c in rec_cols if "Behind" not in c]
 
-        fmt_rec = {**fmt, "Score": "{:.2f}"}
+        _fmt_rec = {k: v for k, v in fmt.items() if k in avail.columns}
+        _fmt_rec["Used"]             = _fmt_count_pct(n_league)
+        _fmt_rec["Ahead Used"]       = _fmt_count_pct(n_ahead)
+        _fmt_rec["Ahead Jumpable"]   = _fmt_count_pct(n_ahead)
+        _fmt_rec["Behind Used"]      = _fmt_count_pct(n_chasers)
+        _fmt_rec["Used (wk)"]        = _fmt_count_pct(n_league)
+        _fmt_rec["Ahead Used (wk)"]  = _fmt_count_pct(n_ahead)
+        _fmt_rec["Behind Used (wk)"] = _fmt_count_pct(n_chasers)
+        if "EV $" in avail.columns:
+            _fmt_rec["EV $"] = _fmt_ev
         styled_rec = (
             avail[[c for c in rec_cols if c in avail.columns]].style
             .applymap(_tier_style, subset=["Tier"])
-            .format({k: v for k, v in fmt_rec.items() if k in avail.columns}, na_rep="-")
+            .format(_fmt_rec, na_rep="-")
         )
         st.dataframe(styled_rec, use_container_width=True, hide_index=True)
     else:
@@ -844,12 +1097,146 @@ def render_oad_game_theory_tab(selected_row=None) -> None:
 
     st.divider()
 
+    # -- Leverage Calculator ───────────────────────────────────────────────────
+    with st.expander("Leverage Calculator", expanded=False):
+        st.caption(
+            "Select players you're considering this week. See which teams ahead have already burned each pick "
+            "(they can't use them), and how many you'd jump at each finish tier."
+        )
+
+        # Payout tiers as fraction of winner's share (approximate FSJ ratios)
+        _LEV_TIERS = [
+            ("Win",  1.000),
+            ("T5",   0.222),
+            ("T10",  0.148),
+            ("T20",  0.073),
+            ("MC",   0.000),
+        ]
+
+        # Pre-build earnings/rank/name lookups
+        _earn_map:  dict[str, int] = {}
+        _place_map: dict[str, int] = {}
+        _name_map:  dict[str, str] = {}
+        for _, _lr in lb.iterrows():
+            _u = _lr.get("_username")
+            if pd.notna(_u):
+                _earn_map[_u]  = int(_lr["EARNINGS"])
+                _place_map[_u] = int(_lr["PLACE"])
+                _name_map[_u]  = str(_lr["PLAYER"])
+
+        # Build player option list sorted by Score (combined)
+        _lev_df = (
+            gt_df[gt_df["dg_id"].isin(field_ids)]
+            .sort_values("Score (combined)", ascending=False, na_position="last")
+            .copy()
+        )
+        def _lev_label(r):
+            avail_mark = "+" if r["We Can Use"] else "-"
+            if pd.notna(r.get("Win % (odds)")):
+                return f"[{avail_mark}] {r['Player']}  ({r['Win % (odds)']:.1f}%)"
+            return f"[{avail_mark}] {r['Player']}"
+
+        _lev_labels = [_lev_label(r) for _, r in _lev_df.iterrows()]
+        _lev_did    = {lbl: int(row["dg_id"]) for lbl, (_, row) in zip(_lev_labels, _lev_df.iterrows())}
+        _default_lev = [
+            lbl for lbl, (_, row) in zip(_lev_labels, _lev_df.iterrows())
+            if row["We Can Use"]
+        ][:3]
+
+        sel_lev = st.multiselect(
+            "Players to evaluate",
+            options=_lev_labels,
+            default=_default_lev,
+            key="lev_calc_players",
+        )
+
+        if not sel_lev or winner_share <= 0:
+            if winner_share <= 0:
+                st.warning("No winner's share set for this event.")
+            else:
+                st.info("Select one or more players above.")
+        else:
+            sel_dids = [_lev_did[lbl] for lbl in sel_lev]
+
+            # ── Per-player table ──────────────────────────────────────────────
+            st.markdown("#### Per-Player: Jumpable Teams Ahead")
+            _pp_rows = []
+            for _did in sel_dids:
+                _pname = field_name_map.get(_did, str(_did))
+                _burned_ahead = [u for u in ahead_usernames if _did in team_used.get(u, set())]
+                _row = {"Player": _pname, "Burned by ahead": len(_burned_ahead)}
+                for _tier, _ratio in _LEV_TIERS:
+                    _payout  = winner_share * _ratio
+                    _our_new = our_earnings + _payout
+                    _jcount  = sum(1 for u in _burned_ahead if _earn_map.get(u, 0) < _our_new)
+                    _row[f"Jump @ {_tier}"] = _jcount
+                _pp_rows.append(_row)
+            st.dataframe(pd.DataFrame(_pp_rows), use_container_width=True, hide_index=True)
+
+            # ── Combined scenario (multi-pick) ────────────────────────────────
+            if len(sel_dids) > 1:
+                st.markdown("#### Combined: Teams That Burned ALL Your Picks")
+                st.caption(
+                    "These teams can't gain from any of your selected players. "
+                    "If they're in reach at a given tier, you'd jump them."
+                )
+                _combo_rows = []
+                for _tier, _ratio in _LEV_TIERS:
+                    _payout   = winner_share * _ratio
+                    _our_new  = our_earnings + _payout
+                    _in_reach = [u for u in ahead_usernames if _earn_map.get(u, 0) < _our_new]
+                    _burned_all = [
+                        u for u in _in_reach
+                        if all(_did in team_used.get(u, set()) for _did in sel_dids)
+                    ]
+                    _combo_rows.append({
+                        "Tier":            _tier,
+                        "Our Payout":      f"${_payout:,.0f}",
+                        "Teams in reach":  len(_in_reach),
+                        "Burned ALL":      len(_burned_all),
+                    })
+                st.dataframe(pd.DataFrame(_combo_rows), use_container_width=True, hide_index=True)
+
+            # ── Detailed team list ────────────────────────────────────────────
+            with st.expander("Team-by-team detail", expanded=False):
+                _detail_rows = []
+                for _u in sorted(ahead_usernames, key=lambda u: _place_map.get(u, 999)):
+                    _t_earn  = _earn_map.get(_u, 0)
+                    _t_place = _place_map.get(_u, 999)
+                    _t_name  = _name_map.get(_u, _u)
+                    _gap     = _t_earn - our_earnings
+                    _burned  = [field_name_map.get(_did, str(_did)).split(",")[0].strip()
+                                for _did in sel_dids if _did in team_used.get(_u, set())]
+                    _n_burned = len(_burned)
+                    # Lowest tier at which this team is jumpable (if they burned all picks)
+                    _jumpable_at = "-"
+                    if _n_burned == len(sel_dids):
+                        for _tier, _ratio in _LEV_TIERS:
+                            if _t_earn < our_earnings + winner_share * _ratio:
+                                _jumpable_at = _tier
+                                break
+                    _detail_rows.append({
+                        "Place":       _t_place,
+                        "Team":        _t_name,
+                        "Gap":         f"${_gap:,.0f}",
+                        "Burned picks": ", ".join(_burned) if _burned else "-",
+                        "# Burned":    _n_burned,
+                        "Jumpable at": _jumpable_at,
+                    })
+                _det_df = pd.DataFrame(_detail_rows)
+                if not _det_df.empty:
+                    st.dataframe(_det_df, use_container_width=True, hide_index=True,
+                                 height=min(50 + len(_det_df) * 35, 500))
+
+    st.divider()
+
     # -- Teams ahead: best available ───────────────────────────────────────────
     st.markdown("### Teams Ahead - Best Available Picks")
-    sort_key = "DG w/ Fit" if odds_available else "% Used"
-    st.caption(f"Top 5 players each team ahead can still use, ranked by {sort_key if odds_available else 'league burn %'}.")
+    _display_key = "DG w/ Fit" if odds_available else "Score (combined)"
+    st.caption(f"Top 5 players each team ahead can still use, ranked by Score (combined).")
 
-    player_info = gt_df.set_index("dg_id")[["Player", sort_key, "Tier"]].to_dict("index")
+    _rank_cols = ["Player", "Score (combined)", _display_key, "Tier"]
+    player_info = gt_df.set_index("dg_id")[[c for c in _rank_cols if c in gt_df.columns]].to_dict("index")
 
     team_rows = []
     for _, team_row in teams_ahead.sort_values("PLACE").iterrows():
@@ -857,14 +1244,14 @@ def render_oad_game_theory_tab(selected_row=None) -> None:
         used_ids  = team_used.get(uname, set())
         avail_ids = sorted(
             [d for d in field_ids if d not in used_ids],
-            key=lambda d: player_info.get(d, {}).get(sort_key) or 0,
+            key=lambda d: player_info.get(d, {}).get("Score (combined)") or -999,
             reverse=True,
         )[:5]
         picks = []
         for did in avail_ids:
             info = player_info.get(did, {})
             last = info.get("Player", str(did)).split(",")[0].strip()
-            val  = info.get(sort_key, np.nan)
+            val  = info.get(_display_key, np.nan)
             picks.append(f"{last} ({val:.1f}%)" if pd.notna(val) else last)
         this_pick_did  = this_week_picks.get(uname)
         this_pick_name = field_name_map.get(this_pick_did, "").split(",")[0].strip() if this_pick_did else "-"
@@ -898,7 +1285,7 @@ def render_oad_game_theory_tab(selected_row=None) -> None:
         sel_uname = match_row["_username"].iloc[0] if not match_row.empty else None
         if sel_uname:
             team_hist = events_df[events_df["_username"] == sel_uname].copy()
-            team_hist = team_hist[team_hist["_slug"].isin(prior_slugs)].sort_values("Tournament")
+            team_hist = team_hist[team_hist["_event_id"].isin(prior_event_ids)].sort_values("Tournament")
             team_hist["In Field"] = team_hist["dg_id"].apply(
                 lambda d: "YES" if pd.notna(d) and int(d) in field_ids else ""
             )
@@ -927,3 +1314,116 @@ def render_oad_game_theory_tab(selected_row=None) -> None:
                 st.warning(f"Already burned from this event's field: {', '.join(sorted(names))}")
             else:
                 st.success("Has not burned any players from this event's field yet.")
+
+    st.divider()
+
+    # -- Full Field Stats ──────────────────────────────────────────────────────
+    st.markdown("### Field Stats - Available Players")
+
+    from oad_league_engine import compute_field_stats as _compute_field_stats
+
+    _cutoff_fs = sel_start if pd.notna(sel_start) else today
+    field_tuple_fs = tuple(sorted(field_ids))
+    fstats = _compute_field_stats(field_tuple_fs, _cutoff_fs.isoformat())
+
+    if fstats.empty:
+        st.warning("Insufficient round data.")
+    else:
+        # Merge availability
+        avail_map_fs = gt_df.set_index("dg_id")[["We Can Use", "We Used"]].to_dict("index")
+        fstats["Available"] = fstats["dg_id"].map(lambda d: avail_map_fs.get(d, {}).get("We Can Use", True))
+        fstats["We Used"]   = fstats["dg_id"].map(lambda d: avail_map_fs.get(d, {}).get("We Used", False))
+
+        sc1_3k, sc2_3k = st.columns([1, 3])
+        with sc1_3k:
+            stats_window_3k = st.segmented_control(
+                "Window", ["L12", "L24", "L36"], default="L12", key="stats_win_3k",
+            )
+        with sc2_3k:
+            stats_avail_3k = st.checkbox("Available to us only", value=True, key="stats_avail_3k")
+
+        if not stats_window_3k:
+            stats_window_3k = "L12"
+        _w3k = stats_window_3k[1:]
+
+        disp_fs = fstats.copy()
+        if stats_avail_3k:
+            disp_fs = disp_fs[disp_fs["Available"]]
+
+        col_map_3k = {
+            "Player":                         "player_name",
+            f"SG Total ({stats_window_3k})":  f"sg_total_L{_w3k}",
+            f"OTT ({stats_window_3k})":       f"sg_ott_L{_w3k}",
+            f"APP ({stats_window_3k})":       f"sg_app_L{_w3k}",
+            f"ARG ({stats_window_3k})":       f"sg_arg_L{_w3k}",
+            f"Putt ({stats_window_3k})":      f"sg_putt_L{_w3k}",
+            f"T2G ({stats_window_3k})":       f"sg_t2g_L{_w3k}",
+            f"BS ({stats_window_3k})":        f"ball_striking_L{_w3k}",
+            f"B+ ({stats_window_3k})":        f"birdie_or_better_L{_w3k}",
+            f"Acc ({stats_window_3k})":       f"driving_acc_L{_w3k}",
+        }
+        for ow in ("L12", "L24", "L36"):
+            if ow != stats_window_3k:
+                col_map_3k[f"SG Total ({ow})"] = f"sg_total_{ow}"
+        col_map_3k["Contender"] = "contender_L36"
+        col_map_3k["Momentum"]  = "momentum"
+
+        available_cols_3k = {k: v for k, v in col_map_3k.items() if v in disp_fs.columns}
+        show_3k = disp_fs[[v for v in available_cols_3k.values()]].copy()
+        show_3k.columns = list(available_cols_3k.keys())
+
+        sort_key_3k = f"SG Total ({stats_window_3k})"
+        if sort_key_3k in show_3k.columns:
+            show_3k = show_3k.sort_values(sort_key_3k, ascending=False).reset_index(drop=True)
+        show_3k.insert(0, "Rank", range(1, len(show_3k) + 1))
+
+        show_3k["Available"] = disp_fs["Available"].values[:len(show_3k)]
+        show_3k["We Used"]   = disp_fs["We Used"].values[:len(show_3k)]
+
+        acc_col_3k = f"Acc ({stats_window_3k})"
+        if acc_col_3k in show_3k.columns:
+            show_3k[acc_col_3k] = show_3k[acc_col_3k] * 100
+
+        num_cols_3k = [c for c in show_3k.columns if c not in ("Rank", "Player", "Available", "We Used")]
+        bob_col_3k = f"B+ ({stats_window_3k})"
+        rel_cols_3k = [c for c in [bob_col_3k, acc_col_3k] if c in show_3k.columns]
+        sg_cols_3k = [c for c in num_cols_3k if c not in rel_cols_3k]
+
+        fmt_3k = {c: "{:+.2f}" for c in sg_cols_3k}
+        for rc in rel_cols_3k:
+            fmt_3k[rc] = "{:.1f}%" if rc == acc_col_3k else "{:.2f}"
+
+        def _sg_cell_color_3k(val):
+            try:
+                v = float(val)
+                if v > 0.5:  return "background-color:rgba(52,211,153,0.3)"
+                if v > 0:    return "background-color:rgba(52,211,153,0.15)"
+                if v > -0.5: return "background-color:rgba(239,85,59,0.15)"
+                return "background-color:rgba(239,85,59,0.3)"
+            except Exception:
+                return ""
+
+        def _rel_color_fn_3k(series):
+            q75 = series.quantile(0.75)
+            med = series.median()
+            q25 = series.quantile(0.25)
+            def _color(val):
+                try:
+                    v = float(val)
+                    if v >= q75: return "background-color:rgba(52,211,153,0.3)"
+                    if v >= med: return "background-color:rgba(52,211,153,0.15)"
+                    if v >= q25: return "background-color:rgba(239,85,59,0.15)"
+                    return "background-color:rgba(239,85,59,0.3)"
+                except Exception:
+                    return ""
+            return series.map(_color)
+
+        styler_3k = show_3k.style.applymap(_sg_cell_color_3k, subset=[c for c in sg_cols_3k if c in show_3k.columns])
+        for rc in rel_cols_3k:
+            if rc in show_3k.columns:
+                styler_3k = styler_3k.apply(_rel_color_fn_3k, subset=[rc])
+        styler_3k = styler_3k.applymap(_style_avail, subset=[c for c in ["Available", "We Used"] if c in show_3k.columns])
+        styler_3k = styler_3k.format(fmt_3k, na_rep="-")
+
+        st.caption(f"{len(show_3k)} players")
+        st.dataframe(styler_3k, use_container_width=True, hide_index=True, height=700)

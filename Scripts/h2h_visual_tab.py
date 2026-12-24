@@ -1272,7 +1272,7 @@ def render_h2h_visual_tab(
                         f"</div>"
                     )
                 st.markdown(
-                    f"<div style='background:rgba(255,255,255,0.03);border-radius:6px;"
+                    f"<div style='background:rgba(13,20,36,0.85);border-radius:6px;"
                     f"padding:8px 10px'>{rows_html}</div>",
                     unsafe_allow_html=True,
                 )
@@ -1358,8 +1358,8 @@ def render_h2h_visual_tab(
                 r2, g2, b2 = int(h[0:2],16), int(h[2:4],16), int(h[4:6],16)
                 return f"rgba({r2},{g2},{b2},{alpha})"
 
-            GREEN = "#00CC96"
-            RED   = "#EF553B"
+            GREEN = "#34d399"
+            RED   = "#f87171"
 
             def _colors(vals, base_col_pos, base_col_neg, tw_flags):
                 colors, borders, widths = [], [], []

@@ -80,9 +80,9 @@ def _headshot(name: str, img_url, size: int = 32) -> str:
     initials = "".join(w[0] for w in name.split() if w)[:2].upper()
     return (
         f"<div style='width:{size}px;height:{size}px;border-radius:50%;"
-        f"background:rgba(255,255,255,0.06);display:flex;align-items:center;"
+        f"display:flex;align-items:center;"
         f"justify-content:center;font-size:{max(9,size//3)}px;font-weight:700;"
-        f"color:rgba(180,180,180,0.7);flex-shrink:0'>{initials}</div>"
+        f"color:rgba(180,180,180,0.5);flex-shrink:0'>{initials}</div>"
     )
 
 def _owgr_badge(owgr) -> str:
@@ -248,7 +248,7 @@ def _render_hero(selected_row: pd.Series) -> None:
             elif lbl:
                 # Labelled pill
                 strip_html += (
-                    f"<div style='background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);"
+                    f"<div style='background:rgba(17,26,46,0.85);border:1px solid rgba(56,189,248,0.14);"
                     f"border-radius:20px;padding:4px 13px;white-space:nowrap'>"
                     f"<span style='font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;"
                     f"color:rgba(120,120,120,0.55);margin-right:5px'>{lbl}</span>"
@@ -258,7 +258,7 @@ def _render_hero(selected_row: pd.Series) -> None:
             else:
                 # Plain pill (yardage etc)
                 strip_html += (
-                    f"<div style='background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);"
+                    f"<div style='background:rgba(17,26,46,0.85);border:1px solid rgba(56,189,248,0.14);"
                     f"border-radius:20px;padding:4px 13px;font-size:13px;font-weight:600;"
                     f"color:rgba(210,210,210,0.85);white-space:nowrap'>{val}</div>"
                 )
@@ -278,22 +278,49 @@ _IMP_COLS = {
     "imp_putt": ("Putting",      "#fbbf24", ""),
 }
 
-def _render_course_dna(course_fit_df, course_num) -> None:
+def _render_course_dna(course_fit_df, course_num, rounds_df=None) -> None:
     _divider()
     st.markdown(_label("Course DNA - What Stands Out vs. Other Courses"), unsafe_allow_html=True)
 
-    if course_fit_df is None or course_num is None:
+    if course_num is None:
         st.caption("Course fit data not available."); return
 
-    cf = course_fit_df.copy()
-    cf.columns = [c.lower().strip() for c in cf.columns]
-    cn_col = next((c for c in ["course_num","course","course_id"] if c in cf.columns), None)
-    if cn_col is None: st.caption("course_num column not found."); return
+    row       = None
+    cf        = None
+    empirical = False
 
-    cf[cn_col] = pd.to_numeric(cf[cn_col], errors="coerce")
-    row = cf.loc[cf[cn_col] == int(course_num)]
-    if row.empty: st.caption(f"No course fit data for course_num={course_num}."); return
-    row = row.iloc[0]
+    if course_fit_df is not None:
+        cf = course_fit_df.copy()
+        cf.columns = [c.lower().strip() for c in cf.columns]
+        cn_col = next((c for c in ["course_num","course","course_id"] if c in cf.columns), None)
+        if cn_col:
+            cf[cn_col] = pd.to_numeric(cf[cn_col], errors="coerce")
+            _match = cf.loc[cf[cn_col] == int(course_num)]
+            if not _match.empty:
+                row = _match.iloc[0]
+
+    # Empirical fallback when ML weights file doesn't have this course
+    if row is None and rounds_df is not None and "course_num" in rounds_df.columns:
+        _cr = rounds_df[pd.to_numeric(rounds_df["course_num"], errors="coerce") == int(course_num)].copy()
+        if not _cr.empty and "finish_num" in _cr.columns:
+            _corr = {}
+            for _sg, _key in [("sg_ott","imp_dist"),("sg_app","imp_app"),("sg_arg","imp_arg"),("sg_putt","imp_putt")]:
+                if _sg in _cr.columns:
+                    _v = pd.to_numeric(_cr[_sg], errors="coerce")
+                    _f = pd.to_numeric(_cr["finish_num"], errors="coerce")
+                    _m = _v.notna() & _f.notna()
+                    if _m.sum() >= 2:
+                        _corr[_key] = abs(float(_v[_m].corr(_f[_m])))
+            if _corr:
+                _tot = sum(_corr.values()) or 1
+                # Build a synthetic row so the rest of the function works unchanged
+                row = pd.Series({k: _corr.get(k, 0) / _tot for k in _IMP_COLS})
+                # Build a synthetic cf with just this one row (no cross-course comparison)
+                cf = pd.DataFrame([row])
+                empirical = True
+
+    if row is None:
+        st.caption(f"No course fit data available for this course."); return
 
     avail = {k: v for k, v in _IMP_COLS.items() if k in row.index}
     if not avail: st.caption("No importance columns found."); return
@@ -312,7 +339,11 @@ def _render_course_dna(course_fit_df, course_num) -> None:
             means[k] = 0.0
     deviations = {k: weights[k] - means[k] for k in avail}
 
-    sorted_keys = sorted(deviations, key=lambda k: deviations[k], reverse=True)
+    # When empirical (single-course cf), sort by raw weight since deviations are all 0
+    if empirical:
+        sorted_keys = sorted(avail, key=lambda k: weights[k], reverse=True)
+    else:
+        sorted_keys = sorted(deviations, key=lambda k: deviations[k], reverse=True)
 
     # Primary = the skill that stands out most vs. other courses (highest positive deviation)
     primary_key = sorted_keys[0]
@@ -337,16 +368,23 @@ def _render_course_dna(course_fit_df, course_num) -> None:
     import math
 
     # Per-skill min/max across all courses for track scale
+    # When empirical, use 0-to-max-weight as the range
     track_min = {}
     track_max = {}
-    for k in avail:
-        if k in cf.columns:
-            vals = pd.to_numeric(cf[k], errors="coerce").dropna()
-            track_min[k] = float(vals.min()) if not vals.empty else 0.0
-            track_max[k] = float(vals.max()) if not vals.empty else 1.0
-        else:
+    if empirical:
+        _max_w = max(weights.values()) if weights else 1.0
+        for k in avail:
             track_min[k] = 0.0
-            track_max[k] = 1.0
+            track_max[k] = _max_w
+    else:
+        for k in avail:
+            if k in cf.columns:
+                vals = pd.to_numeric(cf[k], errors="coerce").dropna()
+                track_min[k] = float(vals.min()) if not vals.empty else 0.0
+                track_max[k] = float(vals.max()) if not vals.empty else 1.0
+            else:
+                track_min[k] = 0.0
+                track_max[k] = 1.0
 
     # Left panel: dumbbell rows (no % numbers)
     left_html = "<div style='display:flex;flex-direction:column;gap:4px;padding-top:4px;height:100%'>"
@@ -370,11 +408,16 @@ def _render_course_dna(course_fit_df, course_num) -> None:
             f"background:{color}22;border-radius:3px;padding:1px 5px;margin-left:5px'>PRIMARY</span>"
             if is_primary else ""
         )
-        dev = deviations[k] * 100
-        dev_sign  = "+" if dev >= 0 else ""
-        dev_color = f"rgba(100,220,130,0.8)" if dev > 0 else "rgba(150,150,150,0.45)"
+        if empirical:
+            dev = weights[k] * 100
+            dev_sign  = ""
+            dev_color = color
+        else:
+            dev = deviations[k] * 100
+            dev_sign  = "+" if dev >= 0 else ""
+            dev_color = f"rgba(100,220,130,0.8)" if dev > 0 else "rgba(150,150,150,0.45)"
         left_html += (
-            f"<div style='background:rgba(255,255,255,0.02);{border}{glow}"
+            f"<div style='background:rgba(13,20,36,0.80);{border}{glow}"
             f"border-radius:8px;padding:8px 12px;flex:1'>"
             f"<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:7px'>"
             f"<span style='font-size:12px;font-weight:{label_weight};color:{label_color}'>"
@@ -456,7 +499,7 @@ def _render_course_dna(course_fit_df, course_num) -> None:
         )
 
     right_html = (
-        f"<div style='background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);"
+        f"<div style='background:rgba(13,20,36,0.80);border:1px solid rgba(56,189,248,0.14);"
         f"border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:center;height:100%'>"
         f"<div style='display:flex;justify-content:center'>{donut_svg}</div>"
         f"<div style='width:100%;margin-top:8px;margin-bottom:10px'>{legend_rows}</div>"
@@ -916,7 +959,7 @@ def render_overview_tab(
         except Exception:
             field_df = None
     _render_hero(selected_row)
-    _render_course_dna(course_fit_df, course_num)
+    _render_course_dna(course_fit_df, course_num, rounds_df=rounds_df)
     with st.spinner("Loading field data…"):
         featured_ids = _render_field_snapshot(field_ev, rounds_df, cutoff_dt, id_to_img or {}, field_df=field_df, all_players_df=all_players)
     _render_event_history(rounds_df, event_id, course_num)

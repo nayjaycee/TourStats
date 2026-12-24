@@ -1,0 +1,63 @@
+season_year: 2026
+schedule_file: "Data/in Use/OAD_2026_Schedule.xlsx"
+backtest_years: [2025, 2026]
+major_event_ids: [14, 26, 33, 100]
+signature_event_ids: [5, 7, 9, 11, 12, 23, 34, 480, 541]
+universe_min_starts_prior_season: 4
+default_decay_lambda: 0.03
+payout:
+  winner_anchor: 5000000
+  missed_cut: -50000
+
+leagues:
+  # Main-season leagues (restart each January). Rules inferred from the 2026
+  # result files: 3.5k MC = -$50k x purse scaling (e.g. -$55,556 at the Masters).
+  oad_3_5k:
+    label: "3.5k League"
+    window:
+      first_event: 3     # WM Phoenix Open
+      last_event: 60     # TOUR Championship
+    missed_cut: -50000
+    scaled_events:       # winner scaled to $5M; multiplier applies to all positions incl. MC
+      anchor: 5000000
+      event_ids: [11, 14, 33, 26, 100, 60]
+  oad_solo:
+    label: "1k Solo"
+    window:
+      first_event: 6     # Sony Open (placeholder 9001 in solo_OaD.csv)
+      last_event: 28     # BMW Championship
+    missed_cut: 0        # no MC penalty in the 1k
+    scaled_events:
+      anchor: null
+      event_ids: []
+  fall_100:
+    label: "Fall OAD $100"
+    window:
+      first_event: 557   # Biltmore Championship Asheville
+      last_event: 478    # Hero World Challenge
+    missed_cut: 0
+    scaled_events:
+      anchor: null
+      event_ids: []
+    payout_positions: [1000, 800, 600, 500, 400, 350, 300, 300, 200, 200, 200, 150]
+  fall_50:
+    label: "Fall OAD $50"
+    window:
+      first_event: 557   # Biltmore Championship Asheville
+      last_event: 478    # Hero World Challenge
+    missed_cut: 0
+    scaled_events:
+      anchor: null
+      event_ids: []
+    payout_positions: [500, 400, 300, 250, 200, 175, 150, 150, 100, 100, 100, 75]
+  pick3:
+    label: "Fall Pick 3"
+    window:
+      first_event: 557   # Biltmore Championship Asheville
+      last_event: 493    # The RSM Classic (no Hero World)
+    missed_cut: 0
+    scaled_events:
+      anchor: null
+      event_ids: []
+    # 556 entries x $100 = $55,600 pool; top 50 paid
+    payout_positions: [6004.80, 5004.00, 4003.20, 3002.40, 2001.60, 1200.96, 1200.96, 1200.96, 1200.96, 1200.96, 600.48, 600.48, 600.48, 600.48, 600.48, 600.48, 600.48, 600.48, 600.48, 600.48, 400.32, 400.32, 400.32, 400.32, 400.32, 400.32, 400.32, 400.32, 400.32, 400.32, 200.16, 200.16, 200.16, 200.16, 200.16, 200.16, 200.16, 200.16, 200.16, 200.16, 200.16, 200.16, 200.16, 200.16, 200.16, 200.16, 200.16, 200.16, 200.16, 200.16]

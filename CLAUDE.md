@@ -19,6 +19,19 @@ python Scripts/refresh_live_odds.py
 
 # Regenerate course greens reference (grass types, course metadata)
 python Scripts/export_course_greens_reference.py
+
+# Course profiles (what each course rewards) -> Data/in Use/course_profiles.csv
+python Scripts/course_intel.py --build
+
+# Refit rival-pick (ownership) model after adding league pick files
+python Scripts/league_sim.py --fit-ownership
+
+# Model tracking: rebuild history / print scorecards / tune sim settings
+python Scripts/model_tracking.py --backfill --score
+python Scripts/model_tracking.py --tune --n 40
+
+# 2027 schedule (event ids aligned to DataGolf history) -> Data/in Use/OAD_2027_Schedule.xlsx
+python Scripts/build_2027_schedule.py
 ```
 
 ## Architecture
@@ -39,6 +52,10 @@ Each tab is a self-contained module that receives prepared dataframes and render
 
 | Module | Tab |
 |--------|-----|
+| `command_center_tab.py` | Command (default landing tab) |
+| `tracking_tab.py` + `model_tracking.py` | Tracking (projected vs actual, re-tune, refit) |
+| `course_intel_tab.py` + `course_intel.py` | Course Intel (Course tab, Command) |
+| `oad_render.py` + `oad_league_engine.py` | Leagues (league sim, Plan sub-tab via `season_plan.py`) |
 | `overview_tab.py` | Event Overview |
 | `sg_production_tab.py` | Field SG (strokes gained breakdown) |
 | `course_history_proto.py` | Course History |
@@ -92,3 +109,11 @@ Required keys: `DATAGOLF_API_KEY`, `WEATHER_API_KEY`
 - **Rolling windows**: `L12`, `L24`, `L40` (trailing round counts)
 - **Grass types**: Poa Annua, Bermuda, Bentgrass, Fescue, Ryegrass — used to segment putting/approach analysis
 - **Live mode**: `is_tournament_live()` check gates the Live tab; `Data/live/` stores live snapshots
+
+### Visual theme
+
+All tabs share the command-center theme: `.streamlit/config.toml` (dark base, cyan primary),
+`Scripts/styles.css` (`:root --cc-*` tokens, `.cc-tile`, `.cc-hero`, `.sec-head`) and
+`Scripts/theme.py` (restyles the `plotly_dark` template that charts use). New UI should use
+those classes and leave chart colours to the template.
+

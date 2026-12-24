@@ -331,7 +331,7 @@ def render_elite_finish_tab(rounds_df, fields_df=None, event_id=None):
         
         fig = go.Figure()
         
-        colors = ['#00CC96'] + ['#636EFA'] * 3
+        colors = ['#34d399'] + ['#22d3ee'] * 3
         
         fig.add_trace(go.Bar(
             x=comparison_data['Model'],
@@ -419,7 +419,7 @@ def render_elite_finish_tab(rounds_df, fields_df=None, event_id=None):
         
         fig_wind = go.Figure()
         
-        colors_wind = ['#636EFA', '#636EFA', '#00CC96', '#636EFA', '#636EFA']
+        colors_wind = ['#22d3ee', '#22d3ee', '#34d399', '#22d3ee', '#22d3ee']
         
         fig_wind.add_trace(go.Bar(
             x=window_comp['Window'],
@@ -460,7 +460,7 @@ def render_elite_finish_tab(rounds_df, fields_df=None, event_id=None):
         
         fig_meth = go.Figure()
         
-        colors_meth = ['#00CC96', '#636EFA', '#636EFA', '#636EFA', '#636EFA', '#636EFA']
+        colors_meth = ['#34d399', '#22d3ee', '#22d3ee', '#22d3ee', '#22d3ee', '#22d3ee']
         
         fig_meth.add_trace(go.Bar(
             x=method_comp['Method'],
@@ -513,7 +513,7 @@ def render_elite_finish_tab(rounds_df, fields_df=None, event_id=None):
         
         fig_final = go.Figure()
         
-        colors_final = ['#00CC96', '#EF553B', '#EF553B', '#EF553B']
+        colors_final = ['#34d399', '#f87171', '#f87171', '#f87171']
         
         fig_final.add_trace(go.Bar(
             x=complex_comp['Approach'],

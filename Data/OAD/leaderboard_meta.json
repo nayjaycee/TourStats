@@ -1,19 +1,33 @@
 {
   "applied_events": [
+    "3m_open",
     "arnold_palmer_invitational_presented_by_mastercard",
     "at_t_pebble_beach_pro_am",
+    "bmw_championship",
+    "charles_schwab_challenge",
     "cognizant_classic",
+    "fedex_st__jude_championship",
+    "genesis_scottish_open",
+    "john_deere_classic",
     "masters_tournament",
     "miami_championship",
+    "pga_championship",
+    "rbc_canadian_open",
     "rbc_heritage",
+    "rocket_classic",
     "texas_children_s_houston_open",
+    "the_cj_cup_byron_nelson",
     "the_genesis_invitational",
+    "the_memorial_tournament_presented_by_workday",
+    "the_open_championship",
     "the_players_championship",
+    "travelers_championship",
     "truist_championship",
+    "u_s__open",
     "valero_texas_open",
     "valspar_championship",
     "wm_phoenix_open",
-    "pga_championship",
-    "the_cj_cup_byron_nelson"
+    "wyndham_championship",
+    "tour_championship"
   ]
 }

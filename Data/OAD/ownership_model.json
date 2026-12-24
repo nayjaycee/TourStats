@@ -1,0 +1,101 @@
+{
+  "fitted_season": 2026,
+  "features": [
+    "log_mkt",
+    "log_pwin",
+    "course_hist",
+    "last_top5",
+    "momentum",
+    "log_pv",
+    "neg_log_rank"
+  ],
+  "prior_lambda": 50.0,
+  "shared": {
+    "log_mkt": 1.2662,
+    "log_pwin": 0.0361,
+    "course_hist": -0.0105,
+    "last_top5": -0.1839,
+    "momentum": 0.1627,
+    "log_pv": 2.3489,
+    "neg_log_rank": 0.2038
+  },
+  "leagues": {
+    "oad_3_5k": {
+      "beta": {
+        "log_mkt": 1.0144,
+        "log_pwin": 0.0407,
+        "course_hist": 0.0339,
+        "last_top5": -0.3435,
+        "momentum": 0.1685,
+        "log_pv": 2.2661,
+        "neg_log_rank": 0.0003
+      },
+      "n_picks": 7651,
+      "n_events": 29,
+      "avg_loglik": -2.7687,
+      "avg_loglik_uniform": -4.5034,
+      "herd_sigma": 0.0,
+      "actual_top_share": 0.1947,
+      "model_top_share_no_herding": 0.1973,
+      "model_top_share_with_herding": 0.1973
+    },
+    "oad_solo": {
+      "beta": {
+        "log_mkt": 1.2378,
+        "log_pwin": -0.0188,
+        "course_hist": 0.1109,
+        "last_top5": -0.2307,
+        "momentum": 0.1165,
+        "log_pv": 2.1916,
+        "neg_log_rank": 0.1422
+      },
+      "n_picks": 1410,
+      "n_events": 30,
+      "avg_loglik": -2.7983,
+      "avg_loglik_uniform": -4.6247,
+      "herd_sigma": 0.5,
+      "actual_top_share": 0.2306,
+      "model_top_share_no_herding": 0.2141,
+      "model_top_share_with_herding": 0.2263
+    },
+    "fall_100": {
+      "beta": {
+        "log_mkt": 1.4216,
+        "log_pwin": 0.0815,
+        "course_hist": -0.1217,
+        "last_top5": -0.0547,
+        "momentum": 0.1855,
+        "log_pv": 2.4516,
+        "neg_log_rank": 0.372
+      },
+      "n_picks": 325,
+      "n_events": 6,
+      "avg_loglik": -2.4489,
+      "avg_loglik_uniform": -4.6556,
+      "herd_sigma": 0.5,
+      "actual_top_share": 0.283,
+      "model_top_share_no_herding": 0.2632,
+      "model_top_share_with_herding": 0.2837
+    },
+    "fall_50": {
+      "beta": {
+        "log_mkt": 1.3899,
+        "log_pwin": 0.0409,
+        "course_hist": -0.0652,
+        "last_top5": -0.1061,
+        "momentum": 0.1802,
+        "log_pv": 2.4852,
+        "neg_log_rank": 0.3009
+      },
+      "n_picks": 312,
+      "n_events": 6,
+      "avg_loglik": -2.5322,
+      "avg_loglik_uniform": -4.6535,
+      "herd_sigma": 0.0,
+      "actual_top_share": 0.2523,
+      "model_top_share_no_herding": 0.251,
+      "model_top_share_with_herding": 0.251
+    }
+  },
+  "pooled_herd_sigma": 0.25
+}

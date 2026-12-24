@@ -39,8 +39,8 @@ MIN_ROUNDS      = 4
 MOVER_THRESHOLD = 3
 
 SURFACE_ORANGE  = "#f97316"
-GREEN_STRONG    = "#00CC96"
-RED_STRONG      = "#EF553B"
+GREEN_STRONG    = "#34d399"
+RED_STRONG      = "#f87171"
 STABLE_GREY     = "#475569"
 
 TIER_HIGH       = 20
@@ -272,8 +272,8 @@ def _render_bar_chart(df, greens, window):
         "color:rgba(150,150,150,0.75)'>"
         "<span>Opacity = rounds on this surface:</span>"
         f"<span style='color:{GREEN_STRONG}'>&#9646; High (≥{TIER_HIGH})</span>"
-        f"<span style='color:rgba(0,204,150,0.6)'>&#9646; Medium (≥{TIER_MED})</span>"
-        f"<span style='color:rgba(0,204,150,0.32)'>&#9646; Low (&lt;{TIER_MED})</span>"
+        f"<span style='color:rgba(52,211,153,0.6)'>&#9646; Medium (≥{TIER_MED})</span>"
+        f"<span style='color:rgba(52,211,153,0.32)'>&#9646; Low (&lt;{TIER_MED})</span>"
         "</div>"
     )
     st.markdown(conf_legend, unsafe_allow_html=True)

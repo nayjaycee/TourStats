@@ -277,7 +277,7 @@ def render_event_browser_tab(*, rounds_df: pd.DataFrame, ID_TO_IMG: dict = None,
                 for line in narrative
             )
             st.markdown(
-                f"<div style='background:rgba(255,255,255,0.03);border-left:3px solid #38bdf8;"
+                f"<div style='background:rgba(13,20,36,0.85);border-left:3px solid #38bdf8;"
                 f"border-radius:0 8px 8px 0;padding:14px 16px;height:100%'>"
                 f"<div style='font-size:10px;font-weight:700;letter-spacing:0.1em;"
                 f"color:#38bdf8;text-transform:uppercase;margin-bottom:10px'>{label}</div>"
@@ -352,7 +352,7 @@ def render_event_browser_tab(*, rounds_df: pd.DataFrame, ID_TO_IMG: dict = None,
 
             sg_row = f"<div style='display:flex;gap:6px;flex-wrap:wrap;margin-top:10px'>{sg_pills}</div>" if sg_pills else ""
             st.markdown(
-                f"<div style='background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);"
+                f"<div style='background:rgba(13,20,36,0.85);border:1px solid rgba(255,255,255,0.09);"
                 f"border-radius:12px;padding:14px 16px'>"
                 f"<div style='font-size:10px;font-weight:700;letter-spacing:0.1em;color:rgba(130,130,130,0.65);"
                 f"text-transform:uppercase;margin-bottom:10px'>{card_label}</div>"
@@ -389,8 +389,8 @@ def render_event_browser_tab(*, rounds_df: pd.DataFrame, ID_TO_IMG: dict = None,
         avg_bogey = rslice["bogies"].mean()       if "bogies"      in rslice.columns else np.nan
         avg_dbl   = rslice["doubles_or_worse"].mean() if "doubles_or_worse" in rslice.columns else np.nan
         diff      = (avg_score - avg_par) if pd.notna(avg_score) and pd.notna(avg_par) else np.nan
-        border    = "border:1px solid #38bdf8;" if is_sel else "border:1px solid rgba(255,255,255,0.07);"
-        bg        = "background:rgba(56,189,248,0.06);" if is_sel else "background:rgba(255,255,255,0.02);"
+        border    = "border:1px solid #38bdf8;" if is_sel else "border:1px solid rgba(56,189,248,0.14);"
+        bg        = "background:rgba(56,189,248,0.06);" if is_sel else "background:rgba(13,20,36,0.80);"
         lbl_col   = "#38bdf8" if is_sel else "rgba(140,140,140,0.6)"
         diff_s   = _par_fmt(diff) if pd.notna(diff) else "–"
         diff_col = _par_color(diff) if pd.notna(diff) else "rgba(200,200,200,0.5)"
@@ -524,7 +524,7 @@ def _render_superlatives(ev, ev_rnd, sel_rnd, rounds_avail, is_final, id_to_img=
     for ci, (title, hs_html, name, stat_html, accent) in enumerate(cards):
         with sup_cols[ci]:
             st.markdown(
-                f"<div style='background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);"
+                f"<div style='background:rgba(13,20,36,0.85);border:1px solid rgba(56,189,248,0.14);"
                 f"border-top:2px solid {accent};border-radius:0 0 10px 10px;padding:12px 14px'>"
                 f"<div style='font-size:10px;font-weight:700;letter-spacing:0.08em;"
                 f"color:rgba(130,130,130,0.65);text-transform:uppercase;margin-bottom:8px'>{title}</div>"
@@ -691,8 +691,8 @@ def _render_leaderboard(ev, ev_rnd, sel_rnd, rounds_avail, is_final, final_rd,
         )
     table += "</tbody></table>"
     st.markdown(
-        f"<div style='background:rgba(255,255,255,0.02);border-radius:10px;"
-        f"border:1px solid rgba(255,255,255,0.07);overflow-x:auto'>{table}</div>",
+        f"<div style='background:rgba(13,20,36,0.80);border-radius:10px;"
+        f"border:1px solid rgba(56,189,248,0.14);overflow-x:auto'>{table}</div>",
         unsafe_allow_html=True,
     )
 
@@ -804,7 +804,7 @@ def _render_score_tracker(ev, sel_rnd, rounds_avail, is_final, final_rd):
         hovermode="closest",
         plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, use_container_width=True, key="eb_score_prog")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -858,7 +858,7 @@ def _render_heatmap(ev, sel_rnd, rounds_avail, final_rd):
         yaxis=dict(tickfont=dict(size=11), autorange="reversed"),
         plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, use_container_width=True, key="eb_heatmap")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -902,7 +902,7 @@ def _render_sg_section(ev, ev_rnd, sel_rnd, rounds_avail, is_final, final_rd, sg
                            gridcolor="rgba(255,255,255,0.05)", title="SG"),
                 yaxis=dict(autorange="reversed", gridcolor="rgba(255,255,255,0.04)", tickfont=dict(size=10)),
                 plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)", showlegend=False)
-            st.plotly_chart(fig_tb, use_container_width=True)
+            st.plotly_chart(fig_tb, use_container_width=True, key=f"eb_sg_tbl_{ci}")
 
     all_names = sorted(ev["player_name"].dropna().unique())
     default_5 = _sort_by_finish(final_rd.dropna(subset=["round_position"])).head(5)["player_name"].dropna().tolist()
@@ -956,7 +956,7 @@ def _render_sg_section(ev, ev_rnd, sel_rnd, rounds_avail, is_final, final_rd, sg
                                 font=dict(size=9), bgcolor="rgba(0,0,0,0)"),
                     showlegend=(ci==0),
                     plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)")
-                st.plotly_chart(fig_hl, use_container_width=True)
+                st.plotly_chart(fig_hl, use_container_width=True, key=f"eb_sg_hl_{ci}")
 
     has_t2g_cols = all(c in ev.columns for c in ["sg_ott","sg_app","sg_arg","sg_putt"])
     if has_t2g_cols:
@@ -1030,7 +1030,7 @@ def _render_sg_section(ev, ev_rnd, sel_rnd, rounds_avail, is_final, final_rd, sg
             showlegend=False,
             plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
         )
-        st.plotly_chart(fig_t2g, use_container_width=True)
+        st.plotly_chart(fig_t2g, use_container_width=True, key="eb_t2g")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1112,7 +1112,7 @@ def _render_ball_striking(ev, ev_rnd, sel_rnd, is_final, final_rd, has_driving, 
                 scatter_src, "driving_dist","driving_acc",
                 "Driving Distance (yds)","Driving Accuracy %",
                 "Driving: Distance vs Accuracy", y_pct=True),
-                use_container_width=True)
+                use_container_width=True, key="eb_scat_driving")
         col_ptr += 1
 
     if has_approach:
@@ -1121,7 +1121,7 @@ def _render_ball_striking(ev, ev_rnd, sel_rnd, is_final, final_rd, has_driving, 
                 scatter_src, "gir","scrambling",
                 "GIR %","Scrambling %",
                 "GIR % vs Scrambling %", x_pct=True, y_pct=True),
-                use_container_width=True)
+                use_container_width=True, key="eb_scat_approach")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1205,7 +1205,7 @@ def _render_top5_breakdown(ev, ev_rnd, sel_rnd, rounds_avail, is_final, final_rd
         color = COLORS[ci % len(COLORS)]
         with card_cols[ci]:
             st.markdown(
-                f"<div style='background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);"
+                f"<div style='background:rgba(13,20,36,0.85);border:1px solid rgba(56,189,248,0.14);"
                 f"border-top:3px solid {color};border-radius:8px;padding:12px 10px;text-align:center'>"
                 f"<div style='font-size:11px;color:rgba(140,140,140,0.5);font-weight:600'>T{pos}</div>"
                 f"<div style='font-size:14px;font-weight:800;color:rgba(240,240,240,0.9);margin:3px 0 8px'>"
@@ -1261,7 +1261,7 @@ def _render_top5_breakdown(ev, ev_rnd, sel_rnd, rounds_avail, is_final, final_rd
         legend=dict(orientation="h", y=-0.22, x=0.5, xanchor="center", font=dict(size=11), bgcolor="rgba(0,0,0,0)"),
         plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
     )
-    st.plotly_chart(sg_fig, use_container_width=True)
+    st.plotly_chart(sg_fig, use_container_width=True, key="eb_sg_breakdown")
 
     # ── Section 3: Scoring stats table ────────────────────────────────────────
     stat_cols_avail = [c for c in ["birdies","bogies","doubles_or_worse","to_par"] if c in player_avg.columns]
@@ -1317,7 +1317,7 @@ def _render_top5_breakdown(ev, ev_rnd, sel_rnd, rounds_avail, is_final, final_rd
 
         table_html = (
             f"<div style='overflow-x:auto'>"
-            f"<table style='width:100%;border-collapse:collapse;background:rgba(255,255,255,0.02);"
+            f"<table style='width:100%;border-collapse:collapse;background:rgba(13,20,36,0.80);"
             f"border-radius:8px;overflow:hidden'>"
             f"<thead><tr style='border-bottom:1px solid rgba(255,255,255,0.08)'>{header_cells}</tr></thead>"
             f"<tbody>{rows_html}</tbody>"
@@ -1344,7 +1344,8 @@ def _render_top5_breakdown(ev, ev_rnd, sel_rnd, rounds_avail, is_final, final_rd
             fv = float(field_avg.get(c, 0))
             all_edges_all_players.setdefault(pname, {})[c] = pv - fv
     shared_max_abs = max(
-        (abs(v) for edges in all_edges_all_players.values() for v in edges.values()),
+        (abs(v) for edges in all_edges_all_players.values() for v in edges.values()
+         if v is not None and v == v),  # filter NaN
         default=1,
     ) or 1
 
@@ -1362,7 +1363,9 @@ def _render_top5_breakdown(ev, ev_rnd, sel_rnd, rounds_avail, is_final, final_rd
         sorted_edges = sorted(sg_edges.items(), key=lambda x: x[1], reverse=True)
         bars_html = ""
         for cat, edge in sorted_edges:
-            bar_w  = max(4, int(abs(edge) / shared_max_abs * 100))
+            if edge is None or (isinstance(edge, float) and (edge != edge)):  # NaN check
+                continue
+            bar_w  = max(4, int(abs(edge) / shared_max_abs * 100)) if shared_max_abs else 4
             bar_c  = "#34d399" if edge >= 0 else "#ef4444"
             lbl    = SG_LABELS.get(cat, cat)
             bars_html += (
@@ -1376,7 +1379,7 @@ def _render_top5_breakdown(ev, ev_rnd, sel_rnd, rounds_avail, is_final, final_rd
 
         with edge_cols[ci]:
             st.markdown(
-                f"<div style='background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);"
+                f"<div style='background:rgba(13,20,36,0.80);border:1px solid rgba(56,189,248,0.14);"
                 f"border-top:3px solid {color};border-radius:8px;padding:12px'>"
                 f"<div style='font-size:12px;font-weight:700;color:{color};margin-bottom:10px'>{_short(pname)}</div>"
                 f"{bars_html}"

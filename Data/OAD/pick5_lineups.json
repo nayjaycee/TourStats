@@ -1,0 +1,47 @@
+{
+  "lineups": [
+    {
+      "name": "Working LineUp",
+      "saved_at": "2026-08-10T21:08:25",
+      "picks": {
+        "27": [
+          {
+            "dg_id": 12294,
+            "name": "Fleetwood, Tommy"
+          },
+          {
+            "dg_id": 13562,
+            "name": "Matsuyama, Hideki"
+          },
+          {
+            "dg_id": 15466,
+            "name": "Cantlay, Patrick"
+          },
+          {
+            "dg_id": 17646,
+            "name": "Fitzpatrick, Matt"
+          },
+          {
+            "dg_id": 19483,
+            "name": "Burns, Sam"
+          }
+        ],
+        "28": [],
+        "60": [
+          {
+            "dg_id": 14578,
+            "name": "Henley, Russell"
+          },
+          {
+            "dg_id": 18417,
+            "name": "Scheffler, Scottie"
+          },
+          {
+            "dg_id": 19895,
+            "name": "Schauffele, Xander"
+          }
+        ]
+      }
+    }
+  ]
+}

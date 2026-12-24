@@ -247,7 +247,7 @@ def _model_tier(pct: float) -> str:
 
 
 def _tier_style(val):
-    colors = {"Elite": "#00CC96", "Contender": "#66D9A6", "Fringe": "#FFA07A", "Long Shot": "#EF553B"}
+    colors = {"Elite": "#34d399", "Contender": "#66D9A6", "Fringe": "#FFA07A", "Long Shot": "#f87171"}
     c = colors.get(val, "")
     return f"color:{c};font-weight:600;" if c else ""
 
@@ -269,9 +269,12 @@ def _last_first(nm: str) -> str:
 
 def _build_leaderboard(events_df: pd.DataFrame) -> pd.DataFrame:
     if events_df.empty:
-        return pd.DataFrame(columns=["PLACE", "PLAYER", "_username", "EARNINGS"])
+        return pd.DataFrame(columns=["PLACE", "PLAYER", "_username", "_entry_num", "EARNINGS"])
+    # Group by (username, entry_num) so multi-entry users aren't collapsed
+    has_entry = "entry_num" in events_df.columns
+    group_cols = ["_username", "entry_num"] if has_entry else ["_username"]
     lb = (
-        events_df.groupby("_username")["_earnings_num"]
+        events_df.groupby(group_cols)["_earnings_num"]
         .sum().sort_values(ascending=False).reset_index()
         .rename(columns={"_earnings_num": "EARNINGS"})
     )
@@ -279,6 +282,8 @@ def _build_leaderboard(events_df: pd.DataFrame) -> pd.DataFrame:
     name_map  = events_df.drop_duplicates("_username").set_index("_username")["Username"].to_dict()
     lb["PLAYER"] = lb["_username"].map(name_map)
     lb["PLACE"]  = lb["EARNINGS"].rank(method="min", ascending=False).astype(int)
+    if not has_entry:
+        lb["entry_num"] = "1"
     return lb.sort_values("PLACE").reset_index(drop=True)
 
 
@@ -383,6 +388,8 @@ def render(cfg, sched: pd.DataFrame, selected_row=None) -> None:
     our_display  = cfg.our_display if cfg.our_display and cfg.our_display.lower() != "tbd" else "Us"
     n_league     = cfg.league_size
     cutline      = cfg.cutline
+    # Other entries belonging to us (e.g. C, J alongside primary JC)
+    other_entries: set[str] = {str(e).lower().strip() for e in getattr(cfg, "our_other_entries", []) or []}
 
     if selected_row is None:
         st.info("No event selected.")
@@ -414,28 +421,6 @@ def render(cfg, sched: pd.DataFrame, selected_row=None) -> None:
     _render_standings_chart(events_df, sched, lb, our_username or "")
     st.divider()
 
-    # ── Our position ─────────────────────────────────────────────────────────
-    our_row      = lb[lb["_username"] == our_username] if our_username and not lb.empty else pd.DataFrame()
-    our_place    = int(our_row["PLACE"].iloc[0])    if not our_row.empty else None
-    our_earnings = int(our_row["EARNINGS"].iloc[0]) if not our_row.empty else 0
-
-    teams_ahead     = lb[lb["PLACE"] < our_place].copy() if our_place else lb[lb["PLACE"] <= cutline].copy()
-    ahead_usernames = set(teams_ahead["_username"].dropna())
-    n_ahead         = len(ahead_usernames)
-
-    cutline_row  = lb[lb["PLACE"] == cutline]
-    cutline_earn = int(cutline_row["EARNINGS"].iloc[0]) if not cutline_row.empty else None
-    gap_to_cut   = (cutline_earn - our_earnings) if cutline_earn is not None else None
-
-    team_rank: dict[str, int] = {
-        row["_username"]: int(row["PLACE"])
-        for _, row in teams_ahead.iterrows() if pd.notna(row.get("_username"))
-    }
-
-    chasers          = lb[lb["EARNINGS"] < our_earnings].copy() if our_place else lb.iloc[0:0].copy()
-    n_chasers        = len(chasers)
-    chaser_usernames = set(chasers["_username"].dropna()) if "_username" in chasers.columns else set()
-
     # ── team_used: picks from playoff events BEFORE selected event ───────────
     eid_to_date: dict[int, pd.Timestamp] = {}
     for _, row in sched.iterrows():
@@ -450,23 +435,29 @@ def render(cfg, sched: pd.DataFrame, selected_row=None) -> None:
     }
     prior_events = events_df[events_df["_event_id"].isin(prior_event_ids)] if not events_df.empty else pd.DataFrame()
 
-    team_used: dict[str, set[int]] = {}
+    # Key = (username, entry_num) so multi-entry users are tracked per entry
+    def _entry_key(row) -> tuple:
+        return (str(row.get("_username","")), str(row.get("entry_num","1")))
+
+    team_used: dict[tuple, set[int]] = {}
     if not prior_events.empty:
-        for uname, grp in prior_events.groupby("_username"):
-            team_used[str(uname)] = set(grp["dg_id"].dropna().astype(int).tolist())
+        for key, grp in prior_events.groupby(["_username","entry_num"]):
+            # Normalize both parts to str so tuple comparisons with ahead_entries work
+            norm_key = (str(key[0]), str(key[1]))
+            team_used[norm_key] = set(grp["dg_id"].dropna().astype(int).tolist())
 
     # This event's filed picks (5 per entry)
     this_week_events = events_df[events_df["_event_id"] == sel_event_id] if (sel_event_id and not events_df.empty) else pd.DataFrame()
     this_week_ownership: dict[int, int] = {}
-    this_week_picks: dict[str, set[int]] = {}   # username → set of 5 dg_ids
+    this_week_picks: dict[tuple, set[int]] = {}  # (username, entry_num) → set of dg_ids
     if not this_week_events.empty:
         for _, row in this_week_events.iterrows():
-            did   = row.get("dg_id")
-            uname = row.get("_username", "")
-            if pd.notna(did) and uname:
+            did = row.get("dg_id")
+            key = _entry_key(row)
+            if pd.notna(did) and key[0]:
                 did_int = int(did)
                 this_week_ownership[did_int] = this_week_ownership.get(did_int, 0) + 1
-                this_week_picks.setdefault(str(uname), set()).add(did_int)
+                this_week_picks.setdefault(key, set()).add(did_int)
     have_this_week = bool(this_week_picks)
 
     # ── Field (same 4-step logic as 3.5k) ──────────────────────────────────
@@ -561,48 +552,112 @@ def render(cfg, sched: pd.DataFrame, selected_row=None) -> None:
                     "hist_starts":  int(_hr.get("hist_starts", 0)),
                 }
 
-    # ── Our used players ────────────────────────────────────────────────────
-    our_used: set[int] = team_used.get(our_username, set()) if our_username else set()
-    best_pos           = (our_place - n_ahead) if our_place and n_ahead >= 0 else None
-
     # ── Metrics header ───────────────────────────────────────────────────────
     st.subheader(f"Pick 5 — {sel_name}")
     if mult != 1.0:
         st.caption(f"Points = earnings × {mult:.1f} for this event")
     st.divider()
 
+    # ── Entry selector ───────────────────────────────────────────────────────
+    all_our_eids      = prior_event_ids | ({sel_event_id} if sel_event_id and sel_event_id in filed_event_ids else set())
+    all_our_usernames = ([our_username] if our_username else []) + [e for e in other_entries]
+    entry_labels      = [u.upper() for u in all_our_usernames]
+
+    if len(all_our_usernames) > 1:
+        sel_entry_label = st.segmented_control(
+            "Entry", entry_labels, default=entry_labels[0], key="p5_entry_sel"
+        )
+        active_username = all_our_usernames[entry_labels.index(sel_entry_label)] if sel_entry_label else (our_username or "")
+    else:
+        active_username = our_username or ""
+
+    # Recompute per-entry metrics for the selected entry
+    active_row      = lb[lb["_username"] == active_username] if active_username and not lb.empty else pd.DataFrame()
+    our_place       = int(active_row["PLACE"].iloc[0])    if not active_row.empty else None
+    our_earnings    = int(active_row["EARNINGS"].iloc[0]) if not active_row.empty else 0
+
+    teams_ahead     = lb[lb["PLACE"] < our_place].copy() if our_place else lb[lb["PLACE"] <= cutline].copy()
+    # Track ahead entries as (username, entry_num) tuples for accurate per-entry counts
+    ahead_entries: set[tuple] = set(
+        zip(teams_ahead["_username"].astype(str), teams_ahead["entry_num"].astype(str))
+    ) if not teams_ahead.empty else set()
+    ahead_usernames = set(teams_ahead["_username"].dropna())  # kept for backwards compat
+    n_ahead         = len(teams_ahead)  # count of individual entries ahead
+
+    # Use the Nth-place earnings directly by position (robust to ties skipping exact rank)
+    lb_sorted    = lb.sort_values("EARNINGS", ascending=False).reset_index(drop=True)
+    cutline_earn = int(lb_sorted.iloc[cutline - 1]["EARNINGS"]) if len(lb_sorted) >= cutline else None
+    gap_to_cut   = (cutline_earn - our_earnings) if cutline_earn is not None else None
+
+    team_rank: dict[tuple, int] = {
+        (str(row["_username"]), str(row["entry_num"])): int(row["PLACE"])
+        for _, row in teams_ahead.iterrows() if pd.notna(row.get("_username"))
+    }
+
+    chasers          = lb[lb["EARNINGS"] < our_earnings].copy() if our_place else lb.iloc[0:0].copy()
+    n_chasers        = len(chasers)
+    chaser_entries: set[tuple] = set(
+        zip(chasers["_username"].astype(str), chasers["entry_num"].astype(str))
+    ) if not chasers.empty else set()
+
+    # Our used = picks from the selected entry's prior events
+    active_entry_num = str(active_row["entry_num"].iloc[0]) if not active_row.empty else "1"
+    our_used: set[int] = team_used.get((active_username, active_entry_num), set())
+
     c1, c2, c3, c4, c5 = st.columns(5)
-    c1.metric("Our Rank",        f"#{our_place}" if our_place else "-")
-    c2.metric("Our Points",      f"${our_earnings:,.0f}")
-    c3.metric(f"Gap to #{cutline}",
-              f"${gap_to_cut:,.0f}" if gap_to_cut is not None else "-",
-              delta="In range" if gap_to_cut is not None and winner_share > gap_to_cut else "Out of range",
-              delta_color="normal" if gap_to_cut is not None and winner_share > gap_to_cut else "inverse")
+    c1.metric("Rank",           f"#{our_place}/{n_league}" if our_place else "-")
+    c2.metric("Points",         f"${our_earnings:,.0f}")
+    _gap_str = (f"-${abs(gap_to_cut):,.0f}" if gap_to_cut is not None and gap_to_cut < 0
+                else f"+${gap_to_cut:,.0f}" if gap_to_cut is not None
+                else "–")
+    c3.metric("Gap to Top 100", _gap_str)
     c4.metric("Winner Share",   f"${winner_share:,.0f}" if winner_share else "-")
     c5.metric("Players Used",   f"{len(our_used)} / {(len(filed_event_ids) - (1 if sel_event_id in filed_event_ids else 0)) * PICKS_PER_ENTRY}")
 
     if n_chasers > 0:
-        st.caption(f"**{n_chasers} teams** are behind us.")
+        st.caption(f"**{n_chasers}** entries are behind {active_username.upper()}.")
 
     st.divider()
 
-    # ── Our season summary ───────────────────────────────────────────────────
-    with st.expander(f"Our Season — {our_display}", expanded=False):
-        if our_username and not events_df.empty:
-            our_df = events_df[events_df["_username"] == our_username].copy()
-            all_our_eids = prior_event_ids | ({sel_event_id} if sel_event_id and sel_event_id in filed_event_ids else set())
-            our_df = our_df[our_df["_event_id"].isin(all_our_eids)]
-            if not our_df.empty:
-                our_df["_sort_date"] = our_df["_event_id"].map(eid_to_date)
-                our_df = our_df.sort_values("_sort_date")
-                display = our_df[["Tournament", "Player", "Position"]].copy() if "Tournament" in our_df.columns else our_df[["_event_id", "Player"]].copy()
-                display["Earnings"] = our_df["_earn_raw"].apply(lambda x: f"${int(x):,}" if x else "$0")
-                display["Points"]   = our_df["_earnings_num"].apply(lambda x: f"${int(x):,}" if x else "$0")
-                total_pts = int(our_df["_earnings_num"].sum())
-                st.dataframe(display, use_container_width=True, hide_index=True)
-                st.caption(f"Total points: **${total_pts:,.0f}**")
-            else:
-                st.info("No pick history yet.")
+    # ── Our season summary (all entries, always visible) ─────────────────────
+    with st.expander("Our Season — All Entries", expanded=True):
+        if all_our_usernames and not events_df.empty:
+            for entry_uname in all_our_usernames:
+                entry_df = events_df[
+                    (events_df["_username"] == entry_uname) &
+                    (events_df["_event_id"].isin(all_our_eids))
+                ].copy()
+                entry_lb   = lb[lb["_username"] == entry_uname]
+                entry_rank = int(entry_lb["PLACE"].iloc[0]) if not entry_lb.empty else None
+                total_pts  = int(entry_df["_earnings_num"].sum())
+                is_active  = entry_uname == active_username
+
+                rank_str = f"#{entry_rank}/{n_league}" if entry_rank else "–"
+                label    = f"{'▶ ' if is_active else ''}{entry_uname.upper()} — Rank {rank_str} · ${total_pts:,.0f}"
+                st.markdown(f"**{label}**")
+                if not entry_df.empty:
+                    entry_df["_sort_date"] = entry_df["_event_id"].map(eid_to_date)
+                    entry_df = entry_df.sort_values(
+                        ["_sort_date","Slot"] if "Slot" in entry_df.columns else "_sort_date"
+                    )
+                    if "Slot" in entry_df.columns and "Tournament" in entry_df.columns:
+                        wide = entry_df.pivot_table(
+                            index="Tournament", columns="Slot",
+                            values="Player", aggfunc="first"
+                        ).reset_index()
+                        for slot in ["P1","P2","P3","P4","P5"]:
+                            if slot not in wide.columns: wide[slot] = ""
+                        earn_by_t = entry_df[entry_df["_earnings_num"] > 0].groupby("Tournament")["_earn_raw"].sum()
+                        wide["Points"] = wide["Tournament"].map(earn_by_t).fillna(0).apply(lambda x: f"${int(x):,}")
+                        st.dataframe(wide[["Tournament","P1","P2","P3","P4","P5","Points"]],
+                                     use_container_width=True, hide_index=True)
+                    else:
+                        st.dataframe(entry_df[["Tournament","Player","Earnings"]],
+                                     use_container_width=True, hide_index=True)
+                else:
+                    st.caption("No picks filed yet.")
+                if entry_uname != all_our_usernames[-1]:
+                    st.divider()
         else:
             st.info("Set `our_username` in oad_leagues.json (pick5 league) to track your picks.")
 
@@ -624,27 +679,27 @@ def render(cfg, sched: pd.DataFrame, selected_row=None) -> None:
         model_score = dg_hist if pd.notna(dg_hist) else (dg_model if pd.notna(dg_model) else np.nan)
         tier        = _model_tier(model_score) if pd.notna(model_score) else ""
 
-        # League-wide burned (prior events)
-        league_burned = [u for u, ids in team_used.items() if did in ids]
+        # League-wide burned (prior events) — keyed by (username, entry_num)
+        league_burned = [k for k, ids in team_used.items() if did in ids]
         n_used        = len(league_burned)
         league_pct    = round(n_used / n_league * 100) if n_league > 0 else 0
 
-        burned_ahead   = [u for u in league_burned if u in ahead_usernames]
-        burned_chasers = [u for u in league_burned if u in chaser_usernames]
+        burned_ahead   = [k for k in league_burned if k in ahead_entries]
+        burned_chasers = [k for k in league_burned if k in chaser_entries]
         n_ahead_used   = len(burned_ahead)
         n_behind_used  = len(burned_chasers)
         burned_ahead_pct = round(n_ahead_used / n_ahead   * 100) if n_ahead   > 0 else 0
         chaser_pct       = round(n_behind_used / n_chasers * 100) if n_chasers > 0 else 0
 
-        ranks    = [team_rank[u] for u in burned_ahead if u in team_rank]
+        ranks    = [team_rank[k] for k in burned_ahead if k in team_rank]
         avg_rank = round(float(np.mean(ranks)), 1) if ranks else np.nan
 
         # This week ownership (count of entries picking this player as one of 5)
         own_week = round(this_week_ownership.get(did, 0) / n_league * 100) if n_league > 0 else 0
 
         if have_this_week:
-            picking_ahead    = [u for u, picks in this_week_picks.items() if u in ahead_usernames and did in picks]
-            picking_behind   = [u for u, picks in this_week_picks.items() if u in chaser_usernames and did in picks]
+            picking_ahead    = [k for k, picks in this_week_picks.items() if k in ahead_entries  and did in picks]
+            picking_behind   = [k for k, picks in this_week_picks.items() if k in chaser_entries and did in picks]
             n_used_wk        = this_week_ownership.get(did, 0)
             n_ahead_used_wk  = len(picking_ahead)
             n_behind_used_wk = len(picking_behind)
@@ -1196,8 +1251,9 @@ def render(cfg, sched: pd.DataFrame, selected_row=None) -> None:
 
     team_rows = []
     for _, team_row in teams_ahead.sort_values("PLACE").iterrows():
-        uname    = team_row["_username"]
-        used_ids = team_used.get(uname, set())
+        uname    = str(team_row["_username"])
+        e_num    = str(team_row.get("entry_num", "1"))
+        used_ids = team_used.get((uname, e_num), set())
         avail_ids = sorted(
             [d for d in field_ids if d not in used_ids],
             key=lambda d: player_info.get(d, {}).get("Score") or -999,
@@ -1213,7 +1269,7 @@ def render(cfg, sched: pd.DataFrame, selected_row=None) -> None:
         # This week's picks for this team (up to 5)
         picking_now = ""
         if have_this_week:
-            tw = this_week_picks.get(uname, set())
+            tw = this_week_picks.get((uname, e_num), set())
             names = [field_name_map.get(d, str(d)).split(",")[0].strip() for d in tw if d in field_ids]
             picking_now = ", ".join(sorted(names)) if names else "-"
 
@@ -1252,14 +1308,15 @@ def render(cfg, sched: pd.DataFrame, selected_row=None) -> None:
                     st.dataframe(team_hist[["Tournament", "Player", "Position", "In Field", "Earnings", "Points"]],
                                  use_container_width=True, hide_index=True)
 
-                used_ids       = team_used.get(sel_uname, set())
+                sel_entry_num  = str(match_row["entry_num"].iloc[0]) if not match_row.empty else "1"
+                used_ids       = team_used.get((str(sel_uname), sel_entry_num), set())
                 avail_for_team = field_ids - used_ids
                 col1, col2 = st.columns(2)
                 col1.metric("Players burned (prior events)", len(used_ids))
                 col2.metric("Still available this event",   len(avail_for_team))
 
                 if have_this_week:
-                    tw = this_week_picks.get(sel_uname, set())
+                    tw = this_week_picks.get((str(sel_uname), sel_entry_num), set())
                     if tw:
                         names = [field_name_map.get(d, str(d)) for d in tw]
                         st.info(f"Picking this week: **{', '.join(names)}**")
@@ -1321,8 +1378,8 @@ def render(cfg, sched: pd.DataFrame, selected_row=None) -> None:
     def _sg_color(val):
         try:
             v = float(val)
-            if v > 0.5:  return "background-color:rgba(0,204,150,0.3)"
-            if v > 0:    return "background-color:rgba(0,204,150,0.15)"
+            if v > 0.5:  return "background-color:rgba(52,211,153,0.3)"
+            if v > 0:    return "background-color:rgba(52,211,153,0.15)"
             if v > -0.5: return "background-color:rgba(239,85,59,0.15)"
             return "background-color:rgba(239,85,59,0.3)"
         except Exception:

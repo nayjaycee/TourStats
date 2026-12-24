@@ -208,7 +208,7 @@ def render_approach_skill_tab(
         st.markdown(f"**Approach Buckets in Yards for {event_name_str}**")
 
     if bucket_pcts:
-        pct_colors = ["#EF553B", "#FFA15A", "#00CC96", "#90EE90"]
+        pct_colors = ["#f87171", "#fbbf24", "#34d399", "#90EE90"]
         pct_cols = st.columns(len(bucket_pcts))
         for ci, (label, val) in enumerate(bucket_pcts.items()):
             with pct_cols[ci]:
@@ -274,7 +274,7 @@ def render_approach_skill_tab(
             med_gir  = gir_vals.median()  if len(gir_vals)  > 0 else None
             med_prox = prox_vals.median() if len(prox_vals) > 0 else None
 
-            sg_color = "#00CC96" if (med_sg is not None and med_sg > 0) else "#EF553B"
+            sg_color = "#34d399" if (med_sg is not None and med_sg > 0) else "#f87171"
             sg_txt   = f"{med_sg:+.3f}"       if med_sg   is not None else "-"
             gir_txt  = f"{med_gir * 100:.1f}%" if med_gir  is not None else "-"
             prox_txt = f"{med_prox:.1f} ft"    if med_prox is not None else "-"
@@ -282,17 +282,17 @@ def render_approach_skill_tab(
             st.markdown(
                 f"""
                 <div style='border:1px solid rgba(255,255,255,0.1); border-radius:14px;
-                            padding:14px 16px; background:rgba(255,255,255,0.03); margin-bottom:8px;'>
+                            padding:14px 16px; background:rgba(13,20,36,0.85); margin-bottom:8px;'>
                     <div style='font-size:13px; color:#aaa; margin-bottom:6px;'>{blabel}</div>
                     <div style='font-size:28px; font-weight:900; color:{sg_color}; line-height:1;'>{sg_txt}</div>
                     <div style='font-size:11px; color:#888; margin-top:4px;'>SG / Shot (median)</div>
                     <div style='margin-top:10px; display:flex; gap:12px;'>
                         <div>
-                            <div style='font-size:15px; font-weight:700; color:#636EFA;'>{gir_txt}</div>
+                            <div style='font-size:15px; font-weight:700; color:#22d3ee;'>{gir_txt}</div>
                             <div style='font-size:10px; color:#666;'>GIR</div>
                         </div>
                         <div>
-                            <div style='font-size:15px; font-weight:700; color:#FFA15A;'>{prox_txt}</div>
+                            <div style='font-size:15px; font-weight:700; color:#fbbf24;'>{prox_txt}</div>
                             <div style='font-size:10px; color:#666;'>Proximity</div>
                         </div>
                     </div>
@@ -365,13 +365,13 @@ def render_approach_skill_tab(
                 good_txt = f"{good_v * 100:.1f}%"  if pd.notna(good_v) else "-"
                 poor_txt = f"{poor_v * 100:.1f}%"  if pd.notna(poor_v) else "-"
                 cnt_txt  = f"{int(cnt_v):,} shots" if pd.notna(cnt_v)  else ""
-                sg_color = "#00CC96" if (pd.notna(sg_v) and sg_v > 0) else "#EF553B"
+                sg_color = "#34d399" if (pd.notna(sg_v) and sg_v > 0) else "#f87171"
                 short    = shorten_name(name)
 
                 st.markdown(
                     f"""
                     <div style='border:1px solid rgba(255,255,255,0.12); border-radius:14px;
-                                padding:14px 12px; background:rgba(255,255,255,0.03); text-align:center;'>
+                                padding:14px 12px; background:rgba(13,20,36,0.85); text-align:center;'>
                         <div style='font-size:11px; color:#888; margin-bottom:2px;'>#{ci + 1}</div>
                         <div style='font-size:13px; font-weight:700; margin-bottom:8px;
                                     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;'>{short}</div>
@@ -380,17 +380,17 @@ def render_approach_skill_tab(
                         <div style='font-size:10px; color:#666; margin-bottom:10px;'>SG / Shot</div>
                         <div style='display:flex; justify-content:space-around; margin-bottom:6px;'>
                             <div>
-                                <div style='font-size:13px; font-weight:700; color:#636EFA;'>{gir_txt}</div>
+                                <div style='font-size:13px; font-weight:700; color:#22d3ee;'>{gir_txt}</div>
                                 <div style='font-size:9px; color:#666;'>GIR</div>
                             </div>
                             <div>
-                                <div style='font-size:13px; font-weight:700; color:#FFA15A;'>{prox_txt}</div>
+                                <div style='font-size:13px; font-weight:700; color:#fbbf24;'>{prox_txt}</div>
                                 <div style='font-size:9px; color:#666;'>Prox</div>
                             </div>
                         </div>
                         <div style='display:flex; justify-content:space-around;'>
                             <div>
-                                <div style='font-size:12px; font-weight:600; color:#00CC96;'>{good_txt}</div>
+                                <div style='font-size:12px; font-weight:600; color:#34d399;'>{good_txt}</div>
                                 <div style='font-size:9px; color:#666;'>Good</div>
                             </div>
                             <div>
@@ -602,7 +602,7 @@ def render_approach_skill_tab(
             st.warning(f"No data for {selected_player}.")
         else:
             all_buckets   = FW_BUCKETS + RGH_BUCKETS
-            period_colors = {"l12": "#636EFA", "l24": "#00CC96", "ytd": "#FFA15A"}
+            period_colors = {"l12": "#22d3ee", "l24": "#34d399", "ytd": "#fbbf24"}
 
             st.markdown("#### SG per Shot - All Buckets")
             fig_sg = go.Figure()
@@ -743,7 +743,7 @@ def render_approach_skill_tab(
                 wf_df[wf_data_col] = wf_df[wf_data_col] * 100
 
             n_bars     = min(20, len(wf_df))
-            bar_color  = "#EF553B" if wf_sort == "Weakest first" else "#00CC96"
+            bar_color  = "#f87171" if wf_sort == "Weakest first" else "#34d399"
             bar_colors = [bar_color] * min(15, n_bars) + ["#888"] * max(0, n_bars - 15)
 
             fig_wf = go.Figure(go.Bar(

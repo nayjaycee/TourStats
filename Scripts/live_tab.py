@@ -350,7 +350,7 @@ def _render_hero_row(df: pd.DataFrame) -> None:
         border = "1px solid rgba(255,255,255,0.45)" if is_leader else "1px solid rgba(255,255,255,0.07)"
         with col:
             st.markdown(
-                f"<div style='background:rgba(255,255,255,0.03);border:{border};"
+                f"<div style='background:rgba(13,20,36,0.85);border:{border};"
                 f"border-radius:10px;padding:10px 14px;height:80px;box-sizing:border-box'>"
                 f"<div style='font-size:9px;font-weight:700;text-transform:uppercase;"
                 f"letter-spacing:0.08em;color:rgba(120,120,120,0.5);margin-bottom:3px'>{label}</div>"
@@ -420,7 +420,7 @@ def _render_hero_row(df: pd.DataFrame) -> None:
 
     st.markdown(
         f"<div style='margin-top:10px;padding:10px 14px;"
-        f"background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);"
+        f"background:rgba(13,20,36,0.80);border:1px solid rgba(56,189,248,0.12);"
         f"border-radius:10px'>"
         f"<div style='font-size:9px;font-weight:700;text-transform:uppercase;"
         f"letter-spacing:0.08em;color:rgba(100,100,100,0.5);margin-bottom:6px'>"
@@ -446,7 +446,7 @@ def _render_leaderboard(df: pd.DataFrame, id_to_img: dict, tee_map: dict = None)
         "font-size:10px;font-weight:700;letter-spacing:0.07em;"
         "color:rgba(130,130,130,0.65);text-transform:uppercase;"
         "padding:7px 8px;border-bottom:1px solid rgba(255,255,255,0.08);"
-        "position:sticky;top:0;background:#0e1117;z-index:1;"
+        "position:sticky;top:0;background:#0d1424;z-index:1;"
     )
 
     has_odds = "dk_odds" in main_df.columns and main_df["dk_odds"].notna().any()
@@ -510,11 +510,11 @@ def _render_leaderboard(df: pd.DataFrame, id_to_img: dict, tee_map: dict = None)
                 f"<span style='font-size:10px;color:rgba(130,130,130,0.6);text-align:right;padding-right:6px'>{lbl}</span>"
                 # left half (negatives live here)
                 f"<div style='display:flex;align-items:center;justify-content:flex-end;"
-                f"background:rgba(255,255,255,0.03);border-right:1px solid rgba(255,255,255,0.08);height:10px'>"
+                f"background:rgba(13,20,36,0.85);border-right:1px solid rgba(255,255,255,0.08);height:10px'>"
                 f"{neg_bar}</div>"
                 # right half (positives live here)
                 f"<div style='display:flex;align-items:center;"
-                f"background:rgba(255,255,255,0.03);height:10px'>"
+                f"background:rgba(13,20,36,0.85);height:10px'>"
                 f"{pos_bar}</div>"
                 f"<span style='font-size:10px;font-weight:700;color:{val_col};"
                 f"text-align:right;padding-left:6px'>{v:+.2f}</span>"
@@ -604,8 +604,8 @@ def _render_leaderboard(df: pd.DataFrame, id_to_img: dict, tee_map: dict = None)
 
     # Each row is ~88px tall (4 bars + padding). 25 rows ≈ 2200px + header
     st.markdown(
-        f"<div class='live-leaderboard-wrap' style='background:rgba(255,255,255,0.02);border-radius:10px;"
-        f"border:1px solid rgba(255,255,255,0.07);overflow-x:auto;"
+        f"<div class='live-leaderboard-wrap' style='background:rgba(13,20,36,0.80);border-radius:10px;"
+        f"border:1px solid rgba(56,189,248,0.14);overflow-x:auto;"
         f"overflow-y:auto;max-height:2300px'>{table}</div>",
         unsafe_allow_html=True,
     )
@@ -721,7 +721,7 @@ def _render_watchlist(df: pd.DataFrame, tee_map: dict = None) -> None:
         pos_color    = "#fbbf24" if pos == "1" else "rgba(255,255,255,0.45)"
 
         cards_html += (
-            f"<div style='background:rgba(255,255,255,0.03);border:1px solid {border_color};"
+            f"<div style='background:rgba(13,20,36,0.85);border:1px solid {border_color};"
             f"border-radius:10px;padding:14px 16px;width:{card_width};box-sizing:border-box'>"
             f"<div style='display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px'>"
             f"<span style='font-size:13px;font-weight:700;color:rgba(255,255,255,0.9);white-space:nowrap;"
@@ -1768,7 +1768,7 @@ def _render_sg_success_analysis(df: pd.DataFrame) -> None:
     top_cat_delta, top_cat, top_label = sorted_cats[0]
     _tc = _SG_COLORS.get(top_cat, "#aaa")
     st.markdown(
-        f"<div style='background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);"
+        f"<div style='background:rgba(13,20,36,0.80);border:1px solid rgba(56,189,248,0.12);"
         f"border-radius:10px;padding:10px 16px;margin-top:8px;display:inline-block'>"
         f"<span style='font-size:10px;color:rgba(120,120,120,0.5)'>Key separator: </span>"
         f"<span style='font-size:13px;font-weight:700;color:{_tc};margin:0 8px'>{top_label}</span>"

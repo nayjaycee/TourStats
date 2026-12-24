@@ -9,9 +9,10 @@ from .walk_forward import REAL
 from . import opponents as op
 
 R = OUT_DIR / "report"
-PLANNER = {"1k": "shortlist_liv_b0.5", "3.5k": "shortlist_liv_b0.5"}   # recommended final setting
+PLANNER = {"1k": "shortlist_liv_b0.5", "3.5k": "shortlist_liv_b1"}   # recommended final setting (matches plan_2027.DEFAULT_BETA)
 LABEL = {"greedy": "Best player each week", "shortlist_b0": "Planner + elite shortlist",
-         "shortlist_liv_b0.5": "Planner + shortlist + LIV rule + upside"}
+         "shortlist_liv_b0.5": "Planner + shortlist + LIV rule + upside",
+         "shortlist_liv_b1": "Planner + shortlist + LIV rule + upside"}
 
 
 def fl(n):
@@ -67,7 +68,7 @@ def main():
                              "plan_cum": round(cum_p), "greedy_cum": round(cum_g),
                              "real_top_pick": top_pick, "real_top_share": top_share})
             realtop = REAL.get((lg, Y))
-            for s in ("greedy", "shortlist_b0", "shortlist_liv_b0.5"):
+            for s in ("greedy", "shortlist_b0", PLANNER[lg]):
                 x = wfr[(wfr.season == Y) & (wfr.league == lg) & (wfr.strategy == s)].iloc[0].copy()
                 w2, pk2 = wf[(Y, lg, s)]
                 fins = []

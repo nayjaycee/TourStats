@@ -1,0 +1,97 @@
+event_id,event_name,last_season,field_size,has_cut,cut_fraction
+2,The American Express,2026,156,True,0.4707
+3,WM Phoenix Open,2026,128,True,0.5953
+4,Farmers Insurance Open,2026,150,True,0.4948
+5,AT&T Pebble Beach Pro-Am,2026,80,False,
+6,Sony Open in Hawaii,2026,132,True,0.5804
+7,The Genesis Invitational,2026,72,True,0.7292
+9,Arnold Palmer Invitational presented by Mastercard,2026,72,True,0.7113
+10,Cognizant Classic in The Palm Beaches,2026,134,True,0.5107
+11,THE PLAYERS Championship,2026,133,True,0.5509
+12,RBC Heritage,2026,77,False,
+13,Wyndham Championship,2026,152,True,0.5329
+14,Masters Tournament,2026,93,True,0.5757
+16,The Sentry,2025,59,False,
+18,Zurich Classic of New Orleans,2025,160,True,0.4437
+19,THE CJ CUP Byron Nelson,2026,152,True,0.4655
+20,Texas Children's Houston Open,2026,144,True,0.5068
+21,Charles Schwab Challenge,2026,133,True,0.5795
+23,the Memorial Tournament presented by Workday,2026,72,True,0.7695
+25,FedEx St. Jude Classic,2018,156,True,0.513
+26,U.S. Open,2026,156,True,0.4465
+27,FedEx St. Jude Championship,2026,69,False,
+28,BMW Championship,2026,50,False,
+30,John Deere Classic,2026,150,True,0.4868
+32,RBC Canadian Open,2026,150,True,0.4774
+33,PGA Championship,2026,156,True,0.5015
+34,Travelers Championship,2026,72,False,
+41,Valero Texas Open,2026,138,True,0.4984
+47,Shriners Children's Open,2024,138,True,0.5231
+54,Sanderson Farms Championship,2025,132,True,0.5194
+60,TOUR Championship,2026,30,False,
+88,PGA TOUR Q-School presented by Korn Ferry,2025,172,False,
+100,The Open Championship,2026,156,True,0.476
+457,World Wide Technology Championship,2025,120,True,0.6015
+464,Procore Championship,2025,144,True,0.4789
+471,Quicken Loans National,2018,119,True,0.6273
+472,Barracuda Championship,2025,156,True,0.4267
+473,World Golf Championships-Workday Championship at The Concession,2021,72,False,
+475,Valspar Championship,2026,144,True,0.5327
+476,World Golf Championships-FedEx St. Jude Invitational,2021,72,False,
+478,Hero World Challenge,2025,20,False,
+480,Truist Championship,2026,72,False,
+483,Puerto Rico Open,2026,126,True,0.5834
+489,World Golf Championships-HSBC Champions,2020,78,False,
+490,A Military Tribute at The Greenbrier,2020,156,True,0.4675
+493,The RSM Classic,2025,156,True,0.4595
+494,CIMB Classic,2019,78,False,
+505,Dell Technologies Championship,2018,96,True,0.8202
+518,ISCO Championship,2026,150,True,0.4553
+519,Olympic Men's Golf Competition,2024,60,False,
+521,THE CJ CUP in South Carolina,2023,78,False,
+522,Corales Puntacana Championship,2026,138,True,0.5559
+524,Rocket Classic,2026,152,True,0.5256
+525,3M Open,2026,150,True,0.4775
+527,Baycurrent Classic,2026,75,False,
+528,Butterfield Bermuda Championship,2026,120,True,0.5966
+533,Workday Charity Open,2020,157,True,0.4437
+534,Corales Puntacana Resort & Club Championship #2,2021,132,True,0.5504
+535,U.S. Open #2,2021,156,True,0.4581
+536,The Masters #2,2021,88,True,0.6207
+538,Palmetto Championship at Congaree,2021,156,True,0.4595
+540,VidantaWorld Mexico Open,2026,126,True,0.5774
+541,Genesis Scottish Open,2026,156,True,0.4841
+543,Fortinet Championship #2,2023,156,True,0.4387
+544,Sanderson Farms Championship #2,2023,144,True,0.5417
+545,Shriners Children's Open #2,2023,131,True,0.5271
+546,ZOZO CHAMPIONSHIP #2,2023,78,False,
+547,World Wide Technology Championship #2,2023,132,True,0.5573
+548,Butterfield Bermuda Championship #2,2023,132,True,0.6136
+549,The RSM Classic #2,2023,155,True,0.5098
+550,Hero World Challenge #2,2023,20,False,
+553,ONEflight Myrtle Beach Classic,2026,128,True,0.5703
+554,Bank of Utah Championship,2026,125,True,0.5625
+556,Cadillac Championship,2026,72,False,
+557,Biltmore Championship Asheville,2026,132,True,0.5846
+10775,CHAU-SHI Series Chang Wah Open,2025,143,True,0.4085
+10831,Sun Flower & TPGA Championship,2025,150,True,0.4595
+10881,CHAU-SHI Series Mizuno Open,2025,129,True,0.4127
+10916,CHAU-SHI Series - Nan Pao Open,2025,115,True,0.4636
+10928,CHAU-SHI Series Da Jia Charity Open,2025,122,True,0.4344
+10944,CHAU-SHI Series  Din Yue Open,2025,138,True,0.3852
+10952,Trustgolf Asian Mixed,2025,85,True,0.5647
+10961,CHAU-SHI Series Chasing Dream Open,2025,124,True,0.4677
+10971,CHAU-SHI Series Qing Lian HDF Open,2025,124,True,0.4435
+10988,Trustgolf Asian Mixed 2,2025,81,True,0.5823
+11004,Trustgolf Asian Mixed 3,2025,83,True,0.5301
+11038,CHAU-SHI Series - GIANT Open,2025,116,True,0.4435
+11075,CHAU-SHI Series Wealthy Family Open,2025,111,True,0.4815
+11109,SL LINK Elite Invitational,2025,80,False,
+11280,CHAU-SHI Series - Chang Wah Open,2026,143,True,0.3592
+11349,Sun Flower & TPGA Championship,2026,149,True,0.4054
+11384,Chau-Shi Series GIANT Open,2026,136,True,0.4179
+11400,ThreeBond TPGA Challenge Tour - Mizuno Open,2026,131,True,0.4538
+11450,ThreeBond TPGA Challenge Tour - Dingyue Jipin Open,2026,143,True,0.3803
+11496,CHAU-SHI Series - Qing Lian HDF Open,2026,139,True,0.365
+11509,CHAU-SHI Series - Wealthy Family Open,2026,138,True,0.3986
+11549,CHAU-SHI Series - Chasing Dreams Open,2026,128,True,0.4065

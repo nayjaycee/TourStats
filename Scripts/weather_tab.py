@@ -241,7 +241,7 @@ def _render_daily_cards(hourly_df: pd.DataFrame, round_dates: list[pd.Timestamp]
         with cols[ci]:
             if day.empty:
                 st.markdown(
-                    f"<div style='background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);"
+                    f"<div style='background:rgba(13,20,36,0.80);border:1px solid rgba(56,189,248,0.14);"
                     f"border-radius:10px;padding:12px;text-align:center'>"
                     f"<div style='font-size:11px;font-weight:700;color:rgba(130,130,130,0.6)'>R{ci+1}</div>"
                     f"<div style='font-size:12px;color:rgba(100,100,100,0.5);margin-top:6px'>No forecast</div>"
@@ -264,7 +264,7 @@ def _render_daily_cards(hourly_df: pd.DataFrame, round_dates: list[pd.Timestamp]
             rain_c = "#60a5fa" if max_rain > 40 else "#f97316" if max_rain > 15 else "rgba(140,140,140,0.5)"
 
             st.markdown(
-                f"<div style='background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);"
+                f"<div style='background:rgba(13,20,36,0.80);border:1px solid rgba(56,189,248,0.14);"
                 f"border-radius:10px;padding:12px 10px;text-align:center'>"
                 f"<div style='font-size:11px;font-weight:700;color:rgba(130,130,130,0.6);text-transform:uppercase'>R{ci+1} · {rdate.strftime('%a %b %d')}</div>"
                 f"<div style='font-size:22px;font-weight:800;color:{wc};margin:6px 0 2px'>{peak_wind:.0f}</div>"
@@ -681,7 +681,7 @@ def render_weather_tab(
     if r1_days_away > 6:
         days_until_window = r1_days_away - 6
         st.markdown(
-            "<div style='background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);"
+            "<div style='background:rgba(13,20,36,0.85);border:1px solid rgba(56,189,248,0.14);"
             "border-radius:10px;padding:20px;text-align:center;color:rgba(180,180,180,0.7)'>"
             f"<div style='font-size:16px;font-weight:700;margin-bottom:6px'>Forecast not yet available</div>"
             f"<div style='font-size:13px'>The {event_name} starts in {r1_days_away} days. "

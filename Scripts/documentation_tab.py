@@ -6,6 +6,11 @@ DOC_SECTIONS: dict[str, str] = {
     "strokes_gained":   "Strokes Gained",
     "rolling_windows":  "Rolling Windows (L12 / L24 / L40)",
     "contender_model":  "Contender Model",
+    "league_sim":       "League Sim & Ownership",
+    "season_plan":      "Season Plan",
+    "course_intel":     "Course Intel",
+    "command_center":   "Command Center",
+    "tracking":         "Model Tracking",
     "sg_profile":       "SG Profile Chart",
     "form_trend":       "Form Trend",
     "form_context":     "Form Context (L12 vs L60)",
@@ -75,51 +80,199 @@ def _rolling_windows():
 def _contender_model():
     st.markdown("## Contender Model")
     st.markdown(
-        "**Formula:** `Contender Score = mean(sg_total, L36) − 0.25 × σ(sg_total, L36)`"
+        "**Formula:** `Skill = recency-weighted mean of sg_total over the last 120 rounds` "
+        "(the latest round counts fully; a round's weight halves every 30 rounds)."
     )
     st.markdown(
-        "The Contender Score answers: *which players produce strong SG reliably, not just occasionally?* "
-        "The mean captures sustained output over the last 36 rounds (~9–12 months). "
-        "The volatility penalty discounts boom-or-bust players - a player averaging +1.5 with wild swings "
-        "is less predictable than one averaging +1.2 consistently."
+        "Changed Nov 10 2026 from `0.75 × L36 + 0.25 × L12` after a point-in-time backtest on 139 "
+        "PGA Tour events (2024-26): the longer memory predicts scoring better (correlation 0.295 → "
+        "0.310 for established players). In the simulation, golfers with little history are no "
+        "longer treated as field-average: no rounds on record means about 2.3 strokes a round below "
+        "an average PGA Tour field (they averaged −2.4), rising to an ordinary tour player's level by "
+        "36 rounds. DP World Tour rounds also get an extra −0.4 strokes in Field-Adjusted SG, because "
+        "those golfers scored that much worse in PGA Tour events than their adjusted rating implied. "
+        "Together: top-10 log-loss −1.9% and made-cut −2.8% without odds; −0.7% and −0.3% once the "
+        "sim is anchored to the market. Win accuracy unchanged (it already matched the market)."
+    )
+    st.markdown(
+        "The skill score is the best single estimate of how many strokes per round a player "
+        "beats the field by. It no longer subtracts a volatility penalty. Rankings for picks "
+        "come from the **EV Simulation**, which turns skill into win / top-5 / cut odds and "
+        "expected dollars for this event's payout curve."
     )
 
-    st.markdown("### Why L36?")
+    st.markdown("### Why the volatility penalty was removed (Nov 2026)")
     st.markdown(
-        "Five formula variants were validated against every 2025/2026 PGA Tour tournament:"
+        "The old score was `mean(L36) − 0.25 × σ(L36)`. It was re-tested on every PGA Tour "
+        "event 2019–2026 (~43,800 player-events, 394 events), comparing players with the same "
+        "mean within each event:"
     )
     st.markdown(
-        "| Formula | Top-25% | Top-10% |\n"
+        "| Outcome | Best-fit weight on σ | Old model |\n"
         "|---|---|---|\n"
-        "| **mean(L36) − 0.25σ L36 (production)** | **66.5%** | **35.9%** |\n"
-        "| 0.6×mean(L60) + 0.4×expDecay(L12) − 0.3σ L36 | 63.6% | 34.6% |\n"
-        "| mean(L60) − 0.3σ L60 | 63.2% | 34.6% |\n"
-        "| exp_decay(L36) − 0.3σ L36 | 63.1% | 33.8% |\n"
-        "| mean(L60) − 0.3σ L36 | 62.9% | 34.6% |"
+        "| Win | **+0.27** | −0.25 |\n"
+        "| Top 5 / Top 10 | +0.10 / +0.12 | −0.25 |\n"
+        "| Top 25 | +0.05 | −0.25 |\n"
+        "| Made cut | +0.02 | −0.25 |"
+    )
+    st.markdown(
+        "Volatility never hurt, and helped slightly for winning. But a player's L36 σ is mostly "
+        "noise, not a stable ceiling trait, so it is neither penalised nor rewarded. The simulation "
+        "already resamples each player's real rounds, so their actual spread is still reflected there. "
+        "The earlier validation (62.9% vs 57.1% top-25 hit rate) was 22 vs 20 events out of 35, "
+        "too small to separate the formulas, and it targeted top-25 finishes rather than wins."
+    )
+    st.markdown(
+        "Signal comparison (conditional-logit log-likelihood vs plain L36 mean, higher is better):"
+    )
+    st.markdown(
+        "| Signal | Win | Top 10 | Top 25 |\n"
+        "|---|---|---|---|\n"
+        "| **0.75×L36 + 0.25×L12 (used until Nov 10 2026)** | **+4.9** | **+17.1** | **+32.9** |\n"
+        "| mean(L36) | 0 | 0 | 0 |\n"
+        "| mean(L36) − 0.25σ (old EF) | −7.7 | −25.8 | −27.8 |\n"
+        "| 0.6×EF + 0.4×momentum (old composite) | −23.4 | −126.6 | −175.9 |"
     )
 
     st.markdown("### Score interpretation")
     rows = [
-        ("≥ 1.0",       "Elite",      "Consistently among the best in the field. High floor, top-25 very likely."),
-        ("0.5 – 1.0",   "Contender",  "Strong player, competitive most weeks."),
-        ("0.0 – 0.5",   "Fringe",     "Capable but inconsistent. Needs a peak week."),
-        ("< 0.0",       "Below",      "Negative expected value relative to field average."),
+        ("≥ 1.7",       "Elite",      "Among the very best in the field."),
+        ("1.2 – 1.7",   "Contender",  "Strong player, competitive most weeks."),
+        ("0.7 – 1.2",   "Fringe",     "Capable; needs a good week to contend."),
+        ("< 0.7",       "Below",      "Unlikely to contend against a full field."),
     ]
     for score, label, desc in rows:
         st.markdown(f"**{score} ({label})** - {desc}")
+    st.caption("Tier cut-offs keep the same share of players per tier as the old EF thresholds.")
 
-    st.markdown("### Why not a more complex model?")
+    st.markdown("### EV Simulation")
     st.markdown(
-        "After testing 288 configurations - linear regression, random forest, multi-window ensembles - "
-        "every complex model underperformed the simple L36 mean/volatility formula out-of-sample. "
-        "Complex models learn noise as signal and overfit to training data. Simplicity wins in golf."
+        "- Each player's last 36 rounds are resampled around their skill, shrunk 5% toward the field "
+        "average (the old 36-round skill needed 25%; the longer-memory skill is less noisy).\n"
+        "- A shared week-level hot/cold swing (≈0.5 SG/round) is added across all four rounds.\n"
+        "- The cut follows the event's history: no-cut signature and playoff events, top-50/60/70 "
+        "majors, top-65 regular events (`Data/in Use/event_cut_rules.csv`).\n"
+        "- Players with fewer than 10 rounds get heavy shrinkage and the field's typical spread."
     )
 
     st.markdown("### Scatter plot")
     st.markdown(
-        "Each dot is a player. Further right = higher mean SG (better output). "
-        "Lower = lower std dev (more consistent). The dotted lines are iso-score contours. "
-        "Elite picks live in the bottom-right: high mean, low variance."
+        "Each dot is a player. Further right = higher mean SG. The vertical axis (σ) is shown for "
+        "context only and does not affect the score."
+    )
+
+
+def _league_sim():
+    st.markdown("## League Sim & Projected Ownership")
+    st.markdown(
+        "The OAD pages score each pick by season-end league outcome: expected prize money when the "
+        "league has a prize table, otherwise the chance of finishing inside the money line. Each "
+        "simulation plays this week's tournament, draws every rival's pick, then plays the rest of "
+        "the season with each team's best unused golfers."
+    )
+    st.markdown("### How rival picks are projected")
+    st.markdown(
+        "Each golfer gets an appeal score; each rival picks among the golfers they still have, in "
+        "proportion to appeal. The score is fitted on every 2026 pick in the 3.5k, 1k and fall "
+        "leagues (~9,600 picks). In order of importance:\n"
+        "- **DataGolf pageviews** - pre-tournament attention. The single best signal; it picks up "
+        "star power and narrative picks the odds miss.\n"
+        "- **Market win odds** - sportsbook consensus, with the vig removed.\n"
+        "- **DG rank** - name value.\n"
+        "- Our own P(win), momentum, course history and last-start top-5 add a little.\n\n"
+        "Each league gets its own weights, pulled toward the shared ones so the small fall leagues "
+        "borrow from the big ones."
+    )
+    st.markdown("### Accuracy (held-out events)")
+    st.markdown(
+        "| League | Old model | New model | Chalk in top 3 projected |\n"
+        "|---|---|---|---|\n"
+        "| 3.5k | -3.07 | -2.79 | 21 / 29 |\n"
+        "| 1k | -3.10 | -2.85 | 22 / 30 |\n"
+        "| Fall \\$100 | -2.82 | -2.50 | 5 / 5 |\n"
+        "| Fall \\$50 | -2.87 | -2.53 | 4 / 5 |"
+    )
+    st.caption(
+        "Average log-likelihood per pick (higher is better; picking uniformly at random scores about "
+        "-4.6). The model usually has the real chalk in its top three but often in the wrong order, "
+        "and pure storyline picks (Bridgeman at Biltmore) are still hard to see coming."
+    )
+    st.markdown("### Columns")
+    st.markdown(
+        "- **Proj Own %** - average share of rival teams projected to pick him.\n"
+        "- **Chalk %** - how often he is the league's single most-picked golfer in the sim.\n"
+        "- **Opp Cost \\$** - future earnings lost by burning him this week."
+    )
+    st.markdown("### Upkeep")
+    st.markdown(
+        "Refit after adding pick files: `python Scripts/league_sim.py --fit-ownership`. It first "
+        "rebuilds `Data/OAD/ownership_snapshots.csv` (weekly odds, pageviews, DG rank) from the git "
+        "history of `this_week_field.csv` / `this_week_odds.csv`."
+    )
+
+
+def _season_plan():
+    st.markdown("## Season Plan (Leagues > Plan)")
+    st.markdown(
+        "Every remaining event in the league window gets one unused golfer so that total expected "
+        "earnings are as high as possible (an exact assignment, re-solved every week).\n"
+        "- **This week:** the tournament simulation's EV for golfers in the field.\n"
+        "- **Future weeks:** each event is simulated with its own projected field (usual field size, "
+        "filled by who tends to play it) and skill faded 12% for form drift, times the chance the "
+        "golfer tees it up.\n"
+        "- **Plan cost:** how much the whole-season plan drops if you take a golfer now. 0 = he is "
+        "the plan's pick.\n"
+        "- **Who plays each future event:** posted fields (this / next week) are used as-is. Otherwise "
+        "his record at that event's last 3 editions, shrunk toward how often he plays that tier "
+        "(elite / regular / fall). New or moved events borrow a comparable event's history. Only "
+        "golfers with 35%+ to play make a projected field; empty slots get fringe-level replacement "
+        "players. On 2026 fields this cut participation log-loss from 0.53 to 0.37.\n\n"
+        "Backtests on 2025-26 (3.5k rules): +2-4% a season over best-EV-every-week. Perfect hindsight "
+        "is only ~10% better, so saving matters but less than it feels. Elite events produce 75-80% "
+        "of everyone's earnings; the star premium over a replacement is about +$134k at an elite "
+        "event vs +$83k at a regular one."
+    )
+
+
+def _course_intel():
+    st.markdown("## Course Intel (Course tab, Command Center)")
+    st.markdown(
+        "Built from PGA TOUR rounds since 2017 (`python Scripts/course_intel.py --build`).\n"
+        "- **Where the top 10 gain their edge:** top-10 finishers minus the field in each SG "
+        "category, as a share of their total edge, vs the tour-wide share.\n"
+        "- **Distance / accuracy premium:** SG per round for +1 SD of driving distance / fairways "
+        "hit within the same round.\n"
+        "- **Eagles per round:** nearly all eagles come on par 5s, so this is the par-5 scoring "
+        "proxy (no hole-by-hole data).\n"
+        "- **Plays like:** nearest courses on the standardized profile.\n"
+        "- **Field fit:** recent SG re-weighted by what wins here; positive Fit edge = his game is "
+        "shaped for this course. Venues without ShotLink (e.g. Mexico) show scoring and driving only."
+    )
+
+
+def _command_center():
+    st.markdown("## Command Center")
+    st.markdown(
+        "The weekly briefing: event status, model vs market win odds, public buzz (pageviews vs "
+        "odds: gold dots are hyped beyond their odds and tend to be chalk), league status with "
+        "projected chalk for every active league, course demands, form movers (L12 - L36) and the "
+        "road ahead (gold = elite purse; 2027 events from the announced schedule)."
+    )
+
+
+def _tracking():
+    st.markdown("## Model Tracking (Tracking tab)")
+    st.markdown(
+        "Every projection is saved before the event starts (`Data/tracking/`) and scored when results arrive.\n"
+        "- **Tournament model:** win / top-10 / cut log-loss per event, compared with the betting market; "
+        "calibration chart (on the dashed line = honest probabilities); winners vs what we said.\n"
+        "- **Market anchor:** when odds exist the sim is nudged until its win odds match the no-vig market, "
+        "then supplies top 10s, cuts and EV. On 2026 this cut log-loss for win 9%, top 10 4.3%, cut 1.1%.\n"
+        "- **Re-tune:** grid-searches mean shrink x spread shrink on recent events; Apply writes "
+        "`Data/tracking/model_params.json`, which the sim reads. Reset deletes it.\n"
+        "- **Rival-pick model:** projected vs actual ownership per league, chalk hit rate, refit button.\n\n"
+        "'Rebuilt' history uses today's settings at each event's pre-event cutoff; ownership history uses "
+        "today's fitted weights (partly in-sample). 'Live' rows are the honest test."
     )
 
 
@@ -284,6 +437,11 @@ _RENDERERS = {
     "strokes_gained":   _strokes_gained,
     "rolling_windows":  _rolling_windows,
     "contender_model":  _contender_model,
+    "league_sim":       _league_sim,
+    "season_plan":      _season_plan,
+    "course_intel":     _course_intel,
+    "command_center":   _command_center,
+    "tracking":         _tracking,
     "sg_profile":       _sg_profile,
     "form_trend":       _form_trend,
     "form_context":     _form_context,

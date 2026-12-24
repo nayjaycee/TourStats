@@ -35,6 +35,7 @@ Cron schedule (add via: crontab -e):
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import subprocess
 import sys
@@ -132,8 +133,13 @@ def write_changelog(entry: dict) -> None:
     CHANGELOG_PATH.write_text(json.dumps(log, indent=2))
 
 def git_push(paths: List[Path], message: str) -> None:
-    """Stage specific files, commit, and push to origin/main.
-    Requires git to be configured with push credentials (SSH key or credential helper)."""
+    """Stage specific files and commit them locally (keeps a history of each
+    refresh). Runs locally only: pushing to GitHub happens only if
+    GOLFSTATS_PUSH=1 is set. Skipped entirely with --no-push or
+    GOLFSTATS_NO_PUSH=1 (the app's Data Center runs this way)."""
+    if os.environ.get("GOLFSTATS_NO_PUSH") == "1":
+        _log(f"git_push skipped (no-push mode): {message}")
+        return
     try:
         for p in paths:
             rel = Path(p).relative_to(PROJECT_ROOT) if Path(p).is_absolute() else Path(p)
@@ -148,10 +154,13 @@ def git_push(paths: List[Path], message: str) -> None:
         subprocess.run(
             ["git", "-C", str(PROJECT_ROOT), "commit", "-m", message],
             check=True, capture_output=True)
-        subprocess.run(
-            ["git", "-C", str(PROJECT_ROOT), "push", "origin", "main"],
-            check=True, capture_output=True)
-        _log(f"git_push: pushed — {message}")
+        if os.environ.get("GOLFSTATS_PUSH") == "1":
+            subprocess.run(
+                ["git", "-C", str(PROJECT_ROOT), "push", "origin", "main"],
+                check=True, capture_output=True)
+            _log(f"git_push: pushed — {message}")
+        else:
+            _log(f"git_push: committed locally — {message}")
     except subprocess.CalledProcessError as e:
         _log(f"git_push failed: {e.stderr.decode() if e.stderr else e}")
 
@@ -445,6 +454,16 @@ def run_block1() -> None:
     except Exception as e:
         _log(f"Odds pull failed: {e}")
 
+    # ── Ownership snapshot (pageviews / odds / DG rank, pre-lock only) ────────
+    try:
+        sys.path.insert(0, str(PROJECT_ROOT / "Scripts"))
+        from ownership_snapshots import append_current_snapshot
+        n_snap = append_current_snapshot(event_started=this_field_started)
+        if n_snap:
+            _log(f"ownership_snapshots.csv updated | {n_snap} rows")
+    except Exception as e:
+        _log(f"Ownership snapshot skipped: {e}")
+
     # ── OWGR update ───────────────────────────────────────────────────────────
     if this_raw is not None:
         owgr_field = this_raw[["dg_id", "owgr_rank"]].dropna(subset=["dg_id"])
@@ -527,6 +546,12 @@ def run_block2() -> None:
     all_path = CLEAN_DIR / "combined_rounds_all_2017_2026.csv"
     all_years.to_csv(all_path, index=False)
     _log(f"combined_rounds_all: {len(all_years):,} rows across {all_years['year'].nunique()} years")
+
+    # Rebuild combined_roundlevel_2024_present.csv used by EF model and OAD tabs
+    recent_files = sorted(f for f in year_files if "_all_" not in f.name and int(f.stem[-4:]) >= 2024)
+    recent = pd.concat([pd.read_csv(f) for f in recent_files], ignore_index=True)
+    recent.to_csv(INUSE_DIR / "combined_roundlevel_2024_present.csv", index=False)
+    _log(f"combined_roundlevel_2024_present.csv: {len(recent):,} rows")
 
     write_changelog({
         "timestamp": pd.Timestamp.now(tz=ET).strftime("%Y-%m-%d %H:%M:%S ET"),
@@ -729,7 +754,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="GolfStats data refresh")
     parser.add_argument("--blocks", default="1,2,3,4",
                         help="Comma-separated block numbers to run (default: 1,2,3,4)")
+    parser.add_argument("--no-push", action="store_true",
+                        help="Write files locally but never git commit / push")
     args    = parser.parse_args()
+    if args.no_push:
+        os.environ["GOLFSTATS_NO_PUSH"] = "1"
     blocks  = [int(b.strip()) for b in args.blocks.split(",") if b.strip().isdigit()]
     if not blocks:
         blocks = [1]

@@ -11,16 +11,14 @@ import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go
 import html
-from elite_finish_tab import render_elite_finish_tab
-from documentation_tab import render_documentation_tab
+import json as _json
+from season_config import cfg as _cfg
 from sg_production_tab import render_production_sg_tab
 from course_history_proto import render_course_history_demo, SAME_VENUE_COURSE_NUMS
 from approach_skill_tab import render_approach_skill_tab
-from h2h_visual_tab import render_h2h_visual_tab
 from approach_skill_tab import load_approach_skill
-from weather_tab import render_weather_tab
-from live_tab import render_live_tab, is_tournament_live
 from field_adjusted_sg import compute_field_adjusted_sg
+from data_loading import supplement_all_players, build_universe, load_week_fields
 
 st.set_page_config(
     page_title="Stats",
@@ -28,29 +26,33 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-THIS_FILE = Path(__file__).resolve()
+REPO_ROOT          = _cfg.REPO_ROOT
+DATA_ROOT          = _cfg.DATA_ROOT
+INUSE_DIR          = _cfg.INUSE_DIR
+CLEAN_COMBINED_DIR = _cfg.CLEAN_COMBINED_DIR
+COURSE_FIT_PATH    = _cfg.COURSE_FIT_PATH
+APPROACH_SKILL_PATH = _cfg.APPROACH_SKILL_PATH
+ALL_PLAYERS_PATH   = _cfg.ALL_PLAYERS_PATH
+SCHED_PATH         = _cfg.SCHED_PATH
+SKILL_PATH         = _cfg.SKILL_PATH
+FIELDS_PATH        = _cfg.FIELDS_PATH
+FINISHES_PATH      = _cfg.FINISHES_PATH
+BUCKET_PATH        = _cfg.BUCKET_PATH
 
-def _pick_repo_root(start: Path) -> Path:
-    candidates = [p for p in [start.parent] + list(start.parents) if (p / "Data").exists()]
-    if not candidates:
-        raise RuntimeError("Could not find repo root containing Data/")
-    return candidates[-1]
 
-REPO_ROOT = _pick_repo_root(THIS_FILE)
-DATA_ROOT = REPO_ROOT / "Data"
-INUSE_DIR = DATA_ROOT / "in Use"
-COURSE_FIT_PATH = INUSE_DIR / "course_fit_weights_predictive_2017_2026_distacc_relative.csv"
-APPROACH_SKILL_PATH = INUSE_DIR / "approach_skill_all_periods.csv"
-ALL_PLAYERS_PATH = INUSE_DIR / "All_players.xlsx"
-SCHED_PATH       = INUSE_DIR / "OAD_2026_Schedule.xlsx"
-SKILL_PATH       = INUSE_DIR / "app_skill.xlsx"
-FIELDS_PATH      = INUSE_DIR / "Fields.xlsx"
-FINISHES_PATH = INUSE_DIR / "Finishes.csv"
-BUCKET_PATH_A = INUSE_DIR / "Approach_Buckets.xlsx"
-BUCKET_PATH_B = INUSE_DIR / "Approach Buckets.xlsx"
-BUCKET_PATH   = BUCKET_PATH_A if BUCKET_PATH_A.exists() else BUCKET_PATH_B
-CLEAN_COMBINED_DIR = DATA_ROOT / "Clean" / "Combined"
-schedule_df = pd.read_excel(SCHED_PATH)
+@st.cache_data(show_spinner=False)
+def load_schedule(version: str = "") -> pd.DataFrame:
+    df = pd.read_excel(SCHED_PATH)
+    for c in ["event_id", "course_num"]:
+        if c in df.columns:
+            df[c] = pd.to_numeric(df[c], errors="coerce")
+    for c in ["start_date", "event_date"]:
+        if c in df.columns:
+            df[c] = pd.to_datetime(df[c], errors="coerce")
+    if "event_name" in df.columns:
+        df["event_name"] = df["event_name"].astype(str)
+    return df
+
 
 required = [
     ALL_PLAYERS_PATH, SCHED_PATH, SKILL_PATH, FIELDS_PATH, BUCKET_PATH,
@@ -66,6 +68,8 @@ if missing:
     for p in missing:
         st.code(str(p))
     st.stop()
+
+schedule_df = load_schedule(version=_cfg.data_version())
 
 
 def _add_round_positions(df: pd.DataFrame) -> pd.DataFrame:
@@ -86,16 +90,9 @@ def _add_round_positions(df: pd.DataFrame) -> pd.DataFrame:
             df[mask].groupby(["event_id", "season", "dg_id"])["round_score"].cumsum().values
         )
 
-    def rank_group(g):
-        valid = g["cum_to_par"].notna()
-        pos = pd.Series(np.nan, index=g.index)
-        if valid.any():
-            pos[valid] = g.loc[valid, "cum_to_par"].rank(method="min", ascending=True).astype(int)
-        return pos
-
     df["round_position"] = (
-        df.groupby(["event_id", "season", "round_num"], group_keys=False)
-        .apply(lambda g: rank_group(g), include_groups=False)
+        df.groupby(["event_id", "season", "round_num"])["cum_to_par"]
+        .rank(method="min", ascending=True)
     )
     df["round_position"] = pd.array(
         df["round_position"].where(df["round_position"].isna(), df["round_position"].astype("Int64")),
@@ -109,7 +106,7 @@ def _add_round_positions(df: pd.DataFrame) -> pd.DataFrame:
 
 
 @st.cache_data(show_spinner=False)
-def load_rounds_all():
+def load_rounds_all(version: str = ""):
     year_files = sorted(CLEAN_COMBINED_DIR.glob("combined_rounds_[0-9][0-9][0-9][0-9].csv"))
     dfs = [pd.read_csv(fp, low_memory=False) for fp in year_files]
     df = pd.concat(dfs, ignore_index=True)
@@ -133,328 +130,33 @@ def load_rounds_all():
 
 
 # Call it
-rounds_df = load_rounds_all()
+rounds_df = load_rounds_all(version=_cfg.data_version())
 
 
 @st.cache_data(show_spinner=False)
-def get_adjusted_rounds(rounds_df: pd.DataFrame, decay_lambda: float) -> pd.DataFrame:
-    """Cached wrapper around compute_field_adjusted_sg.  Keyed on decay_lambda."""
-    return compute_field_adjusted_sg(rounds_df, n_iter=8, decay_lambda=decay_lambda, min_rounds=15)
+def get_adjusted_rounds(_rounds_df: pd.DataFrame, decay_lambda: float, version: str = "") -> pd.DataFrame:
+    """Cached wrapper around compute_field_adjusted_sg.  Keyed on decay_lambda + version."""
+    return compute_field_adjusted_sg(_rounds_df, n_iter=8, decay_lambda=decay_lambda, min_rounds=15)
 
 
-# Load fields (optional, for predictions tab)
-@st.cache_data(show_spinner=False)
-def load_fields():
-    if not FIELDS_PATH.exists():
-        return None
-    return pd.read_excel(FIELDS_PATH)
 
-
-fields_df = load_fields()
-
-SEASON_YEAR = 2026
+SEASON_YEAR = _cfg.SEASON_YEAR
 APP_VERSION = "1.0.3"
 st.title(f"TourStats - v{APP_VERSION}")
 
 HERO_H = 240  # <-- tune: 230-280
 
-st.markdown("""
-<style>
-/* Deep Dive layout helpers */
-.dd-wrap{
-  border: 1px solid rgba(255,255,255,0.10);
-  background: rgba(255,255,255,0.03);
-  border-radius: 18px;
-  padding: 16px 18px;
-}
+# Command-center theme for every Plotly chart
+try:
+    from theme import apply_plotly_theme
+    apply_plotly_theme()
+except Exception:
+    pass
 
-.dd-title{
-  font-size: 28px;
-  font-weight: 900;
-  margin: 0 0 10px 0;
-}
-.dd-kpi { flex: 1 1 0; min-width: 0; min-height: 52px; }
-
-.dd-kpi-row{
-  display: flex;
-  gap: 14px;
-  margin-top: 10px;
-}
-
-.dd-kpi{
-  flex: 1;
-  border: 1px solid rgba(255,255,255,0.10);
-  background: rgba(255,255,255,0.04);
-  border-radius: 16px;
-  padding: 12px 12px;
-  min-height: 64px;
-}
-
-.dd-kpi-label{
-  font-size: 12px;
-  opacity: 0.75;
-  margin-bottom: 6px;
-}
-
-.dd-kpi-val{
-  font-size: 24px;
-  font-weight: 900;
-  line-height: 1;
-}
-
-.dd-img-card{
-  border: 1px solid rgba(255,255,255,0.10);
-  background: rgba(255,255,255,0.03);
-  border-radius: 18px;
-  padding: 18px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 330px; /* keeps it stable */
-}
-
-.dd-img-card img{
-  border-radius: 16px;
-}
-</style>
-""", unsafe_allow_html=True)
-
-st.markdown("""
-<style>
-.dd-photo {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  width: 100%;
-  overflow: hidden;
-}
-</style>
-""", unsafe_allow_html=True)
-
-st.markdown("""
-<style>
-.hero-card{
-  border: 1px solid rgba(255,255,255,0.10);
-  background: rgba(255,255,255,0.04);
-  border-radius: 14px;
-  padding: 14px 16px;
-}
-
-.hero-title{
-  font-size: 26px;
-  font-weight: 800;
-  line-height: 1.1;
-  margin: 0;
-}
-
-.hero-meta-row{
-  margin-top: 6px;
-  font-size: 14px;
-  color: rgba(255,255,255,0.75);
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.hero-meta{ white-space: nowrap; }
-.hero-meta-sep{ opacity: 0.55; }
-</style>
-""", unsafe_allow_html=True)
-st.markdown("""
-<style>
-/* center it and remove any "card" vibe */
-.dd-float-wrap{
-  width: 100%;
-  display:flex;
-  justify-content:center;
-  align-items:flex-start;
-  padding-top: 8px;
-}
-
-/* floating image box: NO border, NO background, just shadow */
-.dd-float-imgbox{
-  border-radius: 22px;
-  overflow: hidden;
-  background: transparent;
-  border: none;
-  box-shadow:
-    0 18px 45px rgba(0,0,0,0.55),
-    0 2px 10px rgba(0,0,0,0.35);
-}
-
-/* actual image crop */
-.dd-float-imgbox img{
-  width: 100%;
-  height: 100%;
-  display:block;
-  object-fit: cover;
-  object-position: center 20%;
-}
-</style>
-""", unsafe_allow_html=True)
-
-st.markdown("""
-<style>
-/* Deep Dive hero row */
-.dd-hero-left {
-  padding: 10px 12px;
-  border: 1px solid rgba(255,255,255,0.10);
-  background: rgba(255,255,255,0.03);
-  border-radius: 18px;
-}
-
-.dd-hero-title {
-  font-size: 28px;
-  font-weight: 900;
-  margin: 0 0 10px 0;
-}
-
-.dd-kpi-row {
-  display: flex;
-  gap: 12px;
-  margin-top: 12px;
-  flex-wrap: nowrap;
-}
-
-.dd-kpi {
-  flex: 1 1 0;
-  min-width: 0;
-  border: 1px solid rgba(255,255,255,0.10);
-  background: rgba(255,255,255,0.035);
-  border-radius: 14px;
-  padding: 10px 12px;
-}
-
-.dd-kpi-label {
-  font-size: 11px;
-  opacity: 0.70;
-  margin-bottom: 6px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.dd-kpi-val {
-  font-size: 20px;
-  font-weight: 850;
-  line-height: 1.0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Right headshot card */
-.dd-photo-card {
-  width: 100%;
-  border-radius: 22px;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.10);
-  background: rgba(255,255,255,0.02);
-  box-shadow:
-    0 18px 45px rgba(0,0,0,0.45),
-    0 2px 10px rgba(0,0,0,0.25);
-}
-
-.dd-photo-card{
-  width: 100%;
-  height: 360px;                 /* taller */
-  border: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Image: bigger, still no-crop */
-.dd-photo-card img{
-  height: 100%;
-  width: auto;                   /* don’t stretch to full width */
-  max-width: 100%;               /* don’t overflow */
-  object-fit: contain;
-  object-position: center;
-
-  border-radius: 22px;           /* rounding on image itself */
-  display: block;
-}
-</style>
-""", unsafe_allow_html=True)
-
-# ── Mobile / responsive CSS ───────────────────────────────────────────────────
-st.markdown("""
-<style>
-@media (max-width: 768px) {
-  /* Stack st.columns() layouts vertically */
-  [data-testid="stHorizontalBlock"] {
-    flex-direction: column !important;
-  }
-  [data-testid="stColumn"] {
-    width: 100% !important;
-    flex: 1 1 100% !important;
-    min-width: 100% !important;
-  }
-
-  /* KPI pill rows: wrap to 2 columns */
-  .dd-kpi-row {
-    flex-wrap: wrap !important;
-  }
-  .dd-kpi {
-    flex: 1 1 calc(50% - 7px) !important;
-    min-width: calc(50% - 7px) !important;
-  }
-}
-
-@media (max-width: 480px) {
-  /* KPI pills: full width on very small screens */
-  .dd-kpi {
-    flex: 1 1 100% !important;
-    min-width: 100% !important;
-  }
-}
-
-/* Course Horses: wrap to 2-per-row on tablet, 1 on phone */
-@media (max-width: 768px) {
-  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(5)) {
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-  }
-  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(5)) > [data-testid="stColumn"] {
-    flex: 1 1 45% !important;
-    min-width: 45% !important;
-    max-width: 50% !important;
-  }
-}
-@media (max-width: 480px) {
-  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(5)) > [data-testid="stColumn"] {
-    flex: 1 1 100% !important;
-    min-width: 100% !important;
-    max-width: 100% !important;
-  }
-}
-
-/* Compact segmented control - smaller font + tighter padding */
-[data-testid="stSegmentedControl"] button {
-  font-size: 9px !important;
-  padding: 2px 5px !important;
-  min-height: 0 !important;
-  line-height: 1.2 !important;
-}
-
-/* Live leaderboard: horizontal scroll on mobile */
-.live-leaderboard-wrap {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  width: 100%;
-}
-.live-leaderboard-wrap table {
-  min-width: 640px;
-}
-</style>
-""", unsafe_allow_html=True)
-# ─────────────────────────────────────────────────────────────────────────────
+# Load consolidated CSS
+_css_path = Path(__file__).parent / "styles.css"
+if _css_path.exists():
+    st.markdown(f"<style>{_css_path.read_text()}</style>", unsafe_allow_html=True)
 
 def show_headshot_cropped_card(img_value: str | None, height_px: int = 250, player_name: str | None = None) -> None:
     s = str(img_value).strip().strip('"').strip("'").strip() if img_value else ""
@@ -464,9 +166,9 @@ def show_headshot_cropped_card(img_value: str | None, height_px: int = 250, play
             parts = player_name.replace(",", " ").split()
             initials = "".join(p[0].upper() for p in parts if p)[:2]
         st.markdown(
-            f"<div class='dd-photo-card' style='height:{height_px}px;background:rgba(80,80,80,0.2);"
-            f"border-radius:22px;display:flex;align-items:center;justify-content:center;"
-            f"font-size:{height_px // 4}px;font-weight:700;color:rgba(255,255,255,0.2)'>{initials}</div>",
+            f"<div class='dd-photo-card' style='height:{height_px}px;"
+            f"display:flex;align-items:center;justify-content:center;"
+            f"font-size:{height_px // 4}px;font-weight:700;color:rgba(255,255,255,0.18)'>{initials}</div>",
             unsafe_allow_html=True,
         )
         return
@@ -637,7 +339,7 @@ def _last_n_rounds_pre_event(rounds_df: pd.DataFrame, dg_id: int, cutoff_dt: Opt
     return df.tail(int(n)).reset_index(drop=True)
 
 @st.cache_data(show_spinner=False)
-def load_all_players() -> pd.DataFrame:
+def load_all_players(version: str = "") -> pd.DataFrame:
     df = pd.read_excel(ALL_PLAYERS_PATH)
 
     df.columns = [c.strip().lower() for c in df.columns]
@@ -683,16 +385,9 @@ def build_headshot_maps(all_players: pd.DataFrame) -> tuple[dict[int, str], dict
     df["image"] = df["image"].astype(str).str.strip()
     df.loc[df["image"].isin(["", "nan", "None"]), "image"] = None
 
-    id_to_img = {}
-    name_to_img = {}
-
-    for _, row in df.iterrows():
-        dg_id = int(row["dg_id"])
-        name = str(row["player_name"])
-        img = row["image"]
-        if isinstance(img, str) and img.strip():
-            id_to_img[dg_id] = img
-            name_to_img[name] = img
+    has_img = df["image"].notna()
+    id_to_img  = dict(zip(df.loc[has_img, "dg_id"], df.loc[has_img, "image"]))
+    name_to_img = dict(zip(df.loc[has_img, "player_name"], df.loc[has_img, "image"]))
 
     return id_to_img, name_to_img
 
@@ -727,27 +422,14 @@ def show_headshot(img_value: str | None, width: int = 90, player_name: str | Non
         parts = player_name.replace(",", " ").split()
         initials = "".join(p[0].upper() for p in parts if p)[:2]
     st.markdown(
-        f"{_link_open}<div style='width:{width}px;height:{width}px;background:rgba(80,80,80,0.25);"
-        f"border-radius:8px;display:flex;align-items:center;justify-content:center;"
-        f"font-size:{width // 3}px;font-weight:700;color:rgba(255,255,255,0.25);cursor:{'pointer' if dg_id else 'default'}'>{initials}</div>{_link_close}",
+        f"{_link_open}<div style='width:{width}px;height:{width}px;"
+        f"display:flex;align-items:center;justify-content:center;"
+        f"font-size:{width // 3}px;font-weight:700;color:rgba(255,255,255,0.18);cursor:{'pointer' if dg_id else 'default'}'>{initials}</div>{_link_close}",
         unsafe_allow_html=True,
     )
 
 @st.cache_data(show_spinner=False)
-def load_schedule() -> pd.DataFrame:
-    df = pd.read_excel(SCHED_PATH)
-    for c in ["event_id", "course_num"]:
-        if c in df.columns:
-            df[c] = pd.to_numeric(df[c], errors="coerce")
-    for c in ["start_date", "event_date"]:
-        if c in df.columns:
-            df[c] = pd.to_datetime(df[c], errors="coerce")
-    if "event_name" in df.columns:
-        df["event_name"] = df["event_name"].astype(str)
-    return df
-
-@st.cache_data(show_spinner=False)
-def load_fields() -> pd.DataFrame:
+def load_fields(version: str = "") -> pd.DataFrame:
     df = pd.read_excel(FIELDS_PATH)
 
     for c in ["year", "event_id", "dg_id"]:
@@ -895,17 +577,18 @@ def _player_rolling_for_windows(g: pd.DataFrame, windows: Sequence[int]) -> pd.S
 
 @st.cache_data(show_spinner=False)
 def compute_rolling_stats(
-    rounds_df: pd.DataFrame,
+    _rounds_df: pd.DataFrame,
     as_of_date: pd.Timestamp,
     dg_ids: Iterable[int],
     windows: Sequence[int] = (40, 24, 12),
     all_tours: bool = True,
+    version: str = "",
 ) -> pd.DataFrame:
     ts = pd.to_datetime(as_of_date, errors="coerce")
     if pd.isna(ts):
         raise ValueError(f"Invalid as_of_date: {as_of_date}")
 
-    df = rounds_df.copy()
+    df = _rounds_df.copy()
 
     if "tour" in df.columns and not all_tours:
         df = df[df["tour"] == "pga"].copy()
@@ -935,7 +618,7 @@ def compute_rolling_stats(
     return rolled
 
 @st.cache_data(show_spinner=False)
-def load_finishes() -> pd.DataFrame:
+def load_finishes(version: str = "") -> pd.DataFrame:
     df = pd.read_csv(FINISHES_PATH)
 
     for c in ["dg_id", "event_id", "year"]:
@@ -1113,6 +796,7 @@ def build_course_history_field_table(
     season_year: int,
     years_back: int = 9,
     extra_course_nums: list[int] | None = None,
+    event_id_override: int | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
 
     if course_num is None:
@@ -1153,14 +837,20 @@ def build_course_history_field_table(
     if "round_date" in r.columns:
         r["round_date"] = pd.to_datetime(r["round_date"], errors="coerce")
 
-    course_col_r = _pick_first_col(r, ["course_num", "course", "course_id"])
-    if course_col_r is None:
-        r = r.iloc[0:0].copy()
+    if event_id_override is not None:
+        if "event_id" in r.columns:
+            r = r.loc[pd.to_numeric(r["event_id"], errors="coerce") == int(event_id_override)].copy()
+        else:
+            r = r.iloc[0:0].copy()
     else:
-        _all_course_nums = {course_num}
-        if extra_course_nums:
-            _all_course_nums.update(extra_course_nums)
-        r = r.loc[r[course_col_r].isin(_all_course_nums)].copy()
+        course_col_r = _pick_first_col(r, ["course_num", "course", "course_id"])
+        if course_col_r is None:
+            r = r.iloc[0:0].copy()
+        else:
+            _all_course_nums = {course_num}
+            if extra_course_nums:
+                _all_course_nums.update(extra_course_nums)
+            r = r.loc[r[course_col_r].isin(_all_course_nums)].copy()
 
     if "dg_id" in r.columns and base_ids:
         r = r.loc[r["dg_id"].isin(base_ids)].copy()
@@ -1254,33 +944,11 @@ def build_course_history_field_table(
 
 
 
-schedule = load_schedule()
-fields = load_fields()
-all_players = load_all_players()
+schedule = schedule_df
+fields = load_fields(version=_cfg.data_version())
+all_players = load_all_players(version=_cfg.data_version())
 
-# Supplement all_players with any players present in rounds_df but missing from the xlsx.
-# This ensures no tab ever shows NaN for a player we have round data for.
-if not rounds_df.empty and "player_name" in rounds_df.columns:
-    _rnd_name_map = (
-        rounds_df.dropna(subset=["player_name"])
-        .assign(_pn=lambda d: d["player_name"].astype(str).str.strip())
-        .query("_pn != '' and _pn != 'nan' and _pn != 'None'")
-        .groupby("dg_id")["_pn"].first()
-        .reset_index()
-        .rename(columns={"_pn": "player_name"})
-    )
-    _rnd_name_map["dg_id"] = _rnd_name_map["dg_id"].astype(int)
-    # Fill NaN names within existing all_players rows
-    _ap_blank = all_players["player_name"].isna() | all_players["player_name"].astype(str).str.strip().isin(["", "nan", "None"])
-    all_players.loc[_ap_blank, "player_name"] = all_players.loc[_ap_blank, "dg_id"].map(
-        _rnd_name_map.set_index("dg_id")["player_name"]
-    )
-    # Add entirely missing players (in rounds but not in all_players xlsx)
-    _missing_ids = set(_rnd_name_map["dg_id"]) - set(all_players["dg_id"])
-    if _missing_ids:
-        _new_rows = _rnd_name_map[_rnd_name_map["dg_id"].isin(_missing_ids)].copy()
-        _new_rows["image"] = None
-        all_players = pd.concat([all_players, _new_rows], ignore_index=True)
+all_players = supplement_all_players(all_players, rounds_df, version=_cfg.data_version())
 
 ID_TO_IMG, NAME_TO_IMG = build_headshot_maps(all_players)
 
@@ -1351,8 +1019,6 @@ with st.sidebar:
     event_id = int(event_id_val) if pd.notna(event_id_val) else None
 
     # ── Data status ───────────────────────────────────────────────────────────
-    import json as _json
-
     def _fmt_ts(ts: str) -> str:
         """'2026-03-15 21:11:16 ET' -> 'Mar 15, 9:11pm ET'"""
         try:
@@ -1401,6 +1067,30 @@ with st.sidebar:
                 f"</div>",
                 unsafe_allow_html=True,
             )
+
+        # Earnings freshness
+        _earn_path = DATA_ROOT / "earnings" / "earnings_combined.csv"
+        if _earn_path.exists():
+            try:
+                _earn_df = pd.read_csv(_earn_path, usecols=["event_name", "event_completed", "season"])
+                _earn_df["event_completed"] = pd.to_datetime(_earn_df["event_completed"], errors="coerce")
+                _latest_earn = _earn_df.dropna(subset=["event_completed"]).drop_duplicates(subset=["event_name", "season"]).sort_values("event_completed").iloc[-1]
+                _earn_label = f"{_latest_earn['event_name']} ({_latest_earn['event_completed'].strftime('%b %d')})"
+                _earn_color = "rgba(100,200,100,0.9)"
+            except Exception:
+                _earn_label = "-"
+                _earn_color = "rgba(120,120,120,0.4)"
+        else:
+            _earn_label = "not loaded"
+            _earn_color = "rgba(200,120,80,0.7)"
+        st.markdown(
+            f"<div style='display:flex;justify-content:space-between;align-items:center;"
+            f"padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05)'>"
+            f"<span style='font-size:13px;font-weight:600;color:rgba(210,210,210,0.85)'>Earnings through</span>"
+            f"<span style='font-size:11px;color:{_earn_color};text-align:right'>{_earn_label}</span>"
+            f"</div>",
+            unsafe_allow_html=True,
+        )
 
     # ── Field status ──────────────────────────────────────────────────────────
     # Determine current/next week event_ids from the schedule (not the stale JSON keys)
@@ -1604,10 +1294,10 @@ with st.sidebar:
     st.divider()
     use_adjusted_sg = st.toggle(
         "Field-Adjusted SG",
-        value=False,
+        value=True,
         key="use_adjusted_sg",
         help=(
-            "Adjusts all SG metrics for field strength across tours. "
+            "Adjusts all SG metrics for field strength across tours (used by every tab, including Leagues). "
             "Rounds from PGA, DP World, and LIV are weighted by the quality of the field played, "
             "anchored to a typical PGA Tour event. "
             "Useful for comparing players across tours on a level scale."
@@ -1617,17 +1307,18 @@ with st.sidebar:
         decay_lambda = st.slider(
             "Recency decay",
             min_value=0.00,
-            max_value=0.10,
-            value=0.03,
+            max_value=0.20,
+            value=0.07,
             step=0.01,
             key="sg_decay_lambda",
             help=(
                 "How fast older rounds lose influence on the field-quality estimate. "
-                "0 = equal weight all time  |  0.03 = half-life ~23 rounds (default)  |  0.10 = half-life ~7 rounds"
+                "0.07 = half-life ~10 rounds (default). Point-in-time backtest, 80 events 2025-26: "
+                "field adjustment lifts skill-vs-result correlation 0.291 -> 0.326; any decay 0-0.15 is within noise."
             ),
         )
     else:
-        decay_lambda = 0.03  # unused but keeps the cached call consistent
+        decay_lambda = 0.07  # unused but keeps the cached call consistent
 
 
 sched_row = selected_row
@@ -1641,7 +1332,7 @@ else:
 
 if event_id is None:
     st.markdown(
-        "<div style=’background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);"
+        "<div style=’background:rgba(13,20,36,0.85);border:1px solid rgba(56,189,248,0.14);"
         "border-radius:12px;padding:32px 24px;text-align:center;margin-top:40px’>"
         "<div style=’font-size:18px;font-weight:700;color:rgba(200,200,200,0.7);margin-bottom:8px’>"
         "No event data yet</div>"
@@ -1685,18 +1376,22 @@ if event_id is not None:
                 field_ids = field_ev["dg_id"].astype(int).tolist()
                 break
 
+    # Ensure close_odds column exists so the CSV odds fallback can populate it
+    if not field_ev.empty and "close_odds" not in field_ev.columns:
+        field_ev["close_odds"] = pd.NA
+
     # Synthetic field fallback for future events with no real field data yet
     if not field_ids and schedule is not None and not schedule.empty:
         try:
-            _MAJOR_IDS = {14, 26, 33, 100}
-            _SIG_IDS   = {5, 7, 9, 11, 12, 23, 34, 480, 541}
+            _MAJOR_IDS = _cfg.MAJOR_IDS
+            _SIG_IDS   = _cfg.SIG_IDS
             _sched_row = schedule[
                 pd.to_numeric(schedule.get("event_id", pd.Series(dtype=float)), errors="coerce") == int(event_id)
             ].head(1)
             _etype = str(_sched_row["event_type"].iloc[0]).upper() if not _sched_row.empty and "event_type" in _sched_row.columns else "REGULAR"
 
             _rdf = pd.read_csv(
-                INUSE_DIR / "combined_roundlevel_2024_present.csv",
+                _cfg.ROUNDS_LIGHT_PATH,
                 usecols=["dg_id", "player_name", "tour", "event_id", "round_date"],
                 low_memory=False,
             )
@@ -1774,56 +1469,7 @@ if event_id is not None:
 
 only_in_field = bool(field_ids)  # default True when field is available, else show full universe
 
-f_univ = fields.copy()
-
-for c in ["year", "event_id", "dg_id"]:
-    if c in f_univ.columns:
-        f_univ[c] = pd.to_numeric(f_univ[c], errors="coerce")
-
-if "player_name" in f_univ.columns:
-    f_univ["player_name"] = f_univ["player_name"].astype(str)
-
-f_univ = f_univ.dropna(subset=["dg_id", "year"]).copy()
-f_univ["dg_id"] = f_univ["dg_id"].astype(int)
-f_univ["year"] = f_univ["year"].astype(int)
-
-starts_2025 = (
-    f_univ[f_univ["year"] == 2025]
-    .dropna(subset=["event_id"])
-    .drop_duplicates(subset=["dg_id", "event_id"])
-    .groupby("dg_id")["event_id"]
-    .size()
-    .rename("starts_2025")
-    .reset_index()
-)
-
-ids_2025_4plus = set(starts_2025.loc[starts_2025["starts_2025"] >= 4, "dg_id"].astype(int).tolist())
-# Exclude DP World Tour events (IDs >= 10000, e.g. 2026105) - only PGA/LIV events have small IDs
-ids_2026_all   = set(
-    f_univ.loc[
-        (f_univ["year"] == 2026) & (f_univ["event_id"].fillna(0).astype(int) < 10000),
-        "dg_id"
-    ].astype(int).unique().tolist()
-)
-
-universe_ids = sorted(ids_2026_all | ids_2025_4plus)
-
-name_pool = f_univ[f_univ["dg_id"].isin(universe_ids)].copy()
-name_pool["is_2026"] = (name_pool["year"] == 2026).astype(int)
-name_pool = name_pool.sort_values(["dg_id", "is_2026", "year"], ascending=[True, False, False])
-
-universe = name_pool.drop_duplicates(subset=["dg_id"], keep="first")[["dg_id", "player_name"]].copy()
-
-# Fill blank player_name from rounds_df (covers players missing from Fields.xlsx)
-if "player_name" in rounds_df.columns:
-    _rnd_names = (
-        rounds_df.dropna(subset=["player_name"])
-        .assign(_pn=lambda d: d["player_name"].astype(str).str.strip())
-        .query("_pn != '' and _pn != 'nan' and _pn != 'None'")
-        .groupby("dg_id")["_pn"].first()
-    )
-    _blank = universe["player_name"].isna() | universe["player_name"].astype(str).str.strip().isin(["", "nan", "None"])
-    universe.loc[_blank, "player_name"] = universe.loc[_blank, "dg_id"].map(_rnd_names)
+universe_ids, universe = build_universe(fields, rounds_df, _cfg.SEASON_YEAR, _cfg.UNIVERSE_MIN_STARTS, version=_cfg.data_version())
 
 if only_in_field:
     base_ids = field_ids
@@ -1836,7 +1482,7 @@ base = universe[universe["dg_id"].isin(base_ids)].copy()
 with st.spinner("Computing rolling stats (L40/L24/L12) from round-level data..."):
     if use_adjusted_sg:
         # Compute or retrieve cached field-adjusted rounds
-        _adj_rounds = get_adjusted_rounds(rounds_df, decay_lambda=decay_lambda)
+        _adj_rounds = get_adjusted_rounds(rounds_df, decay_lambda=decay_lambda, version=_cfg.data_version())
         # Replace raw sg_* columns with adj_sg_* so every consumer is unaware of the swap
         _adj_sg_cols = {c: c.replace("adj_sg_", "sg_") for c in _adj_rounds.columns if c.startswith("adj_sg_")}
         _sg_originals = list(_adj_sg_cols.values())  # e.g. ["sg_total", "sg_putt", ...]
@@ -1846,19 +1492,19 @@ with st.spinner("Computing rolling stats (L40/L24/L12) from round-level data..."
             .rename(columns=_adj_sg_cols)
         )
         rolling = compute_rolling_stats(
-            rounds_df=active_rounds_df, as_of_date=cutoff, dg_ids=base_ids,
-            windows=(40, 24, 12), all_tours=True,
+            active_rounds_df, as_of_date=cutoff, dg_ids=base_ids,
+            windows=(40, 24, 12), all_tours=True, version=_cfg.data_version(),
         )
     else:
         active_rounds_df = rounds_df
-        rolling = compute_rolling_stats(rounds_df=rounds_df, as_of_date=cutoff, dg_ids=base_ids, windows=(40, 24, 12))
+        rolling = compute_rolling_stats(rounds_df, as_of_date=cutoff, dg_ids=base_ids, windows=(40, 24, 12), version=_cfg.data_version())
 for w in (12, 24, 40):
     b = f"birdies_L{w}"
     e = f"eagles_or_better_L{w}"
     if b in rolling.columns and e in rolling.columns:
         rolling[f"birdies_or_better_L{w}"] = rolling[b].fillna(0) + rolling[e].fillna(0)
 
-finishes = load_finishes()
+finishes = load_finishes(version=_cfg.data_version())
 ytd = compute_ytd_from_finishes(finishes, year=SEASON_YEAR)
 
 out = base.merge(rolling, on="dg_id", how="left") \
@@ -1947,22 +1593,18 @@ summary_top = summary_top.reset_index(drop=True)
 # Load this week's and next week's field files
 _this_week_field_path = INUSE_DIR / "this_week_field.csv"
 _next_week_field_path = INUSE_DIR / "next_week_field.csv"
-_this_week_field_df = pd.read_csv(_this_week_field_path) if _this_week_field_path.exists() else None
-_next_week_field_df = pd.read_csv(_next_week_field_path) if _next_week_field_path.exists() else None
+_this_week_field_df, _next_week_field_df = load_week_fields(version=_cfg.data_version())
 
-# Fill NaN player_name in field files from rounds_df - no player should ever show as NaN
-_field_name_lookup = _rnd_name_map.set_index("dg_id")["player_name"] if "_rnd_name_map" in dir() else None
+# Fill NaN player_name in field files from all_players
+_field_name_lookup = all_players.dropna(subset=["dg_id", "player_name"]).set_index("dg_id")["player_name"]
 for _fdf in [_this_week_field_df, _next_week_field_df]:
-    if _fdf is not None and "player_name" in _fdf.columns and _field_name_lookup is not None:
+    if _fdf is not None and "player_name" in _fdf.columns:
         _fdf["dg_id"] = pd.to_numeric(_fdf["dg_id"], errors="coerce")
         _fblank = _fdf["player_name"].isna() | _fdf["player_name"].astype(str).str.strip().isin(["", "nan", "None"])
         _fdf.loc[_fblank, "player_name"] = _fdf.loc[_fblank, "dg_id"].map(_field_name_lookup)
-_live_active = is_tournament_live(_this_week_field_df) if _this_week_field_df is not None else False
 
-# Determine which field file matches the selected event (for tee times / weather)
+# Determine which field file matches the selected event (for tee times)
 def _field_df_for_event(eid):
-    """Return the field DataFrame whose event_id matches eid.
-    Prefer this_week over next_week when both match - it has current tee times."""
     candidates = []
     for fdf in [_next_week_field_df, _this_week_field_df]:
         if fdf is None or fdf.empty:
@@ -1976,47 +1618,32 @@ def _field_df_for_event(eid):
     return _this_week_field_df
 
 def _field_path_for_event(eid):
-    """Return the CSV path whose event_id matches eid.
-    Prefer this_week over next_week when both match the same event -
-    this_week is refreshed more frequently and has current tee times."""
     candidates = []
     for path, fdf in [(_next_week_field_path, _next_week_field_df), (_this_week_field_path, _this_week_field_df)]:
         if fdf is None or fdf.empty:
             continue
         ids = pd.to_numeric(fdf["event_id"], errors="coerce").dropna().astype(int).unique()
         if eid in ids:
-            # Count how many r1_teetime values are non-null - more = better
             tee_count = fdf["r1_teetime"].notna().sum() if "r1_teetime" in fdf.columns else 0
             candidates.append((tee_count, str(path)))
     if candidates:
         return max(candidates, key=lambda x: x[0])[1]
     return str(_this_week_field_path)
 
-# Also check schedule directly - keeps Live visible even if field file has rolled over to next week
-if not _live_active:
-    _now_check = pd.Timestamp.now()
-    for _, _sr in schedule_df.iterrows():
-        _sd = pd.to_datetime(_sr.get("start_date"), errors="coerce")
-        if pd.notna(_sd) and _sd <= _now_check <= _sd + pd.Timedelta(days=4):
-            _live_active = True
-            break
-
-_live_label = "🔴 Live" if _live_active else "⚫ Live"
-
-_OAD_GT_AVAILABLE   = (Path(__file__).parent / "oad_game_theory_tab.py").exists()
+_OAD_GT_AVAILABLE  = (Path(__file__).parent / "oad_game_theory_tab.py").exists()
 _OAD_SOLO_AVAILABLE = (Path(__file__).parent / "oad_solo_tab.py").exists()
+_OAD_RENDER_AVAILABLE = (Path(__file__).parent / "oad_render.py").exists()
+_LEAGUES_AVAILABLE = _OAD_RENDER_AVAILABLE or _OAD_GT_AVAILABLE or _OAD_SOLO_AVAILABLE
 
 TAB_NAMES = [
+    "Command",
     "Overview",
     "Field",
     "Model",
     "Course",
     "Approach",
-    "H2H",
     "Deep Dive",
-    _live_label,
-    "Archive",
-] + (["3.5k"] if _OAD_GT_AVAILABLE else []) + (["1k"] if _OAD_SOLO_AVAILABLE else []) + ["Guide"]
+] + (["Leagues"] if _LEAGUES_AVAILABLE else []) + ["Tracking", "Data"]
 
 # Handle ?nav_dd=<dg_id> query param - clicking a player name/photo anywhere in the
 # app sets this param; we intercept it here, clear it, and navigate to Deep Dive.
@@ -2036,13 +1663,12 @@ if "_pending_tab" in st.session_state:
         st.session_state.active_tab = _pending
 
 if "active_tab" not in st.session_state or st.session_state.active_tab not in TAB_NAMES:
-    st.session_state.active_tab = "Overview"
+    st.session_state.active_tab = "Command"
 
 
 active_tab = st.segmented_control(
     "",
     TAB_NAMES,
-    default=st.session_state.active_tab,
     key="active_tab",
 )
 
@@ -2084,8 +1710,299 @@ if _ctx_name:
     )
 # ─────────────────────────────────────────────────────────────────────────────
 
-if event_id is None and active_tab not in {"Archive", "Guide", _live_label}:
+if event_id is None and active_tab not in {"Leagues"}:
     st.stop()
+
+# ── Load course fit weights once; inject empirical row if course missing ──────
+_course_fit_df = pd.read_csv(COURSE_FIT_PATH) if COURSE_FIT_PATH.exists() else None
+if _course_fit_df is not None and course_num is not None:
+    _cn_series = pd.to_numeric(_course_fit_df["course_num"], errors="coerce")
+    if not (_cn_series == int(course_num)).any():
+        # Course not in ML file — build empirical row from round correlations
+        _emp_rounds = rounds_df[pd.to_numeric(rounds_df.get("course_num", pd.Series()), errors="coerce") == int(course_num)].copy()
+        if not _emp_rounds.empty and "finish_num" in _emp_rounds.columns:
+            _stat_map = {
+                "driving_dist": ("beta_dist_shrunk", "imp_dist"),
+                "driving_acc":  ("beta_acc_shrunk",  "imp_acc"),
+                "sg_app":       ("beta_app_shrunk",   "imp_app"),
+                "sg_arg":       ("beta_arg_shrunk",   "imp_arg"),
+                "sg_putt":      ("beta_putt_shrunk",  "imp_putt"),
+            }
+            _corr = {}
+            for _sc, (_bk, _ik) in _stat_map.items():
+                if _sc in _emp_rounds.columns:
+                    _v = pd.to_numeric(_emp_rounds[_sc], errors="coerce")
+                    _f = pd.to_numeric(_emp_rounds["finish_num"], errors="coerce")
+                    _m = _v.notna() & _f.notna()
+                    if _m.sum() >= 2:
+                        # Negative correlation: higher stat → lower finish → better
+                        # Use negative so beta × z gives a positive contribution for good players
+                        _corr[_sc] = -float(_v[_m].corr(_f[_m]))
+            if _corr:
+                _tot = sum(abs(v) for v in _corr.values()) or 1
+                _ename = _emp_rounds["event_name"].iloc[0] if "event_name" in _emp_rounds.columns else f"Course {course_num}"
+                _emp_row = {"course_num": int(course_num), "course_name": _ename, "status": "empirical",
+                            "n_player_events": len(_emp_rounds), "predictability_pct": 0, "randomness_pct": 1}
+                for _sc, (_bk, _ik) in _stat_map.items():
+                    _val = _corr.get(_sc, 0.0)
+                    _emp_row[_bk] = _val
+                    _emp_row[_ik] = abs(_val) / _tot
+                _course_fit_df = pd.concat([_course_fit_df, pd.DataFrame([_emp_row])], ignore_index=True)
+
+# ── Leagues tab ───────────────────────────────────────────────────────────────
+
+def _render_leagues_tab(rounds_df_arg, field_ids_arg, selected_row_arg, schedule_df_arg):
+    """Leagues tab: dynamically loads leagues from oad_leagues.json."""
+    from oad_league_engine import load_leagues
+
+    _OAD_DIR      = DATA_ROOT / "OAD"
+    _LEAGUES_JSON = _OAD_DIR / "oad_leagues.json"
+
+    # Build sub-tab list from config
+    _leagues = load_leagues()
+    _board_available = (Path(__file__).parent / "oad_board_tab.py").exists()
+    _sub_tabs = [lg.name for lg in _leagues] + (["OAD Board"] if _board_available else []) + ["Setup"]
+
+    if not _sub_tabs:
+        st.warning("No leagues configured. Edit Data/OAD/oad_leagues.json")
+        return
+
+    _active_lg = st.segmented_control("", _sub_tabs, default=_sub_tabs[0], key="leagues_subtab")
+
+    if _active_lg == "Setup":
+        _render_league_setup(_OAD_DIR, _LEAGUES_JSON, schedule_df_arg)
+        return
+
+    if _active_lg == "OAD Board":
+        from oad_board_tab import render_oad_board_tab
+        render_oad_board_tab(selected_row=selected_row_arg)
+        return
+
+    # Route to the selected league
+    _cfg = next((lg for lg in _leagues if lg.name == _active_lg), None)
+    if _cfg is None:
+        st.error(f"League '{_active_lg}' not found in config.")
+        return
+
+    if _OAD_RENDER_AVAILABLE:
+        from oad_render import render_oad_league
+        render_oad_league(_cfg)
+    elif _OAD_GT_AVAILABLE:
+        from oad_game_theory_tab import render_oad_game_theory_tab
+        _ef_scores_lg = None
+        if field_ids_arg:
+            from sg_production_tab import get_field_ef_scores
+            _ef_scores_lg = get_field_ef_scores(rounds_df_arg, field_ids_arg)
+        render_oad_game_theory_tab(selected_row=selected_row_arg, ef_scores=_ef_scores_lg)
+
+
+def _render_league_setup(oad_dir: Path, leagues_json: Path, schedule_df_arg: pd.DataFrame):
+    """League setup form — add/update leagues and configure per-event purse overrides."""
+    import json as _ljson
+    from oad_league_engine import load_leagues, LeagueConfig
+
+    st.markdown("### League Setup")
+
+    # ── Instructions ─────────────────────────────────────────────────────────
+    with st.expander("How to add a new league / import files", expanded=False):
+        st.markdown(f"""
+**Data/OAD/oad_leagues.json** — master config for all leagues.
+Each league block looks like:
+```json
+{{
+  "id": "my_league",
+  "name": "My League Name",
+  "our_username": "yourusername",
+  "n_teams": 49,
+  "cutline": 10,
+  "major_scaling": false,
+  "mc_penalty": 0,
+  "money_line_start": 1,
+  "payout_depth": 10,
+  "scoreboard_csv": "Data/OAD/my_league/scoreboard.csv",
+  "usage_csv": "Data/OAD/my_league/usage.csv",
+  "event_purse_overrides": {{}}
+}}
+```
+
+**Adding files:**
+- Drop `scoreboard.csv` and `usage.csv` into `Data/OAD/<league_id>/`
+- Or upload them via this form — they are saved there automatically
+
+**Running:**
+- `streamlit run Scripts/Stats.py` — all leagues appear in the Leagues tab
+- The 1k sub-tab reads `solo_OaD.csv` and `OAD_events/*.csv`
+- The 3.5k sub-tab reads the same `OAD_events/` picks
+        """)
+
+    # ── Edit/create selector ──────────────────────────────────────────────────
+    _leagues = load_leagues(include_inactive=True)
+    _league_names = ["— New League —"] + [lg.name + ("" if lg.active else " (inactive)") for lg in _leagues]
+    _edit_target  = st.selectbox("Edit existing or create new", _league_names, key="ls_target")
+    _current_lg   = next((lg for lg in _leagues if _edit_target in (lg.name, lg.name + " (inactive)")), None)
+
+    # ── Main form ─────────────────────────────────────────────────────────────
+    with st.form("league_setup_form"):
+        col1, col2 = st.columns(2)
+        with col1:
+            new_id      = st.text_input("League ID (slug, no spaces)",  value=_current_lg.id          if _current_lg else "")
+            new_name    = st.text_input("League Name",                   value=_current_lg.name        if _current_lg else "")
+            our_user    = st.text_input("Our Username",                  value=_current_lg.our_username if _current_lg else "")
+            n_teams     = st.number_input("# Teams",  min_value=1,       value=_current_lg.n_teams or 49 if _current_lg else 49)
+            cutline     = st.number_input("Cutline (pay to Nth place)",  value=_current_lg.cutline     if _current_lg else 10, min_value=1)
+        with col2:
+            major_scaling    = st.checkbox("Major scaling",             value=_current_lg.major_scaling    if _current_lg else False)
+            mc_penalty       = st.number_input("MC Penalty ($)",        value=_current_lg.mc_penalty       if _current_lg else 0)
+            money_line_start = st.number_input("Money line starts at",  value=_current_lg.money_line_start if _current_lg else 1,  min_value=1)
+            payout_depth     = st.number_input("Payout depth",          value=_current_lg.payout_depth     if _current_lg else 10, min_value=1)
+
+        sb_file    = st.file_uploader("Scoreboard CSV",    type="csv", key="ls_sb_upload")
+        usage_file = st.file_uploader("Usage / Picks CSV", type="csv", key="ls_usage_upload")
+        submitted  = st.form_submit_button("Save League", type="primary")
+
+    if submitted:
+        if not new_id or not new_name:
+            st.error("League ID and Name are required.")
+            return
+        new_id = new_id.strip().lower().replace(" ", "_")
+        league_dir = oad_dir / new_id
+        league_dir.mkdir(parents=True, exist_ok=True)
+
+        sb_path    = str(_current_lg.scoreboard_csv) if _current_lg and _current_lg.scoreboard_csv else None
+        usage_path = str(_current_lg.usage_csv)      if _current_lg and _current_lg.usage_csv      else None
+        if sb_file:
+            sb_path = str(oad_dir / new_id / "scoreboard.csv")
+            (oad_dir / new_id / "scoreboard.csv").write_bytes(sb_file.read())
+            st.success("Scoreboard saved.")
+        if usage_file:
+            usage_path = str(oad_dir / new_id / "usage.csv")
+            (oad_dir / new_id / "usage.csv").write_bytes(usage_file.read())
+            st.success("Usage CSV saved.")
+
+        # Preserve existing purse overrides when editing
+        _existing_overrides = {}
+        if _current_lg and hasattr(_current_lg, "event_purse_overrides") and _current_lg.event_purse_overrides:
+            _existing_overrides = _current_lg.event_purse_overrides or {}
+
+        _existing_raw: dict = {"leagues": []}
+        if leagues_json.exists():
+            try:
+                _existing_raw = _ljson.loads(leagues_json.read_text())
+            except Exception:
+                pass
+
+        new_entry = {
+            "id":                   new_id,
+            "name":                 new_name,
+            "our_username":         our_user,
+            "our_display":          our_user,
+            "league_size":          int(n_teams),
+            "n_teams":              int(n_teams),
+            "cutline":              int(cutline),
+            "major_scaling":        bool(major_scaling),
+            "mc_penalty":           int(mc_penalty),
+            "money_line_start":     int(money_line_start),
+            "payout_depth":         int(payout_depth),
+            "data_format":          "flat_csv",
+            "winner_share_col":     "earnings",
+            "scoreboard_csv":       sb_path,
+            "usage_csv":            usage_path,
+            "event_purse_overrides": _existing_overrides,
+        }
+        _existing_raw["leagues"] = [
+            lg for lg in _existing_raw.get("leagues", []) if lg.get("id") != new_id
+        ]
+        _existing_raw["leagues"].append(new_entry)
+        leagues_json.write_text(_ljson.dumps(_existing_raw, indent=2))
+        st.success(f"League **{new_name}** saved. Reload the page to see it in the selector.")
+
+    # ── Per-event purse overrides ─────────────────────────────────────────────
+    if _current_lg is not None:
+        st.divider()
+        st.markdown(f"#### Event Purse Overrides — {_current_lg.name}")
+        st.caption(
+            "Set a custom winner share for specific events in this league. "
+            "Overrides the default purse from the schedule. "
+            "Leave blank to use the schedule value."
+        )
+
+        # Build event picker from schedule
+        _sched_events = schedule_df_arg.copy() if schedule_df_arg is not None and not schedule_df_arg.empty else pd.DataFrame()
+        if not _sched_events.empty and "event_name" in _sched_events.columns and "event_id" in _sched_events.columns:
+            _sched_events["event_id"] = pd.to_numeric(_sched_events["event_id"], errors="coerce")
+            _sched_events = _sched_events.dropna(subset=["event_id"])
+            _sched_events["event_id"] = _sched_events["event_id"].astype(int)
+            _ev_opts = {
+                f"{row['event_name']} (id={row['event_id']})": row["event_id"]
+                for _, row in _sched_events.iterrows()
+            }
+
+            _existing_overrides_disp = {}
+            if hasattr(_current_lg, "event_purse_overrides") and _current_lg.event_purse_overrides:
+                _existing_overrides_disp = {str(k): v for k, v in (_current_lg.event_purse_overrides or {}).items()}
+
+            # Show existing overrides as an editable table
+            if _existing_overrides_disp:
+                st.markdown("**Current overrides:**")
+                _rows = []
+                for eid_str, purse in _existing_overrides_disp.items():
+                    _matched = _sched_events[_sched_events["event_id"] == int(eid_str)]
+                    _ev_name = _matched.iloc[0]["event_name"] if not _matched.empty else f"Event {eid_str}"
+                    _rows.append({"event_id": eid_str, "event_name": _ev_name, "winner_share": purse})
+                _ov_df = pd.DataFrame(_rows)
+                st.dataframe(_ov_df, use_container_width=True, hide_index=True)
+
+            # Add/update override
+            with st.form(f"purse_override_form_{_current_lg.id}"):
+                _sel_ev_label = st.selectbox("Event", list(_ev_opts.keys()), key="ls_purse_event")
+                _override_purse = st.number_input(
+                    "Winner share ($)", min_value=0, value=5_000_000, step=100_000,
+                    help="e.g. 3500000 for $3.5M"
+                )
+                _remove_override = st.checkbox("Remove this event's override instead of setting it")
+                _ov_submitted = st.form_submit_button("Apply Override")
+
+            if _ov_submitted:
+                _sel_eid = str(_ev_opts[_sel_ev_label])
+                _existing_raw2: dict = {"leagues": []}
+                if leagues_json.exists():
+                    try:
+                        _existing_raw2 = _ljson.loads(leagues_json.read_text())
+                    except Exception:
+                        pass
+                for _lg_entry in _existing_raw2.get("leagues", []):
+                    if _lg_entry.get("id") == _current_lg.id:
+                        _overrides = _lg_entry.get("event_purse_overrides", {})
+                        if _remove_override:
+                            _overrides.pop(_sel_eid, None)
+                            st.success(f"Removed override for {_sel_ev_label}")
+                        else:
+                            _overrides[_sel_eid] = int(_override_purse)
+                            st.success(f"Set winner share for {_sel_ev_label} → ${_override_purse:,}")
+                        _lg_entry["event_purse_overrides"] = _overrides
+                        break
+                leagues_json.write_text(_ljson.dumps(_existing_raw2, indent=2))
+        else:
+            st.info("Schedule not loaded — cannot pick events for purse overrides.")
+
+    # ── Delete league ─────────────────────────────────────────────────────────
+    if _current_lg is not None:
+        st.divider()
+        with st.expander("Danger zone — remove this league", expanded=False):
+            if st.button(f"Delete '{_current_lg.name}'", type="secondary"):
+                _raw3: dict = {"leagues": []}
+                if leagues_json.exists():
+                    try:
+                        _raw3 = _ljson.loads(leagues_json.read_text())
+                    except Exception:
+                        pass
+                _raw3["leagues"] = [
+                    lg for lg in _raw3.get("leagues", []) if lg.get("id") != _current_lg.id
+                ]
+                leagues_json.write_text(_ljson.dumps(_raw3, indent=2))
+                st.success(f"League '{_current_lg.name}' deleted.")
+                st.rerun()
+
 
 if active_tab == "Field":
     render_production_sg_tab(
@@ -2098,12 +2015,19 @@ if active_tab == "Field":
         field_df=_field_df_for_event(event_id) if event_id is not None else _this_week_field_df,
         event_id=event_id,
         cutoff_dt=cutoff,
-        course_fit_df=pd.read_csv(COURSE_FIT_PATH) if COURSE_FIT_PATH.exists() else None,
+        course_fit_df=_course_fit_df,
         course_num=course_num_val if pd.notna(course_num_val) else None,
     )
 
 elif active_tab == "Course":
     _cn = st.session_state.get("selected_course_num")
+    st.markdown("<div class='sec-head'>Course Intel - What Wins Here</div>", unsafe_allow_html=True)
+    try:
+        from course_intel_tab import render_course_intel
+        render_course_intel(_cn, active_rounds_df, field_ids, cutoff, key="course_tab_ci")
+    except Exception as _ci_err:
+        st.caption(f"Course Intel unavailable: {_ci_err}")
+    st.markdown("<div class='sec-head'>Course History</div>", unsafe_allow_html=True)
     _extra_cns = []
     if _cn is not None:
         _cn_int = int(_cn)
@@ -2136,25 +2060,6 @@ elif active_tab == "Approach":
         all_players=all_players,
     )
 
-elif active_tab == "H2H":
-    render_h2h_visual_tab(
-        summary_top=summary_top,
-        rounds_df=active_rounds_df,
-        cutoff_dt=get_pre_event_cutoff_date(sched, int(event_id)) if event_id else None,
-        all_players=all_players,
-        ID_TO_IMG=ID_TO_IMG,
-        NAME_TO_IMG=NAME_TO_IMG,
-        render_player_hero=render_player_hero,
-        build_last_n_events_table=build_last_n_events_table,
-        _last_n_rounds_pre_event=_last_n_rounds_pre_event,
-        course_fit_df=pd.read_csv(COURSE_FIT_PATH) if COURSE_FIT_PATH.exists() else None,
-        course_num=st.session_state.get("selected_course_num"),
-        approach_skill_df=load_approach_skill(INUSE_DIR / "approach_skill_all_periods.csv"),
-        schedule_df=schedule_df,
-        event_id=event_id,
-        greens_ref_path=str(INUSE_DIR / "course_greens_reference.csv"),
-    )
-
 elif active_tab == "Deep Dive":
     from player_deep_dive_tab import render_player_deep_dive_tab
     render_player_deep_dive_tab(
@@ -2172,7 +2077,7 @@ elif active_tab == "Deep Dive":
         show_headshot_cropped_card=show_headshot_cropped_card,
         heat_table=heat_table,
         ytd=ytd,
-        course_fit_df=pd.read_csv(COURSE_FIT_PATH) if COURSE_FIT_PATH.exists() else None,
+        course_fit_df=_course_fit_df,
         course_num=st.session_state.get("selected_course_num"),
         approach_skill_df=load_approach_skill(APPROACH_SKILL_PATH),
         field_ids=field_ids,
@@ -2182,36 +2087,30 @@ elif active_tab == "Deep Dive":
         greens_ref_path=str(INUSE_DIR / "course_greens_reference.csv"),
     )
 
-elif active_tab == "Archive":
-    from event_browser_tab import render_event_browser_tab
-    render_event_browser_tab(
-        rounds_df=active_rounds_df,
-        ID_TO_IMG=ID_TO_IMG,
-        NAME_TO_IMG=NAME_TO_IMG,
-    )
-
-elif active_tab == "Guide":
-    render_documentation_tab()
-
-elif active_tab == "3.5k" and _OAD_GT_AVAILABLE:
-    from oad_game_theory_tab import render_oad_game_theory_tab
-    render_oad_game_theory_tab(selected_row=selected_row)
-
-elif active_tab == "1k" and _OAD_SOLO_AVAILABLE:
-    from oad_solo_tab import render_oad_solo_tab
-    render_oad_solo_tab(selected_row=selected_row)
-
-# elif active_tab == "Model":
-#     render_elite_finish_tab(rounds_df=rounds_df, fields_df=fields_df, event_id=event_id)
-
 elif active_tab == "Model":
-    from sg_production_tab import render_elite_finish_analysis
-    render_elite_finish_analysis(
-        rounds_df=active_rounds_df,
+    import lite_model as _lm
+    _lm.render({
+        "field_ids":    field_ids,
+        "all_players":  all_players,
+        "event_id":     event_id,
+        "cutoff":       cutoff,
+        "course_num":   course_num_val if pd.notna(course_num_val) else None,
+        "field_ev":     field_ev,
+        "data_version": _cfg.data_version(),
+        "selected_row": selected_row,
+    })
+
+elif active_tab == "Command":
+    from command_center_tab import render_command_center
+    render_command_center(
+        selected_row=selected_row,
+        event_id=event_id,
+        course_num=course_num,
+        cutoff=cutoff,
         field_ids=field_ids,
-        all_players=all_players,
-        cutoff_dt=cutoff,
-        summary_top=summary_top,
+        rounds_df=active_rounds_df,
+        schedule_df=schedule_df,
+        data_version=_cfg.data_version(),
     )
 
 elif active_tab == "Overview":
@@ -2223,7 +2122,7 @@ elif active_tab == "Overview":
         event_id=event_id,
         course_num=course_num,
         cutoff_dt=cutoff,
-        course_fit_df=pd.read_csv(COURSE_FIT_PATH) if COURSE_FIT_PATH.exists() else None,
+        course_fit_df=_course_fit_df,
         id_to_img=ID_TO_IMG,
         weather_api_key=st.secrets.get("WEATHER_API_KEY", ""),
         schedule_df=schedule_df,
@@ -2231,19 +2130,13 @@ elif active_tab == "Overview":
         all_players=all_players,
     )
 
-elif active_tab == _live_label:
-    if not _live_active:
-        st.markdown(
-            "<div style='background:rgba(255,180,0,0.08);border:1px solid rgba(255,180,0,0.25);"
-            "border-radius:10px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:12px'>"
-            "<span style='font-size:20px'>⚫</span>"
-            "<div><div style='font-size:13px;font-weight:700;color:rgba(255,200,80,0.9)'>No active tournament</div>"
-            "<div style='font-size:12px;color:rgba(180,180,180,0.6);margin-top:2px'>"
-            "Showing last available live data. Once R4 results are finalized they will appear in Event Archive.</div>"
-            "</div></div>",
-            unsafe_allow_html=True,
-        )
-    render_live_tab(
-        field_df=_this_week_field_df,  # live tab always uses current week
-        id_to_img=ID_TO_IMG,
-    )
+elif active_tab == "Data":
+    from data_center_tab import render_data_center
+    render_data_center()
+
+elif active_tab == "Tracking":
+    from tracking_tab import render_tracking_tab
+    render_tracking_tab()
+
+elif active_tab == "Leagues" and _LEAGUES_AVAILABLE:
+    _render_leagues_tab(active_rounds_df, field_ids, selected_row, schedule_df)

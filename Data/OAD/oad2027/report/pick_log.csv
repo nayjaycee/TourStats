@@ -1,92 +1,92 @@
 key,season,league,week,date,event,type,winner,plan_pick,plan_finish,plan_pts,greedy_pick,greedy_finish,greedy_pts,plan_cum,greedy_cum,real_top_pick,real_top_share
 2023|1k|0,2023,1k,1,2023-01-15,Sony Open in Hawaii,REG,Si Woo Kim,Tom Kim,CUT,0,Tom Kim,CUT,0,0,0,,
-2023|1k|1,2023,1k,2,2023-01-22,The American Express,REG,Jon Rahm,Patrick Cantlay,T26,67160,Jon Rahm,1,1656000,67160,1656000,,
-2023|1k|2,2023,1k,3,2023-01-28,Farmers Insurance Open,REG,Max Homa,Taylor Montgomery,T31,56160,Xander Schauffele,T13,177120,123320,1833120,,
-2023|1k|3,2023,1k,4,2023-02-05,AT&T Pebble Beach Pro-Am,SIG,Justin Rose,Viktor Hovland,T13,401961,Matt Fitzpatrick,CUT,0,525281,1833120,,
-2023|1k|4,2023,1k,5,2023-02-12,WM Phoenix Open,REG,Scottie Scheffler,Sungjae Im,T6,313200,Rory McIlroy,T32,52457,838481,1885577,,
-2023|1k|5,2023,1k,6,2023-02-19,The Genesis Invitational,SIG,Jon Rahm,Jon Rahm,1,4000000,Scottie Scheffler,T12,449200,4838481,2334777,,
-2023|1k|6,2023,1k,7,2023-02-26,The Honda Classic,REG,Chris Kirk,Min Woo Lee,T26,73625,Sungjae Im,T42,31879,4912106,2366657,,
-2023|1k|7,2023,1k,8,2023-03-05,Arnold Palmer Invitational presented by Mastercard,SIG,Kurt Kitayama,Scottie Scheffler,T4,814448,Patrick Cantlay,T4,814448,5726554,3181104,,
-2023|1k|8,2023,1k,9,2023-03-12,THE PLAYERS Championship,PLAYERS,Scottie Scheffler,Rory McIlroy,CUT,0,Justin Thomas,T60,55250,5726554,3236354,,
-2023|1k|9,2023,1k,10,2023-03-19,Valspar Championship,REG,Taylor Moore,Matt Fitzpatrick,CUT,0,Sam Burns,6,329875,5726554,3566229,,
-2023|1k|10,2023,1k,11,2023-04-02,Valero Texas Open,REG,Corey Conners,Tyrrell Hatton,CUT,0,Tyrrell Hatton,CUT,0,5726554,3566229,,
-2023|1k|11,2023,1k,12,2023-04-09,Masters Tournament,MAJOR,Jon Rahm,Xander Schauffele,T10,550996,Tony Finau,T26,179374,6277550,3745604,,
-2023|1k|12,2023,1k,13,2023-04-16,RBC Heritage,SIG,Matt Fitzpatrick,Cameron Young,T51,46066,Viktor Hovland,T59,38944,6323616,3784547,,
-2023|1k|13,2023,1k,14,2023-04-30,Mexico Open at Vidanta,REG,Tony Finau,Tony Finau,1,1260000,Wyndham Clark,T24,57050,7583616,3841597,,
-2023|1k|14,2023,1k,15,2023-05-07,Wells Fargo Championship,SIG,Wyndham Clark,Jordan Spieth,CUT,0,Jordan Spieth,CUT,0,7583616,3841597,,
-2023|1k|15,2023,1k,16,2023-05-14,AT&T Byron Nelson,REG,Jason Day,Jason Day,1,1710000,Jason Day,1,1710000,9293616,5551597,,
-2023|1k|16,2023,1k,17,2023-05-21,PGA Championship,MAJOR,Brooks Koepka,Tommy Fleetwood,T18,264809,Cameron Smith,T9,553638,9558425,6105235,,
-2023|1k|17,2023,1k,18,2023-05-28,Charles Schwab Challenge,REG,Emiliano Grillo,Justin Rose,T12,202950,Tommy Fleetwood,CUT,0,9761375,6105235,,
-2023|1k|18,2023,1k,19,2023-06-04,the Memorial Tournament presented by Workday,SIG,Viktor Hovland,Justin Thomas,CUT,0,Corey Conners,CUT,0,9761375,6105235,,
-2023|1k|19,2023,1k,20,2023-06-11,RBC Canadian Open,REG,Nick Taylor,Adrian Meronk,CUT,0,Justin Rose,8,306250,9761375,6411485,,
-2023|1k|20,2023,1k,21,2023-06-18,U.S. Open,MAJOR,Wyndham Clark,Brooks Koepka,T17,337281,Brooks Koepka,T17,337281,10098656,6748766,,
-2023|1k|21,2023,1k,22,2023-06-25,Travelers Championship,SIG,Keegan Bradley,Wyndham Clark,T29,126621,Collin Morikawa,CUT,0,10225277,6748766,,
-2023|1k|22,2023,1k,23,2023-07-02,Rocket Mortgage Classic,REG,Rickie Fowler,Collin Morikawa,T2,890000,Rickie Fowler,1,1800000,11115277,8548766,,
-2023|1k|23,2023,1k,24,2023-07-09,John Deere Classic,REG,Sepp Straka,Russell Henley,T35,41989,Russell Henley,T35,41989,11157265,8590754,,
-2023|1k|24,2023,1k,25,2023-07-16,Genesis Scottish Open,REG,Rory McIlroy,Max Homa,T12,168107,Max Homa,T12,168107,11325373,8758861,,
-2023|1k|25,2023,1k,26,2023-07-23,The Open Championship,MAJOR,Brian Harman,Cameron Smith,T33,80334,Dustin Johnson,CUT,0,11405707,8758861,,
-2023|1k|26,2023,1k,27,2023-07-30,3M Open,REG,Lee Hodges,Hideki Matsuyama,T30,52737,Hideki Matsuyama,T30,52737,11458444,8811598,,
-2023|1k|27,2023,1k,28,2023-08-06,Wyndham Championship,REG,Lucas Glover,Shane Lowry,T51,20315,Shane Lowry,T51,20315,11478759,8831913,,
-2023|1k|28,2023,1k,29,2023-08-13,FedEx St. Jude Championship,PLAYOFF,Lucas Glover,Rickie Fowler,T58,44393,Brian Harman,T31,128157,11523152,8960070,,
-2023|1k|29,2023,1k,30,2023-08-20,BMW Championship,PLAYOFF,Viktor Hovland,Brian Harman,T5,760630,Keegan Bradley,T29,136930,12283782,9097000,,
-2023|3.5k|0,2023,3.5k,1,2023-02-12,WM Phoenix Open,REG,Scottie Scheffler,Tyrrell Hatton,T6,313200,Rory McIlroy,T32,52457,313200,52457,,
-2023|3.5k|1,2023,3.5k,2,2023-02-19,The Genesis Invitational,SIG,Jon Rahm,Jon Rahm,1,4000000,Jon Rahm,1,4000000,4313200,4052457,,
-2023|3.5k|2,2023,3.5k,3,2023-02-26,The Honda Classic,REG,Chris Kirk,Sungjae Im,T42,31879,Sungjae Im,T42,31879,4345079,4084336,,
-2023|3.5k|3,2023,3.5k,4,2023-03-05,Arnold Palmer Invitational presented by Mastercard,SIG,Kurt Kitayama,Patrick Cantlay,T4,814448,Scottie Scheffler,T4,814448,5159527,4898784,,
-2023|3.5k|4,2023,3.5k,5,2023-03-12,THE PLAYERS Championship,PLAYERS,Scottie Scheffler,Rory McIlroy,CUT,-55556,Patrick Cantlay,T19,305556,5103972,5204340,,
-2023|3.5k|5,2023,3.5k,6,2023-03-19,Valspar Championship,REG,Taylor Moore,Matt Fitzpatrick,CUT,-50000,Justin Thomas,T10,203992,5053972,5408332,,
-2023|3.5k|6,2023,3.5k,7,2023-04-02,Valero Texas Open,REG,Corey Conners,Ryan Fox,CUT,-50000,Tyrrell Hatton,CUT,-50000,5003972,5358332,,
-2023|3.5k|7,2023,3.5k,8,2023-04-09,Masters Tournament,MAJOR,Jon Rahm,Scottie Scheffler,T10,612218,Xander Schauffele,T10,612218,5616190,5970550,,
-2023|3.5k|8,2023,3.5k,9,2023-04-16,RBC Heritage,SIG,Matt Fitzpatrick,Cameron Young,T51,46066,Viktor Hovland,T59,38944,5662256,6009493,,
-2023|3.5k|9,2023,3.5k,10,2023-04-30,Mexico Open at Vidanta,REG,Tony Finau,Tony Finau,1,1260000,Tony Finau,1,1260000,6922256,7269493,,
-2023|3.5k|10,2023,3.5k,11,2023-05-07,Wells Fargo Championship,SIG,Wyndham Clark,Jordan Spieth,CUT,-50000,Jordan Spieth,CUT,-50000,6872256,7219493,,
-2023|3.5k|11,2023,3.5k,12,2023-05-14,AT&T Byron Nelson,REG,Jason Day,Jason Day,1,1710000,Jason Day,1,1710000,8582256,8929493,,
-2023|3.5k|12,2023,3.5k,13,2023-05-21,PGA Championship,MAJOR,Brooks Koepka,Xander Schauffele,T18,358819,Cameron Smith,T9,750187,8941075,9679680,,
-2023|3.5k|13,2023,3.5k,14,2023-05-28,Charles Schwab Challenge,REG,Emiliano Grillo,Tommy Fleetwood,CUT,-50000,Tommy Fleetwood,CUT,-50000,8891075,9629680,,
-2023|3.5k|14,2023,3.5k,15,2023-06-04,the Memorial Tournament presented by Workday,SIG,Viktor Hovland,Justin Thomas,CUT,-50000,Matt Fitzpatrick,T9,551901,8841075,10181582,,
-2023|3.5k|15,2023,3.5k,16,2023-06-11,RBC Canadian Open,REG,Nick Taylor,Justin Rose,8,306250,Justin Rose,8,306250,9147325,10487832,,
-2023|3.5k|16,2023,3.5k,17,2023-06-18,U.S. Open,MAJOR,Wyndham Clark,Brooks Koepka,T17,392187,Brooks Koepka,T17,392187,9539512,10880018,,
-2023|3.5k|17,2023,3.5k,18,2023-06-25,Travelers Championship,SIG,Keegan Bradley,Wyndham Clark,T29,126621,Collin Morikawa,CUT,-50000,9666133,10830018,,
-2023|3.5k|18,2023,3.5k,19,2023-07-02,Rocket Mortgage Classic,REG,Rickie Fowler,Rickie Fowler,1,1800000,Rickie Fowler,1,1800000,11466133,12630018,,
-2023|3.5k|19,2023,3.5k,20,2023-07-09,John Deere Classic,REG,Sepp Straka,Russell Henley,T35,41989,Russell Henley,T35,41989,11508122,12672007,,
-2023|3.5k|20,2023,3.5k,21,2023-07-16,Genesis Scottish Open,REG,Rory McIlroy,Max Homa,T12,168107,Max Homa,T12,168107,11676229,12840114,,
-2023|3.5k|21,2023,3.5k,22,2023-07-23,The Open Championship,MAJOR,Brian Harman,Cameron Smith,T33,131265,Dustin Johnson,CUT,-81699,11807494,12758415,,
-2023|3.5k|22,2023,3.5k,23,2023-07-30,3M Open,REG,Lee Hodges,Hideki Matsuyama,T30,52737,Hideki Matsuyama,T30,52737,11860231,12811152,,
-2023|3.5k|23,2023,3.5k,24,2023-08-06,Wyndham Championship,REG,Lucas Glover,Shane Lowry,T51,20315,Shane Lowry,T51,20315,11880546,12831467,,
-2023|3.5k|24,2023,3.5k,25,2023-08-13,FedEx St. Jude Championship,PLAYOFF,Lucas Glover,Collin Morikawa,T13,393960,Wyndham Clark,T66,40816,12274506,12872283,,
-2023|3.5k|25,2023,3.5k,26,2023-08-20,BMW Championship,PLAYOFF,Viktor Hovland,Brian Harman,T5,760630,Brian Harman,T5,760630,13035136,13632913,,
-2023|3.5k|26,2023,3.5k,27,2023-08-27,TOUR Championship,TC,Viktor Hovland,Viktor Hovland,1,5000000,Tom Kim,T20,215000,18035136,13847913,,
-2024|1k|0,2024,1k,1,2024-01-14,Sony Open in Hawaii,REG,Grayson Murray,Eric Cole,T13,167895,Tyrrell Hatton,T13,167895,167895,167895,,
-2024|1k|1,2024,1k,2,2024-01-21,The American Express,REG,Nick Dunlap,Justin Thomas,T3,487600,Scottie Scheffler,T17,135700,655495,303595,,
-2024|1k|2,2024,1k,3,2024-01-27,Farmers Insurance Open,REG,Matthieu Pavon,Sungjae Im,CUT,0,Xander Schauffele,T9,252000,655495,555595,,
-2024|1k|3,2024,1k,4,2024-02-04,AT&T Pebble Beach Pro-Am,SIG,Wyndham Clark,Rory McIlroy,T66,38103,Rory McIlroy,T66,38103,693598,593698,,
-2024|1k|4,2024,1k,5,2024-02-11,WM Phoenix Open,REG,Nick Taylor,J.T. Poston,CUT,0,Max Homa,CUT,0,693598,593698,,
-2024|1k|5,2024,1k,6,2024-02-18,The Genesis Invitational,SIG,Hideki Matsuyama,Collin Morikawa,T19,248392,Viktor Hovland,T19,248392,941990,842090,,
-2024|1k|6,2024,1k,7,2024-02-25,Mexico Open at Vidanta,REG,Jake Knapp,Tony Finau,T13,125417,Tony Finau,T13,125417,1067406,967506,,
-2024|1k|7,2024,1k,8,2024-03-03,Cognizant Classic in The Palm Beaches,REG,Austin Eckroat,Rasmus Hojgaard,CUT,0,Rasmus Hojgaard,CUT,0,1067406,967506,,
-2024|1k|8,2024,1k,9,2024-03-10,Arnold Palmer Invitational presented by Mastercard,SIG,Scottie Scheffler,Scottie Scheffler,1,4000000,Patrick Cantlay,T36,85752,5067406,1053258,,
-2024|1k|9,2024,1k,10,2024-03-17,THE PLAYERS Championship,PLAYERS,Scottie Scheffler,Xander Schauffele,T2,1891667,Collin Morikawa,T45,70062,6959073,1123321,,
-2024|1k|10,2024,1k,11,2024-03-24,Valspar Championship,REG,Peter Malnati,Sam Burns,CUT,0,Sam Burns,CUT,0,6959073,1123321,,
-2024|1k|11,2024,1k,12,2024-03-31,Texas Children's Houston Open,REG,Stephan Jaeger,Wyndham Clark,T31,59202,Wyndham Clark,T31,59202,7018275,1182523,,
-2024|1k|12,2024,1k,13,2024-04-07,Valero Texas Open,REG,Akshay Bhatia,Hideki Matsuyama,T7,307883,Ludvig Aberg,T14,140185,7326158,1322707,,
-2024|1k|13,2024,1k,14,2024-04-14,Masters Tournament,MAJOR,Scottie Scheffler,Jon Rahm,T45,66108,Jon Rahm,T45,66108,7392266,1388815,,
-2024|1k|14,2024,1k,15,2024-04-21,RBC Heritage,SIG,Scottie Scheffler,Patrick Cantlay,T3,1176591,Tommy Fleetwood,T49,46552,8568857,1435367,,
-2024|1k|15,2024,1k,16,2024-05-05,THE CJ CUP Byron Nelson,REG,Taylor Pendrith,Adam Scott,T30,56697,Adam Scott,T30,56697,8625554,1492064,,
-2024|1k|16,2024,1k,17,2024-05-12,Wells Fargo Championship,SIG,Rory McIlroy,Max Homa,T8,597863,Matt Fitzpatrick,T52,43162,9223417,1535226,,
-2024|1k|17,2024,1k,18,2024-05-19,PGA Championship,MAJOR,Xander Schauffele,Bryson DeChambeau,2,2214000,Joaquin Niemann,T39,80240,11437417,1615466,,
-2024|1k|18,2024,1k,19,2024-05-26,Charles Schwab Challenge,REG,Davis Riley,Brian Harman,T24,77096,Christiaan Bezuidenhout,T17,131458,11514513,1746924,,
-2024|1k|19,2024,1k,20,2024-06-02,RBC Canadian Open,REG,Robert MacIntyre,Corey Conners,6,355250,Sahith Theegala,CUT,0,11869763,1746924,,
-2024|1k|20,2024,1k,21,2024-06-09,the Memorial Tournament presented by Workday,SIG,Scottie Scheffler,Russell Henley,T27,142663,Russell Henley,T27,142663,12012426,1889587,,
-2024|1k|21,2024,1k,22,2024-06-16,U.S. Open,MAJOR,Bryson DeChambeau,Viktor Hovland,CUT,0,Bryson DeChambeau,1,4300000,12012426,6189587,,
-2024|1k|22,2024,1k,23,2024-06-23,Travelers Championship,SIG,Scottie Scheffler,Ludvig Aberg,T27,138410,Hideki Matsuyama,T23,182000,12150836,6371588,,
-2024|1k|23,2024,1k,24,2024-06-30,Rocket Mortgage Classic,REG,Cam Davis,Tom Kim,CUT,0,Tom Kim,CUT,0,12150836,6371588,,
-2024|1k|24,2024,1k,25,2024-07-07,John Deere Classic,REG,Davis Thompson,Denny McCarthy,T7,258280,Sungjae Im,T12,174680,12409116,6546268,,
-2024|1k|25,2024,1k,26,2024-07-14,Genesis Scottish Open,REG,Robert MacIntyre,Matt Fitzpatrick,T39,35550,Corey Conners,T10,209250,12444666,6755518,,
-2024|1k|26,2024,1k,27,2024-07-21,The Open Championship,MAJOR,Xander Schauffele,Christiaan Bezuidenhout,CUT,0,Louis Oosthuizen,CUT,0,12444666,6755518,,
-2024|1k|27,2024,1k,28,2024-07-28,3M Open,REG,Jhonattan Vegas,Luke Clanton,CUT,0,Luke Clanton,CUT,0,12444666,6755518,,
-2024|1k|28,2024,1k,29,2024-08-11,Wyndham Championship,REG,Aaron Rai,Shane Lowry,CUT,0,Shane Lowry,CUT,0,12444666,6755518,,
-2024|1k|29,2024,1k,30,2024-08-18,FedEx St. Jude Championship,PLAYOFF,Hideki Matsuyama,Tommy Fleetwood,T22,175617,Billy Horschel,T10,517990,12620284,7273508,,
-2024|1k|30,2024,1k,31,2024-08-25,BMW Championship,PLAYOFF,Keegan Bradley,Billy Horschel,T22,202460,Justin Thomas,T39,88110,12822744,7361618,,
+2023|1k|1,2023,1k,2,2023-01-22,The American Express,REG,Jon Rahm,Tony Finau,T16,154100,Jon Rahm,1,1656000,154100,1656000,,
+2023|1k|2,2023,1k,3,2023-01-28,Farmers Insurance Open,REG,Max Homa,Taylor Montgomery,T31,56160,Xander Schauffele,T13,177120,210260,1833120,,
+2023|1k|3,2023,1k,4,2023-02-05,AT&T Pebble Beach Pro-Am,SIG,Justin Rose,Matt Fitzpatrick,CUT,0,Matt Fitzpatrick,CUT,0,210260,1833120,,
+2023|1k|4,2023,1k,5,2023-02-12,WM Phoenix Open,REG,Scottie Scheffler,Tyrrell Hatton,T6,313200,Rory McIlroy,T32,52457,523460,1885577,,
+2023|1k|5,2023,1k,6,2023-02-19,The Genesis Invitational,SIG,Jon Rahm,Jon Rahm,1,4000000,Scottie Scheffler,T12,449200,4523460,2334777,,
+2023|1k|6,2023,1k,7,2023-02-26,The Honda Classic,REG,Chris Kirk,Sungjae Im,T42,31879,Sungjae Im,T42,31879,4555339,2366657,,
+2023|1k|7,2023,1k,8,2023-03-05,Arnold Palmer Invitational presented by Mastercard,SIG,Kurt Kitayama,Scottie Scheffler,T4,814448,Patrick Cantlay,T4,814448,5369787,3181104,,
+2023|1k|8,2023,1k,9,2023-03-12,THE PLAYERS Championship,PLAYERS,Scottie Scheffler,Patrick Cantlay,T19,275000,Justin Thomas,T60,55250,5644787,3236354,,
+2023|1k|9,2023,1k,10,2023-03-19,Valspar Championship,REG,Taylor Moore,Sam Burns,6,329875,Sam Burns,6,329875,5974662,3566229,,
+2023|1k|10,2023,1k,11,2023-04-02,Valero Texas Open,REG,Corey Conners,Ryan Fox,CUT,0,Tyrrell Hatton,CUT,0,5974662,3566229,,
+2023|1k|11,2023,1k,12,2023-04-09,Masters Tournament,MAJOR,Jon Rahm,Rory McIlroy,CUT,0,Tony Finau,T26,179374,5974662,3745604,,
+2023|1k|12,2023,1k,13,2023-04-16,RBC Heritage,SIG,Matt Fitzpatrick,Cameron Young,T51,46066,Viktor Hovland,T59,38944,6020728,3784547,,
+2023|1k|13,2023,1k,14,2023-04-30,Mexico Open at Vidanta,REG,Tony Finau,Alex Noren,CUT,0,Alex Noren,CUT,0,6020728,3784547,,
+2023|1k|14,2023,1k,15,2023-05-07,Wells Fargo Championship,SIG,Wyndham Clark,Jordan Spieth,CUT,0,Jordan Spieth,CUT,0,6020728,3784547,,
+2023|1k|15,2023,1k,16,2023-05-14,AT&T Byron Nelson,REG,Jason Day,Jason Day,1,1710000,Jason Day,1,1710000,7730728,5494547,,
+2023|1k|16,2023,1k,17,2023-05-21,PGA Championship,MAJOR,Brooks Koepka,Xander Schauffele,T18,264809,Cameron Smith,T9,553638,7995537,6048185,,
+2023|1k|17,2023,1k,18,2023-05-28,Charles Schwab Challenge,REG,Emiliano Grillo,Tommy Fleetwood,CUT,0,Tommy Fleetwood,CUT,0,7995537,6048185,,
+2023|1k|18,2023,1k,19,2023-06-04,the Memorial Tournament presented by Workday,SIG,Viktor Hovland,Justin Thomas,CUT,0,Corey Conners,CUT,0,7995537,6048185,,
+2023|1k|19,2023,1k,20,2023-06-11,RBC Canadian Open,REG,Nick Taylor,Justin Rose,8,306250,Justin Rose,8,306250,8301787,6354435,,
+2023|1k|20,2023,1k,21,2023-06-18,U.S. Open,MAJOR,Wyndham Clark,Viktor Hovland,19,306495,Brooks Koepka,T17,337281,8608282,6691716,,
+2023|1k|21,2023,1k,22,2023-06-25,Travelers Championship,SIG,Keegan Bradley,Collin Morikawa,CUT,0,Collin Morikawa,CUT,0,8608282,6691716,,
+2023|1k|22,2023,1k,23,2023-07-02,Rocket Mortgage Classic,REG,Rickie Fowler,Rickie Fowler,1,1800000,Rickie Fowler,1,1800000,10408282,8491716,,
+2023|1k|23,2023,1k,24,2023-07-09,John Deere Classic,REG,Sepp Straka,Russell Henley,T35,41989,Russell Henley,T35,41989,10450270,8533704,,
+2023|1k|24,2023,1k,25,2023-07-16,Genesis Scottish Open,REG,Rory McIlroy,Wyndham Clark,T25,63495,Max Homa,T12,168107,10513765,8701811,,
+2023|1k|25,2023,1k,26,2023-07-23,The Open Championship,MAJOR,Brian Harman,Cameron Smith,T33,80334,Dustin Johnson,CUT,0,10594100,8701811,,
+2023|1k|26,2023,1k,27,2023-07-30,3M Open,REG,Lee Hodges,Hideki Matsuyama,T30,52737,Hideki Matsuyama,T30,52737,10646837,8754548,,
+2023|1k|27,2023,1k,28,2023-08-06,Wyndham Championship,REG,Lucas Glover,Shane Lowry,T51,20315,Shane Lowry,T51,20315,10667152,8774863,,
+2023|1k|28,2023,1k,29,2023-08-13,FedEx St. Jude Championship,PLAYOFF,Lucas Glover,Max Homa,T6,582631,Wyndham Clark,T66,40816,11249783,8815679,,
+2023|1k|29,2023,1k,30,2023-08-20,BMW Championship,PLAYOFF,Viktor Hovland,Brian Harman,T5,760630,Brian Harman,T5,760630,12010413,9576309,,
+2023|3.5k|0,2023,3.5k,1,2023-02-12,WM Phoenix Open,REG,Scottie Scheffler,Sungjae Im,T6,313200,Rory McIlroy,T32,52457,313200,52457,,
+2023|3.5k|1,2023,3.5k,2,2023-02-19,The Genesis Invitational,SIG,Jon Rahm,Scottie Scheffler,T12,449200,Jon Rahm,1,4000000,762400,4052457,,
+2023|3.5k|2,2023,3.5k,3,2023-02-26,The Honda Classic,REG,Chris Kirk,Min Woo Lee,T26,73625,Sungjae Im,T42,31879,836025,4084336,,
+2023|3.5k|3,2023,3.5k,4,2023-03-05,Arnold Palmer Invitational presented by Mastercard,SIG,Kurt Kitayama,Jon Rahm,T39,64591,Scottie Scheffler,T4,814448,900616,4898784,,
+2023|3.5k|4,2023,3.5k,5,2023-03-12,THE PLAYERS Championship,PLAYERS,Scottie Scheffler,Patrick Cantlay,T19,305556,Patrick Cantlay,T19,305556,1206172,5204340,,
+2023|3.5k|5,2023,3.5k,6,2023-03-19,Valspar Championship,REG,Taylor Moore,Matt Fitzpatrick,CUT,-50000,Justin Thomas,T10,203992,1156172,5408332,,
+2023|3.5k|6,2023,3.5k,7,2023-04-02,Valero Texas Open,REG,Corey Conners,Tyrrell Hatton,CUT,-50000,Tyrrell Hatton,CUT,-50000,1106172,5358332,,
+2023|3.5k|7,2023,3.5k,8,2023-04-09,Masters Tournament,MAJOR,Jon Rahm,Rory McIlroy,CUT,-55556,Xander Schauffele,T10,612218,1050616,5970550,,
+2023|3.5k|8,2023,3.5k,9,2023-04-16,RBC Heritage,SIG,Matt Fitzpatrick,Cameron Young,T51,46066,Tony Finau,T31,99941,1096682,6070491,,
+2023|3.5k|9,2023,3.5k,10,2023-04-30,Mexico Open at Vidanta,REG,Tony Finau,Tony Finau,1,1260000,Alex Noren,CUT,-50000,2356682,6020491,,
+2023|3.5k|10,2023,3.5k,11,2023-05-07,Wells Fargo Championship,SIG,Wyndham Clark,Jordan Spieth,CUT,-50000,Viktor Hovland,T43,63034,2306682,6083525,,
+2023|3.5k|11,2023,3.5k,12,2023-05-14,AT&T Byron Nelson,REG,Jason Day,Jason Day,1,1710000,Jason Day,1,1710000,4016682,7793525,,
+2023|3.5k|12,2023,3.5k,13,2023-05-21,PGA Championship,MAJOR,Brooks Koepka,Xander Schauffele,T18,358819,Cameron Smith,T9,750187,4375502,8543711,,
+2023|3.5k|13,2023,3.5k,14,2023-05-28,Charles Schwab Challenge,REG,Emiliano Grillo,Tommy Fleetwood,CUT,-50000,Jordan Spieth,CUT,-50000,4325502,8493711,,
+2023|3.5k|14,2023,3.5k,15,2023-06-04,the Memorial Tournament presented by Workday,SIG,Viktor Hovland,Justin Thomas,CUT,-50000,Matt Fitzpatrick,T9,551901,4275502,9045613,,
+2023|3.5k|15,2023,3.5k,16,2023-06-11,RBC Canadian Open,REG,Nick Taylor,Justin Rose,8,306250,Tommy Fleetwood,2,1068200,4581752,10113813,,
+2023|3.5k|16,2023,3.5k,17,2023-06-18,U.S. Open,MAJOR,Wyndham Clark,Brooks Koepka,T17,392187,Brooks Koepka,T17,392187,4973938,10506000,,
+2023|3.5k|17,2023,3.5k,18,2023-06-25,Travelers Championship,SIG,Keegan Bradley,Wyndham Clark,T29,126621,Collin Morikawa,CUT,-50000,5100560,10456000,,
+2023|3.5k|18,2023,3.5k,19,2023-07-02,Rocket Mortgage Classic,REG,Rickie Fowler,Rickie Fowler,1,1800000,Rickie Fowler,1,1800000,6900560,12256000,,
+2023|3.5k|19,2023,3.5k,20,2023-07-09,John Deere Classic,REG,Sepp Straka,Russell Henley,T35,41989,Russell Henley,T35,41989,6942548,12297988,,
+2023|3.5k|20,2023,3.5k,21,2023-07-16,Genesis Scottish Open,REG,Rory McIlroy,Max Homa,T12,168107,Max Homa,T12,168107,7110655,12466095,,
+2023|3.5k|21,2023,3.5k,22,2023-07-23,The Open Championship,MAJOR,Brian Harman,Cameron Smith,T33,131265,Dustin Johnson,CUT,-81699,7241920,12384396,,
+2023|3.5k|22,2023,3.5k,23,2023-07-30,3M Open,REG,Lee Hodges,Hideki Matsuyama,T30,52737,Hideki Matsuyama,T30,52737,7294658,12437133,,
+2023|3.5k|23,2023,3.5k,24,2023-08-06,Wyndham Championship,REG,Lucas Glover,Shane Lowry,T51,20315,Shane Lowry,T51,20315,7314973,12457448,,
+2023|3.5k|24,2023,3.5k,25,2023-08-13,FedEx St. Jude Championship,PLAYOFF,Lucas Glover,Collin Morikawa,T13,393960,Wyndham Clark,T66,40816,7708933,12498264,,
+2023|3.5k|25,2023,3.5k,26,2023-08-20,BMW Championship,PLAYOFF,Viktor Hovland,Tom Kim,T10,465584,Tom Kim,T10,465584,8174517,12963848,,
+2023|3.5k|26,2023,3.5k,27,2023-08-27,TOUR Championship,TC,Viktor Hovland,Viktor Hovland,1,5000000,Brian Harman,23,200280,13174517,13164128,,
+2024|1k|0,2024,1k,1,2024-01-14,Sony Open in Hawaii,REG,Grayson Murray,Ludvig Aberg,T30,49064,Tyrrell Hatton,T13,167895,49064,167895,,
+2024|1k|1,2024,1k,2,2024-01-21,The American Express,REG,Nick Dunlap,Sungjae Im,T25,66291,Scottie Scheffler,T17,135700,115355,303595,,
+2024|1k|2,2024,1k,3,2024-01-27,Farmers Insurance Open,REG,Matthieu Pavon,Collin Morikawa,CUT,0,Xander Schauffele,T9,252000,115355,555595,,
+2024|1k|3,2024,1k,4,2024-02-04,AT&T Pebble Beach Pro-Am,SIG,Wyndham Clark,Xander Schauffele,T54,41889,Rory McIlroy,T66,38103,157245,593698,,
+2024|1k|4,2024,1k,5,2024-02-11,WM Phoenix Open,REG,Nick Taylor,J.T. Poston,CUT,0,Max Homa,CUT,0,157245,593698,,
+2024|1k|5,2024,1k,6,2024-02-18,The Genesis Invitational,SIG,Hideki Matsuyama,Rory McIlroy,T24,162771,Viktor Hovland,T19,248392,320016,842090,,
+2024|1k|6,2024,1k,7,2024-02-25,Mexico Open at Vidanta,REG,Jake Knapp,Tony Finau,T13,125417,Tony Finau,T13,125417,445433,967506,,
+2024|1k|7,2024,1k,8,2024-03-03,Cognizant Classic in The Palm Beaches,REG,Austin Eckroat,Rasmus Hojgaard,CUT,0,Rasmus Hojgaard,CUT,0,445433,967506,,
+2024|1k|8,2024,1k,9,2024-03-10,Arnold Palmer Invitational presented by Mastercard,SIG,Scottie Scheffler,Scottie Scheffler,1,4000000,Patrick Cantlay,T36,85752,4445433,1053258,,
+2024|1k|9,2024,1k,10,2024-03-17,THE PLAYERS Championship,PLAYERS,Scottie Scheffler,Viktor Hovland,T62,55000,Collin Morikawa,T45,70062,4500433,1123321,,
+2024|1k|10,2024,1k,11,2024-03-24,Valspar Championship,REG,Peter Malnati,Sam Burns,CUT,0,Sam Burns,CUT,0,4500433,1123321,,
+2024|1k|11,2024,1k,12,2024-03-31,Texas Children's Houston Open,REG,Stephan Jaeger,Wyndham Clark,T31,59202,Wyndham Clark,T31,59202,4559635,1182523,,
+2024|1k|12,2024,1k,13,2024-04-07,Valero Texas Open,REG,Akshay Bhatia,Hideki Matsuyama,T7,307883,Ludvig Aberg,T14,140185,4867518,1322707,,
+2024|1k|13,2024,1k,14,2024-04-14,Masters Tournament,MAJOR,Scottie Scheffler,Jon Rahm,T45,66108,Jon Rahm,T45,66108,4933626,1388815,,
+2024|1k|14,2024,1k,15,2024-04-21,RBC Heritage,SIG,Scottie Scheffler,Patrick Cantlay,T3,1176591,Tommy Fleetwood,T49,46552,6110217,1435367,,
+2024|1k|15,2024,1k,16,2024-05-05,THE CJ CUP Byron Nelson,REG,Taylor Pendrith,Adam Scott,T30,56697,Adam Scott,T30,56697,6166914,1492064,,
+2024|1k|16,2024,1k,17,2024-05-12,Wells Fargo Championship,SIG,Rory McIlroy,Max Homa,T8,597863,Matt Fitzpatrick,T52,43162,6764776,1535226,,
+2024|1k|17,2024,1k,18,2024-05-19,PGA Championship,MAJOR,Xander Schauffele,Bryson DeChambeau,2,2214000,Joaquin Niemann,T39,80240,8978776,1615466,,
+2024|1k|18,2024,1k,19,2024-05-26,Charles Schwab Challenge,REG,Davis Riley,Brian Harman,T24,77096,Christiaan Bezuidenhout,T17,131458,9055873,1746924,,
+2024|1k|19,2024,1k,20,2024-06-02,RBC Canadian Open,REG,Robert MacIntyre,Corey Conners,6,355250,Sahith Theegala,CUT,0,9411123,1746924,,
+2024|1k|20,2024,1k,21,2024-06-09,the Memorial Tournament presented by Workday,SIG,Scottie Scheffler,Russell Henley,T27,142663,Russell Henley,T27,142663,9553786,1889587,,
+2024|1k|21,2024,1k,22,2024-06-16,U.S. Open,MAJOR,Bryson DeChambeau,Brooks Koepka,T26,159873,Bryson DeChambeau,1,4300000,9713658,6189587,,
+2024|1k|22,2024,1k,23,2024-06-23,Travelers Championship,SIG,Scottie Scheffler,Matt Fitzpatrick,T36,90765,Hideki Matsuyama,T23,182000,9804424,6371588,,
+2024|1k|23,2024,1k,24,2024-06-30,Rocket Mortgage Classic,REG,Cam Davis,Tom Kim,CUT,0,Tom Kim,CUT,0,9804424,6371588,,
+2024|1k|24,2024,1k,25,2024-07-07,John Deere Classic,REG,Davis Thompson,Denny McCarthy,T7,258280,Sungjae Im,T12,174680,10062704,6546268,,
+2024|1k|25,2024,1k,26,2024-07-14,Genesis Scottish Open,REG,Robert MacIntyre,Min Woo Lee,73,17910,Corey Conners,T10,209250,10080614,6755518,,
+2024|1k|26,2024,1k,27,2024-07-21,The Open Championship,MAJOR,Xander Schauffele,Christiaan Bezuidenhout,CUT,0,Louis Oosthuizen,CUT,0,10080614,6755518,,
+2024|1k|27,2024,1k,28,2024-07-28,3M Open,REG,Jhonattan Vegas,Luke Clanton,CUT,0,Luke Clanton,CUT,0,10080614,6755518,,
+2024|1k|28,2024,1k,29,2024-08-11,Wyndham Championship,REG,Aaron Rai,Shane Lowry,CUT,0,Shane Lowry,CUT,0,10080614,6755518,,
+2024|1k|29,2024,1k,30,2024-08-18,FedEx St. Jude Championship,PLAYOFF,Hideki Matsuyama,Tommy Fleetwood,T22,175617,Billy Horschel,T10,517990,10256231,7273508,,
+2024|1k|30,2024,1k,31,2024-08-25,BMW Championship,PLAYOFF,Keegan Bradley,Billy Horschel,T22,202460,Justin Thomas,T39,88110,10458691,7361618,,
 2024|3.5k|0,2024,3.5k,1,2024-02-11,WM Phoenix Open,REG,Nick Taylor,J.T. Poston,CUT,-50000,Scottie Scheffler,T3,566400,-50000,566400,,
 2024|3.5k|1,2024,3.5k,2,2024-02-18,The Genesis Invitational,SIG,Hideki Matsuyama,Rory McIlroy,T24,162771,Rory McIlroy,T24,162771,112771,729171,,
 2024|3.5k|2,2024,3.5k,3,2024-02-25,Mexico Open at Vidanta,REG,Jake Knapp,Tony Finau,T13,125417,Tony Finau,T13,125417,238188,854588,,
@@ -100,52 +100,52 @@ key,season,league,week,date,event,type,winner,plan_pick,plan_finish,plan_pts,gre
 2024|3.5k|10,2024,3.5k,11,2024-04-21,RBC Heritage,SIG,Scottie Scheffler,Matt Fitzpatrick,T28,129450,Tommy Fleetwood,T49,46552,5868950,1295865,,
 2024|3.5k|11,2024,3.5k,12,2024-05-05,THE CJ CUP Byron Nelson,REG,Taylor Pendrith,Adam Scott,T30,56697,Adam Scott,T30,56697,5925647,1352562,,
 2024|3.5k|12,2024,3.5k,13,2024-05-12,Wells Fargo Championship,SIG,Rory McIlroy,Max Homa,T8,597863,Patrick Cantlay,T29,123900,6523510,1476462,,
-2024|3.5k|13,2024,3.5k,14,2024-05-19,PGA Championship,MAJOR,Xander Schauffele,Xander Schauffele,1,5000000,Tyrrell Hatton,T63,52921,11523510,1529383,,
-2024|3.5k|14,2024,3.5k,15,2024-05-26,Charles Schwab Challenge,REG,Davis Riley,Brian Harman,T24,77096,Collin Morikawa,4,485100,11600606,2014483,,
-2024|3.5k|15,2024,3.5k,16,2024-06-02,RBC Canadian Open,REG,Robert MacIntyre,Sahith Theegala,CUT,-50000,Sahith Theegala,CUT,-50000,11550606,1964483,,
-2024|3.5k|16,2024,3.5k,17,2024-06-09,the Memorial Tournament presented by Workday,SIG,Scottie Scheffler,Patrick Cantlay,CUT,-50000,Russell Henley,T27,142663,11500606,2107146,,
-2024|3.5k|17,2024,3.5k,18,2024-06-16,U.S. Open,MAJOR,Bryson DeChambeau,Collin Morikawa,T14,474931,Bryson DeChambeau,1,5000000,11975538,7107146,,
-2024|3.5k|18,2024,3.5k,19,2024-06-23,Travelers Championship,SIG,Scottie Scheffler,Russell Henley,T48,47180,Hideki Matsuyama,T23,182000,12022718,7289146,,
-2024|3.5k|19,2024,3.5k,20,2024-06-30,Rocket Mortgage Classic,REG,Cam Davis,Tom Kim,CUT,-50000,Tom Kim,CUT,-50000,11972718,7239146,,
-2024|3.5k|20,2024,3.5k,21,2024-07-07,John Deere Classic,REG,Davis Thompson,Sungjae Im,T12,174680,Sungjae Im,T12,174680,12147398,7413826,,
-2024|3.5k|21,2024,3.5k,22,2024-07-14,Genesis Scottish Open,REG,Robert MacIntyre,Corey Conners,T10,209250,Corey Conners,T10,209250,12356648,7623076,,
-2024|3.5k|22,2024,3.5k,23,2024-07-21,The Open Championship,MAJOR,Xander Schauffele,Bryson DeChambeau,CUT,-81699,Joaquin Niemann,T58,54511,12274948,7677588,,
-2024|3.5k|23,2024,3.5k,24,2024-07-28,3M Open,REG,Jhonattan Vegas,Luke Clanton,CUT,-50000,Luke Clanton,CUT,-50000,12224948,7627588,,
-2024|3.5k|24,2024,3.5k,25,2024-08-11,Wyndham Championship,REG,Aaron Rai,Christiaan Bezuidenhout,T22,79333,Christiaan Bezuidenhout,T22,79333,12304282,7706921,,
-2024|3.5k|25,2024,3.5k,26,2024-08-18,FedEx St. Jude Championship,PLAYOFF,Hideki Matsuyama,Tommy Fleetwood,T22,175617,Billy Horschel,T10,517990,12479899,8224911,,
-2024|3.5k|26,2024,3.5k,27,2024-08-25,BMW Championship,PLAYOFF,Keegan Bradley,Viktor Hovland,T26,164480,Justin Thomas,T39,88110,12644379,8313021,,
-2024|3.5k|27,2024,3.5k,28,2024-09-01,TOUR Championship,TC,Scottie Scheffler,Billy Horschel,T23,195153,Shane Lowry,T9,392893,12839533,8705915,,
+2024|3.5k|13,2024,3.5k,14,2024-05-19,PGA Championship,MAJOR,Xander Schauffele,Tyrrell Hatton,T63,52921,Tyrrell Hatton,T63,52921,6576431,1529383,,
+2024|3.5k|14,2024,3.5k,15,2024-05-26,Charles Schwab Challenge,REG,Davis Riley,Brian Harman,T24,77096,Collin Morikawa,4,485100,6653527,2014483,,
+2024|3.5k|15,2024,3.5k,16,2024-06-02,RBC Canadian Open,REG,Robert MacIntyre,Sahith Theegala,CUT,-50000,Sahith Theegala,CUT,-50000,6603527,1964483,,
+2024|3.5k|16,2024,3.5k,17,2024-06-09,the Memorial Tournament presented by Workday,SIG,Scottie Scheffler,Patrick Cantlay,CUT,-50000,Russell Henley,T27,142663,6553527,2107146,,
+2024|3.5k|17,2024,3.5k,18,2024-06-16,U.S. Open,MAJOR,Bryson DeChambeau,Collin Morikawa,T14,474931,Bryson DeChambeau,1,5000000,7028458,7107146,,
+2024|3.5k|18,2024,3.5k,19,2024-06-23,Travelers Championship,SIG,Scottie Scheffler,Russell Henley,T48,47180,Hideki Matsuyama,T23,182000,7075638,7289146,,
+2024|3.5k|19,2024,3.5k,20,2024-06-30,Rocket Mortgage Classic,REG,Cam Davis,Tom Kim,CUT,-50000,Tom Kim,CUT,-50000,7025638,7239146,,
+2024|3.5k|20,2024,3.5k,21,2024-07-07,John Deere Classic,REG,Davis Thompson,Sungjae Im,T12,174680,Sungjae Im,T12,174680,7200318,7413826,,
+2024|3.5k|21,2024,3.5k,22,2024-07-14,Genesis Scottish Open,REG,Robert MacIntyre,Corey Conners,T10,209250,Corey Conners,T10,209250,7409568,7623076,,
+2024|3.5k|22,2024,3.5k,23,2024-07-21,The Open Championship,MAJOR,Xander Schauffele,Bryson DeChambeau,CUT,-81699,Joaquin Niemann,T58,54511,7327869,7677588,,
+2024|3.5k|23,2024,3.5k,24,2024-07-28,3M Open,REG,Jhonattan Vegas,Luke Clanton,CUT,-50000,Luke Clanton,CUT,-50000,7277869,7627588,,
+2024|3.5k|24,2024,3.5k,25,2024-08-11,Wyndham Championship,REG,Aaron Rai,Christiaan Bezuidenhout,T22,79333,Christiaan Bezuidenhout,T22,79333,7357202,7706921,,
+2024|3.5k|25,2024,3.5k,26,2024-08-18,FedEx St. Jude Championship,PLAYOFF,Hideki Matsuyama,Tommy Fleetwood,T22,175617,Billy Horschel,T10,517990,7532820,8224911,,
+2024|3.5k|26,2024,3.5k,27,2024-08-25,BMW Championship,PLAYOFF,Keegan Bradley,Viktor Hovland,T26,164480,Justin Thomas,T39,88110,7697300,8313021,,
+2024|3.5k|27,2024,3.5k,28,2024-09-01,TOUR Championship,TC,Scottie Scheffler,Xander Schauffele,T4,1308333,Shane Lowry,T9,392893,9005633,8705915,,
 2025|1k|0,2025,1k,1,2025-01-12,Sony Open in Hawaii,REG,Nick Taylor,Corey Conners,CUT,0,Hideki Matsuyama,T16,138775,0,138775,,
 2025|1k|1,2025,1k,2,2025-01-19,The American Express,REG,Sepp Straka,Justin Thomas,2,1002800,Justin Thomas,2,1002800,1002800,1141575,,
-2025|1k|2,2025,1k,3,2025-01-25,Farmers Insurance Open,REG,Harris English,Hideki Matsuyama,T32,51360,Ludvig Aberg,T42,33120,1054160,1174695,,
-2025|1k|3,2025,1k,4,2025-02-02,AT&T Pebble Beach Pro-Am,SIG,Rory McIlroy,Scottie Scheffler,T9,540134,Scottie Scheffler,T9,540134,1594294,1714829,,
-2025|1k|4,2025,1k,5,2025-02-09,WM Phoenix Open,REG,Thomas Detry,Rasmus Hojgaard,T12,204000,Rasmus Hojgaard,T12,204000,1798294,1918829,,
-2025|1k|5,2025,1k,6,2025-02-16,The Genesis Invitational,SIG,Ludvig Aberg,Rory McIlroy,T17,267065,Rory McIlroy,T17,267065,2065360,2185895,,
-2025|1k|6,2025,1k,7,2025-02-23,Mexico Open at VidantaWorld,REG,Brian Campbell,Akshay Bhatia,9,204750,Akshay Bhatia,9,204750,2270110,2390645,,
-2025|1k|7,2025,1k,8,2025-03-02,Cognizant Classic in The Palm Beaches,REG,Joe Highsmith,Shane Lowry,T11,193029,Shane Lowry,T11,193029,2463138,2583673,,
-2025|1k|8,2025,1k,9,2025-03-09,Arnold Palmer Invitational presented by Mastercard,SIG,Russell Henley,Ludvig Aberg,T22,175849,Xander Schauffele,T40,74747,2638988,2658420,,
-2025|1k|9,2025,1k,10,2025-03-16,THE PLAYERS Championship,PLAYERS,Rory McIlroy,Xander Schauffele,72,50250,Collin Morikawa,T10,656250,2689238,3314670,,
-2025|1k|10,2025,1k,11,2025-03-23,Valspar Championship,REG,Viktor Hovland,Sepp Straka,T28,58411,Tommy Fleetwood,T16,134225,2747648,3448895,,
-2025|1k|11,2025,1k,12,2025-03-30,Texas Children's Houston Open,REG,Min Woo Lee,Aaron Rai,CUT,0,Aaron Rai,CUT,0,2747648,3448895,,
-2025|1k|12,2025,1k,13,2025-04-06,Valero Texas Open,REG,Brian Harman,Denny McCarthy,T18,116620,Patrick Cantlay,T33,51170,2864268,3500065,,
-2025|1k|13,2025,1k,14,2025-04-13,Masters Tournament,MAJOR,Rory McIlroy,Jon Rahm,T14,366742,Jon Rahm,T14,366742,3231010,3866807,,
-2025|1k|14,2025,1k,15,2025-04-20,RBC Heritage,SIG,Justin Thomas,Collin Morikawa,T54,40757,Russell Henley,T8,578864,3271767,4445671,,
-2025|1k|15,2025,1k,16,2025-05-04,THE CJ CUP Byron Nelson,REG,Scottie Scheffler,Sungjae Im,T33,54933,Sungjae Im,T33,54933,3326701,4500604,,
-2025|1k|16,2025,1k,17,2025-05-11,Truist Championship,SIG,Sepp Straka,Russell Henley,T46,51601,Corey Conners,T11,440226,3378302,4940830,,
-2025|1k|17,2025,1k,18,2025-05-18,PGA Championship,MAJOR,Scottie Scheffler,Bryson DeChambeau,T2,1542004,Bryson DeChambeau,T2,1542004,4920306,6482834,,
-2025|1k|18,2025,1k,19,2025-05-25,Charles Schwab Challenge,REG,Ben Griffin,Daniel Berger,CUT,0,Daniel Berger,CUT,0,4920306,6482834,,
-2025|1k|19,2025,1k,20,2025-06-01,the Memorial Tournament presented by Workday,SIG,Scottie Scheffler,Patrick Cantlay,T12,414573,Sepp Straka,3,1475431,5334879,7958265,,
-2025|1k|20,2025,1k,21,2025-06-08,RBC Canadian Open,REG,Ryan Fox,Sam Burns,2,1068200,Sam Burns,2,1068200,6403079,9026465,,
-2025|1k|21,2025,1k,22,2025-06-15,U.S. Open,MAJOR,J.J. Spaun,Tyrrell Hatton,T4,921388,Joaquin Niemann,CUT,0,7324467,9026465,,
-2025|1k|22,2025,1k,23,2025-06-22,Travelers Championship,SIG,Keegan Bradley,Keegan Bradley,1,3600000,Keegan Bradley,1,3600000,10924467,12626465,,
-2025|1k|23,2025,1k,24,2025-06-29,Rocket Classic,REG,Aldrich Potgieter,Ben Griffin,T13,179167,Ben Griffin,T13,179167,11103633,12805632,,
-2025|1k|24,2025,1k,25,2025-07-06,John Deere Classic,REG,Brian Campbell,Jason Day,CUT,0,Jason Day,CUT,0,11103633,12805632,,
-2025|1k|25,2025,1k,26,2025-07-13,Genesis Scottish Open,REG,Chris Gotterup,Rasmus Neergaard-Petersen,CUT,0,Robert MacIntyre,T65,18900,11103633,12824532,,
-2025|1k|26,2025,1k,27,2025-07-20,The Open Championship,MAJOR,Scottie Scheffler,Robert MacIntyre,T7,522844,Tyrrell Hatton,T16,236321,11626477,13060853,,
-2025|1k|27,2025,1k,28,2025-07-27,3M Open,REG,Kurt Kitayama,Maverick McNealy,CUT,0,Maverick McNealy,CUT,0,11626477,13060853,,
-2025|1k|28,2025,1k,29,2025-08-03,Wyndham Championship,REG,Cameron Young,Matt Fitzpatrick,T8,248625,Matt Fitzpatrick,T8,248625,11875102,13309478,,
-2025|1k|29,2025,1k,30,2025-08-10,FedEx St. Jude Championship,PLAYOFF,Justin Rose,Viktor Hovland,T32,123850,Viktor Hovland,T32,123850,11998952,13433328,,
-2025|1k|30,2025,1k,31,2025-08-17,BMW Championship,PLAYOFF,Scottie Scheffler,Tommy Fleetwood,T4,900790,J.J. Spaun,T23,189460,12899742,13622788,,
+2025|1k|2,2025,1k,3,2025-01-25,Farmers Insurance Open,REG,Harris English,Sungjae Im,T4,432000,Ludvig Aberg,T42,33120,1434800,1174695,,
+2025|1k|3,2025,1k,4,2025-02-02,AT&T Pebble Beach Pro-Am,SIG,Rory McIlroy,Scottie Scheffler,T9,540134,Scottie Scheffler,T9,540134,1974934,1714829,,
+2025|1k|4,2025,1k,5,2025-02-09,WM Phoenix Open,REG,Thomas Detry,Rasmus Hojgaard,T12,204000,Sungjae Im,T57,21696,2178934,1736525,,
+2025|1k|5,2025,1k,6,2025-02-16,The Genesis Invitational,SIG,Ludvig Aberg,Rory McIlroy,T17,267065,Rory McIlroy,T17,267065,2446000,2003591,,
+2025|1k|6,2025,1k,7,2025-02-23,Mexico Open at VidantaWorld,REG,Brian Campbell,Akshay Bhatia,9,204750,Rasmus Hojgaard,T34,32041,2650750,2035632,,
+2025|1k|7,2025,1k,8,2025-03-02,Cognizant Classic in The Palm Beaches,REG,Joe Highsmith,Shane Lowry,T11,193029,Shane Lowry,T11,193029,2843778,2228660,,
+2025|1k|8,2025,1k,9,2025-03-09,Arnold Palmer Invitational presented by Mastercard,SIG,Russell Henley,Ludvig Aberg,T22,175849,Xander Schauffele,T40,74747,3019628,2303407,,
+2025|1k|9,2025,1k,10,2025-03-16,THE PLAYERS Championship,PLAYERS,Rory McIlroy,Hideki Matsuyama,CUT,0,Collin Morikawa,T10,656250,3019628,2959657,,
+2025|1k|10,2025,1k,11,2025-03-23,Valspar Championship,REG,Viktor Hovland,Sepp Straka,T28,58411,Tommy Fleetwood,T16,134225,3078038,3093882,,
+2025|1k|11,2025,1k,12,2025-03-30,Texas Children's Houston Open,REG,Min Woo Lee,Aaron Rai,CUT,0,Aaron Rai,CUT,0,3078038,3093882,,
+2025|1k|12,2025,1k,13,2025-04-06,Valero Texas Open,REG,Brian Harman,Denny McCarthy,T18,116620,Patrick Cantlay,T33,51170,3194658,3145052,,
+2025|1k|13,2025,1k,14,2025-04-13,Masters Tournament,MAJOR,Rory McIlroy,Collin Morikawa,T14,366742,Jon Rahm,T14,366742,3561400,3511794,,
+2025|1k|14,2025,1k,15,2025-04-20,RBC Heritage,SIG,Justin Thomas,Russell Henley,T8,578864,Russell Henley,T8,578864,4140264,4090658,,
+2025|1k|15,2025,1k,16,2025-05-04,THE CJ CUP Byron Nelson,REG,Scottie Scheffler,Sam Burns,T5,318334,Sam Burns,T5,318334,4458598,4408992,,
+2025|1k|16,2025,1k,17,2025-05-11,Truist Championship,SIG,Sepp Straka,Xander Schauffele,T11,440226,Corey Conners,T11,440226,4898825,4849218,,
+2025|1k|17,2025,1k,18,2025-05-18,PGA Championship,MAJOR,Scottie Scheffler,Bryson DeChambeau,T2,1542004,Bryson DeChambeau,T2,1542004,6440829,6391222,,
+2025|1k|18,2025,1k,19,2025-05-25,Charles Schwab Challenge,REG,Ben Griffin,Daniel Berger,CUT,0,Daniel Berger,CUT,0,6440829,6391222,,
+2025|1k|19,2025,1k,20,2025-06-01,the Memorial Tournament presented by Workday,SIG,Scottie Scheffler,Patrick Cantlay,T12,414573,Sepp Straka,3,1475431,6855401,7866653,,
+2025|1k|20,2025,1k,21,2025-06-08,RBC Canadian Open,REG,Ryan Fox,Robert MacIntyre,T36,44660,Robert MacIntyre,T36,44660,6900061,7911313,,
+2025|1k|21,2025,1k,22,2025-06-15,U.S. Open,MAJOR,J.J. Spaun,Jon Rahm,T7,689801,Joaquin Niemann,CUT,0,7589862,7911313,,
+2025|1k|22,2025,1k,23,2025-06-22,Travelers Championship,SIG,Keegan Bradley,Keegan Bradley,1,3600000,Keegan Bradley,1,3600000,11189862,11511313,,
+2025|1k|23,2025,1k,24,2025-06-29,Rocket Classic,REG,Aldrich Potgieter,Ben Griffin,T13,179167,Ben Griffin,T13,179167,11369029,11690480,,
+2025|1k|24,2025,1k,25,2025-07-06,John Deere Classic,REG,Brian Campbell,Jason Day,CUT,0,Jason Day,CUT,0,11369029,11690480,,
+2025|1k|25,2025,1k,26,2025-07-13,Genesis Scottish Open,REG,Chris Gotterup,Rasmus Neergaard-Petersen,CUT,0,Viktor Hovland,T11,218250,11369029,11908730,,
+2025|1k|26,2025,1k,27,2025-07-20,The Open Championship,MAJOR,Scottie Scheffler,Tyrrell Hatton,T16,236321,Tyrrell Hatton,T16,236321,11605350,12145051,,
+2025|1k|27,2025,1k,28,2025-07-27,3M Open,REG,Kurt Kitayama,Maverick McNealy,CUT,0,Maverick McNealy,CUT,0,11605350,12145051,,
+2025|1k|28,2025,1k,29,2025-08-03,Wyndham Championship,REG,Cameron Young,Matt Fitzpatrick,T8,248625,Matt Fitzpatrick,T8,248625,11853975,12393676,,
+2025|1k|29,2025,1k,30,2025-08-10,FedEx St. Jude Championship,PLAYOFF,Justin Rose,Viktor Hovland,T32,123850,Harris English,T48,53400,11977825,12447076,,
+2025|1k|30,2025,1k,31,2025-08-17,BMW Championship,PLAYOFF,Scottie Scheffler,Tommy Fleetwood,T4,900790,J.J. Spaun,T23,189460,12878615,12636536,,
 2025|3.5k|0,2025,3.5k,1,2025-02-09,WM Phoenix Open,REG,Thomas Detry,Rasmus Hojgaard,T12,204000,Scottie Scheffler,T25,72206,204000,72206,,
 2025|3.5k|1,2025,3.5k,2,2025-02-16,The Genesis Invitational,SIG,Ludvig Aberg,Rory McIlroy,T17,267065,Rory McIlroy,T17,267065,471065,339271,,
 2025|3.5k|2,2025,3.5k,3,2025-02-23,Mexico Open at VidantaWorld,REG,Brian Campbell,Akshay Bhatia,9,204750,Rasmus Hojgaard,T34,32041,675815,371312,,
@@ -156,80 +156,81 @@ key,season,league,week,date,event,type,winner,plan_pick,plan_finish,plan_pts,gre
 2025|3.5k|7,2025,3.5k,8,2025-03-30,Texas Children's Houston Open,REG,Min Woo Lee,Aaron Rai,CUT,-50000,Aaron Rai,CUT,-50000,1518713,1452479,,
 2025|3.5k|8,2025,3.5k,9,2025-04-06,Valero Texas Open,REG,Brian Harman,Hideki Matsuyama,CUT,-50000,Patrick Cantlay,T33,51170,1468713,1503649,,
 2025|3.5k|9,2025,3.5k,10,2025-04-13,Masters Tournament,MAJOR,Rory McIlroy,Collin Morikawa,T14,407491,Jon Rahm,T14,407491,1876203,1911140,,
-2025|3.5k|10,2025,3.5k,11,2025-04-20,RBC Heritage,SIG,Justin Thomas,Russell Henley,T8,578864,Justin Thomas,1,3600000,2455067,5511140,,
-2025|3.5k|11,2025,3.5k,12,2025-05-04,THE CJ CUP Byron Nelson,REG,Scottie Scheffler,Sungjae Im,T33,54933,Sungjae Im,T33,54933,2510001,5566073,,
-2025|3.5k|12,2025,3.5k,13,2025-05-11,Truist Championship,SIG,Sepp Straka,Xander Schauffele,T11,440226,Russell Henley,T46,51601,2950227,5617674,,
-2025|3.5k|13,2025,3.5k,14,2025-05-18,PGA Championship,MAJOR,Scottie Scheffler,Bryson DeChambeau,T2,2089436,Bryson DeChambeau,T2,2089436,5039663,7707111,,
-2025|3.5k|14,2025,3.5k,15,2025-05-25,Charles Schwab Challenge,REG,Ben Griffin,Daniel Berger,CUT,-50000,Hideki Matsuyama,T36,44117,4989663,7751227,,
-2025|3.5k|15,2025,3.5k,16,2025-06-01,the Memorial Tournament presented by Workday,SIG,Scottie Scheffler,Patrick Cantlay,T12,414573,Corey Conners,T25,156844,5404236,7908071,,
-2025|3.5k|16,2025,3.5k,17,2025-06-08,RBC Canadian Open,REG,Ryan Fox,Sam Burns,2,1068200,Sam Burns,2,1068200,6472436,8976271,,
-2025|3.5k|17,2025,3.5k,18,2025-06-15,U.S. Open,MAJOR,J.J. Spaun,Jon Rahm,T7,802094,Joaquin Niemann,CUT,-58140,7274530,8918132,,
-2025|3.5k|18,2025,3.5k,19,2025-06-22,Travelers Championship,SIG,Keegan Bradley,Keegan Bradley,1,3600000,Keegan Bradley,1,3600000,10874530,12518132,,
-2025|3.5k|19,2025,3.5k,20,2025-06-29,Rocket Classic,REG,Aldrich Potgieter,Ben Griffin,T13,179167,Ben Griffin,T13,179167,11053697,12697299,,
-2025|3.5k|20,2025,3.5k,21,2025-07-06,John Deere Classic,REG,Brian Campbell,Jason Day,CUT,-50000,Jason Day,CUT,-50000,11003697,12647299,,
-2025|3.5k|21,2025,3.5k,22,2025-07-13,Genesis Scottish Open,REG,Chris Gotterup,Robert MacIntyre,T65,18900,Robert MacIntyre,T65,18900,11022597,12666199,,
-2025|3.5k|22,2025,3.5k,23,2025-07-20,The Open Championship,MAJOR,Scottie Scheffler,Tyrrell Hatton,T16,386146,Tyrrell Hatton,T16,386146,11408743,13052344,,
-2025|3.5k|23,2025,3.5k,24,2025-07-27,3M Open,REG,Kurt Kitayama,Maverick McNealy,CUT,-50000,Maverick McNealy,CUT,-50000,11358743,13002344,,
-2025|3.5k|24,2025,3.5k,25,2025-08-03,Wyndham Championship,REG,Cameron Young,Matt Fitzpatrick,T8,248625,Matt Fitzpatrick,T8,248625,11607368,13250969,,
-2025|3.5k|25,2025,3.5k,26,2025-08-10,FedEx St. Jude Championship,PLAYOFF,Justin Rose,Viktor Hovland,T32,123850,Viktor Hovland,T32,123850,11731218,13374819,,
-2025|3.5k|26,2025,3.5k,27,2025-08-17,BMW Championship,PLAYOFF,Scottie Scheffler,Tommy Fleetwood,T4,900790,J.J. Spaun,T23,189460,12632008,13564279,,
-2025|3.5k|27,2025,3.5k,28,2025-08-24,TOUR Championship,TC,Tommy Fleetwood,Justin Thomas,T7,560827,Ludvig Aberg,T21,211250,13192835,13775529,,
+2025|3.5k|10,2025,3.5k,11,2025-04-20,RBC Heritage,SIG,Justin Thomas,Tommy Fleetwood,7,649606,Justin Thomas,1,3600000,2525810,5511140,,
+2025|3.5k|11,2025,3.5k,12,2025-05-04,THE CJ CUP Byron Nelson,REG,Scottie Scheffler,Sungjae Im,T33,54933,Sungjae Im,T33,54933,2580743,5566073,,
+2025|3.5k|12,2025,3.5k,13,2025-05-11,Truist Championship,SIG,Sepp Straka,Xander Schauffele,T11,440226,Russell Henley,T46,51601,3020969,5617674,,
+2025|3.5k|13,2025,3.5k,14,2025-05-18,PGA Championship,MAJOR,Scottie Scheffler,Bryson DeChambeau,T2,2089436,Bryson DeChambeau,T2,2089436,5110406,7707111,,
+2025|3.5k|14,2025,3.5k,15,2025-05-25,Charles Schwab Challenge,REG,Ben Griffin,Daniel Berger,CUT,-50000,Hideki Matsuyama,T36,44117,5060406,7751227,,
+2025|3.5k|15,2025,3.5k,16,2025-06-01,the Memorial Tournament presented by Workday,SIG,Scottie Scheffler,Patrick Cantlay,T12,414573,Corey Conners,T25,156844,5474978,7908071,,
+2025|3.5k|16,2025,3.5k,17,2025-06-08,RBC Canadian Open,REG,Ryan Fox,Sam Burns,2,1068200,Sam Burns,2,1068200,6543178,8976271,,
+2025|3.5k|17,2025,3.5k,18,2025-06-15,U.S. Open,MAJOR,J.J. Spaun,Jon Rahm,T7,802094,Joaquin Niemann,CUT,-58140,7345273,8918132,,
+2025|3.5k|18,2025,3.5k,19,2025-06-22,Travelers Championship,SIG,Keegan Bradley,Russell Henley,T2,1760000,Keegan Bradley,1,3600000,9105273,12518132,,
+2025|3.5k|19,2025,3.5k,20,2025-06-29,Rocket Classic,REG,Aldrich Potgieter,Keegan Bradley,T41,37500,Ben Griffin,T13,179167,9142773,12697299,,
+2025|3.5k|20,2025,3.5k,21,2025-07-06,John Deere Classic,REG,Brian Campbell,Ben Griffin,CUT,-50000,Jason Day,CUT,-50000,9092773,12647299,,
+2025|3.5k|21,2025,3.5k,22,2025-07-13,Genesis Scottish Open,REG,Chris Gotterup,Robert MacIntyre,T65,18900,Robert MacIntyre,T65,18900,9111673,12666199,,
+2025|3.5k|22,2025,3.5k,23,2025-07-20,The Open Championship,MAJOR,Scottie Scheffler,Tyrrell Hatton,T16,386146,Tyrrell Hatton,T16,386146,9497819,13052344,,
+2025|3.5k|23,2025,3.5k,24,2025-07-27,3M Open,REG,Kurt Kitayama,Maverick McNealy,CUT,-50000,Maverick McNealy,CUT,-50000,9447819,13002344,,
+2025|3.5k|24,2025,3.5k,25,2025-08-03,Wyndham Championship,REG,Cameron Young,Matt Fitzpatrick,T8,248625,Matt Fitzpatrick,T8,248625,9696444,13250969,,
+2025|3.5k|25,2025,3.5k,26,2025-08-10,FedEx St. Jude Championship,PLAYOFF,Justin Rose,Viktor Hovland,T32,123850,Viktor Hovland,T32,123850,9820294,13374819,,
+2025|3.5k|26,2025,3.5k,27,2025-08-17,BMW Championship,PLAYOFF,Scottie Scheffler,J.J. Spaun,T23,189460,J.J. Spaun,T23,189460,10009754,13564279,,
+2025|3.5k|27,2025,3.5k,28,2025-08-24,TOUR Championship,TC,Tommy Fleetwood,Justin Thomas,T7,560827,Ludvig Aberg,T21,211250,10570580,13775529,,
 2026|1k|0,2026,1k,1,2026-01-18,Sony Open in Hawaii,REG,Chris Gotterup,Ben Griffin,T19,111839,Russell Henley,T19,111839,111839,111839,Russell Henley,0.213
-2026|1k|1,2026,1k,2,2026-01-25,The American Express,REG,Scottie Scheffler,Sepp Straka,CUT,0,Scottie Scheffler,1,1656000,111839,1767839,Si Woo Kim,0.143
-2026|1k|2,2026,1k,3,2026-02-01,Farmers Insurance Open,REG,Justin Rose,Ludvig Aberg,CUT,0,Xander Schauffele,CUT,0,111839,1767839,Jason Day,0.224
-2026|1k|3,2026,1k,4,2026-02-08,WM Phoenix Open,REG,Chris Gotterup,Hideki Matsuyama,2,1046400,Ben Griffin,T28,62949,1158239,1830788,Maverick McNealy,0.265
-2026|1k|4,2026,1k,5,2026-02-15,AT&T Pebble Beach Pro-Am,SIG,Collin Morikawa,Rory McIlroy,T14,349158,Rory McIlroy,T14,349158,1507397,2179946,Justin Rose,0.204
-2026|1k|5,2026,1k,6,2026-02-22,The Genesis Invitational,SIG,Jacob Bridgeman,Scottie Scheffler,T12,414573,Tommy Fleetwood,T7,597145,1921970,2777091,Scottie Scheffler,0.184
-2026|1k|6,2026,1k,7,2026-03-01,Cognizant Classic in The Palm Beaches,REG,Nico Echavarria,Rasmus Hojgaard,T9,252000,Shane Lowry,T2,726400,2173970,3503491,Nicolai Hojgaard,0.271
-2026|1k|7,2026,1k,8,2026-03-08,Arnold Palmer Invitational presented by Mastercard,SIG,Akshay Bhatia,Tommy Fleetwood,49,55374,Hideki Matsuyama,T41,75320,2229344,3578810,Collin Morikawa,0.292
-2026|1k|8,2026,1k,9,2026-03-15,THE PLAYERS Championship,PLAYERS,Cameron Young,Si Woo Kim,T50,61083,Si Woo Kim,T50,61083,2290427,3639894,Collin Morikawa,0.286
-2026|1k|9,2026,1k,10,2026-03-22,Valspar Championship,REG,Matt Fitzpatrick,Patrick Cantlay,T7,276412,Matt Fitzpatrick,1,1638000,2566840,5277894,Jacob Bridgeman,0.292
-2026|1k|10,2026,1k,11,2026-03-29,Texas Children's Houston Open,REG,Gary Woodland,Min Woo Lee,T3,584100,Min Woo Lee,T3,584100,3150940,5861994,Chris Gotterup,0.224
-2026|1k|11,2026,1k,12,2026-04-05,Valero Texas Open,REG,J.J. Spaun,Robert MacIntyre,T2,741533,Robert MacIntyre,T2,741533,3892473,6603527,Jordan Spieth,0.191
-2026|1k|12,2026,1k,13,2026-04-12,Masters Tournament,MAJOR,Rory McIlroy,Jon Rahm,T38,91950,Jon Rahm,T38,91950,3984423,6695477,Jon Rahm,0.184
-2026|1k|13,2026,1k,14,2026-04-19,RBC Heritage,SIG,Matt Fitzpatrick,Matt Fitzpatrick,1,3600000,Collin Morikawa,T4,822328,7584423,7517805,Scottie Scheffler,0.163
-2026|1k|14,2026,1k,15,2026-05-03,Cadillac Championship,SIG,Cameron Young,Cameron Young,1,3600000,Cameron Young,1,3600000,11184423,11117805,Cameron Young,0.347
-2026|1k|15,2026,1k,16,2026-05-10,Truist Championship,SIG,Kristoffer Reitan,Xander Schauffele,T60,38842,Ludvig Aberg,T8,597863,11223265,11715668,Rory McIlroy,0.261
-2026|1k|16,2026,1k,17,2026-05-17,PGA Championship,MAJOR,Aaron Rai,Patrick Reed,T10,491223,Bryson DeChambeau,CUT,0,11714488,11715668,Jon Rahm,0.224
-2026|1k|17,2026,1k,18,2026-05-24,THE CJ CUP Byron Nelson,REG,Wyndham Clark,Jordan Spieth,T19,100597,Jordan Spieth,T19,100597,11815084,11816265,Jordan Spieth,0.277
-2026|1k|18,2026,1k,19,2026-05-31,Charles Schwab Challenge,REG,Russell Henley,J.J. Spaun,T6,322987,J.J. Spaun,T6,322987,12138072,12139252,,
-2026|1k|19,2026,1k,20,2026-06-07,the Memorial Tournament presented by Workday,SIG,J.T. Poston,Alex Noren,9,595006,Patrick Cantlay,T17,313749,12733078,12453001,,
-2026|1k|20,2026,1k,21,2026-06-14,RBC Canadian Open,REG,Bud Cauley,Shane Lowry,T29,57624,Sam Burns,T20,96857,12790702,12549858,,
-2026|1k|21,2026,1k,22,2026-06-21,U.S. Open,MAJOR,Wyndham Clark,Viktor Hovland,CUT,0,Patrick Reed,CUT,0,12790702,12549858,,
-2026|1k|22,2026,1k,23,2026-06-28,Travelers Championship,SIG,Viktor Hovland,Sam Burns,T12,438442,Justin Thomas,T14,308626,13229144,12858484,,
-2026|1k|23,2026,1k,24,2026-07-05,John Deere Classic,REG,Chris Gotterup,Jackson Koivun,CUT,0,Jackson Koivun,CUT,0,13229144,12858484,,
-2026|1k|24,2026,1k,25,2026-07-12,Genesis Scottish Open,REG,Tom Kim,Justin Thomas,T50,22860,Viktor Hovland,T13,171000,13252004,13029484,,
-2026|1k|25,2026,1k,26,2026-07-19,The Open Championship,MAJOR,Ryan Fox,Tyrrell Hatton,T69,32285,Joaquin Niemann,CUT,0,13284289,13029484,,
-2026|1k|26,2026,1k,27,2026-07-26,3M Open,REG,Jackson Koivun,Maverick McNealy,T34,45848,Maverick McNealy,T34,45848,13330137,13075332,,
-2026|1k|27,2026,1k,28,2026-08-02,Rocket Classic,REG,Michael Thorbjornsen,Chris Gotterup,CUT,0,Chris Gotterup,CUT,0,13330137,13075332,,
-2026|1k|28,2026,1k,29,2026-08-09,Wyndham Championship,REG,Michael Brennan,Ryan Gerard,CUT,0,Ryan Gerard,CUT,0,13330137,13075332,,
-2026|1k|29,2026,1k,30,2026-08-16,FedEx St. Jude Championship,PLAYOFF,Scottie Scheffler,Collin Morikawa,T52,47340,Rickie Fowler,T34,115108,13377477,13190440,,
-2026|1k|30,2026,1k,31,2026-08-23,BMW Championship,PLAYOFF,Wyndham Clark,Russell Henley,T12,412355,Alex Noren,T37,94870,13789832,13285310,,
+2026|1k|1,2026,1k,2,2026-01-25,The American Express,REG,Scottie Scheffler,Alex Noren,CUT,0,Scottie Scheffler,1,1656000,111839,1767839,Si Woo Kim,0.146
+2026|1k|2,2026,1k,3,2026-02-01,Farmers Insurance Open,REG,Justin Rose,Cameron Young,T22,92640,Xander Schauffele,CUT,0,204479,1767839,Jason Day,0.234
+2026|1k|3,2026,1k,4,2026-02-08,WM Phoenix Open,REG,Chris Gotterup,Hideki Matsuyama,2,1046400,Hideki Matsuyama,2,1046400,1250879,2814239,Maverick McNealy,0.265
+2026|1k|4,2026,1k,5,2026-02-15,AT&T Pebble Beach Pro-Am,SIG,Collin Morikawa,Rory McIlroy,T14,349158,Rory McIlroy,T14,349158,1600037,3163397,Justin Rose,0.204
+2026|1k|5,2026,1k,6,2026-02-22,The Genesis Invitational,SIG,Jacob Bridgeman,Scottie Scheffler,T12,414573,Tommy Fleetwood,T7,597145,2014610,3760542,Scottie Scheffler,0.184
+2026|1k|6,2026,1k,7,2026-03-01,Cognizant Classic in The Palm Beaches,REG,Nico Echavarria,Nicolai Hojgaard,T6,324000,Shane Lowry,T2,726400,2338610,4486942,Shane Lowry,0.324
+2026|1k|7,2026,1k,8,2026-03-08,Arnold Palmer Invitational presented by Mastercard,SIG,Akshay Bhatia,Tommy Fleetwood,49,55374,Matt Fitzpatrick,T41,75320,2393984,4562262,Collin Morikawa,0.298
+2026|1k|8,2026,1k,9,2026-03-15,THE PLAYERS Championship,PLAYERS,Cameron Young,Matt Fitzpatrick,2,2725000,Ludvig Aberg,T5,925000,5118984,5487262,Collin Morikawa,0.368
+2026|1k|9,2026,1k,10,2026-03-22,Valspar Championship,REG,Matt Fitzpatrick,Patrick Cantlay,T7,276412,Viktor Hovland,CUT,0,5395396,5487262,Jacob Bridgeman,0.292
+2026|1k|10,2026,1k,11,2026-03-29,Texas Children's Houston Open,REG,Gary Woodland,Min Woo Lee,T3,584100,Min Woo Lee,T3,584100,5979496,6071362,Chris Gotterup,0.239
+2026|1k|11,2026,1k,12,2026-04-05,Valero Texas Open,REG,J.J. Spaun,Maverick McNealy,T21,95550,Robert MacIntyre,T2,741533,6075046,6812895,Jordan Spieth,0.2
+2026|1k|12,2026,1k,13,2026-04-12,Masters Tournament,MAJOR,Rory McIlroy,Jon Rahm,T38,91950,Jon Rahm,T38,91950,6166996,6904845,Jon Rahm,0.196
+2026|1k|13,2026,1k,14,2026-04-19,RBC Heritage,SIG,Matt Fitzpatrick,Russell Henley,T25,141644,Cameron Young,T25,141644,6308640,7046489,Scottie Scheffler,0.167
+2026|1k|14,2026,1k,15,2026-05-03,Cadillac Championship,SIG,Cameron Young,Collin Morikawa,T62,38135,Collin Morikawa,T62,38135,6346775,7084624,Cameron Young,0.347
+2026|1k|15,2026,1k,16,2026-05-10,Truist Championship,SIG,Kristoffer Reitan,Ludvig Aberg,T8,597863,Si Woo Kim,T65,38103,6944638,7122727,Rory McIlroy,0.333
+2026|1k|16,2026,1k,17,2026-05-17,PGA Championship,MAJOR,Aaron Rai,Xander Schauffele,T7,630488,Bryson DeChambeau,CUT,0,7575126,7122727,Jon Rahm,0.239
+2026|1k|17,2026,1k,18,2026-05-24,THE CJ CUP Byron Nelson,REG,Wyndham Clark,Si Woo Kim,2,1122700,Jordan Spieth,T19,100597,8697826,7223324,Jordan Spieth,0.283
+2026|1k|18,2026,1k,19,2026-05-31,Charles Schwab Challenge,REG,Russell Henley,Rickie Fowler,CUT,0,Rickie Fowler,CUT,0,8697826,7223324,Rickie Fowler,0.348
+2026|1k|19,2026,1k,20,2026-06-07,the Memorial Tournament presented by Workday,SIG,J.T. Poston,Shane Lowry,T22,199315,Patrick Cantlay,T17,313749,8897141,7537073,Patrick Cantlay,0.167
+2026|1k|20,2026,1k,21,2026-06-14,RBC Canadian Open,REG,Bud Cauley,Sam Burns,T20,96857,Sam Burns,T20,96857,8993998,7633930,Sam Burns,0.227
+2026|1k|21,2026,1k,22,2026-06-21,U.S. Open,MAJOR,Wyndham Clark,Patrick Reed,CUT,0,Patrick Reed,CUT,0,8993998,7633930,Jon Rahm,0.255
+2026|1k|22,2026,1k,23,2026-06-28,Travelers Championship,SIG,Viktor Hovland,Wyndham Clark,T5,736901,Wyndham Clark,T5,736901,9730899,8370831,Justin Thomas,0.311
+2026|1k|23,2026,1k,24,2026-07-05,John Deere Classic,REG,Chris Gotterup,Chris Gotterup,1,1584000,Ben Griffin,T21,92312,11314899,8463143,Ben Griffin,0.191
+2026|1k|24,2026,1k,25,2026-07-12,Genesis Scottish Open,REG,Tom Kim,Tyrrell Hatton,T17,132750,Chris Gotterup,T11,218250,11447649,8681393,Robert MacIntyre,0.261
+2026|1k|25,2026,1k,26,2026-07-19,The Open Championship,MAJOR,Ryan Fox,J.J. Spaun,T40,60205,Joaquin Niemann,CUT,0,11507855,8681393,Rory McIlroy,0.114
+2026|1k|26,2026,1k,27,2026-07-26,3M Open,REG,Jackson Koivun,Kurt Kitayama,T24,70086,Maverick McNealy,T34,45848,11577940,8727241,Tom Kim,0.163
+2026|1k|27,2026,1k,28,2026-08-02,Rocket Classic,REG,Michael Thorbjornsen,Jackson Koivun,T31,57214,J.J. Spaun,T50,23860,11635155,8751101,Chris Gotterup,0.227
+2026|1k|28,2026,1k,29,2026-08-09,Wyndham Championship,REG,Michael Brennan,Justin Thomas,T14,146625,Jackson Koivun,T29,51047,11781780,8802148,Jackson Koivun,0.293
+2026|1k|29,2026,1k,30,2026-08-16,FedEx St. Jude Championship,PLAYOFF,Scottie Scheffler,Viktor Hovland,T19,240876,Justin Thomas,T47,53016,12022656,8855164,Sam Burns,0.233
+2026|1k|30,2026,1k,31,2026-08-23,BMW Championship,PLAYOFF,Wyndham Clark,Robert MacIntyre,T7,644370,Alex Noren,T37,94870,12667026,8950034,,
 2026|3.5k|0,2026,3.5k,1,2026-02-08,WM Phoenix Open,REG,Chris Gotterup,Hideki Matsuyama,2,1046400,Scottie Scheffler,T3,439680,1046400,439680,Si Woo Kim,0.209
-2026|3.5k|1,2026,3.5k,2,2026-02-15,AT&T Pebble Beach Pro-Am,SIG,Collin Morikawa,Xander Schauffele,T19,239166,Rory McIlroy,T14,349158,1285566,788838,Russell Henley,0.22
-2026|3.5k|2,2026,3.5k,3,2026-02-22,The Genesis Invitational,SIG,Jacob Bridgeman,Russell Henley,CUT,-50000,Tommy Fleetwood,T7,597145,1235566,1385983,Hideki Matsuyama,0.255
-2026|3.5k|3,2026,3.5k,4,2026-03-01,Cognizant Classic in The Palm Beaches,REG,Nico Echavarria,Nicolai Hojgaard,T6,324000,Shane Lowry,T2,726400,1559566,2112383,Nicolai Hojgaard,0.225
-2026|3.5k|4,2026,3.5k,5,2026-03-08,Arnold Palmer Invitational presented by Mastercard,SIG,Akshay Bhatia,Tommy Fleetwood,49,55374,Russell Henley,T6,688018,1614940,2800401,Matt Fitzpatrick,0.232
-2026|3.5k|5,2026,3.5k,6,2026-03-15,THE PLAYERS Championship,PLAYERS,Cameron Young,Scottie Scheffler,T22,301389,Hideki Matsuyama,T27,198611,1916329,2999012,Collin Morikawa,0.293
-2026|3.5k|6,2026,3.5k,7,2026-03-22,Valspar Championship,REG,Matt Fitzpatrick,Patrick Cantlay,T7,276412,Xander Schauffele,T4,382958,2192741,3381971,Jacob Bridgeman,0.278
-2026|3.5k|7,2026,3.5k,8,2026-03-29,Texas Children's Houston Open,REG,Gary Woodland,Min Woo Lee,T3,584100,Min Woo Lee,T3,584100,2776841,3966071,Chris Gotterup,0.185
-2026|3.5k|8,2026,3.5k,9,2026-04-05,Valero Texas Open,REG,J.J. Spaun,Robert MacIntyre,T2,741533,Robert MacIntyre,T2,741533,3518375,4707604,Sepp Straka,0.157
-2026|3.5k|9,2026,3.5k,10,2026-04-12,Masters Tournament,MAJOR,Rory McIlroy,Jon Rahm,T38,102166,Jon Rahm,T38,102166,3620541,4809771,Jon Rahm,0.262
-2026|3.5k|10,2026,3.5k,11,2026-04-19,RBC Heritage,SIG,Matt Fitzpatrick,Matt Fitzpatrick,1,3600000,Matt Fitzpatrick,1,3600000,7220541,8409771,Russell Henley,0.211
-2026|3.5k|11,2026,3.5k,12,2026-05-03,Cadillac Championship,SIG,Cameron Young,Cameron Young,1,3600000,Collin Morikawa,T62,38135,10820541,8447906,Cameron Young,0.245
-2026|3.5k|12,2026,3.5k,13,2026-05-10,Truist Championship,SIG,Kristoffer Reitan,Rory McIlroy,T19,239166,Cameron Young,T10,499283,11059707,8947189,Xander Schauffele,0.207
-2026|3.5k|13,2026,3.5k,14,2026-05-17,PGA Championship,MAJOR,Aaron Rai,Patrick Reed,T10,665614,Ludvig Aberg,T4,1142123,11725321,10089312,Scottie Scheffler,0.168
-2026|3.5k|14,2026,3.5k,15,2026-05-24,THE CJ CUP Byron Nelson,REG,Wyndham Clark,Si Woo Kim,2,1122700,Si Woo Kim,2,1122700,12848021,11212012,Jordan Spieth,0.223
-2026|3.5k|15,2026,3.5k,16,2026-05-31,Charles Schwab Challenge,REG,Russell Henley,J.J. Spaun,T6,322987,J.J. Spaun,T6,322987,13171009,11534999,,
-2026|3.5k|16,2026,3.5k,17,2026-06-07,the Memorial Tournament presented by Workday,SIG,J.T. Poston,Ludvig Aberg,39,79659,Patrick Cantlay,T17,313749,13250667,11848748,,
-2026|3.5k|17,2026,3.5k,18,2026-06-14,RBC Canadian Open,REG,Bud Cauley,Shane Lowry,T29,57624,Sam Burns,T20,96857,13308291,11945605,,
-2026|3.5k|18,2026,3.5k,19,2026-06-21,U.S. Open,MAJOR,Wyndham Clark,Viktor Hovland,CUT,-58140,Bryson DeChambeau,CUT,-58140,13250152,11887466,,
-2026|3.5k|19,2026,3.5k,20,2026-06-28,Travelers Championship,SIG,Viktor Hovland,Sam Burns,T12,438442,Justin Thomas,T14,308626,13688593,12196092,,
-2026|3.5k|20,2026,3.5k,21,2026-07-05,John Deere Classic,REG,Chris Gotterup,Ben Griffin,T21,92312,Ben Griffin,T21,92312,13780905,12288404,,
-2026|3.5k|21,2026,3.5k,22,2026-07-12,Genesis Scottish Open,REG,Tom Kim,Justin Thomas,T50,22860,Viktor Hovland,T13,171000,13803765,12459404,,
-2026|3.5k|22,2026,3.5k,23,2026-07-19,The Open Championship,MAJOR,Ryan Fox,Tyrrell Hatton,T69,52753,Joaquin Niemann,CUT,-81699,13856518,12377704,,
-2026|3.5k|23,2026,3.5k,24,2026-07-26,3M Open,REG,Jackson Koivun,Maverick McNealy,T34,45848,Maverick McNealy,T34,45848,13902366,12423552,,
-2026|3.5k|24,2026,3.5k,25,2026-08-02,Rocket Classic,REG,Michael Thorbjornsen,Chris Gotterup,CUT,-50000,Chris Gotterup,CUT,-50000,13852366,12373552,,
-2026|3.5k|25,2026,3.5k,26,2026-08-09,Wyndham Championship,REG,Michael Brennan,Jackson Koivun,T29,51047,Jackson Koivun,T29,51047,13903414,12424600,,
-2026|3.5k|26,2026,3.5k,27,2026-08-16,FedEx St. Jude Championship,PLAYOFF,Scottie Scheffler,Collin Morikawa,T52,47340,Rickie Fowler,T34,115108,13950754,12539708,,
-2026|3.5k|27,2026,3.5k,28,2026-08-23,BMW Championship,PLAYOFF,Wyndham Clark,Alex Noren,T37,94870,Alex Noren,T37,94870,14045624,12634578,,
+2026|3.5k|1,2026,3.5k,2,2026-02-15,AT&T Pebble Beach Pro-Am,SIG,Collin Morikawa,Xander Schauffele,T19,239166,Rory McIlroy,T14,349158,1285566,788838,Russell Henley,0.219
+2026|3.5k|2,2026,3.5k,3,2026-02-22,The Genesis Invitational,SIG,Jacob Bridgeman,Tommy Fleetwood,T7,597145,Tommy Fleetwood,T7,597145,1882711,1385983,Hideki Matsuyama,0.255
+2026|3.5k|3,2026,3.5k,4,2026-03-01,Cognizant Classic in The Palm Beaches,REG,Nico Echavarria,Nicolai Hojgaard,T6,324000,Shane Lowry,T2,726400,2206711,2112383,Nicolai Hojgaard,0.225
+2026|3.5k|4,2026,3.5k,5,2026-03-08,Arnold Palmer Invitational presented by Mastercard,SIG,Akshay Bhatia,Shane Lowry,CUT,-50000,Russell Henley,T6,688018,2156711,2800401,Matt Fitzpatrick,0.232
+2026|3.5k|5,2026,3.5k,6,2026-03-15,THE PLAYERS Championship,PLAYERS,Cameron Young,Scottie Scheffler,T22,301389,Hideki Matsuyama,T27,198611,2458100,2999012,Collin Morikawa,0.293
+2026|3.5k|6,2026,3.5k,7,2026-03-22,Valspar Championship,REG,Matt Fitzpatrick,Patrick Cantlay,T7,276412,Xander Schauffele,T4,382958,2734513,3381971,Jacob Bridgeman,0.278
+2026|3.5k|7,2026,3.5k,8,2026-03-29,Texas Children's Houston Open,REG,Gary Woodland,Min Woo Lee,T3,584100,Min Woo Lee,T3,584100,3318613,3966071,Chris Gotterup,0.185
+2026|3.5k|8,2026,3.5k,9,2026-04-05,Valero Texas Open,REG,J.J. Spaun,Ludvig Aberg,T5,378525,Ludvig Aberg,T5,378525,3697138,4344596,Sepp Straka,0.154
+2026|3.5k|9,2026,3.5k,10,2026-04-12,Masters Tournament,MAJOR,Rory McIlroy,Jon Rahm,T38,102166,Jon Rahm,T38,102166,3799304,4446762,Jon Rahm,0.262
+2026|3.5k|10,2026,3.5k,11,2026-04-19,RBC Heritage,SIG,Matt Fitzpatrick,Matt Fitzpatrick,1,3600000,Matt Fitzpatrick,1,3600000,7399304,8046762,Russell Henley,0.211
+2026|3.5k|11,2026,3.5k,12,2026-05-03,Cadillac Championship,SIG,Cameron Young,Cameron Young,1,3600000,Collin Morikawa,T62,38135,10999304,8084897,Cameron Young,0.245
+2026|3.5k|12,2026,3.5k,13,2026-05-10,Truist Championship,SIG,Kristoffer Reitan,Sam Burns,T37,78102,Cameron Young,T10,499283,11077406,8584181,Xander Schauffele,0.207
+2026|3.5k|13,2026,3.5k,14,2026-05-17,PGA Championship,MAJOR,Aaron Rai,Rory McIlroy,T7,854320,Bryson DeChambeau,CUT,-67751,11931726,8516430,Scottie Scheffler,0.168
+2026|3.5k|14,2026,3.5k,15,2026-05-24,THE CJ CUP Byron Nelson,REG,Wyndham Clark,Si Woo Kim,2,1122700,Si Woo Kim,2,1122700,13054426,9639130,Jordan Spieth,0.234
+2026|3.5k|15,2026,3.5k,16,2026-05-31,Charles Schwab Challenge,REG,Russell Henley,Rickie Fowler,CUT,-50000,Rickie Fowler,CUT,-50000,13004426,9589130,Rickie Fowler,0.19
+2026|3.5k|16,2026,3.5k,17,2026-06-07,the Memorial Tournament presented by Workday,SIG,J.T. Poston,Ben Griffin,CUT,-50000,Patrick Cantlay,T17,313749,12954426,9902879,,
+2026|3.5k|17,2026,3.5k,18,2026-06-14,RBC Canadian Open,REG,Bud Cauley,Alex Noren,CUT,-50000,Sam Burns,T20,96857,12904426,9999736,Sam Burns,0.187
+2026|3.5k|18,2026,3.5k,19,2026-06-21,U.S. Open,MAJOR,Wyndham Clark,Patrick Reed,CUT,-58140,Patrick Reed,CUT,-58140,12846287,9941597,Jon Rahm,0.147
+2026|3.5k|19,2026,3.5k,20,2026-06-28,Travelers Championship,SIG,Viktor Hovland,Wyndham Clark,T5,736901,Wyndham Clark,T5,736901,13583188,10678498,Justin Thomas,0.193
+2026|3.5k|20,2026,3.5k,21,2026-07-05,John Deere Classic,REG,Chris Gotterup,Chris Gotterup,1,1584000,Ben Griffin,T21,92312,15167188,10770810,Ben Griffin,0.146
+2026|3.5k|21,2026,3.5k,22,2026-07-12,Genesis Scottish Open,REG,Tom Kim,Tyrrell Hatton,T17,132750,Chris Gotterup,T11,218250,15299938,10989060,Tyrrell Hatton,0.249
+2026|3.5k|22,2026,3.5k,23,2026-07-19,The Open Championship,MAJOR,Ryan Fox,Viktor Hovland,CUT,-81699,Viktor Hovland,CUT,-81699,15218239,10907360,Rory McIlroy,0.123
+2026|3.5k|23,2026,3.5k,24,2026-07-26,3M Open,REG,Jackson Koivun,Maverick McNealy,T34,45848,Maverick McNealy,T34,45848,15264087,10953208,Kurt Kitayama,0.168
+2026|3.5k|24,2026,3.5k,25,2026-08-02,Rocket Classic,REG,Michael Thorbjornsen,J.J. Spaun,T50,23860,J.J. Spaun,T50,23860,15287947,10977068,Jake Knapp,0.109
+2026|3.5k|25,2026,3.5k,26,2026-08-09,Wyndham Championship,REG,Michael Brennan,Jackson Koivun,T29,51047,Jackson Koivun,T29,51047,15338994,11028116,Jackson Koivun,0.214
+2026|3.5k|26,2026,3.5k,27,2026-08-16,FedEx St. Jude Championship,PLAYOFF,Scottie Scheffler,Collin Morikawa,T52,47340,Justin Thomas,T47,53016,15386334,11081132,Sam Burns,0.153
+2026|3.5k|27,2026,3.5k,28,2026-08-23,BMW Championship,PLAYOFF,Wyndham Clark,Robert MacIntyre,T7,644370,Alex Noren,T37,94870,16030704,11176002,Wyndham Clark,0.161
+2026|3.5k|28,2026,3.5k,29,2026-08-30,TOUR Championship,TC,Scottie Scheffler,Russell Henley,T4,855306,Robert MacIntyre,28,182600,16886010,11358602,,

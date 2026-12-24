@@ -1,0 +1,1234 @@
+{
+  "event_completed": "2025-03-30",
+  "event_id": "20",
+  "event_name": "Texas Children's Houston Open",
+  "event_stats": [
+    {
+      "dg_id": 16841,
+      "dg_points": 11.5549,
+      "earnings": 1710000,
+      "fec_points": 500.0,
+      "fin_text": "1",
+      "player_name": "Lee, Min Woo"
+    },
+    {
+      "dg_id": 12577,
+      "dg_points": 5.3156,
+      "earnings": 845500,
+      "fec_points": 245.0,
+      "fin_text": "T2",
+      "player_name": "Woodland, Gary"
+    },
+    {
+      "dg_id": 18417,
+      "dg_points": 5.3156,
+      "earnings": 845500,
+      "fec_points": 245.0,
+      "fin_text": "T2",
+      "player_name": "Scheffler, Scottie"
+    },
+    {
+      "dg_id": 23816,
+      "dg_points": 3.4603,
+      "earnings": 465500,
+      "fec_points": 135.0,
+      "fin_text": "4",
+      "player_name": "Valimaki, Sami"
+    },
+    {
+      "dg_id": 10091,
+      "dg_points": 2.3361,
+      "earnings": 337844,
+      "fec_points": 96.25,
+      "fin_text": "T5",
+      "player_name": "McIlroy, Rory"
+    },
+    {
+      "dg_id": 17780,
+      "dg_points": 2.3361,
+      "earnings": 337844,
+      "fec_points": 96.25,
+      "fin_text": "T5",
+      "player_name": "Pendrith, Taylor"
+    },
+    {
+      "dg_id": 17032,
+      "dg_points": 2.3361,
+      "earnings": 337844,
+      "fec_points": 96.25,
+      "fin_text": "T5",
+      "player_name": "Tosti, Alejandro"
+    },
+    {
+      "dg_id": 23604,
+      "dg_points": 2.3361,
+      "earnings": 337844,
+      "fec_points": 96.25,
+      "fin_text": "T5",
+      "player_name": "Clark, Wyndham"
+    },
+    {
+      "dg_id": 29767,
+      "dg_points": 1.7218,
+      "earnings": 277875,
+      "fec_points": 80.0,
+      "fin_text": "9",
+      "player_name": "Gerard, Ryan"
+    },
+    {
+      "dg_id": 15556,
+      "dg_points": 1.5686,
+      "earnings": 258875,
+      "fec_points": 75.0,
+      "fin_text": "10",
+      "player_name": "Hughes, Mackenzie"
+    },
+    {
+      "dg_id": 25157,
+      "dg_points": 1.2868,
+      "earnings": 211375,
+      "fec_points": 63.0,
+      "fin_text": "T11",
+      "player_name": "Hodges, Lee"
+    },
+    {
+      "dg_id": 16394,
+      "dg_points": 1.2868,
+      "earnings": 211375,
+      "fec_points": 63.0,
+      "fin_text": "T11",
+      "player_name": "Jaeger, Stephan"
+    },
+    {
+      "dg_id": 23504,
+      "dg_points": 1.2868,
+      "earnings": 211375,
+      "fec_points": 63.0,
+      "fin_text": "T11",
+      "player_name": "Hoey, Rico"
+    },
+    {
+      "dg_id": 27183,
+      "dg_points": 1.2868,
+      "earnings": 211375,
+      "fec_points": 63.0,
+      "fin_text": "T11",
+      "player_name": "Salinda, Isaiah"
+    },
+    {
+      "dg_id": 21995,
+      "dg_points": 1.0148,
+      "earnings": 163875,
+      "fec_points": 53.0,
+      "fin_text": "T15",
+      "player_name": "Springer, Hayden"
+    },
+    {
+      "dg_id": 21756,
+      "dg_points": 1.0148,
+      "earnings": 163875,
+      "fec_points": 53.0,
+      "fin_text": "T15",
+      "player_name": "Cole, Eric"
+    },
+    {
+      "dg_id": 11889,
+      "dg_points": 1.0148,
+      "earnings": 163875,
+      "fec_points": 53.0,
+      "fin_text": "T15",
+      "player_name": "Fox, Ryan"
+    },
+    {
+      "dg_id": 27774,
+      "dg_points": 0.7461,
+      "earnings": 108986,
+      "fec_points": 41.167,
+      "fin_text": "T18",
+      "player_name": "Gotterup, Chris"
+    },
+    {
+      "dg_id": 14577,
+      "dg_points": 0.7461,
+      "earnings": 108986,
+      "fec_points": 41.167,
+      "fin_text": "T18",
+      "player_name": "English, Harris"
+    },
+    {
+      "dg_id": 27194,
+      "dg_points": 0.7461,
+      "earnings": 108986,
+      "fec_points": 41.167,
+      "fin_text": "T18",
+      "player_name": "Hall, Harry"
+    },
+    {
+      "dg_id": 20730,
+      "dg_points": 0.7461,
+      "earnings": 108986,
+      "fec_points": 41.167,
+      "fin_text": "T18",
+      "player_name": "Perez, Victor"
+    },
+    {
+      "dg_id": 25569,
+      "dg_points": 0.7461,
+      "earnings": 108986,
+      "fec_points": 41.167,
+      "fin_text": "T18",
+      "player_name": "Stevens, Sam"
+    },
+    {
+      "dg_id": 17365,
+      "dg_points": 0.7461,
+      "earnings": 108986,
+      "fec_points": 41.167,
+      "fin_text": "T18",
+      "player_name": "Mitchell, Keith"
+    },
+    {
+      "dg_id": 14509,
+      "dg_points": 0.7461,
+      "earnings": 108986,
+      "fec_points": 41.167,
+      "fin_text": "T18",
+      "player_name": "Dahmen, Joel"
+    },
+    {
+      "dg_id": 24968,
+      "dg_points": 0.7461,
+      "earnings": 108986,
+      "fec_points": 41.167,
+      "fin_text": "T18",
+      "player_name": "Griffin, Ben"
+    },
+    {
+      "dg_id": 17881,
+      "dg_points": 0.7461,
+      "earnings": 108986,
+      "fec_points": 41.167,
+      "fin_text": "T18",
+      "player_name": "Yu, Kevin"
+    },
+    {
+      "dg_id": 27364,
+      "dg_points": 0.5501,
+      "earnings": 67925,
+      "fec_points": 29.5,
+      "fin_text": "T27",
+      "player_name": "Thompson, Davis"
+    },
+    {
+      "dg_id": 9771,
+      "dg_points": 0.5501,
+      "earnings": 67925,
+      "fec_points": 29.5,
+      "fin_text": "T27",
+      "player_name": "Day, Jason"
+    },
+    {
+      "dg_id": 26850,
+      "dg_points": 0.5501,
+      "earnings": 67925,
+      "fec_points": 29.5,
+      "fin_text": "T27",
+      "player_name": "Svensson, Jesper"
+    },
+    {
+      "dg_id": 10943,
+      "dg_points": 0.5501,
+      "earnings": 67925,
+      "fec_points": 29.5,
+      "fin_text": "T27",
+      "player_name": "Lashley, Nate"
+    },
+    {
+      "dg_id": 19396,
+      "dg_points": 0.5501,
+      "earnings": 67925,
+      "fec_points": 29.5,
+      "fin_text": "T27",
+      "player_name": "Knapp, Jake"
+    },
+    {
+      "dg_id": 17543,
+      "dg_points": 0.4447,
+      "earnings": 51911,
+      "fec_points": 21.214,
+      "fin_text": "T32",
+      "player_name": "Kim, Michael"
+    },
+    {
+      "dg_id": 18634,
+      "dg_points": 0.4447,
+      "earnings": 51911,
+      "fec_points": 21.214,
+      "fin_text": "T32",
+      "player_name": "McNealy, Maverick"
+    },
+    {
+      "dg_id": 27164,
+      "dg_points": 0.4447,
+      "earnings": 51911,
+      "fec_points": 21.214,
+      "fin_text": "T32",
+      "player_name": "Phillips, Chandler"
+    },
+    {
+      "dg_id": 22833,
+      "dg_points": 0.4447,
+      "earnings": 51911,
+      "fec_points": 21.214,
+      "fin_text": "T32",
+      "player_name": "Echavarria, Nico"
+    },
+    {
+      "dg_id": 23838,
+      "dg_points": 0.4447,
+      "earnings": 51911,
+      "fec_points": 21.214,
+      "fin_text": "T32",
+      "player_name": "Hojgaard, Rasmus"
+    },
+    {
+      "dg_id": 11676,
+      "dg_points": 0.4447,
+      "earnings": 51911,
+      "fec_points": 21.214,
+      "fin_text": "T32",
+      "player_name": "Finau, Tony"
+    },
+    {
+      "dg_id": 24303,
+      "dg_points": 0.4447,
+      "earnings": 51911,
+      "fec_points": 0.0,
+      "fin_text": "T32",
+      "player_name": "Reiter, Charles"
+    },
+    {
+      "dg_id": 26649,
+      "dg_points": 0.3531,
+      "earnings": 36575,
+      "fec_points": 13.563,
+      "fin_text": "T39",
+      "player_name": "Thorbjornsen, Michael"
+    },
+    {
+      "dg_id": 13965,
+      "dg_points": 0.3531,
+      "earnings": 36575,
+      "fec_points": 13.563,
+      "fin_text": "T39",
+      "player_name": "Hadwin, Adam"
+    },
+    {
+      "dg_id": 15004,
+      "dg_points": 0.3531,
+      "earnings": 36575,
+      "fec_points": 13.563,
+      "fin_text": "T39",
+      "player_name": "Kim, Chan"
+    },
+    {
+      "dg_id": 18761,
+      "dg_points": 0.3531,
+      "earnings": 36575,
+      "fec_points": 13.563,
+      "fin_text": "T39",
+      "player_name": "Mullinax, Trey"
+    },
+    {
+      "dg_id": 21891,
+      "dg_points": 0.3531,
+      "earnings": 36575,
+      "fec_points": 13.563,
+      "fin_text": "T39",
+      "player_name": "Kitayama, Kurt"
+    },
+    {
+      "dg_id": 28159,
+      "dg_points": 0.3531,
+      "earnings": 36575,
+      "fec_points": 13.563,
+      "fin_text": "T39",
+      "player_name": "Meissner, Mac"
+    },
+    {
+      "dg_id": 11460,
+      "dg_points": 0.3531,
+      "earnings": 36575,
+      "fec_points": 13.563,
+      "fin_text": "T39",
+      "player_name": "Manassero, Matteo"
+    },
+    {
+      "dg_id": 27420,
+      "dg_points": 0.3531,
+      "earnings": 36575,
+      "fec_points": 13.563,
+      "fin_text": "T39",
+      "player_name": "Dickson, Taylor"
+    },
+    {
+      "dg_id": 14181,
+      "dg_points": 0.241,
+      "earnings": 25593,
+      "fec_points": 9.0,
+      "fin_text": "T47",
+      "player_name": "Detry, Thomas"
+    },
+    {
+      "dg_id": 22760,
+      "dg_points": 0.241,
+      "earnings": 25593,
+      "fec_points": 9.0,
+      "fin_text": "T47",
+      "player_name": "Hisatsune, Ryo"
+    },
+    {
+      "dg_id": 12808,
+      "dg_points": 0.241,
+      "earnings": 25593,
+      "fec_points": 9.0,
+      "fin_text": "T47",
+      "player_name": "Grillo, Emiliano"
+    },
+    {
+      "dg_id": 19840,
+      "dg_points": 0.241,
+      "earnings": 25593,
+      "fec_points": 9.0,
+      "fin_text": "T47",
+      "player_name": "Ramey, Chad"
+    },
+    {
+      "dg_id": 29770,
+      "dg_points": 0.241,
+      "earnings": 25593,
+      "fec_points": 9.0,
+      "fin_text": "T47",
+      "player_name": "Mouw, William"
+    },
+    {
+      "dg_id": 29279,
+      "dg_points": 0.0,
+      "earnings": 22301,
+      "fec_points": 6.125,
+      "fin_text": "T52",
+      "player_name": "Suber, Jackson"
+    },
+    {
+      "dg_id": 28309,
+      "dg_points": 0.0,
+      "earnings": 22301,
+      "fec_points": 6.125,
+      "fin_text": "T52",
+      "player_name": "Coody, Pierceson"
+    },
+    {
+      "dg_id": 16283,
+      "dg_points": 0.0,
+      "earnings": 22301,
+      "fec_points": 6.125,
+      "fin_text": "T52",
+      "player_name": "Rodgers, Patrick"
+    },
+    {
+      "dg_id": 21880,
+      "dg_points": 0.0,
+      "earnings": 22301,
+      "fec_points": 6.125,
+      "fin_text": "T52",
+      "player_name": "Cone, Trevor"
+    },
+    {
+      "dg_id": 28635,
+      "dg_points": 0.0,
+      "earnings": 22301,
+      "fec_points": 6.125,
+      "fin_text": "T52",
+      "player_name": "McCarty, Matt"
+    },
+    {
+      "dg_id": 12965,
+      "dg_points": 0.0,
+      "earnings": 22301,
+      "fec_points": 6.125,
+      "fin_text": "T52",
+      "player_name": "Fowler, Rickie"
+    },
+    {
+      "dg_id": 19872,
+      "dg_points": 0.0,
+      "earnings": 22301,
+      "fec_points": 6.125,
+      "fin_text": "T52",
+      "player_name": "Riley, Davis"
+    },
+    {
+      "dg_id": 10873,
+      "dg_points": 0.0,
+      "earnings": 22301,
+      "fec_points": 6.125,
+      "fin_text": "T52",
+      "player_name": "Skinns, David"
+    },
+    {
+      "dg_id": 17488,
+      "dg_points": 0.0,
+      "earnings": 21375,
+      "fec_points": 5.0,
+      "fin_text": "60",
+      "player_name": "Im, Sungjae"
+    },
+    {
+      "dg_id": 30892,
+      "dg_points": 0.0,
+      "earnings": 20995,
+      "fec_points": 4.6,
+      "fin_text": "T61",
+      "player_name": "Riedel, Matthew"
+    },
+    {
+      "dg_id": 16715,
+      "dg_points": 0.0,
+      "earnings": 20995,
+      "fec_points": 4.6,
+      "fin_text": "T61",
+      "player_name": "Ryder, Sam"
+    },
+    {
+      "dg_id": 23540,
+      "dg_points": 0.0,
+      "earnings": 20995,
+      "fec_points": 4.6,
+      "fin_text": "T61",
+      "player_name": "Andersen, Mason"
+    },
+    {
+      "dg_id": 5768,
+      "dg_points": 0.0,
+      "earnings": 20425,
+      "fec_points": 4.0,
+      "fin_text": "T64",
+      "player_name": "Hoffman, Charley"
+    },
+    {
+      "dg_id": 24562,
+      "dg_points": 0.0,
+      "earnings": 20425,
+      "fec_points": 4.0,
+      "fin_text": "T64",
+      "player_name": "Knowles, Philip"
+    },
+    {
+      "dg_id": 18770,
+      "dg_points": 0.0,
+      "earnings": 20425,
+      "fec_points": 4.0,
+      "fin_text": "T64",
+      "player_name": "Rozner, Antoine"
+    },
+    {
+      "dg_id": 13997,
+      "dg_points": 0.0,
+      "earnings": 19950,
+      "fec_points": 3.5,
+      "fin_text": "T67",
+      "player_name": "Svensson, Adam"
+    },
+    {
+      "dg_id": 23014,
+      "dg_points": 0.0,
+      "earnings": 19950,
+      "fec_points": 3.5,
+      "fin_text": "T67",
+      "player_name": "Theegala, Sahith"
+    },
+    {
+      "dg_id": 27820,
+      "dg_points": 0.0,
+      "earnings": 19665,
+      "fec_points": 3.2,
+      "fin_text": "69",
+      "player_name": "Pak, John"
+    },
+    {
+      "dg_id": 15330,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Griffin, Lanto"
+    },
+    {
+      "dg_id": 8820,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Snedeker, Brandt"
+    },
+    {
+      "dg_id": 23482,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Sigg, Greyson"
+    },
+    {
+      "dg_id": 10104,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Power, Seamus"
+    },
+    {
+      "dg_id": 27900,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Potgieter, Aldrich"
+    },
+    {
+      "dg_id": 21422,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Bard, Derek"
+    },
+    {
+      "dg_id": 16395,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Kohles, Ben"
+    },
+    {
+      "dg_id": 23465,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Greyserman, Max"
+    },
+    {
+      "dg_id": 28469,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Highsmith, Joe"
+    },
+    {
+      "dg_id": 5716,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Harrington, Padraig"
+    },
+    {
+      "dg_id": 23505,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "McGreevy, Max"
+    },
+    {
+      "dg_id": 27996,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Cummins, Quade"
+    },
+    {
+      "dg_id": 21235,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Albertson, Anders"
+    },
+    {
+      "dg_id": 26653,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Eckroat, Austin"
+    },
+    {
+      "dg_id": 17536,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Spaun, J.J."
+    },
+    {
+      "dg_id": 18105,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Lawrence, Thriston"
+    },
+    {
+      "dg_id": 25442,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Montgomery, Taylor"
+    },
+    {
+      "dg_id": 7293,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Walker, Jimmy"
+    },
+    {
+      "dg_id": 19865,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Hardy, Nick"
+    },
+    {
+      "dg_id": 16333,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Hubbard, Mark"
+    },
+    {
+      "dg_id": 16341,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Peterson, Paul"
+    },
+    {
+      "dg_id": 19729,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Kanaya, Takumi"
+    },
+    {
+      "dg_id": 22736,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Rosenmueller, Thomas"
+    },
+    {
+      "dg_id": 21412,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Capan III, Frankie"
+    },
+    {
+      "dg_id": 9171,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Villegas, Camilo"
+    },
+    {
+      "dg_id": 33354,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Kent, Noah"
+    },
+    {
+      "dg_id": 19477,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Schenk, Adam"
+    },
+    {
+      "dg_id": 27762,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Velo, Kevin"
+    },
+    {
+      "dg_id": 7820,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Palmer, Ryan"
+    },
+    {
+      "dg_id": 25263,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Onishi, Kaito"
+    },
+    {
+      "dg_id": 20722,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Schmid, Matti"
+    },
+    {
+      "dg_id": 28270,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Dunlap, Nick"
+    },
+    {
+      "dg_id": 6986,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Johnson, Zach"
+    },
+    {
+      "dg_id": 13470,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Kizzire, Patton"
+    },
+    {
+      "dg_id": 15676,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Norgaard, Niklas"
+    },
+    {
+      "dg_id": 22087,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Paul, Jeremy"
+    },
+    {
+      "dg_id": 26657,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Fisk, Steven"
+    },
+    {
+      "dg_id": 13126,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Taylor, Nick"
+    },
+    {
+      "dg_id": 12426,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Waring, Paul"
+    },
+    {
+      "dg_id": 15470,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Hossler, Beau"
+    },
+    {
+      "dg_id": 11657,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Norlander, Henrik"
+    },
+    {
+      "dg_id": 6252,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Baddeley, Aaron"
+    },
+    {
+      "dg_id": 13508,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Vegas, Jhonattan"
+    },
+    {
+      "dg_id": 24304,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Vilips, Karl"
+    },
+    {
+      "dg_id": 18554,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Rai, Aaron"
+    },
+    {
+      "dg_id": 23502,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Thornberry, Braden"
+    },
+    {
+      "dg_id": 15475,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Pan, C.T."
+    },
+    {
+      "dg_id": 7960,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "List, Luke"
+    },
+    {
+      "dg_id": 11441,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Covello, Vince"
+    },
+    {
+      "dg_id": 14519,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Sainz Jr, Carlos"
+    },
+    {
+      "dg_id": 26660,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Gordon, Will"
+    },
+    {
+      "dg_id": 12909,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Campos, Rafael"
+    },
+    {
+      "dg_id": 14007,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Martin, Ben"
+    },
+    {
+      "dg_id": 25363,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Buckley, Hayden"
+    },
+    {
+      "dg_id": 18474,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Smalley, Alex"
+    },
+    {
+      "dg_id": 20706,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Wallace, Matt"
+    },
+    {
+      "dg_id": 31212,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Chandler, Will"
+    },
+    {
+      "dg_id": 27819,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Castillo, Ricky"
+    },
+    {
+      "dg_id": 7655,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Molinari, Francesco"
+    },
+    {
+      "dg_id": 13497,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "WD",
+      "player_name": "Lee, K.H."
+    },
+    {
+      "dg_id": 23599,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Westmoreland, Kyle"
+    },
+    {
+      "dg_id": 14609,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Kim, Si Woo"
+    },
+    {
+      "dg_id": 13412,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Olesen, Thorbjorn"
+    },
+    {
+      "dg_id": 24550,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Ghim, Doug"
+    },
+    {
+      "dg_id": 25003,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Walker, Danny"
+    },
+    {
+      "dg_id": 23475,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Novak, Andrew"
+    },
+    {
+      "dg_id": 15651,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Ventura, Kris"
+    },
+    {
+      "dg_id": 25094,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Fishburn, Patrick"
+    },
+    {
+      "dg_id": 24837,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Goodwin, Noah"
+    },
+    {
+      "dg_id": 25771,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Furr, Wilson"
+    },
+    {
+      "dg_id": 14926,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Malnati, Peter"
+    },
+    {
+      "dg_id": 23602,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Hojgaard, Nicolai"
+    },
+    {
+      "dg_id": 25908,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Whaley, Vince"
+    },
+    {
+      "dg_id": 19190,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Hoshino, Rikuya"
+    },
+    {
+      "dg_id": 14140,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Higgs, Harry"
+    },
+    {
+      "dg_id": 21875,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Widing, Tim"
+    },
+    {
+      "dg_id": 17723,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Lower, Justin"
+    },
+    {
+      "dg_id": 17381,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Silverman, Ben"
+    },
+    {
+      "dg_id": 11082,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Burgoon, Bronson"
+    },
+    {
+      "dg_id": 17422,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Del Solar, Cristobal"
+    },
+    {
+      "dg_id": 18424,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Roy, Kevin"
+    },
+    {
+      "dg_id": 15980,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Lipsky, David"
+    },
+    {
+      "dg_id": 12920,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Willett, Danny"
+    },
+    {
+      "dg_id": 29433,
+      "dg_points": 0.0,
+      "earnings": 0,
+      "fec_points": 0.0,
+      "fin_text": "CUT",
+      "player_name": "Bridgeman, Jacob"
+    }
+  ],
+  "season": 2025,
+  "tour": "pga",
+  "year": 2025
+}

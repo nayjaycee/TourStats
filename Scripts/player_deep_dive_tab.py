@@ -169,8 +169,8 @@ def render_player_deep_dive_tab(
         ]
         kpi_html = "".join(
             f"<div style='text-align:center;padding:10px 16px;"
-            f"background:rgba(255,255,255,0.04);border-radius:8px;"
-            f"border:1px solid rgba(255,255,255,0.07)'>"
+            f"background:rgba(17,26,46,0.85);border-radius:8px;"
+            f"border:1px solid rgba(56,189,248,0.14)'>"
             f"<div style='font-size:10px;color:rgba(180,180,180,0.6);"
             f"text-transform:uppercase;letter-spacing:0.08em'>{lbl}</div>"
             f"<div style='font-size:20px;font-weight:700;color:rgba(255,255,255,0.9)'>{val}</div>"
@@ -882,8 +882,8 @@ def render_player_deep_dive_tab(
             # Score card
             color_fit = "#22c55e" if total_fit > 0 else "#ef4444"
             st.markdown(
-                f"<div style='background:rgba(255,255,255,0.04);border-radius:10px;"
-                f"border:1px solid rgba(255,255,255,0.08);padding:16px 20px;display:flex;"
+                f"<div style='background:rgba(17,26,46,0.85);border-radius:10px;"
+                f"border:1px solid rgba(56,189,248,0.14);padding:16px 20px;display:flex;"
                 f"align-items:center;justify-content:space-between;margin-bottom:14px'>"
                 f"<div>"
                 f"<div style='font-size:11px;color:rgba(180,180,180,0.6);text-transform:uppercase;"
@@ -1093,7 +1093,7 @@ def render_player_deep_dive_tab(
             )
             if avg_html:
                 st.markdown(
-                    f"<div style='background:rgba(255,255,255,0.03);border-radius:8px;"
+                    f"<div style='background:rgba(13,20,36,0.85);border-radius:8px;"
                     f"padding:8px 12px;margin-top:-8px'>{avg_html}</div>",
                     unsafe_allow_html=True,
                 )
@@ -1118,7 +1118,7 @@ def render_player_deep_dive_tab(
             )
             if avg_html_r:
                 st.markdown(
-                    f"<div style='background:rgba(255,255,255,0.03);border-radius:8px;"
+                    f"<div style='background:rgba(13,20,36,0.85);border-radius:8px;"
                     f"padding:8px 12px;margin-top:-8px'>{avg_html_r}</div>",
                     unsafe_allow_html=True,
                 )
@@ -1135,13 +1135,36 @@ def render_player_deep_dive_tab(
     else:
         out_parts = []
 
+        # Course_num aliases: same physical venue, different course_num across years
+        # e.g. East Lake: 688 (most years) and 933 (2024)
+        _COURSE_NUM_ALIASES: dict[int, list[int]] = {
+            688: [933],
+        }
+        # Events where event_id-based lookup is more reliable than course_num
+        # (course_num changes across years at same venue)
+        _EVENT_ID_OVERRIDES: dict[int, int] = {
+            60: 60,  # Tour Championship — East Lake uses 688 and 933 across years
+        }
+
         # 2024+ roundlevel
         r = rounds_df.copy()
         r["dg_id"] = pd.to_numeric(r.get("dg_id"), errors="coerce")
         r = r.loc[r["dg_id"] == dg_id].copy()
-        if not r.empty and "course_num" in r.columns:
-            r["course_num"] = pd.to_numeric(r["course_num"], errors="coerce")
-            r = r.loc[r["course_num"] == int(course_num)].copy()
+        if not r.empty:
+            r["event_id"] = pd.to_numeric(r.get("event_id"), errors="coerce")
+            _eid_override = _EVENT_ID_OVERRIDES.get(int(event_id)) if event_id is not None else None
+            if _eid_override is not None:
+                r = r.loc[r["event_id"] == _eid_override].copy()
+            elif "course_num" in r.columns:
+                r["course_num"] = pd.to_numeric(r["course_num"], errors="coerce")
+                _all_cns = {int(course_num)}
+                for k, aliases in _COURSE_NUM_ALIASES.items():
+                    if int(course_num) == k:
+                        _all_cns.update(aliases)
+                    elif int(course_num) in aliases:
+                        _all_cns.add(k)
+                        _all_cns.update(a for a in aliases if a != int(course_num))
+                r = r.loc[r["course_num"].isin(_all_cns)].copy()
             if not r.empty:
                 ends_r = _event_end_table_roundlevel(rounds_df)
                 r["year"] = pd.to_numeric(r.get("year"), errors="coerce")

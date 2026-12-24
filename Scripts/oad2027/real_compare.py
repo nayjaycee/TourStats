@@ -47,12 +47,13 @@ def main():
         chk = chk.dropna(subset=["ours"])
         match = (np.abs(chk.ours - chk.earn) <= np.maximum(2.0, 0.01 * np.abs(chk.earn))).mean()
         tot = real[lg][real[lg].event_name.isin([names.iloc[x] for x in wk])].groupby("user").earn.sum()
-        for sname in ("greedy", "shortlist_b0", "shortlist_liv_b0.5"):
+        rec = {"1k": "shortlist_liv_b0.5", "3.5k": "shortlist_liv_b1"}[lg]   # recommended (plan_2027.DEFAULT_BETA)
+        for sname in ("greedy", "shortlist_b0", rec):
             w2, pk = wf[(2026, lg, sname)]
             p = dict(zip(w2, pk))
             mine = sum(eng.actual[x][lg].get(p[x], 0.0) for x in wk)
             label = {"greedy": "Best player each week", "shortlist_b0": "Planner + elite shortlist",
-                     "shortlist_liv_b0.5": "Planner + shortlist + LIV rule + upside"}[sname]
+                     rec: "Planner + shortlist + LIV rule + upside"}[sname]
             out.append({"key": f"{lg}|{sname}", "league": lg, "strategy": sname, "strategy_label": label, "weeks": len(wk), "through": names.iloc[wk[-1]],
                         "points_M": round(mine / 1e6, 2), "rank": int((tot > mine).sum() + 1), "entrants": len(tot),
                         "real_median_M": round(tot.median() / 1e6, 2), "real_top_M": round(tot.max() / 1e6, 2),

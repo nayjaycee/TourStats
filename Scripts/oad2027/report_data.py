@@ -23,6 +23,36 @@ def fl(n):
     return n
 
 
+def shortlist_rows(asof_2027, top=20) -> pd.DataFrame:
+    """Elite-shortlist table for the report: top-`top` rated players each 2026 week (point-in-time, 3 days
+    before the event, as the season engine sees it) plus the start of 2027 as of `asof_2027`."""
+    import pickle
+    from .engine import load_season
+    from .project import Projector
+    from .vault import Vault
+    m = pickle.load(open(OUT_DIR / "skill_model.pkl", "rb"))
+    res = pd.read_parquet(OUT_DIR / "results_cache.parquet")
+    v = Vault(Projector(m, res))
+    names = res.drop_duplicates("dg_id", keep="last").set_index("dg_id").player_name.map(fl)
+    weeks = load_season(2026, "_wf2").weeks
+    stamps = [(2026, t + 1, w.event_name, w.date - pd.Timedelta(days=3)) for t, w in weeks.iterrows()]
+    stamps.append((2027, 0, f"Start of 2027 (as of {asof_2027:%b} {asof_2027.day}, {asof_2027.year})", asof_2027))
+    rows = []
+    for season, week, event, asof in stamps:
+        t = v.table(asof).head(top).copy()
+        on = v.members(asof)
+        t["on_list"] = t.dg_id.isin(on)
+        t["key"] = f"{season}|{week}|" + t.dg_id.astype(str)
+        t["season"], t["week"], t["event"] = season, week, event
+        t["player"] = t.dg_id.map(names)
+        rows.append(t)
+    d = pd.concat(rows, ignore_index=True)
+    d[["cut_rate", "top10_rate"]] = d[["cut_rate", "top10_rate"]].round(3)
+    d["recent12"] = d.recent12.round(2)
+    return d[["key", "season", "week", "event", "player", "dg_id", "on_list", "rating_rank", "starts", "cut_rate",
+              "top10_rate", "wins", "recent12"]]
+
+
 def main():
     rows = []
     for tag, opp in (("", "Sharp (matches 2026 scoring)"), ("_soft", "Soft (fitted picks only)")):
@@ -101,6 +131,10 @@ def main():
                          "event": r.event, "value": round(r.ev_exp), "planned": (r.dg_id, r.u) in plan_set,
                          "rank": int(list(top).index(r.dg_id))})
     pd.DataFrame(grid).to_csv(R / "windows_2027.csv", index=False)
+    shortlist_rows(asof_2027=pd.Timestamp.today().normalize()).to_csv(R / "shortlist.csv", index=False)
+    # 2026 midseason comparison vs real entrants (written by `python -m Scripts.oad2027.real_compare`)
+    if (OUT_DIR / "real_2026_midseason.csv").exists():
+        pd.read_csv(OUT_DIR / "real_2026_midseason.csv").to_csv(R / "real_2026_midseason.csv", index=False)
     for f in sorted(R.glob("*.csv")):
         print(f.name, f.stat().st_size)
 

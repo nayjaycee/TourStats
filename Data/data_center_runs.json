@@ -1,0 +1,20 @@
+{
+  "course": {
+    "at": "2026-11-07 21:32",
+    "ok": true,
+    "secs": 1.6,
+    "tail": "aN            NaN          0.15         0.60    0.12   -1.19\n        935 TPC Toronto at Osprey Valley (North Course)         2   Off the Tee          1.27          0.94          0.55           1.10          0.48         0.93    0.09   -1.00\n        233                  Nicklaus Tournament Course        10           NaN           NaN           NaN           NaN            NaN           NaN          NaN    0.11   -2.76\n          9                       Bay Hill Club & Lodge        10  Around Green          1.14          0.97          1.15           0.89          0.45         0.81    0.09    0.83\n        934                    Hurstbourne Country Club         2  Around Green          0.77          1.05          1.08           1.04          0.31         0.56    0.07    0.02\n          6                        Waialae Country Club        10       Putting          0.77          0.93          0.92           1.23          0.47         0.69    0.12   -1.18\n         14                  Augusta National Golf Club        10  Around Green          1.08          1.01          1.67           0.67          0.70         0.90    0.09    0.99\n        882                      Caves Valley Golf Club         2       Putting          0.90          0.73          0.70           1.46          0.59         0.44    0.07   -1.46\n        876                           Detroit Golf Club         7       Putting          0.76          0.97          1.02           1.15          0.36         0.76    0.10   -1.84"
+  },
+  "field_odds": {
+    "at": "2026-11-09 17:46",
+    "ok": true,
+    "secs": 1.6,
+    "tail": "[17:46:47] Running blocks: [1]\n[17:46:47] === BLOCK 1: Field + Odds ===\n[17:46:47] this_week: event_id=558 | Austin Championship presented by Compliance Solutions | 116 players | started=False\n[17:46:47] Saved this_week_field.csv | rows: 116\n[17:46:47] field_status.json [this_week] updated | +24 / -28\n[17:46:48] next_week: API response missing event_id column (columns: ['error']) \u2014 skipping\n[17:46:48] Fields.xlsx updated | total=5,144\n[17:46:48] Saved this_week_odds.csv | rows: 116\n[17:46:48] ownership_snapshots.csv updated | 116 rows\n[17:46:48] All_players.xlsx owgr updated for 116 players\n[17:46:48] git_push skipped (no-push mode): data: field/odds refresh 2026-11-09 17:46 ET\n[17:46:48] Block 1 complete.\n[17:46:48] All done."
+  },
+  "monday": {
+    "at": "2026-11-30 10:36",
+    "ok": true,
+    "secs": 14.2,
+    "tail": "[10:36:15] Saved this_week_field.csv | rows: 20\n[10:36:15] field_status.json [this_week] updated | +0 / -0\n[10:36:15] next_week: API response missing event_id column (columns: ['error']) \u2014 skipping\n[10:36:16] Fields.xlsx updated | total=5,315\n[10:36:16] Odds event mismatch ('The RSM Classic' vs 'Hero World Challenge') \u2014 skipping odds save\n[10:36:16] ownership_snapshots.csv updated | 20 rows\n[10:36:16] All_players.xlsx owgr updated for 20 players\n[10:36:16] git_push skipped (no-push mode): data: field/odds refresh 2026-11-30 10:36 ET\n[10:36:16] Block 1 complete.\n[10:36:16] === BLOCK 2: Rounds Refresh ===\n[10:36:18] Saved -> PGA_rounds_2026.csv | rows: 20,204\n[10:36:23] Saved -> EURO_rounds_2026.csv | rows: 13,709\n[10:36:23] Saved -> liv_rounds_2026.csv | rows: 2,884\n[10:36:23] Computing round positions...\n[10:36:24] Clean year file: 36,361 rows (with positions)\n[10:36:24] Finishes: 11,408 rows -> Finishes.csv\n[10:36:27] combined_rounds_all: 347,401 rows across 10 years\n[10:36:28] combined_roundlevel_2024_present.csv: 111,697 rows\n[10:36:28] git_push skipped (no-push mode): data: rounds refresh 2026-11-30 10:36 ET\n[10:36:28] Block 2 complete.\n[10:36:28] === BLOCK 3: Approach Skill ===\n[10:36:28] Approach l12: 357 rows\n[10:36:28] Approach l24: 357 rows\n[10:36:28] Approach ytd: 501 rows\n[10:36:28] approach_skill_all_periods.csv: 1,215 rows\n[10:36:28] git_push skipped (no-push mode): data: approach skill refresh 2026-11-30 10:36 ET\n[10:36:28] Block 3 complete.\n[10:36:28] All done."
+  }
+}
