@@ -132,37 +132,56 @@ def write_changelog(entry: dict) -> None:
     log["events"] = ([entry] + log["events"])[:20]
     CHANGELOG_PATH.write_text(json.dumps(log, indent=2))
 
+def _git(*args: str, check: bool = True) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", str(PROJECT_ROOT), *args], check=check, capture_output=True, text=True)
+
+
 def git_push(paths: List[Path], message: str) -> None:
-    """Stage specific files and commit them locally (keeps a history of each
-    refresh). Runs locally only: pushing to GitHub happens only if
-    GOLFSTATS_PUSH=1 is set. Skipped entirely with --no-push or
-    GOLFSTATS_NO_PUSH=1 (the app's Data Center runs this way)."""
+    """Commit the given files (only those) and push main to origin, so the cloud
+    session sees fresh data on GitHub. Directories are added recursively and
+    .gitignore is respected. Skipped entirely with --no-push or
+    GOLFSTATS_NO_PUSH=1 (the app's Data Center runs this way).
+
+    Pushes only from the main branch. If origin/main has moved (another machine
+    pushed), it rebases onto it once and retries; on a conflict it aborts the
+    rebase, keeps the local commit and logs "git_push failed" with the reason."""
     if os.environ.get("GOLFSTATS_NO_PUSH") == "1":
         _log(f"git_push skipped (no-push mode): {message}")
         return
+    rels = []
+    for p in paths:
+        p = Path(p)
+        if p.exists():
+            rels.append(str(p.relative_to(PROJECT_ROOT) if p.is_absolute() else p))
+    if not rels:
+        _log("git_push: no files to commit")
+        return
     try:
-        for p in paths:
-            rel = Path(p).relative_to(PROJECT_ROOT) if Path(p).is_absolute() else Path(p)
-            subprocess.run(["git", "-C", str(PROJECT_ROOT), "add", str(rel)],
-                           check=True, capture_output=True)
-        result = subprocess.run(
-            ["git", "-C", str(PROJECT_ROOT), "diff", "--cached", "--quiet"],
-            capture_output=True)
-        if result.returncode == 0:
-            _log("git_push: nothing staged, skipping commit")
+        _git("add", "--", *rels)
+        if _git("diff", "--cached", "--quiet", "--", *rels, check=False).returncode == 0:
+            _log("git_push: nothing changed, skipping commit")
             return
-        subprocess.run(
-            ["git", "-C", str(PROJECT_ROOT), "commit", "-m", message],
-            check=True, capture_output=True)
-        if os.environ.get("GOLFSTATS_PUSH") == "1":
-            subprocess.run(
-                ["git", "-C", str(PROJECT_ROOT), "push", "origin", "main"],
-                check=True, capture_output=True)
-            _log(f"git_push: pushed — {message}")
-        else:
-            _log(f"git_push: committed locally — {message}")
+        # commit only these paths, never anything else that happens to be staged
+        _git("commit", "-m", message, "--", *rels)
+        branch = _git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+        if branch != "main":
+            _log(f"git_push: committed on branch {branch}, not pushed (pushes only from main) — {message}")
+            return
+        push = _git("push", "origin", "main", check=False)
+        if push.returncode != 0 and ("fetch first" in push.stderr or "non-fast-forward" in push.stderr):
+            rb = _git("pull", "--rebase", "--autostash", "origin", "main", check=False)
+            if rb.returncode != 0:
+                _git("rebase", "--abort", check=False)
+                _log(f"git_push failed: origin/main has diverged and could not be rebased automatically; "
+                     f"committed locally only. Resolve with 'git pull --rebase origin main'.\n{rb.stderr.strip()}")
+                return
+            push = _git("push", "origin", "main", check=False)
+        if push.returncode != 0:
+            _log(f"git_push failed: committed locally, push rejected:\n{push.stderr.strip()}")
+            return
+        _log(f"git_push: pushed — {message}")
     except subprocess.CalledProcessError as e:
-        _log(f"git_push failed: {e.stderr.decode() if e.stderr else e}")
+        _log(f"git_push failed: {(e.stderr or '').strip() or e}")
 
 
 def _field_diff(old_names: list, new_names: list):
@@ -486,6 +505,8 @@ def run_block1() -> None:
     push_paths = [
         THIS_WEEK_FIELD_CSV, NEXT_WEEK_FIELD_CSV, FIELDS_XLSX,
         ALL_PLAYERS_XLSX, FIELD_STATUS_PATH, CHANGELOG_PATH, THIS_WEEK_ODDS_CSV,
+        # league files: all of Data/OAD (gitignored model caches excluded) + OAD Board picks
+        DATA_ROOT / "OAD", INUSE_DIR / "oad_picks_2027.json",
     ]
     git_push(
         [p for p in push_paths if Path(p).exists()],
