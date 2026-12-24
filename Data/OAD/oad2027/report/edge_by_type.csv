@@ -1,0 +1,34 @@
+key,league,who,event_type,model_ev,actual
+1k|Greedy|MAJOR,1k,Greedy,Majors,1957016.0,2388921.0
+1k|Greedy|PLAYERS,1k,Greedy,PLAYERS,541263.0,295500.0
+1k|Greedy|PLAYOFF,1k,Greedy,FedEx playoffs,800920.0,405722.0
+1k|Greedy|REG,1k,Greedy,Regular events,3725457.0,4070893.0
+1k|Greedy|SIG,1k,Greedy,Signature events,4356966.0,3608444.0
+1k|Season planner|MAJOR,1k,Season planner,Majors,2291455.0,3538743.0
+1k|Season planner|PLAYERS,1k,Season planner,PLAYERS,550945.0,283512.0
+1k|Season planner|PLAYOFF,1k,Season planner,FedEx playoffs,1021744.0,1146429.0
+1k|Season planner|REG,1k,Season planner,Regular events,3174678.0,2829139.0
+1k|Season planner|SIG,1k,Season planner,Signature events,4362363.0,2720630.0
+1k|Typical entrant|MAJOR,1k,Typical entrant,Majors,1674479.0,1570725.0
+1k|Typical entrant|PLAYERS,1k,Typical entrant,PLAYERS,485733.0,489377.0
+1k|Typical entrant|PLAYOFF,1k,Typical entrant,FedEx playoffs,755181.0,857806.0
+1k|Typical entrant|REG,1k,Typical entrant,Regular events,3021324.0,2791551.0
+1k|Typical entrant|SIG,1k,Typical entrant,Signature events,3738880.0,2886889.0
+3.5k|Greedy|MAJOR,3.5k,Greedy,Majors,2430386.0,3036756.0
+3.5k|Greedy|PLAYERS,3.5k,Greedy,PLAYERS,603234.0,413621.0
+3.5k|Greedy|PLAYOFF,3.5k,Greedy,FedEx playoffs,810605.0,481257.0
+3.5k|Greedy|REG,3.5k,Greedy,Regular events,2914443.0,2388743.0
+3.5k|Greedy|SIG,3.5k,Greedy,Signature events,4730400.0,4240416.0
+3.5k|Greedy|TC,3.5k,Greedy,TOUR Championship,418387.0,169583.0
+3.5k|Season planner|MAJOR,3.5k,Season planner,Majors,3091609.0,5119220.0
+3.5k|Season planner|PLAYERS,3.5k,Season planner,PLAYERS,894234.0,126124.0
+3.5k|Season planner|PLAYOFF,3.5k,Season planner,FedEx playoffs,1014128.0,642388.0
+3.5k|Season planner|REG,3.5k,Season planner,Regular events,2578823.0,2574191.0
+3.5k|Season planner|SIG,3.5k,Season planner,Signature events,3994587.0,2446141.0
+3.5k|Season planner|TC,3.5k,Season planner,TOUR Championship,800625.0,546111.0
+3.5k|Typical entrant|MAJOR,3.5k,Typical entrant,Majors,2050452.0,1637068.0
+3.5k|Typical entrant|PLAYERS,3.5k,Typical entrant,PLAYERS,505930.0,618908.0
+3.5k|Typical entrant|PLAYOFF,3.5k,Typical entrant,FedEx playoffs,742644.0,864088.0
+3.5k|Typical entrant|REG,3.5k,Typical entrant,Regular events,2277161.0,1955698.0
+3.5k|Typical entrant|SIG,3.5k,Typical entrant,Signature events,3730976.0,2787245.0
+3.5k|Typical entrant|TC,3.5k,Typical entrant,TOUR Championship,436602.0,421684.0

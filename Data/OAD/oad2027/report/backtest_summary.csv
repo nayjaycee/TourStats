@@ -1,0 +1,21 @@
+key,league,opponents,strategy,strategy_label,sim_prize,p24,p25,p26,sim_p_cash,sim_p_win,act_points,act_prize
+1k|Sharp|_typical_entrant,1k,Sharp (matches 2026 scoring),_typical_entrant,Typical entrant,918.3673,918.3673,918.3673,918.3673,,,8628398.6666,918.3673
+1k|Sharp|greedy_ev,1k,Sharp (matches 2026 scoring),greedy_ev,Greedy (best EV each week),2033.5583,2152.775,2203.825,1744.075,0.2875,0.053,10769480.9248,1888.8889
+1k|Sharp|plan_b0_a0,1k,Sharp (matches 2026 scoring),plan_b0_a0,Season planner (max EV),2548.3917,2552.35,2617.525,2475.3,0.3196,0.082,10518452.7117,3388.8889
+1k|Sharp|plan_b0_a0.5,1k,Sharp (matches 2026 scoring),plan_b0_a0.5,Planner + ownership fade,2486.5917,2420.5,2444.5,2594.775,0.3065,0.0824,10492901.273,4305.5556
+1k|Sharp|plan_b1_a0,1k,Sharp (matches 2026 scoring),plan_b1_a0,Planner + upside tilt,2542.5917,2514.825,2605.8,2507.15,0.3227,0.0798,11797518.9501,4894.4444
+3.5k|Sharp|_typical_entrant,3.5k,Sharp (matches 2026 scoring),_typical_entrant,Typical entrant,3095.3067,3095.3067,3095.3067,3095.3067,,,8746951.3625,3095.3067
+3.5k|Sharp|greedy_ev,3.5k,Sharp (matches 2026 scoring),greedy_ev,Greedy (best EV each week),12205.1506,12144.6536,14942.7949,9528.0034,0.2052,0.0202,10730377.911,5881.0813
+3.5k|Sharp|plan_b0_a0,3.5k,Sharp (matches 2026 scoring),plan_b0_a0,Season planner (max EV),19897.3063,26334.7585,19273.4357,14083.7247,0.2712,0.0421,11454174.9005,10954.9556
+3.5k|Sharp|plan_b0_a0.5,3.5k,Sharp (matches 2026 scoring),plan_b0_a0.5,Planner + ownership fade,18414.3217,21906.8209,20010.5604,13325.5837,0.2545,0.0377,15368433.9018,71524.3709
+3.5k|Sharp|plan_b1_a0,3.5k,Sharp (matches 2026 scoring),plan_b1_a0,Planner + upside tilt,18375.1433,23261.8486,18800.3111,13063.2701,0.2604,0.0378,12664495.0545,37045.0593
+1k|Soft|_typical_entrant,1k,Soft (fitted picks only),_typical_entrant,Typical entrant,918.3673,918.3673,918.3673,918.3673,,,8042790.2624,918.3673
+1k|Soft|greedy_ev,1k,Soft (fitted picks only),greedy_ev,Greedy (best EV each week),3902.775,3692.925,4739.275,3276.125,0.448,0.1411,10769480.9248,4072.2222
+1k|Soft|plan_b0_a0,1k,Soft (fitted picks only),plan_b0_a0,Season planner (max EV),4051.2083,3709.55,4495.7,3948.375,0.4526,0.1529,10518452.7117,3688.8889
+1k|Soft|plan_b0_a0.5,1k,Soft (fitted picks only),plan_b0_a0.5,Planner + ownership fade,4086.475,3728.525,4289.925,4240.975,0.456,0.1539,11618788.6948,4633.3333
+1k|Soft|plan_b1_a0,1k,Soft (fitted picks only),plan_b1_a0,Planner + upside tilt,4094.625,3676.125,4636.85,3970.9,0.4626,0.1514,11797518.9501,4972.2222
+3.5k|Soft|_typical_entrant,3.5k,Soft (fitted picks only),_typical_entrant,Typical entrant,3095.3067,3095.3067,3095.3067,3095.3067,,,8212842.4324,3095.3067
+3.5k|Soft|greedy_ev,3.5k,Soft (fitted picks only),greedy_ev,Greedy (best EV each week),33454.5467,28551.0634,42044.6488,29767.9278,0.3822,0.0837,10730377.911,21938.7462
+3.5k|Soft|plan_b0_a0,3.5k,Soft (fitted picks only),plan_b0_a0,Season planner (max EV),40100.2589,46256.7168,41643.914,32400.1458,0.4268,0.1057,11454174.9005,29463.0716
+3.5k|Soft|plan_b0_a0.5,3.5k,Soft (fitted picks only),plan_b0_a0.5,Planner + ownership fade,36815.4137,37706.3548,41465.9249,31273.9614,0.4025,0.0956,13780927.4226,52151.3686
+3.5k|Soft|plan_b1_a0,3.5k,Soft (fitted picks only),plan_b1_a0,Planner + upside tilt,38085.3818,42009.8818,40944.4108,31301.8529,0.4172,0.0981,12664495.0545,55870.2974

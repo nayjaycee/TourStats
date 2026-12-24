@@ -1,0 +1,7 @@
+key,league,strategy,strategy_label,weeks,through,points_M,rank,entrants,real_median_M,real_top_M,scoring_match
+1k|greedy,1k,greedy,Best player each week,30,FedEx St. Jude Championship,8.86,36,49,10.26,18.62,0.721
+1k|shortlist_b0,1k,shortlist_b0,Planner + elite shortlist,30,FedEx St. Jude Championship,11.12,18,49,10.26,18.62,0.721
+1k|shortlist_liv_b0.5,1k,shortlist_liv_b0.5,Planner + shortlist + LIV rule + upside,30,FedEx St. Jude Championship,10.71,22,49,10.26,18.62,0.721
+3.5k|greedy,3.5k,greedy,Best player each week,27,BMW Championship,11.41,70,283,9.01,23.65,0.641
+3.5k|shortlist_b0,3.5k,shortlist_b0,Planner + elite shortlist,27,BMW Championship,14.95,22,283,9.01,23.65,0.641
+3.5k|shortlist_liv_b0.5,3.5k,shortlist_liv_b0.5,Planner + shortlist + LIV rule + upside,27,BMW Championship,14.32,28,283,9.01,23.65,0.641
