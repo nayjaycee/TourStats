@@ -51,10 +51,13 @@ def main():
     res = pd.read_parquet(OUT_DIR / "results_cache.parquet")[["event_key", "dg_id", "pos", "status"]]
     x = x.merge(res, on=["event_key", "dg_id"], how="left")
     print(f"PGA TOUR player-events with a baseline: {len(x):,}")
+    carry = []
     for k in (1, 2, 3):
         z = x.dropna(subset=[f"gap{k}"])
         b = np.polyfit(z[f"gap{k}"], z.y, 1)[0]
+        carry.append({"window": "Last event" if k == 1 else f"Last {k} events", "rows": len(z), "share": round(100 * b, 1)})
         print(f"  last {k} event(s): {len(z):,} rows; share of the gap that carries into the next event: {b:.0%}")
+    pd.DataFrame(carry).to_csv(HIST / "study_form_carry.csv", index=False)
     z = x.dropna(subset=["gap3"]).copy()
     z["bucket"] = pd.cut(z.gap3, [-9, -1.5, -0.75, -0.25, 0.25, 0.75, 1.25, 1.75, 9],
                          labels=["<= -1.5", "-1.5..-0.75", "-0.75..-0.25", "about normal", "+0.25..+0.75",
