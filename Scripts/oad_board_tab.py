@@ -1,5 +1,5 @@
 """
-oad_board_tab.py - OAD Decision Board (1k and 3.5k leagues)
+oad_board_tab.py - OAD Decision Board (1k and 5k leagues; the 5k league is keyed "3.5k" internally)
 ============================================================
 A weekly, fluid decision board. Every Tuesday:
 
@@ -31,11 +31,12 @@ PREMIUM = {"MAJOR", "PLAYERS", "SIG", "PLAYOFF", "TC"}
 TARGET = 15_000_000
 DISC = 0.85
 LEAGUE_KEY = {"1k": "league1", "3.5k": "league2"}
-LEAGUE_LABEL = {"1k": "1k (Amex to BMW, real money)", "3.5k": "3.5k (Pebble to TOUR Championship, majors scaled to $5M)"}
+LEAGUE_LABEL = {"1k": "1k (Amex to BMW, real money)", "3.5k": "5k ($5,000 entry, Pebble to TOUR Championship, majors scaled to $5M)"}
+LEAGUE_SHORT = {"1k": "1k", "3.5k": "5k"}
 # Pace modes (backtest: Scripts/oad2027/pace.py). Both are manual: with real 2026 data, chasing when
 # behind did not help, and switching to "protect" when ahead never helped.
 MODES = {
-    # Normal-mode upside weight per league (matches plan_2027.DEFAULT_BETA): 3.5k raised to 1.0 in Dec 2026.
+    # Normal-mode upside weight per league (matches plan_2027.DEFAULT_BETA, chosen by decision.py in Dec 2026).
     "Normal": {"beta": {"1k": 0.5, "3.5k": 0.0}, "alpha": 0.0, "note": "Standard planner (the default, ahead of or behind pace)."},
     "Chase": {"beta": 3.0, "alpha": 0.5, "note": "Behind pace. Weight win equity heavily and fade the players the league is piling onto."},
     "Protect": {"beta": 0.0, "alpha": 0.0, "note": "Manual only: pure expected value. In backtests, protecting a lead never raised the chance of $15M."},
@@ -133,7 +134,7 @@ def render_oad_board_tab(selected_row=None) -> None:
     lg = st.radio("League", ["1k", "3.5k"], horizontal=True, format_func=lambda x: LEAGUE_LABEL[x], key="oadb_league")
     if not W[f"in_{lg}"].any() or not bool(W[f"in_{lg}"].iloc[0]):
         nxt = W[W[f"in_{lg}"]]
-        st.warning(f"{meta['event']} is not a {lg} week." + (f" Next {lg} week: {nxt.event_name.iloc[0]}." if len(nxt) else ""))
+        st.warning(f"{meta['event']} is not a {LEAGUE_SHORT[lg]} week." + (f" Next {LEAGUE_SHORT[lg]} week: {nxt.event_name.iloc[0]}." if len(nxt) else ""))
         if not len(nxt):
             return
 
