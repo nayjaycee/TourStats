@@ -45,7 +45,7 @@ def main():
     for lg in SEASON:
         t = E[E.league == lg].sort_values("rank").total.values / 1e6
         rows.append({"league": LABEL[lg], "entries": len(t), "winner": round(t[0], 1), "third": round(t[2], 1),
-                     "seventh": round(t[6], 1), "twentyfifth": round(t[24], 1), "median": round(float(np.median(t)), 1)})
+                     "seventh": round(t[6], 1), "twentieth": round(t[19], 1), "twentyfifth": round(t[24], 1), "median": round(float(np.median(t)), 1)})
     write("standings", rows, src)
 
     # 2. groups

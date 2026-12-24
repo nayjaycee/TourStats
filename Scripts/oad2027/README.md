@@ -68,3 +68,12 @@ Study: `league_study.py`, `form_study.py`, report data `report_history.py` (Data
   in this week's options and the watchlist, and the rest of season shown as "as it looks today" with
   the top contenders at each premium week and where the plan currently uses them.
 - Fixed: the 5k board crashed in this week's options (pandas renames "ev_3.5k" in itertuples).
+- New 2027 PGA TOUR members from the DP World Tour top 10 (`Data/OAD/oad2027/members_2027.csv`):
+  from 2027-01-01 they are members (Reed, Chacarra, Wiesberger are no longer majors-only), enter the
+  planning pool, and get an assumed schedule (signature events at most 15% until they earn in, regular
+  events at least 70%); the real field replaces this each week once posted. Hatton stays majors-only.
+- `liv_check.py`: ex-LIV players outside LIV matched their ratings (majors -0.02/round +/- 0.10, DP World
+  +0.07 +/- 0.08, 2023-26), so fields stacked with ex-LIV players are rated as strong as they were.
+  The late-2026 ex-LIV winners were mostly top-10 rated in their fields (Rahm 3rd, Niemann 2nd, Hatton 7th,
+  Puig 10th; Meronk 66th). Outliers: Rahm (-0.46/round at 8 majors since 2025) and Cameron Smith (-0.65)
+  have played below their ratings outside LIV; noisy at this sample, watch as LIV rounds age out.

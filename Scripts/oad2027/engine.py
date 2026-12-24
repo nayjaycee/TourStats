@@ -78,7 +78,8 @@ class SeasonEngine:
         return {lg: league_payout_vector(self.tabs[w.table], w.purse, w.etype, lg) for lg in LG}
 
     def _pool(self, snap):
-        cand = snap[(snap.pga_rounds >= 8) | snap.liv].head(POOL_N).reset_index(drop=True)
+        new = snap.new_member if "new_member" in snap else False
+        cand = snap[(snap.pga_rounds >= 8) | snap.liv | new].head(POOL_N).reset_index(drop=True)
         return cand
 
     def run(self, verbose=False):

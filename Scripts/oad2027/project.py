@@ -5,6 +5,7 @@ import re
 import numpy as np
 import pandas as pd
 
+from .common import OUT_DIR
 from .events import classify
 from .sim import CAL_A, CAL_B, CH_COEF, CH_K, STAR_GAMMA, STAR_C, FORM_COEF, BIG_COEF, BIG_K
 
@@ -24,6 +25,11 @@ def etype_group(et: str) -> str:
 
 
 RANK_BINS = [0, 10, 30, 60, 100, 150, 250, 10000]
+MEMBERS_FROM = pd.Timestamp("2027-01-01")
+# New members' schedule (assumption, Dec 2026): DP World Tour card holders are not exempt into signature events
+# (they can play in mid-season through points), and play most regular events. The weekly board replaces the
+# projection with the real field once it is posted.
+NEW_MEMBER_SIG_MAX, NEW_MEMBER_REG_MIN = 0.15, 0.70
 
 _COURSE_SPECIAL = {"old course st andrews": "st andrews old", "st andrews links old course": "st andrews old",
                    "pebble beach gl": "pebble beach", "east lake gc": "east lake"}
@@ -70,6 +76,11 @@ class Projector:
         tr["pga_nonmajor"] = (tr.tour == "PGA") & ~tr.event_name.isin(majors)
         self.tour_rounds = tr[["dg_id", "date", "tour", "event_name", "pga_nonmajor"]]
         self.part_table = None
+        # New PGA TOUR members for 2027 (DP World Tour top 10; Data/OAD/oad2027/members_2027.csv). From
+        # MEMBERS_FROM on they count as members (never majors-only) and enter the planning pool even with
+        # few PGA TOUR rounds. Earlier dates (backtests) are unaffected.
+        mp = OUT_DIR / "members_2027.csv"
+        self.new_members = set(pd.read_csv(mp).dg_id.astype(int)) if mp.exists() else set()
 
     # ------------------------------------------------------------- strength
     def snapshot(self, date) -> pd.DataFrame:
@@ -88,6 +99,8 @@ class Projector:
             liv_hist = set(tr2.loc[tr2.tour == "LIV", "dg_id"])
             starts = tr[tr.pga_nonmajor].groupby("dg_id").event_name.nunique()
             s["liv"] = s.dg_id.isin(liv_hist) & (s.dg_id.map(starts).fillna(0) < 3)
+            s["new_member"] = s.dg_id.isin(self.new_members) & (pd.Timestamp(key) >= MEMBERS_FROM)
+            s.loc[s.new_member, "liv"] = False
             s["recent_rounds"] = s.dg_id.map(tr.groupby("dg_id").size()).fillna(0)
             s["pga_rounds"] = s.dg_id.map(pga).fillna(0)
             prior = self.m.r[self.m.r.date < key][["dg_id", "adj_sg"]]
@@ -182,11 +195,19 @@ class Projector:
         et = etype_group(classify(event_name)["etype"])
         rb = pd.cut(np.arange(1, len(snap) + 1), RANK_BINS, labels=False)
         out = np.empty(len(snap))
+        new = snap.new_member.values if "new_member" in snap else None
         for i, (d, l, b) in enumerate(zip(snap.dg_id.values, snap.liv.values, rb)):
             pl = -1 if last_field is None else int(d in last_field)
+            if new is not None and new[i] and pl == 0:
+                pl = -1   # new member: "didn't play it last year" says nothing, use the base rate for his rank
             key = (et, pl, b, bool(l))
             if key in self.part_table.index:
                 out[i] = self.part_table[key]
             else:
                 out[i] = self.part_base.get((et, b, bool(l)), 0.0)
+            if new is not None and new[i]:
+                if et == "SIG":
+                    out[i] = min(out[i], NEW_MEMBER_SIG_MAX)
+                elif et == "REG":
+                    out[i] = max(out[i], NEW_MEMBER_REG_MIN)
         return out
