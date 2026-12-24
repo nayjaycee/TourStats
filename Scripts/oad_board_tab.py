@@ -13,6 +13,13 @@ Valuation per player-week (from the backtested planner):
 Rules: elite-shortlist players only at premium events; LIV players at majors only with a solid
 recent major record; used players removed. The rest of the season is solved as an assignment
 (each player used once) so every option shows its cost against the best full-season plan.
+
+Built around the league history study (Dec 2026, Data/OAD/history, report "What winning one-and-done
+seasons look like"): winners average about 3.6 winning picks, nearly all at premium events, so the
+board shows expected winning picks; nothing in the future plan is locked (premium weeks list the
+contenders, and the plan is redrawn weekly); a 3-event heater is flagged (a 1-week spike is not); and in
+the 5k's last quarter the board follows the standings (decision_phase.py): in the money, match the
+chalk; out of it, fade it and lean on upside.
 """
 from __future__ import annotations
 
@@ -29,6 +36,13 @@ WEEKLY = ROOT / "Data" / "OAD" / "oad2027" / "weekly"
 PICKS_PATH = ROOT / "Data" / "in Use" / "oad_picks_2027.json"
 PREMIUM = {"MAJOR", "PLAYERS", "SIG", "PLAYOFF", "TC"}
 TARGET = 16_000_000   # floor, not the goal: we play to win (user, Dec 2026)
+# Rough win lines from the league history (1k winners $17.4M-$22.1M in 2024-26; 2026 5k: 3rd $24.8M, 1st $28.4M)
+WIN_LINE = {"1k": 20_000_000, "3.5k": 25_000_000}
+WINNER_WINS = 3.6     # winning picks per season by league winners (history study, pooled)
+N_PAID = {"1k": 7, "3.5k": 25}
+LATE = 0.75           # last quarter of the league's weeks
+LATE_RULE = {"1k": False, "3.5k": True}   # decision_phase.py (Dec 2026)
+HEAT, HOT_LEVEL = 0.75, 2.0   # heater: last 3 events (35 days) >= +0.75/round above rating; elite level: >= +2.0/round
 DISC = 0.85
 LEAGUE_KEY = {"1k": "league1", "3.5k": "league2"}
 LEAGUE_LABEL = {"1k": "1k (Amex to BMW, real money)", "3.5k": "5k ($5,000 entry, Pebble to TOUR Championship, majors scaled to $5M)"}
@@ -37,7 +51,7 @@ LEAGUE_SHORT = {"1k": "1k", "3.5k": "5k"}
 # behind did not help, and switching to "protect" when ahead never helped.
 MODES = {
     # Normal mode per league (decision.py, scored on winning, Dec 2026): upside weight and chalk fade.
-    "Normal": {"beta": {"1k": 2.0, "3.5k": 1.0}, "alpha": {"1k": 0.0, "3.5k": 0.5}, "note": "Standard planner, tuned to win (decision.py, Dec 2026). The 5k also fades this week's chalk."},
+    "Normal": {"beta": {"1k": 2.0, "3.5k": 1.0}, "alpha": {"1k": 0.0, "3.5k": 0.5}, "note": "Standard planner, tuned to win (decision.py, Dec 2026). The 5k also fades this week's chalk, and follows the standings in its last quarter."},
     "Chase": {"beta": 3.0, "alpha": 0.5, "note": "Behind pace. Weight win equity heavily and fade the players the league is piling onto."},
     "Protect": {"beta": 0.0, "alpha": 0.0, "note": "Manual only: pure expected value. In backtests, protecting a lead never raised the chance of $15M."},
 }
@@ -118,13 +132,44 @@ def _force(V, u, d):
     return _solve(V2)
 
 
+def _rows(df):
+    """itertuples with league columns readable: pandas renames fields that are not identifiers
+    ("ev_3.5k"), so dots become underscores. Read them with _g(x, "ev", lg)."""
+    return df.rename(columns=lambda c: c.replace(".", "_")).itertuples()
+
+
+def _g(x, col, lg, default=np.nan):
+    return getattr(x, f"{col}_{lg.replace('.', '_')}", default)
+
+
+def _form_tags(x) -> list[str]:
+    """Form tags. Heater = last 3 events (within 35 days) well above his rating; a single hot week is not
+    flagged (about 6% of a 1-event spike carries to the next start, 14% of a 3-event run)."""
+    tags = []
+    h, lvl = getattr(x, "heat", np.nan), getattr(x, "heat_level", np.nan)
+    if pd.notna(h):
+        if pd.notna(lvl) and lvl >= HOT_LEVEL and h >= 0.5:
+            tags.append(f"elite run ({lvl:+.1f}/rd)")
+        elif h >= 1.25:
+            tags.append(f"on fire ({h:+.1f})")
+        elif h >= HEAT:
+            tags.append(f"heater ({h:+.1f})")
+        elif h <= -0.75:
+            tags.append(f"cold ({h:+.1f})")
+    else:
+        fg = getattr(x, "form_gap", 0.0)
+        if fg <= -0.75:
+            tags.append("cold form")
+    return tags
+
+
 # ── watchlist ────────────────────────────────────────────────────────────────
 def _render_watchlist(P, W, q, weeks, lg, assign, shortlist, used, names, horizon=6, per_week=3):
     """Who could be a good pick over the next few league weeks, and why.
 
     For each of the next `horizon` league weeks: the top `per_week` available non-shortlist players by
     value (same valuation and rules as the planner), plus any shortlisted player the plan uses that
-    week. Tags: hot or cold form (last 12 rounds vs long rating), course fit (history at that
+    week. Tags: heater / on fire / elite run / cold (last 3 events vs his rating), course fit (history at that
     course), win equity (top-5 win chance that week), low league ownership (this week only),
     planned (the plan uses him there), riser or faller versus last week's board.
     """
@@ -148,19 +193,14 @@ def _render_watchlist(P, W, q, weeks, lg, assign, shortlist, used, names, horizo
         cu = c[c.u == u].sort_values("val", ascending=False)
         pick_rows = cu[~cu.dg_id.isin(shortlist)].head(per_week)
         sl_rows = cu[cu.dg_id.isin(shortlist) & cu.dg_id.map(lambda d: (u, d) in planned)]
-        for x in pd.concat([pick_rows, sl_rows]).itertuples():
+        for x in _rows(pd.concat([pick_rows, sl_rows])):
             d = int(x.dg_id)
-            tags = []
-            fg = getattr(x, "form_gap", 0.0)
-            if fg >= 0.5:
-                tags.append("hot form")
-            elif fg <= -0.75:
-                tags.append("cold form")
+            tags = _form_tags(x)
             if getattr(x, "course_edge", 0.0) >= 0.08:
                 tags.append("course fit")
             if x.win_rank <= 5:
                 tags.append("win equity")
-            own = getattr(x, f"own_{lg}", np.nan)
+            own = _g(x, "own", lg)
             if u == weeks[0] and pd.notna(own) and own < 0.05:
                 tags.append("low owned")
             if d in shortlist:
@@ -211,7 +251,10 @@ def render_oad_board_tab(selected_row=None) -> None:
     used_saved = [int(x["dg_id"]) for x in picks[lk].get("used_players", [])]
     all_ids = sorted(set(P.dg_id) | set(used_saved), key=lambda d: names.get(d, str(d)))
 
-    c1, c2 = st.columns([3, 1])
+    c1, c2, c3 = st.columns([3, 1, 1])
+    with c3:
+        rank = st.number_input("Your current rank (0 = unknown)", min_value=0, max_value=400, step=1,
+                               value=int(picks[lk].get("rank", 0)), key=f"oadb_rank_{lg}")
     with c1:
         used = st.multiselect("Players you have already used", all_ids, default=[d for d in used_saved if d in all_ids],
                               format_func=lambda d: names.get(d, str(d)), key=f"oadb_used_{lg}")
@@ -221,6 +264,7 @@ def render_oad_board_tab(selected_row=None) -> None:
     if st.button("Save used players and points", key=f"oadb_save_{lg}"):
         picks[lk]["used_players"] = [{"dg_id": int(d), "name": names.get(d, str(d))} for d in used]
         picks[lk]["points"] = float(points)
+        picks[lk]["rank"] = int(rank)
         _save_picks(picks)
         st.success("Saved to oad_picks_2027.json")
 
@@ -228,13 +272,18 @@ def render_oad_board_tab(selected_row=None) -> None:
     lw = W[W[f"in_{lg}"]]
     done_share = float(meta.get(f"done_share_{lg}", 0.0))
     pace = TARGET * done_share
+    win_pace = WIN_LINE[lg] * done_share
+    wk_total = int(meta.get(f"weeks_total_{lg}", len(lw)))
+    wk_done = int(meta.get(f"weeks_done_{lg}", max(0, wk_total - len(lw))))
+    frac = wk_done / max(1, wk_total)
+    phase = "early" if frac < 0.40 else ("late" if frac >= LATE else "middle")
     # No automatic switch: the real-data re-test (Dec 2026) found chasing when behind did not help
     # (1k: -$0.4M on actual results). Normal is the default; Chase and Protect are manual choices.
     mode = st.radio("Mode", list(MODES), index=0, horizontal=True, key=f"oadb_mode_{lg}",
                     help="Normal by default. Chase or Protect only when you choose them.")
     behind = done_share >= 0.25 and pace > 0 and points / pace < 0.95
-    st.caption(f"Pace: {_usd(points)} vs {_usd(pace)} needed by now for a $16M season (the floor; winners land around $20M+) "
-               f"({done_share:.0%} of the season's winner money has been played)"
+    st.caption(f"Pace: {_usd(points)} vs {_usd(pace)} for the $16M floor and {_usd(win_pace)} for a winning season "
+               f"(about {_usd(WIN_LINE[lg])}) ({done_share:.0%} of the season's winner money has been played)"
                f"{' - behind pace' if behind else ''}. {MODES[mode]['note']}")
 
     # ---- this week header
@@ -249,6 +298,25 @@ def render_oad_board_tab(selected_row=None) -> None:
         beta = beta[lg]
     if isinstance(alpha, dict):
         alpha = alpha[lg]
+    # season phase guidance (league history study; decision_phase.py)
+    if phase == "early":
+        st.info(f"Early season ({wk_done} of {wk_total} weeks played). First-quarter standings barely predicted the finish "
+                "in past leagues: eventual top 3s were often well back. Do not chase; keep the elite players for premium weeks.")
+    elif phase == "late" and mode == "Normal" and LATE_RULE[lg]:
+        if rank and rank <= N_PAID[lg]:
+            alpha = 0.0
+            st.info(f"Last quarter, in the money (rank {rank}, top {N_PAID[lg]} paid): matching the chalk. "
+                    "Leaders picked more popular players late in every league studied.")
+        elif rank:
+            beta, alpha = beta + 1.0, 0.8
+            st.info(f"Last quarter, outside the money (rank {rank}): fading the chalk harder and leaning on upside, "
+                    "since you need to pass entries who will mostly pick the same players.")
+        else:
+            st.info("Last quarter: enter your current rank so the board can follow the standings "
+                    "(in the money, match the chalk; behind, fade it).")
+    elif phase == "late":
+        st.info(f"Last quarter ({wk_done} of {wk_total} weeks played). In the 1k the standard settings held up best late "
+                "(decision_phase.py); the leaders in past leagues picked chalkier players.")
     V, q, weeks = _value_matrix(P, W, lg, set(used), shortlist, liv_blocked if USE_LIV[lg] else set(), beta, alpha)
     assign, total = _solve(V)
     rec = assign[cur_u]
@@ -258,7 +326,7 @@ def render_oad_board_tab(selected_row=None) -> None:
     best_future = q[(q.u != cur_u) & (q.val > BIG / 2)].sort_values("val", ascending=False).drop_duplicates("dg_id").set_index("dg_id")
     inv = {d: u for u, d in assign.items()}
     rows = []
-    for x in cand.itertuples():
+    for x in _rows(cand):
         d = int(x.dg_id)
         if d == rec:
             cost = 0.0
@@ -275,9 +343,9 @@ def render_oad_board_tab(selected_row=None) -> None:
         else:
             keep_ev, keep_val = "", None
         verdict = "Pick" if d == rec else ("Close call" if cost < 25_000 else ("Save for later" if fu is not None else "Fine to use"))
-        rows.append({"Player": names.get(d, d), "Verdict": verdict, "Value this week": _usd(x.val),
-                     "Expected points": _usd(getattr(x, f"ev_{lg}")), "Win": f"{x.pwin:.1%}", "Top 10": f"{x.ptop10:.0%}",
-                     "Miss cut": f"{getattr(x, f'pmc_{lg}'):.0%}", "League ownership": f"{getattr(x, f'own_{lg}', np.nan):.0%}" if f"own_{lg}" in q and pd.notna(getattr(x, f"own_{lg}", np.nan)) else "",
+        rows.append({"Player": names.get(d, d), "Verdict": verdict, "Form": ", ".join(_form_tags(x)), "Value this week": _usd(x.val),
+                     "Expected points": _usd(_g(x, "ev", lg)), "Win": f"{x.pwin:.1%}", "Top 10": f"{x.ptop10:.0%}",
+                     "Miss cut": f"{_g(x, 'pmc', lg):.0%}", "League ownership": f"{_g(x, 'own', lg):.0%}" if f"own_{lg}" in q and pd.notna(_g(x, "own", lg)) else "",
                      "Plan uses him at": keep_ev, "Value there": _usd(keep_val) if keep_val is not None else "", "Cost to use now": _usd(cost)})
     st.markdown("#### This week's options")
     st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
@@ -305,8 +373,11 @@ def render_oad_board_tab(selected_row=None) -> None:
                    "Stays on while above rank 16, 80% cuts, 25% top 10s and +0.5 recent.")
 
     # ---- rest of season under the recommended pick
-    st.markdown("#### Rest of season, re-planned")
+    st.markdown("#### Rest of season, as it looks today")
+    st.caption("Nothing here is locked. The plan is redrawn every week from current form, fields and odds; at "
+               "premium weeks the contenders are listed next to the plan's current choice.")
     plan = []
+    exp_wins = 0.0
     for u in weeks:
         d = assign.get(u)
         if d is None:
@@ -315,7 +386,24 @@ def render_oad_board_tab(selected_row=None) -> None:
         if r.empty:
             continue
         r = r.iloc[0]
-        plan.append({"Date": W.date[u], "Event": W.event_name[u], "Type": W.etype[u], "Pick": names.get(d, d),
-                     "Plays": f"{r.p:.0%}", "Expected points": _usd(r.p * r[f'ev_{lg}']), "Win": f"{r.pwin:.1%}"})
+        exp_wins += float(r.p * r.pwin)
+        others = ""
+        if W.etype[u] in PREMIUM:
+            # top contenders by win chance, with the week the plan currently uses each of them (nothing is locked:
+            # e.g. Scheffler's chance here vs at his planned major)
+            planned_at = {v: k for k, v in assign.items()}
+            o = q[(q.u == u) & (q.dg_id != d) & (q.val > BIG / 2)].assign(w=lambda z: z.p * z.pwin)
+            o = o.sort_values("w", ascending=False).head(3)
+            others = "; ".join(
+                f"{names.get(int(y.dg_id), y.dg_id)} {y.w:.0%}"
+                + (f" (plan: {W.event_name[planned_at[y.dg_id]]})" if y.dg_id in planned_at else "")
+                for y in o.itertuples())
+        plan.append({"Date": W.date[u], "Event": W.event_name[u], "Type": W.etype[u], "Plan's current choice": names.get(d, d),
+                     "Plays": f"{r.p:.0%}", "Expected points": _usd(r.p * r[f'ev_{lg}']), "Win": f"{r.pwin:.1%}",
+                     "Other contenders (win chance)": others})
+    st.markdown(f"**Expected winning picks over the rest of the plan: {exp_wins:.1f}**")
+    st.caption(f"League winners ended their seasons with about {WINNER_WINS} winning picks, nearly all at premium events, "
+               "and the bottom half with about 0.4. A winner's count is high because the winner is the entry whose "
+               "chances came in, so compare plans by this number: more win chances means more ways to be that entry.")
     st.dataframe(pd.DataFrame(plan), hide_index=True, use_container_width=True)
     st.caption(f"Board as of {meta['asof']}. Future fields are projected from participation history; the plan is redrawn every week.")

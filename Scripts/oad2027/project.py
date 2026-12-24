@@ -98,6 +98,24 @@ class Projector:
             self._snap[key] = s
         return self._snap[key]
 
+    def heat(self, date, window_days=35, n_events=3) -> pd.DataFrame:
+        """3-event heater as of `date`: field-adjusted SG per round over the player's last `n_events`
+        events (all within `window_days` days before `date`), minus his pre-event rating.
+        From the league history study and form_check.py (Dec 2026): about 14% of a 3-event gap shows up
+        in the next start (6% of a 1-event gap); the model's 12-round form term already covers most of it,
+        so this is a flag for the board, not an extra term in the projection."""
+        d = pd.Timestamp(date)
+        et = self.m.event_table()
+        w = et[(et.date < d) & (et.date >= d - pd.Timedelta(days=window_days)) & (et.n >= 2)]
+        w = w.sort_values("date").groupby("dg_id").tail(n_events)
+        g = w.assign(x=w.adj_mean * w.n).groupby("dg_id").agg(x=("x", "sum"), n=("n", "sum"), k=("date", "size"),
+                                                              last=("date", "max"))
+        g = g[g.k >= n_events]
+        snap = self.snapshot(d).set_index("dg_id")
+        g["level"] = g.x / g.n
+        g["heat"] = g.level - g.index.map(snap.skill)
+        return g[["level", "heat", "k", "last"]].dropna()
+
     def course_hist(self, dg_ids, course, date) -> np.ndarray:
         if course is None:
             return np.zeros(len(dg_ids))

@@ -172,6 +172,10 @@ def main():
     P["liv"] = P.dg_id.map(snap.set_index("dg_id").liv).fillna(False)
     # watchlist inputs: recent form (last 12 rounds vs long rating) and course-history edge per week
     P["form_gap"] = P.dg_id.map(snap.set_index("dg_id").form_gap).fillna(0.0)
+    # 3-event heater (project.heat): flag only, the projection's 12-round form term already counts most of it
+    ht = pj.heat(asof)
+    P["heat"] = P.dg_id.map(ht.heat)
+    P["heat_level"] = P.dg_id.map(ht.level)
     P["course_edge"] = 0.0
     for u, wk in weeks.iterrows():
         rows_u = P.u == u
@@ -191,6 +195,8 @@ def main():
         win = np.array([league_payout_vector(tabs_[x.table], x.purse, x.etype, lg)[0][0] for x in le.itertuples()])
         done = (le.date < w0.date).values
         meta[f"done_share_{lg}"] = float(win[done].sum() / win.sum())
+        meta[f"weeks_total_{lg}"] = int(len(le))
+        meta[f"weeks_done_{lg}"] = int(done.sum())
     if (WEEKLY / "board.parquet").exists():   # keep last week's board for risers and fallers
         import shutil
         shutil.copy(WEEKLY / "board.parquet", WEEKLY / "board_prev.parquet")

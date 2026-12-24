@@ -52,3 +52,19 @@ caches; rebuild them with the commands above if `Data/OAD/oad2027/skill_model.pk
   the players in each field, so stronger DP World Tour events are rated harder automatically.
 - The OAD Board has a weekly watchlist (top options for each of the next six league weeks, with
   reason tags) and a $16M pace line.
+
+## Decision rebuilt on the league history study (Dec 2026)
+Study: `league_study.py`, `form_study.py`, report data `report_history.py` (Data/OAD/history/report).
+- `form_check.py`: the model's 12-round form term already captures most of a 3-event heater
+  (joint fit 0.046 x 12-round gap + 0.025 x 3-event gap vs 0.07 today), so the projection is unchanged
+  and heaters are a board flag (`Projector.heat`): heater >= +0.75/round over the last 3 events within
+  35 days, on fire >= +1.25, elite run when the 3-event level is >= +2.0/round.
+- `decision_phase.py`: late-season standings rule adopted for the 5k (last quarter: in the money, no
+  chalk fade; outside it, fade 0.8 and upside +1). The 1k keeps its settings. Pressing early was not
+  adopted (better real 5k seasons, lower simulated win chances). `league.run_strategy(policy=...)`
+  takes a weekly settings callback.
+- The OAD Board: season phase banner, current rank input (drives the 5k late rule), pace to the
+  $16M floor and to a winning season ($20M 1k, $25M 5k), expected winning picks for the plan, form tags
+  in this week's options and the watchlist, and the rest of season shown as "as it looks today" with
+  the top contenders at each premium week and where the plan currently uses them.
+- Fixed: the 5k board crashed in this week's options (pandas renames "ev_3.5k" in itertuples).
