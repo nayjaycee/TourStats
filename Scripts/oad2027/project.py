@@ -81,6 +81,7 @@ class Projector:
         # few PGA TOUR rounds. Earlier dates (backtests) are unaffected.
         mp = OUT_DIR / "members_2027.csv"
         self.new_members = set(pd.read_csv(mp).dg_id.astype(int)) if mp.exists() else set()
+        self.elig = None   # eligibility.Eligibility for status events; see use_eligibility()
 
     # ------------------------------------------------------------- strength
     def snapshot(self, date) -> pd.DataFrame:
@@ -191,8 +192,19 @@ class Projector:
         self.part_base = base.set_index(["et", "rb", "liv"]).base
         return t
 
-    def p_play(self, snap: pd.DataFrame, event_name: str, last_field: set | None) -> np.ndarray:
+    def use_eligibility(self):
+        """Status-based entry model for signature events, THE PLAYERS, playoffs and majors (eligibility.py)."""
+        from .eligibility import Eligibility
+        if (OUT_DIR / "eligibility.pkl").exists():
+            self.elig = Eligibility(self).load()
+        return self
+
+    def p_play(self, snap: pd.DataFrame, event_name: str, last_field: set | None, asof=None, event_date=None) -> np.ndarray:
         et = etype_group(classify(event_name)["etype"])
+        if self.elig is not None and asof is not None and event_date is not None:
+            pe = self.elig.predict(snap, asof, event_name, event_date, last_field, et)
+            if pe is not None:
+                return pe
         rb = pd.cut(np.arange(1, len(snap) + 1), RANK_BINS, labels=False)
         out = np.empty(len(snap))
         new = snap.new_member.values if "new_member" in snap else None
@@ -206,7 +218,7 @@ class Projector:
             else:
                 out[i] = self.part_base.get((et, b, bool(l)), 0.0)
             if new is not None and new[i]:
-                if et == "SIG":
+                if et == "SIG":   # only without the eligibility model, which handles status itself
                     out[i] = min(out[i], NEW_MEMBER_SIG_MAX)
                 elif et == "REG":
                     out[i] = max(out[i], NEW_MEMBER_REG_MIN)

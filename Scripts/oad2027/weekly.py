@@ -88,6 +88,7 @@ def main():
     res = pd.read_parquet(OUT_DIR / "results_cache.parquet")
     pj = Projector(m, res)
     pj.fit_participation()
+    pj.use_eligibility()   # status-based entry for signature, PLAYERS, playoff and major weeks
     weeks_all, prev_fields, course_map = build_weeks(pj, res)
     asof = pd.Timestamp(a.asof)
     weeks = weeks_all[weeks_all.date >= asof].reset_index(drop=True)

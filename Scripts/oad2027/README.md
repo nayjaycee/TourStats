@@ -77,3 +77,13 @@ Study: `league_study.py`, `form_study.py`, report data `report_history.py` (Data
   The late-2026 ex-LIV winners were mostly top-10 rated in their fields (Rahm 3rd, Niemann 2nd, Hatton 7th,
   Puig 10th; Meronk 66th). Outliers: Rahm (-0.46/round at 8 majors since 2025) and Cameron Smith (-0.65)
   have played below their ratings outside LIV; noisy at this sample, watch as LIV rounds age out.
+- Entry model for status events (`eligibility.py`, built on `fedex.py`): FedEx standings are rebuilt from
+  results (2026 check: points within 5% of the real end-of-regular-season table, correlation 0.95, 47 of
+  the top 50). Entry to signature events, THE PLAYERS, the three playoff events and majors is a logistic
+  model of last season's FedEx rank, this season's rank, wins, skill rank, weeks ahead, last year's field
+  and LIV status, with a field-size constraint for signature and playoff events. 2026 holdout log loss
+  vs the old participation model: SIG 0.360 -> 0.256, PLAYERS 0.497 -> 0.361, playoffs 0.29/0.28/0.19 ->
+  0.20/0.19/0.14, majors 0.434 -> 0.392. The weekly board uses it (`Projector.use_eligibility`); regular
+  events keep the old model. Rebuild after each season: `python3 -m Scripts.oad2027.eligibility`.
+  Known soft spot: elite players are ~80-90% for signature events (the data average for the top 10);
+  the real field replaces the projection each week.

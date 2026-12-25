@@ -112,7 +112,7 @@ class SeasonEngine:
             for u in range(u0, len(W)):
                 wu = W.iloc[u]
                 lf = self.prev_fields.get(canon(wu.event_name))
-                p = self.pj.p_play(cand, wu.event_name, lf)
+                p = self.pj.p_play(cand, wu.event_name, lf, asof=asof, event_date=wu.date)
                 order = np.lexsort((-cand.skill.values, -p))
                 n_field = int(wu.field_n)
                 tmpl = order[:n_field]
