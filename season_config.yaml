@@ -1,8 +1,8 @@
-season_year: 2026
-schedule_file: "Data/in Use/OAD_2026_Schedule.xlsx"
+season_year: 2027
+schedule_file: "Data/in Use/OAD_2027_Schedule.xlsx"
 backtest_years: [2025, 2026]
 major_event_ids: [14, 26, 33, 100]
-signature_event_ids: [5, 7, 9, 11, 12, 23, 34, 480, 541]
+signature_event_ids: [5, 7, 9, 11, 12, 23, 34, 480, 541, 556]   # 556 = Cadillac Championship (2026-)
 universe_min_starts_prior_season: 4
 default_decay_lambda: 0.03
 payout:
@@ -13,9 +13,9 @@ leagues:
   # Main-season leagues (restart each January). Rules inferred from the 2026
   # result files: 3.5k MC = -$50k x purse scaling (e.g. -$55,556 at the Masters).
   oad_3_5k:
-    label: "3.5k League"
+    label: "5k League"
     window:
-      first_event: 3     # WM Phoenix Open
+      first_event: 5     # AT&T Pebble Beach Pro-Am (2027; 2026 started at the WM Phoenix Open, id 3)
       last_event: 60     # TOUR Championship
     missed_cut: -50000
     scaled_events:       # winner scaled to $5M; multiplier applies to all positions incl. MC
@@ -24,7 +24,7 @@ leagues:
   oad_solo:
     label: "1k Solo"
     window:
-      first_event: 6     # Sony Open (placeholder 9001 in solo_OaD.csv)
+      first_event: 2     # The American Express (2027; 2026 started at the Sony Open, id 6)
       last_event: 28     # BMW Championship
     missed_cut: 0        # no MC penalty in the 1k
     scaled_events:
