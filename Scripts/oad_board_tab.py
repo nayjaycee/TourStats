@@ -29,33 +29,23 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import streamlit as st
-from scipy.optimize import linear_sum_assignment
+
+try:   # Streamlit runs with Scripts/ on the path; scripts run from the repo root
+    from oad2027.board_logic import (PREMIUM, TARGET, WIN_LINE, WINNER_WINS, N_PAID, LATE, LATE_RULE, HEAT, HOT_LEVEL,
+                                      DISC, MODES, BIG, fl as _fl, usd as _usd, value_matrix as _value_matrix,
+                                      solve as _solve, force as _force, rows as _rows, g as _g, form_tags as _form_tags)
+except ImportError:
+    from Scripts.oad2027.board_logic import (PREMIUM, TARGET, WIN_LINE, WINNER_WINS, N_PAID, LATE, LATE_RULE, HEAT,
+                                              HOT_LEVEL, DISC, MODES, BIG, fl as _fl, usd as _usd,
+                                              value_matrix as _value_matrix, solve as _solve, force as _force,
+                                              rows as _rows, g as _g, form_tags as _form_tags)
 
 ROOT = Path(__file__).parent.parent
 WEEKLY = ROOT / "Data" / "OAD" / "oad2027" / "weekly"
 PICKS_PATH = ROOT / "Data" / "in Use" / "oad_picks_2027.json"
-PREMIUM = {"MAJOR", "PLAYERS", "SIG", "PLAYOFF", "TC"}
-TARGET = 16_000_000   # floor, not the goal: we play to win (user, Dec 2026)
-# Rough win lines from the league history (1k winners $17.4M-$22.1M in 2024-26; 2026 5k: 3rd $24.8M, 1st $28.4M)
-WIN_LINE = {"1k": 20_000_000, "3.5k": 25_000_000}
-WINNER_WINS = 3.6     # winning picks per season by league winners (history study, pooled)
-N_PAID = {"1k": 7, "3.5k": 25}
-LATE = 0.75           # last quarter of the league's weeks
-LATE_RULE = {"1k": False, "3.5k": True}   # decision_phase.py (Dec 2026)
-HEAT, HOT_LEVEL = 0.75, 2.0   # heater: last 3 events (35 days) >= +0.75/round above rating; elite level: >= +2.0/round
-DISC = 0.85
 LEAGUE_KEY = {"1k": "league1", "3.5k": "league2"}
-LEAGUE_LABEL = {"1k": "1k (Amex to BMW, real money)", "3.5k": "5k ($5,000 entry, Pebble to TOUR Championship, majors scaled to $5M)"}
+LEAGUE_LABEL = {"1k": "1k (Amex to BMW, real money)", "3.5k": "5k (\\$5,000 entry, Pebble to TOUR Championship, majors scaled to \\$5M)"}
 LEAGUE_SHORT = {"1k": "1k", "3.5k": "5k"}
-# Pace modes (backtest: Scripts/oad2027/pace.py). Both are manual: with real 2026 data, chasing when
-# behind did not help, and switching to "protect" when ahead never helped.
-MODES = {
-    # Normal mode per league (decision.py, scored on winning, Dec 2026): upside weight and chalk fade.
-    "Normal": {"beta": {"1k": 2.0, "3.5k": 1.0}, "alpha": {"1k": 0.0, "3.5k": 0.5}, "note": "Standard planner, tuned to win (decision.py, Dec 2026). The 5k also fades this week's chalk, and follows the standings in its last quarter."},
-    "Chase": {"beta": 3.0, "alpha": 0.5, "note": "Behind pace. Weight win equity heavily and fade the players the league is piling onto."},
-    "Protect": {"beta": 0.0, "alpha": 0.0, "note": "Manual only: pure expected value. In backtests, protecting a lead never raised the chance of $15M."},
-}
-BIG = -1e12
 
 
 # ── data ─────────────────────────────────────────────────────────────────────
@@ -80,87 +70,6 @@ def _load_picks() -> dict:
 def _save_picks(d: dict):
     PICKS_PATH.parent.mkdir(parents=True, exist_ok=True)
     json.dump(d, open(PICKS_PATH, "w"), indent=2)
-
-
-def _fl(n) -> str:
-    n = str(n)
-    if ", " in n:
-        last, first = n.split(", ", 1)
-        return f"{first} {last}"
-    return n
-
-
-def _usd(v) -> str:
-    try:
-        v = float(v)
-    except (TypeError, ValueError):
-        return ""
-    a = abs(v)
-    s = f"${a/1e6:.2f}M" if a >= 1e6 else f"${a/1e3:,.0f}K"
-    return ("-" if v < 0 else "") + s
-
-
-# ── planning ─────────────────────────────────────────────────────────────────
-def _value_matrix(P, W, lg, used, shortlist, liv_blocked, beta, alpha):
-    weeks = W[W[f"in_{lg}"]].index.tolist()
-    q = P[P.u.isin(weeks) & ~P.dg_id.isin(used)].copy()
-    ahead = q.u.map({u: j for j, u in enumerate(weeks)})
-    q["val"] = q.p * (q[f"ev_{lg}"] + beta * q[f"evtop_{lg}"]) * DISC ** (ahead / 10.0)
-    if alpha and f"own_{lg}" in q:
-        now = q.u == weeks[0]
-        q.loc[now, "val"] = q.loc[now, "val"] * (1 - alpha * q.loc[now, f"own_{lg}"].fillna(0))
-    etype = W.etype.to_dict()
-    nonprem = ~q.u.map(lambda u: etype[u] in PREMIUM)
-    q.loc[q.dg_id.isin(shortlist) & nonprem, "val"] = BIG
-    q.loc[q.dg_id.isin(liv_blocked) & q.u.map(lambda u: etype[u] == "MAJOR"), "val"] = BIG
-    V = q.pivot_table(index="dg_id", columns="u", values="val", fill_value=0.0).reindex(columns=weeks, fill_value=0.0)
-    if weeks[0] in q.u.values:
-        cur_ids = set(q[q.u == weeks[0]].dg_id)
-        V.loc[~V.index.isin(cur_ids), weeks[0]] = BIG
-    return V, q, weeks
-
-
-def _solve(V):
-    r, c = linear_sum_assignment(-V.values)
-    return {V.columns[j]: V.index[i] for i, j in zip(r, c)}, V.values[r, c].sum()
-
-
-def _force(V, u, d):
-    V2 = V.copy()
-    V2[u] = BIG
-    V2.loc[d, u] = V.loc[d, u]
-    return _solve(V2)
-
-
-def _rows(df):
-    """itertuples with league columns readable: pandas renames fields that are not identifiers
-    ("ev_3.5k"), so dots become underscores. Read them with _g(x, "ev", lg)."""
-    return df.rename(columns=lambda c: c.replace(".", "_")).itertuples()
-
-
-def _g(x, col, lg, default=np.nan):
-    return getattr(x, f"{col}_{lg.replace('.', '_')}", default)
-
-
-def _form_tags(x) -> list[str]:
-    """Form tags. Heater = last 3 events (within 35 days) well above his rating; a single hot week is not
-    flagged (about 6% of a 1-event spike carries to the next start, 14% of a 3-event run)."""
-    tags = []
-    h, lvl = getattr(x, "heat", np.nan), getattr(x, "heat_level", np.nan)
-    if pd.notna(h):
-        if pd.notna(lvl) and lvl >= HOT_LEVEL and h >= 0.5:
-            tags.append(f"elite run ({lvl:+.1f}/rd)")
-        elif h >= 1.25:
-            tags.append(f"on fire ({h:+.1f})")
-        elif h >= HEAT:
-            tags.append(f"heater ({h:+.1f})")
-        elif h <= -0.75:
-            tags.append(f"cold ({h:+.1f})")
-    else:
-        fg = getattr(x, "form_gap", 0.0)
-        if fg <= -0.75:
-            tags.append("cold form")
-    return tags
 
 
 # ── watchlist ────────────────────────────────────────────────────────────────

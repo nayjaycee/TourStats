@@ -62,3 +62,6 @@ Data/OAD/oad2027/report/ds_*.json
 # OAD weekly board outputs (regenerated each week by Scripts.oad2027.weekly)
 Data/OAD/oad2027/weekly/
 Data/OAD/oad2027/eligibility_rows.parquet
+
+# Personal notes and watchlist (Week tab) stay on this computer
+Data/OAD/journal/
