@@ -60,7 +60,11 @@ RAW_DIR     = DATA_ROOT / "Raw"
 CLEAN_DIR   = DATA_ROOT / "Clean" / "Combined"
 INUSE_DIR   = DATA_ROOT / "in Use"
 
-YEAR                = 2026
+sys.path.insert(0, str(PROJECT_ROOT / "Scripts"))
+from season_config import cfg as _season   # season_config.yaml: season year + schedule
+
+YEAR                = _season.SEASON_YEAR
+EVENT_ID_REMAP      = _season.EVENT_ID_REMAP   # DataGolf id -> schedule id (renamed events)
 TOUR_KEYS           = ["PGA", "EURO", "LIV"]
 EXCLUDED_EVENT_IDS  = {18}
 
@@ -94,7 +98,7 @@ LIVE_ODDS_PATH       = INUSE_DIR / "this_week_live_odds.csv"
 APPROACH_PATH        = INUSE_DIR / "approach_skill_all_periods.csv"
 FIELDS_XLSX          = INUSE_DIR / "Fields.xlsx"
 ALL_PLAYERS_XLSX     = INUSE_DIR / "All_players.xlsx"
-SCHED_XLSX           = INUSE_DIR / "OAD_2026_Schedule.xlsx"
+SCHED_XLSX           = _season.SCHED_PATH
 CHANGELOG_PATH       = INUSE_DIR / "data_changelog.json"
 FIELD_STATUS_PATH    = INUSE_DIR / "field_status.json"
 LIVE_DIR             = DATA_ROOT / "live"
@@ -118,10 +122,27 @@ def write_excel(path: Path, df: pd.DataFrame, sheet_name: str = "Sheet1") -> Non
     with pd.ExcelWriter(path, engine="openpyxl", mode="w") as w:
         df.to_excel(w, index=False, sheet_name=sheet_name)
 
+def remap_event_ids(df: pd.DataFrame) -> pd.DataFrame:
+    """Map DataGolf event ids to this season's schedule ids (season_config.yaml event_id_remap).
+    Only for current-season data, so older seasons keep their original ids."""
+    if not EVENT_ID_REMAP or "event_id" not in df.columns:
+        return df
+    yr = next((c for c in ("year", "season", "calendar_year") if c in df.columns), None)
+    cur = pd.Series(True, index=df.index) if yr is None else (pd.to_numeric(df[yr], errors="coerce") == YEAR)
+    eid = pd.to_numeric(df["event_id"], errors="coerce")
+    hit = cur & eid.isin(list(EVENT_ID_REMAP))
+    if hit.any():
+        old = sorted(set(eid[hit].astype(int)))
+        df.loc[hit, "event_id"] = eid[hit].map(EVENT_ID_REMAP).to_numpy()
+        _log(f"Remapped DataGolf event ids {old} -> {[EVENT_ID_REMAP[i] for i in old]} ({int(hit.sum())} rows)")
+    return df
+
 def pull_df(url: str, params: Dict[str, Any], *, save_path: Optional[Path] = None) -> pd.DataFrame:
     resp = SESSION.get(url, params=params, timeout=TIMEOUT)
     resp.raise_for_status()
     df = pd.read_csv(StringIO(resp.text))
+    if str(params.get("tour", "pga")).lower() == "pga":   # ids are per tour; the remap is for PGA TOUR events
+        df = remap_event_ids(df)
     if save_path:
         df.to_csv(save_path, index=False)
         _log(f"Saved -> {save_path.name} | rows: {len(df):,}")
@@ -525,19 +546,32 @@ def run_block2() -> None:
                    RAW_DIR / cfg["folder"] / f"{cfg['prefix']}_rounds_{YEAR}.csv"
         params   = {"tour": cfg["api_tour"], "event_id": "all", "year": YEAR,
                     "file_format": "csv", "key": DG_API_KEY}
-        df = pull_df(DG_ROUNDS_URL, params, save_path=RAW_DIR / cfg["folder"] / f"{cfg['prefix']}_rounds_{YEAR}.csv")
-        coerce_int(df, ["event_id", "dg_id", "year", "round_num"]).to_csv(
-            RAW_DIR / cfg["folder"] / f"{cfg['prefix']}_rounds_{YEAR}.csv", index=False)
+        try:
+            df = pull_df(DG_ROUNDS_URL, params)
+        except Exception as e:
+            _log(f"{tour_key} rounds pull failed for {YEAR}: {e} — skipping")
+            continue
+        if df.empty or "dg_id" not in df.columns:
+            # e.g. LIV from 2027, or a tour whose season has not started yet
+            _log(f"{tour_key}: no {YEAR} rounds yet — skipping")
+            continue
+        coerce_int(df, ["event_id", "dg_id", "year", "round_num"]).to_csv(out_path, index=False)
+        _log(f"Saved -> {out_path.name} | rows: {len(df):,}")
 
     dfs = []
     for tour_key in TOUR_KEYS:
         cfg   = TOURS[tour_key]
         fpath = RAW_DIR / cfg["folder"] / f"{cfg['prefix']}_rounds_{YEAR}.csv"
+        if not fpath.exists():
+            continue
         df    = pd.read_csv(fpath)
         df["tour"] = tour_key
         df["year"] = YEAR
         dfs.append(df)
 
+    if not dfs:
+        _log(f"No {YEAR} rounds on any tour yet — nothing to rebuild.")
+        return
     combined = pd.concat(dfs, ignore_index=True)
     combined = coerce_int(combined, ["event_id", "dg_id", "year", "round_num"])
 

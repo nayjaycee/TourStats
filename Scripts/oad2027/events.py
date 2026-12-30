@@ -37,7 +37,7 @@ PURSE = {
     "THE CJ CUP Byron Nelson": 10.3e6, "Charles Schwab Challenge": 9.9e6,
     "RBC Canadian Open": 9.8e6, "Rocket Mortgage Classic": 10.0e6, "Rocket Classic": 10.0e6,
     "Sompo Championship": 10.0e6, "John Deere Classic": 8.8e6, "Genesis Scottish Open": 9.0e6,
-    "3M Open": 8.8e6, "Wyndham Championship": 8.5e6,
+    "3M Open": 8.8e6, "Wyndham Championship": 8.5e6, "GO by Raymond James": 8.5e6,
     "THE PLAYERS Championship": 25e6, "Masters Tournament": 22.5e6, "PGA Championship": 20.5e6,
     "U.S. Open": 21.5e6, "The Open Championship": 17e6,
     "FedEx St. Jude Championship": 20e6, "BMW Championship": 20e6, "TOUR Championship": 40e6,
@@ -106,7 +106,7 @@ def league_payout_vector(table: np.ndarray, purse: float, etype: str, league: st
 # Assembled from 2027 schedule coverage (Sky Sports / ESPN / CBS / Golf Channel, Aug 2026).
 SCHEDULE_2027 = [
     ("2027-01-24", "The American Express"),
-    ("2027-01-30", "The Sentry"),            # Torrey Pines, full-field (not a signature event)
+    ("2027-01-31", "The Sentry"),            # the Farmers Insurance Open renamed: Torrey Pines, full field
     ("2027-02-07", "AT&T Pebble Beach Pro-Am"),
     ("2027-02-14", "WM Phoenix Open"),
     ("2027-02-21", "The Genesis Invitational"),
@@ -133,13 +133,14 @@ SCHEDULE_2027 = [
     ("2027-07-18", "The Open Championship"),
     ("2027-07-25", "3M Open"),
     ("2027-08-01", "Sompo Championship"),
-    ("2027-08-08", "Wyndham Championship"),
+    ("2027-08-08", "GO by Raymond James"),   # the Wyndham, renamed (Sedgefield)
     ("2027-08-15", "FedEx St. Jude Championship"),
     ("2027-08-22", "BMW Championship"),
     ("2027-08-29", "TOUR Championship"),
 ]
 # 2026 analogue used for course history / participation history of each 2027 slot
-ANALOGUE = {"The Sentry": "Farmers Insurance Open", "Sompo Championship": "Procore Championship"}
+ANALOGUE = {"The Sentry": "Farmers Insurance Open", "Sompo Championship": "Procore Championship",
+            "GO by Raymond James": "Wyndham Championship"}
 
 
 def schedule_2027() -> pd.DataFrame:

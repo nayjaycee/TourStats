@@ -13,7 +13,8 @@ ALIASES = {"Wells Fargo Championship": "Truist Championship",
            "Rocket Mortgage Classic": "Rocket Classic",
            "Mexico Open at Vidanta": "Mexico Open at VidantaWorld",
            "Procore Championship": "Sompo Championship",
-           "Farmers Insurance Open": "The Sentry"}   # 2027 Sentry is played at Torrey Pines
+           "Farmers Insurance Open": "The Sentry",   # 2027 Sentry = the Farmers renamed (Torrey Pines)
+           "Wyndham Championship": "GO by Raymond James"}   # 2027 rename, same event at Sedgefield
 
 
 def canon(name: str) -> str:

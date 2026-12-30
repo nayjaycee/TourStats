@@ -1,5 +1,11 @@
 season_year: 2027
 schedule_file: "Data/in Use/OAD_2027_Schedule.xlsx"
+
+# DataGolf event id -> schedule event id, applied to this season's pulled data
+# (field, odds, rounds). The 2027 Sentry is the Farmers renamed: it uses the
+# Farmers' id 4 so past fields, odds and ownership line up, even if DataGolf
+# files it under the old Kapalua Sentry id 16.
+event_id_remap: {16: 4}
 backtest_years: [2025, 2026]
 major_event_ids: [14, 26, 33, 100]
 signature_event_ids: [5, 7, 9, 11, 12, 23, 34, 480, 541, 556]   # 556 = Cadillac Championship (2026-)

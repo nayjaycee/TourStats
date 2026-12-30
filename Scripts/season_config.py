@@ -57,6 +57,8 @@ class SeasonConfig:
         # Event IDs
         self.MAJOR_IDS: set[int] = set(raw.get("major_event_ids", [14, 26, 33, 100]))
         self.SIG_IDS: set[int] = set(raw.get("signature_event_ids", [5, 7, 9, 11, 12, 23, 34, 480, 541]))
+        # DataGolf id -> schedule id for this season's pulled data (renamed events)
+        self.EVENT_ID_REMAP: dict[int, int] = {int(k): int(v) for k, v in (raw.get("event_id_remap") or {}).items()}
 
         # Universe
         self.UNIVERSE_MIN_STARTS: int = int(raw.get("universe_min_starts_prior_season", 4))
