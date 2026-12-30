@@ -28,7 +28,8 @@ import pandas as pd
 from .board_build import make_board, decimal_odds_probs
 from .board_logic import (PREMIUM, MODES, n_paid, phase_of, settings, week_options, plan_rows, fl, BIG)
 from .common import OUT_DIR, INUSE, OAD_DIR, ROOT
-from .engine import season_schedule, union_weeks, actual_points, LG
+from .engine import season_schedule, union_weeks, actual_points, LG, week_leagues
+from .leagues import get as league_get
 from .events import WINDOWS_2026
 from .payouts import load_tables
 from .project import Projector, canon
@@ -294,7 +295,8 @@ def after_action(res, names, P, weeks, brief, lp_all, tabs, season):
     g = res[res.event_key == w0.event_key].copy()
     if g.empty:
         return None
-    act = actual_points(res, w0, tabs)
+    lgs = week_leagues(weeks) or LG
+    act = actual_points(res, w0, tabs, lgs)
     cur = P[P.u == 0].copy().set_index("dg_id")
     cur["wrank"] = cur.pwin.rank(ascending=False, method="min")
     g["pwin"] = g.dg_id.map(cur.pwin)
@@ -306,7 +308,7 @@ def after_action(res, names, P, weeks, brief, lp_all, tabs, season):
         row = {"dg_id": int(x.dg_id), "player": names.get(x.dg_id, x.player_name), "fin": x.fin_text,
                "pwin": None if pd.isna(x.pwin) else float(x.pwin), "ptop10": None if pd.isna(x.ptop10) else float(x.ptop10),
                "wrank": None if pd.isna(x.wrank) else int(x.wrank)}
-        for lg in LG:
+        for lg in lgs:
             row[f"pts_{lg}"] = float(act[lg].get(x.dg_id, 0.0))
             row[f"own_est_{lg}"] = float(cur[f"own_{lg}"].get(x.dg_id, np.nan)) if f"own_{lg}" in cur else None
             lp = lp_all.get(lg)
@@ -461,7 +463,8 @@ def archive_live(pj, m, weeks, P, meta, course_map):
     w0 = weeks.iloc[0]
     season = int(meta.get("season", 2027))
     mine = _my_picks()
-    key = {"1k": "league1", "3.5k": "league2"}
+    lgs = week_leagues(weeks) or LG
+    key = {lg: league_get(lg).get("picks_key", lg) for lg in lgs}
     old = brief_dir(season, w0.date, w0.event_name) / "brief.json"
     prev_asof = None
     past = sorted((BRIEFS / str(season)).glob("*/brief.json")) if (BRIEFS / str(season)).exists() else []
@@ -473,7 +476,7 @@ def archive_live(pj, m, weeks, P, meta, course_map):
              "meta": meta, "leagues": {}}
     mkt = None
     brief["context"] = week_context(pj, res, names, P, weeks, meta["asof"], season, mkt, prev_asof)
-    for lg in LG:
+    for lg in lgs:
         if bool(weeks[f"in_{lg}"].iloc[0]):
             lk = mine.get(key[lg], {})
             used = [int(x["dg_id"]) for x in lk.get("used_players", [])]
@@ -490,7 +493,6 @@ def review_season(season=2027):
     lp_all = league_picks(season)
     tabs = load_tables()
     mine = _my_picks()
-    key = {"1k": "league1", "3.5k": "league2"}
     n = 0
     for f in sorted((BRIEFS / str(season)).glob("*/brief.json")):
         b = json.load(open(f))
@@ -503,7 +505,7 @@ def review_season(season=2027):
         weeks.loc[0, "event_key"] = ek
         P = pd.read_parquet(f.parent / "board.parquet")
         for lg, call in b.get("leagues", {}).items():
-            locked = [x for x in mine.get(key[lg], {}).get("picks", []) if canon(x.get("event", "")) == canon(b["event"])]
+            locked = [x for x in mine.get(league_get(lg).get("picks_key", lg), {}).get("picks", []) if canon(x.get("event", "")) == canon(b["event"])]
             if locked:
                 call["pick"] = int(locked[-1]["dg_id"])
         b["review"] = after_action(res, names, P, weeks, b, lp_all, tabs, season)

@@ -25,27 +25,40 @@ Opponent model parameters live in `Data/OAD/oad2027/opp_<league>.json` (fitted t
 
 ## Weekly briefs (Streamlit "Week" tab, the landing tab)
 
-`weekly.py` also stores each week's board as a brief in `Data/OAD/oad2027/briefs/2027/<sunday>_<event>/`
-(board, weeks, context, rating trends). The Week tab shows four views:
+The whole app runs on one timeline: the sidebar's **Season** and **Event** pickers drive every tab. Pick a past
+season (e.g. 2026, marked "replay") and an event, and the Week tab shows that week's brief while the other tabs
+show that event's real field, odds and stats as of the day before it. The previous/next buttons on the Week tab
+step through league weeks.
 
-- **Prebrief**: the call per league (pick, value, chances, ownership, what the next option costs, backups), then
-  the evidence: field strength and absences, favourites (model vs market), last year here, what the course
-  rewards and who has history there, heaters and rating movers, the full options table, every number for the
-  field, and the rest-of-season plan. Live weeks replan from your saved used players; lock in a pick there.
+`weekly.py` stores each week's board as a brief in `Data/OAD/oad2027/briefs/2027/<sunday>_<event>/`
+(board, weeks, context, rating trends). The Week tab has six views:
+
+- **Brief**: an executive brief. The bottom line first (the pick per league, confidence, the next-best option and
+  what it costs), then per league: why, risks, alternatives (including the best lesser-name option and its
+  season cost) and season position, with the key numbers, set-aside switches and the lock-in. Then the week's
+  situation and annexes A-F: field and favourites, course, form and movers, every option, every number for the
+  field, and the rest-of-season plan. Live weeks replan from your saved used players.
 - **After-action**: your pick vs the best pick the rules allowed and the best overall, the model's rank for each,
   what the league picked (real vs estimated ownership), standings, and a model check. Run
   `python -m Scripts.oad2027.brief --review 2027` once results are in.
 - **Season**: week-by-week log and points vs the leader, paid line and median.
 - **Watchlist**: your tracked players and suggested risers and fallers with 12-month rating trends.
+- **Set-aside**: per league, players held for signature events and above (signature, THE PLAYERS, majors,
+  playoffs, TOUR Championship). Two lists, each with a switch: the model's elite list (its rules, or the top
+  10/15/20/30 by rating) and your own list. The brief and the OAD Board plan with them (`reserve.py`).
+- **League setup**: add or edit a league once you are in (name, window, skipped events, real or scaled scoring,
+  missed-cut points, entries, prize table, and which built-in league to plan it like). Stored in
+  `Data/OAD/oad2027/leagues.json` (`leagues.py`); press Rebuild now so the board includes it.
 
-Notes and the watchlist are saved on your computer only (`Data/OAD/journal/`, gitignored).
+Notes, the watchlist and set-aside lists are saved on your computer only (`Data/OAD/journal/`, gitignored).
 
 The 2026 replay (`python -m Scripts.oad2027.brief --archive 2026`) rebuilds every 2026 league week as of the
 Tuesday before it, on the real field and market odds (Fields.xlsx closing odds, else the ownership snapshots),
 with ownership estimated from the real entrants' used players, and assumes the board's pick was played every
 week. Caveat: the ownership and entry models were fitted on data that includes 2026.
 
-Code: `board_logic.py` (planning math shared with the tabs), `board_build.py` (one week's board), `brief.py`.
+Code: `board_logic.py` (planning math shared with the tabs), `board_build.py` (one week's board), `brief.py`,
+`leagues.py` (league registry), `reserve.py` (set-aside lists).
 
 ## Weekly decision board (Streamlit "OAD Board" tab)
 

@@ -23,8 +23,18 @@ ROOT = Path(__file__).parent.parent
 JOURNAL = ROOT / "Data" / "OAD" / "journal"
 WATCH_PATH = JOURNAL / "watchlist.json"
 MEMBERS = ROOT / "Data" / "OAD" / "oad2027" / "members_2027.csv"
-LG = ("1k", "3.5k")
-LEAGUE_NAME = {"1k": "1k", "3.5k": "5k"}
+try:
+    from oad2027 import leagues as _REG
+except ImportError:
+    from Scripts.oad2027 import leagues as _REG
+
+
+class _Names(dict):
+    def __missing__(self, k):
+        return _REG.name(k)
+
+
+LEAGUE_NAME = _Names()
 
 
 def _load() -> dict:
@@ -50,7 +60,7 @@ def _ahead(P, W):
     (by chance he plays x expected points), so big purses do not make every week look like THE PLAYERS."""
     fut = P[P.u > 0]
     out = {}
-    for lg in LG:
+    for lg in [c[3:] for c in W.columns if c.startswith("in_")]:
         if f"ev_{lg}" not in fut:
             continue
         f = fut[fut.u.map(lambda u: bool(W[f"in_{lg}"].iloc[u]) if u < len(W) else False)].copy()

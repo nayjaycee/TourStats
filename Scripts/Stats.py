@@ -40,9 +40,24 @@ FINISHES_PATH      = _cfg.FINISHES_PATH
 BUCKET_PATH        = _cfg.BUCKET_PATH
 
 
+def _season_sched_path(year: int):
+    """Schedule file for a season: the configured one for the live season, else OAD_<year>_Schedule.xlsx."""
+    if int(year) == int(_cfg.SEASON_YEAR):
+        return SCHED_PATH
+    return INUSE_DIR / f"OAD_{int(year)}_Schedule.xlsx"
+
+
+# Seasons the app can show (one timeline for every tab): the live season plus any earlier season with a schedule.
+VIEW_SEASONS = sorted({int(_cfg.SEASON_YEAR)} | {int(p.stem.split("_")[1]) for p in INUSE_DIR.glob("OAD_*_Schedule.xlsx")
+                                                 if p.stem.split("_")[1].isdigit()}, reverse=True)
+if st.session_state.get("view_season") not in VIEW_SEASONS:
+    st.session_state["view_season"] = int(_cfg.SEASON_YEAR)
+VIEW_SEASON = int(st.session_state["view_season"])
+
+
 @st.cache_data(show_spinner=False)
-def load_schedule(version: str = "") -> pd.DataFrame:
-    df = pd.read_excel(SCHED_PATH)
+def load_schedule(version: str = "", path: str = "") -> pd.DataFrame:
+    df = pd.read_excel(path or SCHED_PATH)
     for c in ["event_id", "course_num"]:
         if c in df.columns:
             df[c] = pd.to_numeric(df[c], errors="coerce")
@@ -69,7 +84,7 @@ if missing:
         st.code(str(p))
     st.stop()
 
-schedule_df = load_schedule(version=_cfg.data_version())
+schedule_df = load_schedule(version=_cfg.data_version(), path=str(_season_sched_path(VIEW_SEASON)))
 
 
 def _add_round_positions(df: pd.DataFrame) -> pd.DataFrame:
@@ -140,7 +155,7 @@ def get_adjusted_rounds(_rounds_df: pd.DataFrame, decay_lambda: float, version: 
 
 
 
-SEASON_YEAR = _cfg.SEASON_YEAR
+SEASON_YEAR = VIEW_SEASON   # the season picked in the sidebar (fields, odds, YTD and tabs follow it)
 APP_VERSION = "1.0.3"
 st.title(f"TourStats - v{APP_VERSION}")
 
@@ -954,6 +969,11 @@ ID_TO_IMG, NAME_TO_IMG = build_headshot_maps(all_players)
 
 with st.sidebar:
 
+    st.selectbox(
+        "Season", VIEW_SEASONS, key="view_season",
+        format_func=lambda y: f"{y}" + ("" if y == _cfg.SEASON_YEAR else " (replay)"),
+        help="One timeline for the whole app: every tab, including the Week briefs, follows this season and event.",
+    )
     sched = schedule.copy()
 
     date_col = "start_date" if "start_date" in sched.columns else ("event_date" if "event_date" in sched.columns else None)
@@ -995,12 +1015,22 @@ with st.sidebar:
     row_ids = [int(x) for x in sched["__row_id"].tolist()]
     label_by_id = dict(zip(row_ids, sched["__event_label"].tolist()))
 
+    _ev_key = f"event_select_row_id_{VIEW_SEASON}"
+    # for the Week tab's previous/next buttons: (row id, start date) of every event this season
+    st.session_state["_event_rows"] = [(int(r), sched.loc[sched["__row_id"] == r, date_col2].iloc[0] if date_col2 else None)
+                                       for r in row_ids]
+    _start_of = dict(st.session_state["_event_rows"])
+    _date_lbl = {int(r): (f"{pd.Timestamp(d):%b %d} · " if d is not None and pd.notna(d) else "")
+                 for r, d in st.session_state["_event_rows"]}
+    _opts = sorted(row_ids, key=lambda r: pd.Timestamp(_start_of.get(r)) if _start_of.get(r) is not None and pd.notna(_start_of.get(r))
+                   else pd.Timestamp.max)
+    if st.session_state.get(_ev_key) not in row_ids:   # first visit to this season: current or next event
+        st.session_state[_ev_key] = int(default_row_id)
     selected_row_id = st.selectbox(
         "Event",
-        options=row_ids,
-        format_func=lambda rid: label_by_id.get(int(rid), "Unknown event"),
-        index=row_ids.index(int(default_row_id)),
-        key="event_select_row_id",
+        options=_opts,
+        format_func=lambda rid: _date_lbl.get(int(rid), "") + label_by_id.get(int(rid), "Unknown event"),
+        key=_ev_key,
         help="Select the tournament to analyze. Defaults to the current or next scheduled event.",
     )
 
@@ -1469,7 +1499,7 @@ if event_id is not None:
 
 only_in_field = bool(field_ids)  # default True when field is available, else show full universe
 
-universe_ids, universe = build_universe(fields, rounds_df, _cfg.SEASON_YEAR, _cfg.UNIVERSE_MIN_STARTS, version=_cfg.data_version())
+universe_ids, universe = build_universe(fields, rounds_df, SEASON_YEAR, _cfg.UNIVERSE_MIN_STARTS, version=_cfg.data_version())
 
 if only_in_field:
     base_ids = field_ids
@@ -1677,7 +1707,7 @@ active_tab = st.segmented_control(
 # renders here and skips the per-event computation below.
 if active_tab == "Week":
     from week_tab import render_week_tab
-    render_week_tab(selected_row=selected_row)
+    render_week_tab(selected_row=selected_row, season=SEASON_YEAR)
     st.stop()
 
 # ── Event context bar ─────────────────────────────────────────────────────────

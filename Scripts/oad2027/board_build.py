@@ -10,7 +10,8 @@ import numpy as np
 import pandas as pd
 
 from .common import OUT_DIR
-from .engine import SeasonEngine, LG, _summ
+from .engine import SeasonEngine, LG, _summ, week_leagues
+from .leagues import style as league_style
 from .events import league_payout_vector
 from .payouts import load_tables
 from .sim import simulate, payouts
@@ -62,6 +63,7 @@ def make_board(pj, m, weeks: pd.DataFrame, season: int, asof, *, prev_fields, co
     Returns (P, meta, shortlist table).
     """
     asof = pd.Timestamp(asof)
+    lgs = week_leagues(weeks) or LG
     eng = SeasonEngine(pj, None, weeks, season, n_fut=sims, prev_fields=prev_fields, course_map=course_map, asof=asof)
     eng.run()
     P = eng.proj[0].copy()
@@ -85,7 +87,7 @@ def make_board(pj, m, weeks: pd.DataFrame, season: int, asof, *, prev_fields, co
             meta["odds_used"] = True
         tabs = load_tables()
         rec = {"dg_id": field, "u": 0, "p": 1.0}
-        for lg in LG:
+        for lg in lgs:
             vec, mc = league_payout_vector(tabs[w0.table], w0.purse, w0.etype, lg)
             pay = payouts(sr, vec, mc)
             s = _summ(pay, sr["pos"], sr["made"])
@@ -103,8 +105,9 @@ def make_board(pj, m, weeks: pd.DataFrame, season: int, asof, *, prev_fields, co
     members = v.members(asof)
     cur = P[P.u == 0].reset_index(drop=True)
     used_by = used_by or {}
-    for lg in LG:
-        cfg = json.load(open(OUT_DIR / f"opp_{lg}.json"))
+    for lg in lgs:
+        # custom leagues borrow the ownership model of the built-in league they resemble
+        cfg = json.load(open(OUT_DIR / f"opp_{league_style(lg)}.json"))
         b = np.array(cfg["b_sharp"])
         mask = weeks[f"in_{lg}"].values
         fut = P[(P.u > 0) & P.u.map(lambda u: bool(mask[u]))]
@@ -151,7 +154,7 @@ def make_board(pj, m, weeks: pd.DataFrame, season: int, asof, *, prev_fields, co
     # share of each league's season (by winner's money) already played, for the pace line
     if league_sched:
         tabs_ = load_tables()
-        for lg in LG:
+        for lg in lgs:
             le = league_sched.get(lg)
             if le is None or le.empty:
                 continue

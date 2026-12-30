@@ -43,9 +43,25 @@ except ImportError:
 ROOT = Path(__file__).parent.parent
 WEEKLY = ROOT / "Data" / "OAD" / "oad2027" / "weekly"
 PICKS_PATH = ROOT / "Data" / "in Use" / "oad_picks_2027.json"
-LEAGUE_KEY = {"1k": "league1", "3.5k": "league2"}
-LEAGUE_LABEL = {"1k": "1k (Amex to BMW, real money)", "3.5k": "5k (\\$5,000 entry, Pebble to TOUR Championship, majors scaled to \\$5M)"}
-LEAGUE_SHORT = {"1k": "1k", "3.5k": "5k"}
+try:
+    from oad2027 import leagues as _REG, reserve as _RES
+except ImportError:
+    from Scripts.oad2027 import leagues as _REG, reserve as _RES
+
+
+class _LgMap(dict):
+    """League key -> value from the league registry (built-ins plus leagues added on the Week tab)."""
+    def __init__(self, fn):
+        super().__init__()
+        self.fn = fn
+
+    def __missing__(self, k):
+        return self.fn(k)
+
+
+LEAGUE_KEY = _LgMap(lambda k: _REG.get(k).get("picks_key", k))
+LEAGUE_LABEL = _LgMap(lambda k: _REG.long_label(k).replace("$", "\\$"))
+LEAGUE_SHORT = _LgMap(_REG.name)
 
 
 # ── data ─────────────────────────────────────────────────────────────────────
@@ -143,11 +159,12 @@ def render_oad_board_tab(selected_row=None) -> None:
         return
     P, W, meta = _load_board((WEEKLY / "board.parquet").stat().st_mtime)
     names = P.drop_duplicates("dg_id").set_index("dg_id").player.map(_fl).to_dict()
-    shortlist = {int(r["dg_id"]) for r in meta["shortlist"] if r["on_list"]}
     liv_blocked = set(meta.get("liv_blocked", []))
-    USE_LIV = {"1k": True, "3.5k": True}   # per decision.py (Dec 2026)
-
-    lg = st.radio("League", ["1k", "3.5k"], horizontal=True, format_func=lambda x: LEAGUE_LABEL[x], key="oadb_league")
+    lg_opts = [c[3:] for c in W.columns if c.startswith("in_")]
+    lg = st.radio("League", lg_opts, horizontal=True, format_func=lambda x: LEAGUE_LABEL[x], key="oadb_league")
+    # held for premium weeks: the model's list and your set-aside list (Week tab > Set-aside), per their switches
+    shortlist, _auto, _mine = _RES.held(meta, _RES.for_league(lg))
+    USE_LIV = _LgMap(lambda k: True)   # per decision.py (Dec 2026)
     if not W[f"in_{lg}"].any() or not bool(W[f"in_{lg}"].iloc[0]):
         nxt = W[W[f"in_{lg}"]]
         st.warning(f"{meta['event']} is not a {LEAGUE_SHORT[lg]} week." + (f" Next {LEAGUE_SHORT[lg]} week: {nxt.event_name.iloc[0]}." if len(nxt) else ""))
@@ -263,7 +280,8 @@ def render_oad_board_tab(selected_row=None) -> None:
     if et not in PREMIUM:
         held = [names.get(d) for d in shortlist if d not in used]
         if held:
-            st.caption("Held for premium weeks (shortlist): " + ", ".join(sorted(held)))
+            st.caption("Held for premium weeks (model's list and your set-aside list; edit on Week > Set-aside): "
+                       + ", ".join(sorted(held)))
 
     # ---- watchlist: who could be a good pick over the next six league weeks
     _render_watchlist(P, W, q, weeks, lg, assign, shortlist, set(used), names)

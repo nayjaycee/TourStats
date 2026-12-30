@@ -333,3 +333,22 @@ h1::before { content: "> "; color: var(--cc-accent); }
 .cc-week-date { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--cc-muted); letter-spacing: 0.1em; }
 .cc-week-name { font-size: 12px; font-weight: 600; color: var(--cc-text); margin-top: 2px; line-height: 1.25; }
 .cc-week-purse { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cc-accent); margin-top: 4px; }
+
+/* ── executive brief (Week tab) ─────────────────────────────────────────── */
+.cc-bluf { border: 1px solid var(--cc-accent); border-left: 4px solid var(--cc-accent); border-radius: 12px; padding: 14px 18px;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.08), var(--cc-panel)); margin: 6px 0 14px; }
+.cc-bluf-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--cc-accent); text-transform: uppercase; }
+.cc-bluf-line { font-size: 17px; color: var(--cc-text); margin-top: 8px; line-height: 1.45; }
+.cc-bluf-line b { color: #fff; }
+.cc-bluf-foot { font-size: 12px; color: var(--cc-muted); margin-top: 10px; }
+.cc-conf { font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 1px 8px; border-radius: 999px; margin-left: 6px;
+  border: 1px solid var(--cc-border); vertical-align: middle; }
+.cc-conf.clear { color: var(--cc-good); border-color: rgba(52, 211, 153, 0.5); }
+.cc-conf.lean { color: var(--cc-warn); border-color: rgba(251, 191, 36, 0.5); }
+.cc-conf.close { color: var(--cc-bad); border-color: rgba(248, 113, 113, 0.5); }
+.cc-memo { border: 1px solid var(--cc-border); border-radius: 12px; padding: 12px 16px; background: var(--cc-panel); margin-bottom: 10px; }
+.cc-memo-h { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cc-muted); margin: 8px 0 4px; }
+.cc-memo-h:first-child { margin-top: 0; }
+.cc-memo ul { margin: 0 0 4px 0; padding-left: 18px; }
+.cc-memo li { font-size: 13.5px; color: var(--cc-text); line-height: 1.5; margin: 2px 0; }
+.cc-memo li.risk::marker { color: var(--cc-warn); }

@@ -23,20 +23,24 @@ def season_schedule(results: pd.DataFrame, season: int) -> pd.DataFrame:
     return s
 
 
-def union_weeks(sched: pd.DataFrame, windows: dict | None = None) -> pd.DataFrame:
+def union_weeks(sched: pd.DataFrame, windows: dict | None = None, leagues=LG) -> pd.DataFrame:
     windows = windows or {}
-    a = league_events(sched, "1k", windows.get("1k"))
-    b = league_events(sched, "3.5k", windows.get("3.5k"))
-    u = pd.concat([a, b]).drop_duplicates("event_key").sort_values("date").reset_index(drop=True)
-    u["in_1k"] = u.event_key.isin(a.event_key)
-    u["in_3.5k"] = u.event_key.isin(b.event_key)
+    ev = {lg: league_events(sched, lg, windows.get(lg)) for lg in leagues}
+    u = pd.concat(list(ev.values())).drop_duplicates("event_key").sort_values("date").reset_index(drop=True)
+    for lg, e in ev.items():
+        u[f"in_{lg}"] = u.event_key.isin(e.event_key)
     return u
 
 
-def actual_points(results: pd.DataFrame, week: pd.Series, tabs) -> dict[str, pd.Series]:
+def week_leagues(weeks: pd.DataFrame) -> tuple:
+    """League keys present in a weeks table (in_<league> columns)."""
+    return tuple(c[3:] for c in weeks.columns if c.startswith("in_"))
+
+
+def actual_points(results: pd.DataFrame, week: pd.Series, tabs, leagues=LG) -> dict[str, pd.Series]:
     g = results[results.event_key == week.event_key]
     out = {}
-    for lg in LG:
+    for lg in leagues:
         vec, mc = league_payout_vector(tabs[week.table], week.purse, week.etype, lg)
         cs = np.concatenate([[0.0], np.cumsum(vec)])
         pts = []
@@ -70,12 +74,13 @@ class SeasonEngine:
         self.prev_fields = prev_fields or {}
         self.course_map = course_map or {}
         self.asof = asof   # planning mode: fixed as-of date for skills
+        self.lgs = week_leagues(weeks) or LG
         self.cur = {}     # t -> dict(field, pay{lg}: S x n, summ{lg})
         self.proj = {}    # t -> DataFrame rows (dg_id, u, p, ev_lg, evtop_lg, pwin)
         self.actual = {}  # t -> {lg: Series}
 
     def _vecs(self, w):
-        return {lg: league_payout_vector(self.tabs[w.table], w.purse, w.etype, lg) for lg in LG}
+        return {lg: league_payout_vector(self.tabs[w.table], w.purse, w.etype, lg) for lg in self.lgs}
 
     def _pool(self, snap):
         new = snap.new_member if "new_member" in snap else False
@@ -97,12 +102,12 @@ class SeasonEngine:
                 mu = self.pj.mu(field, asof, course, snap, big=w.etype in ("MAJOR", "PLAYERS"))
                 sr = simulate(mu, w.cut, self.n_cur, rng=self.rng)
                 cur = {"field": field, "field_all": field_all, "pay": {}, "summ": {}}
-                for lg in LG:
+                for lg in self.lgs:
                     pay = payouts(sr, *vecs[lg])
                     cur["pay"][lg] = pay
                     cur["summ"][lg] = _summ(pay, sr["pos"], sr["made"])
                 self.cur[t] = cur
-                self.actual[t] = actual_points(self.results, w, self.tabs)
+                self.actual[t] = actual_points(self.results, w, self.tabs, self.lgs)
             # ---- projections for weeks u >= t (u == t only used in planning mode)
             cand = self._pool(snap)
             rows = []
@@ -125,7 +130,7 @@ class SeasonEngine:
                 idx = np.r_[tmpl, ghosts]
                 vu = self._vecs(wu)
                 rec = {"dg_id": cand.dg_id.values[idx], "u": u, "p": p[idx]}
-                for lg in LG:
+                for lg in self.lgs:
                     pay = payouts(sr, *vu[lg])
                     s = _summ(pay, sr["pos"], sr["made"])
                     rec[f"ev_{lg}"] = s["ev"]

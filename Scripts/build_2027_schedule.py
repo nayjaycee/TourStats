@@ -40,8 +40,8 @@ SOURCE_URL = ("https://www.pgatour.com/article/news/latest/2026/08/26/"
 
 # (start Thursday, event_id, name, course, course_num, location, type, fedex_pts, purse_like_event_id)
 EVENTS_2027 = [
-    ("2027-01-21", 2,    "The American Express", "PGA WEST (Pete Dye Stadium)", 704, "La Quinta, CA", "REGULAR", 500, 9002),
-    ("2027-01-28", 4,    "The Sentry", "Torrey Pines (South)", 4, "San Diego, CA", "REGULAR", 500, 9003),
+    ("2027-01-21", 2,    "The American Express", "PGA WEST (Pete Dye Stadium)", 704, "La Quinta, CA", "REGULAR", 500, 2),
+    ("2027-01-28", 4,    "The Sentry", "Torrey Pines (South)", 4, "San Diego, CA", "REGULAR", 500, 4),
     ("2027-02-04", 5,    "AT&T Pebble Beach Pro-Am", "Pebble Beach Golf Links", 5, "Pebble Beach, CA", "SIGNATURE", 700, 5),
     ("2027-02-11", 3,    "WM Phoenix Open", "TPC Scottsdale (Stadium Course)", 510, "Scottsdale, AZ", "REGULAR", 500, 3),
     ("2027-02-18", 7,    "The Genesis Invitational", "The Riviera Country Club", 500, "Pacific Palisades, CA", "SIGNATURE", 700, 7),
@@ -83,7 +83,7 @@ def build() -> pd.DataFrame:
     s26 = s26[s26["event_id"].notna()].copy()
     s26["event_id"] = s26["event_id"].astype(int)
     by_id = s26.set_index("event_id")
-    # Farmers (9003) had no 2026 winner share in the file; use the same regular-event value
+    # Farmers (id 4) had no 2026 winner share in the file; use the same regular-event value
     rows = []
     for start, eid, name, course, cnum, loc, etype, pts, like in EVENTS_2027:
         ref = by_id.loc[like] if like in by_id.index else None

@@ -59,7 +59,7 @@ Each tab is a self-contained module that receives prepared dataframes and render
 
 | Module | Tab |
 |--------|-----|
-| `week_tab.py` + `watchlist_view.py` + `oad2027/brief.py` | Week (default landing tab): prebrief, after-action, season log, watchlist |
+| `week_tab.py` + `watchlist_view.py` + `oad2027/brief.py` | Week (default landing tab): executive brief, after-action, season log, watchlist, set-aside lists, league setup |
 | `command_center_tab.py` | Command |
 | `tracking_tab.py` + `model_tracking.py` | Tracking (projected vs actual, re-tune, refit) |
 | `course_intel_tab.py` + `course_intel.py` | Course Intel (Course tab, Command) |
@@ -90,6 +90,12 @@ Each tab is a self-contained module that receives prepared dataframes and render
 | `this_week_odds.csv` / `this_week_live_odds.csv` | Betting odds |
 
 Raw tour data lives in `Data/Raw/{PGA,EURO,LIV}/`; cleaned combined rounds in `Data/Clean/Combined/`.
+
+### One timeline
+
+The sidebar's Season and Event pickers drive every tab. `Stats.py` loads `OAD_<season>_Schedule.xlsx` for the picked
+season (the configured one for the live season) and uses that season for fields, odds and YTD, so a past event
+shows its real field and stats as of the day before it.
 
 ### Data Flow
 

@@ -92,13 +92,24 @@ SCALED_TYPES = {"MAJOR", "PLAYERS", "TC"}
 SCALED_WINNER = 5e6
 
 
+def league_def(league: str) -> dict:
+    """Built-in league rules, or a league added on the Week tab (leagues.py registry)."""
+    if league in LEAGUES:
+        return LEAGUES[league]
+    from .leagues import get
+    c = get(league)
+    return {"entries": c.get("entries", 50), "prizes": c.get("prizes") or [1], "start": c["start"], "end": c["end"],
+            "mc_penalty": float(c.get("mc_penalty") or 0.0), "scaled": c.get("scoring") == "scaled",
+            "scaled_winner": float(c.get("scaled_winner") or SCALED_WINNER), "exclude": c.get("exclude", [])}
+
+
 def league_payout_vector(table: np.ndarray, purse: float, etype: str, league: str) -> tuple[np.ndarray, float]:
     """Points by finishing position and points for a missed cut, for a league."""
-    L = LEAGUES[league]
+    L = league_def(league)
     real = table * purse
     mult = 1.0
     if L["scaled"] and etype in SCALED_TYPES:
-        mult = SCALED_WINNER / real[0]
+        mult = L.get("scaled_winner", SCALED_WINNER) / real[0]
     return real * mult, L["mc_penalty"] * mult
 
 
@@ -159,10 +170,11 @@ WINDOWS_2026 = {"1k": ("Sony Open in Hawaii", "BMW Championship"), "3.5k": ("WM 
 
 def league_events(sched: pd.DataFrame, league: str, window: tuple[str, str] | None = None) -> pd.DataFrame:
     """Subset of a season schedule (one row per pickable week) for a league."""
-    L = dict(LEAGUES[league])
+    L = dict(league_def(league))
     if window:
         L["start"], L["end"] = window
-    s = sched[~sched.etype.isin(["TEAM", "EXCLUDE"])].sort_values("date").reset_index(drop=True)
+    s = sched[~sched.etype.isin(["TEAM", "EXCLUDE"]) & ~sched.event_name.isin(L.get("exclude") or [])]
+    s = s.sort_values("date").reset_index(drop=True)
     names = s.event_name.tolist()
     i0 = names.index(L["start"])
     i1 = len(names) - 1 - names[::-1].index(L["end"]) if L["end"] in names else len(names) - 1

@@ -34,7 +34,7 @@ DEFAULT_DISC = {"1k": 0.85, "3.5k": 0.85}
 USE_VAULT = True   # elite shortlist players may only be used at premium events (see vault.py)
 
 
-def build_weeks(pj: Projector, res: pd.DataFrame) -> tuple[pd.DataFrame, dict, dict]:
+def build_weeks(pj: Projector, res: pd.DataFrame, leagues=None) -> tuple[pd.DataFrame, dict, dict]:
     s = schedule_2027()
     s = s[~s.etype.isin(["TEAM", "EXCLUDE"])].reset_index(drop=True)
     recent = res[res.date.dt.year >= 2025].copy()
@@ -47,9 +47,10 @@ def build_weeks(pj: Projector, res: pd.DataFrame) -> tuple[pd.DataFrame, dict, d
     course_map = {}
     for n, k in zip(s.event_name, s.event_key):
         course_map[k] = COURSE_2027[n] if n in COURSE_2027 else pj.course_of.get(last_key.get(canon(n)))
-    a, b = league_events(s, "1k"), league_events(s, "3.5k")
-    s["in_1k"] = s.event_key.isin(a.event_key)
-    s["in_3.5k"] = s.event_key.isin(b.event_key)
+    from .leagues import active
+    for lg in (leagues or active(2027)):
+        e = league_events(s, lg)
+        s[f"in_{lg}"] = s.event_key.isin(e.event_key)
     return s, prev_fields, course_map
 
 

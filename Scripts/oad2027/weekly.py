@@ -61,7 +61,9 @@ def main():
     pj = Projector(m, res)
     pj.fit_participation()
     pj.use_eligibility()   # status-based entry for signature, PLAYERS, playoff and major weeks
-    weeks_all, prev_fields, course_map = build_weeks(pj, res)
+    from .leagues import active
+    lgs = active(2027)
+    weeks_all, prev_fields, course_map = build_weeks(pj, res, lgs)
     asof = pd.Timestamp(a.asof)
     weeks = weeks_all[weeks_all.date >= asof].reset_index(drop=True)
     if weeks.empty:
@@ -84,7 +86,7 @@ def main():
     full = schedule_2027()
     P, meta, sl = make_board(pj, m, weeks, 2027, asof, prev_fields=prev_fields, course_map=course_map, sims=a.sims,
                              field=field, mkt=mkt, used_by=league_used_sets(names),
-                             league_sched={lg: league_events(full, lg) for lg in ("1k", "3.5k")})
+                             league_sched={lg: league_events(full, lg) for lg in lgs})
     meta["asof"] = a.asof
     if (WEEKLY / "board.parquet").exists():   # keep last week's board for risers and fallers
         import shutil

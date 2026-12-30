@@ -34,8 +34,31 @@ MODES = {
 }
 
 
+def _registry():
+    try:
+        from . import leagues as R
+    except ImportError:
+        from oad2027 import leagues as R
+    return R
+
+
+def style(lg: str) -> str:
+    """Built-in league whose planner settings a league uses ("1k" or "3.5k")."""
+    return lg if lg in N_PAID else _registry().style(lg)
+
+
 def n_paid(lg: str, season: int | None = None) -> int:
+    if lg not in N_PAID:
+        return _registry().n_paid(lg)
     return N_PAID_BY_SEASON.get(season, N_PAID).get(lg, N_PAID[lg])
+
+
+def win_line(lg: str) -> float:
+    return WIN_LINE.get(lg) or float(_registry().get(lg).get("win_line") or WIN_LINE[style(lg)])
+
+
+def league_name(lg: str) -> str:
+    return LEAGUE_SHORT.get(lg) or _registry().name(lg)
 
 
 def fl(n) -> str:
@@ -70,14 +93,14 @@ def phase_of(wk_done: int, wk_total: int) -> str:
 def settings(lg: str, mode: str, phase: str, rank: int = 0, season: int | None = None) -> tuple[float, float, str]:
     """(beta, alpha, note) for a league week: the mode's settings plus the 5k late-season standings rule."""
     beta, alpha = MODES[mode]["beta"], MODES[mode]["alpha"]
-    beta = beta[lg] if isinstance(beta, dict) else beta
-    alpha = alpha[lg] if isinstance(alpha, dict) else alpha
+    beta = beta[style(lg)] if isinstance(beta, dict) else beta
+    alpha = alpha[style(lg)] if isinstance(alpha, dict) else alpha
     note = ""
     paid = n_paid(lg, season)
     if phase == "early":
         note = ("Early season. First-quarter standings barely predicted the finish in past leagues: eventual top 3s "
                 "were often well back. Do not chase; keep the elite players for premium weeks.")
-    elif phase == "late" and mode == "Normal" and LATE_RULE[lg]:
+    elif phase == "late" and mode == "Normal" and LATE_RULE[style(lg)]:
         if rank and rank <= paid:
             alpha = 0.0
             note = (f"Last quarter, in the money (rank {rank}, top {paid} paid): matching the chalk. "
@@ -202,6 +225,20 @@ def week_options(P, W, lg, used, shortlist, liv_blocked, beta, alpha, top=12, pi
                     "own": own if pd.notna(own) else np.nan, "plan_at": keep_ev, "plan_val": keep_val, "cost": cost,
                     "course_edge": getattr(x, "course_edge", 0.0), "heat": getattr(x, "heat", np.nan)})
     return pd.DataFrame(out), assign, total, V, q, weeks
+
+
+def lesser_option(V, q, weeks, total, ranks: dict, rec: int, min_rank: int = 40):
+    """Best option this week among players ranked below min_rank by rating, and what using him costs
+    over the season against the full plan. None when there is no such player."""
+    cur = q[(q.u == weeks[0]) & (q.val > BIG / 2)].copy()
+    cur["rk"] = cur.dg_id.map(ranks)
+    cur = cur[(cur.rk.isna() | (cur.rk > min_rank)) & (cur.dg_id != rec)]
+    if cur.empty:
+        return None
+    x = cur.sort_values("val", ascending=False).iloc[0]
+    d = int(x.dg_id)
+    return {"dg_id": d, "rank": None if pd.isna(x.rk) else int(x.rk), "cost": float(total - force(V, weeks[0], d)[1]),
+            "pwin": float(x.pwin), "value": float(x.val)}
 
 
 def plan_rows(W, q, weeks, assign, lg):
