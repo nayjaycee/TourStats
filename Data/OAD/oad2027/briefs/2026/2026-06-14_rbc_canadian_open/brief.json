@@ -1,0 +1,1459 @@
+{
+ "season": 2026,
+ "event": "RBC Canadian Open",
+ "event_key": "2026-06-14|RBC Canadian Open",
+ "etype": "REG",
+ "purse": 9800000.0,
+ "date": "2026-06-14",
+ "asof": "2026-06-09",
+ "archive": true,
+ "path_note": "2026 replay: you followed the board's pick every week",
+ "meta": {
+  "asof": "2026-06-09",
+  "season": 2026,
+  "event": "RBC Canadian Open",
+  "etype": "REG",
+  "premium": false,
+  "field_source": "actual",
+  "odds_used": true,
+  "own_source_1k": "49 entrants' used players",
+  "own_source_3.5k": "282 entrants' used players",
+  "shortlist": [
+   {
+    "dg_id": 18417,
+    "player": "Scheffler, Scottie",
+    "on_list": true,
+    "rating_rank": 1,
+    "starts": 39,
+    "cut_rate": 1.0,
+    "top10_rate": 0.744,
+    "wins": 10,
+    "recent12": 2.746
+   },
+   {
+    "dg_id": 10091,
+    "player": "McIlroy, Rory",
+    "on_list": true,
+    "rating_rank": 2,
+    "starts": 29,
+    "cut_rate": 0.931,
+    "top10_rate": 0.483,
+    "wins": 4,
+    "recent12": 2.17
+   },
+   {
+    "dg_id": 12294,
+    "player": "Fleetwood, Tommy",
+    "on_list": true,
+    "rating_rank": 3,
+    "starts": 38,
+    "cut_rate": 0.921,
+    "top10_rate": 0.395,
+    "wins": 1,
+    "recent12": 2.28
+   },
+   {
+    "dg_id": 26651,
+    "player": "Young, Cameron",
+    "on_list": false,
+    "rating_rank": 4,
+    "starts": 45,
+    "cut_rate": 0.844,
+    "top10_rate": 0.356,
+    "wins": 3,
+    "recent12": 1.17
+   },
+   {
+    "dg_id": 23950,
+    "player": "Aberg, Ludvig",
+    "on_list": true,
+    "rating_rank": 5,
+    "starts": 40,
+    "cut_rate": 0.85,
+    "top10_rate": 0.375,
+    "wins": 1,
+    "recent12": 1.579
+   },
+   {
+    "dg_id": 19895,
+    "player": "Schauffele, Xander",
+    "on_list": true,
+    "rating_rank": 6,
+    "starts": 37,
+    "cut_rate": 0.973,
+    "top10_rate": 0.405,
+    "wins": 2,
+    "recent12": 1.17
+   },
+   {
+    "dg_id": 17646,
+    "player": "Fitzpatrick, Matt",
+    "on_list": false,
+    "rating_rank": 7,
+    "starts": 39,
+    "cut_rate": 0.923,
+    "top10_rate": 0.256,
+    "wins": 2,
+    "recent12": 0.836
+   },
+   {
+    "dg_id": 14578,
+    "player": "Henley, Russell",
+    "on_list": true,
+    "rating_rank": 8,
+    "starts": 39,
+    "cut_rate": 0.872,
+    "top10_rate": 0.436,
+    "wins": 2,
+    "recent12": 1.523
+   },
+   {
+    "dg_id": 14609,
+    "player": "Kim, Si Woo",
+    "on_list": false,
+    "rating_rank": 9,
+    "starts": 53,
+    "cut_rate": 0.849,
+    "top10_rate": 0.245,
+    "wins": 0,
+    "recent12": 2.746
+   },
+   {
+    "dg_id": 15466,
+    "player": "Cantlay, Patrick",
+    "on_list": false,
+    "rating_rank": 10,
+    "starts": 39,
+    "cut_rate": 0.846,
+    "top10_rate": 0.256,
+    "wins": 0,
+    "recent12": 2.003
+   },
+   {
+    "dg_id": 19483,
+    "player": "Burns, Sam",
+    "on_list": false,
+    "rating_rank": 11,
+    "starts": 46,
+    "cut_rate": 0.87,
+    "top10_rate": 0.261,
+    "wins": 0,
+    "recent12": 2.086
+   },
+   {
+    "dg_id": 22085,
+    "player": "Morikawa, Collin",
+    "on_list": true,
+    "rating_rank": 12,
+    "starts": 38,
+    "cut_rate": 0.921,
+    "top10_rate": 0.316,
+    "wins": 1,
+    "recent12": 0.908
+   },
+   {
+    "dg_id": 18634,
+    "player": "McNealy, Maverick",
+    "on_list": false,
+    "rating_rank": 13,
+    "starts": 52,
+    "cut_rate": 0.808,
+    "top10_rate": 0.231,
+    "wins": 1,
+    "recent12": 1.753
+   },
+   {
+    "dg_id": 17536,
+    "player": "Spaun, J.J.",
+    "on_list": false,
+    "rating_rank": 14,
+    "starts": 49,
+    "cut_rate": 0.796,
+    "top10_rate": 0.286,
+    "wins": 2,
+    "recent12": 2.228
+   },
+   {
+    "dg_id": 10419,
+    "player": "Noren, Alex",
+    "on_list": false,
+    "rating_rank": 15,
+    "starts": 31,
+    "cut_rate": 0.742,
+    "top10_rate": 0.194,
+    "wins": 0,
+    "recent12": 1.836
+   },
+   {
+    "dg_id": 13900,
+    "player": "Lowry, Shane",
+    "on_list": false,
+    "rating_rank": 16,
+    "starts": 38,
+    "cut_rate": 0.842,
+    "top10_rate": 0.237,
+    "wins": 0,
+    "recent12": 1.33
+   },
+   {
+    "dg_id": 19396,
+    "player": "Knapp, Jake",
+    "on_list": false,
+    "rating_rank": 17,
+    "starts": 38,
+    "cut_rate": 0.763,
+    "top10_rate": 0.211,
+    "wins": 0,
+    "recent12": 1.428
+   },
+   {
+    "dg_id": 27774,
+    "player": "Gotterup, Chris",
+    "on_list": false,
+    "rating_rank": 18,
+    "starts": 49,
+    "cut_rate": 0.694,
+    "top10_rate": 0.163,
+    "wins": 3,
+    "recent12": 1.92
+   },
+   {
+    "dg_id": 14577,
+    "player": "English, Harris",
+    "on_list": false,
+    "rating_rank": 19,
+    "starts": 49,
+    "cut_rate": 0.878,
+    "top10_rate": 0.143,
+    "wins": 1,
+    "recent12": 1.753
+   },
+   {
+    "dg_id": 6093,
+    "player": "Rose, Justin",
+    "on_list": false,
+    "rating_rank": 20,
+    "starts": 35,
+    "cut_rate": 0.629,
+    "top10_rate": 0.257,
+    "wins": 2,
+    "recent12": 1.753
+   },
+   {
+    "dg_id": 6430,
+    "player": "Scott, Adam",
+    "on_list": false,
+    "rating_rank": 21,
+    "starts": 37,
+    "cut_rate": 0.892,
+    "top10_rate": 0.162,
+    "wins": 0,
+    "recent12": 1.947
+   },
+   {
+    "dg_id": 14139,
+    "player": "Thomas, Justin",
+    "on_list": false,
+    "rating_rank": 22,
+    "starts": 40,
+    "cut_rate": 0.9,
+    "top10_rate": 0.3,
+    "wins": 1,
+    "recent12": 2.329
+   },
+   {
+    "dg_id": 24968,
+    "player": "Griffin, Ben",
+    "on_list": false,
+    "rating_rank": 23,
+    "starts": 61,
+    "cut_rate": 0.77,
+    "top10_rate": 0.262,
+    "wins": 2,
+    "recent12": 1.209
+   },
+   {
+    "dg_id": 18841,
+    "player": "Hovland, Viktor",
+    "on_list": false,
+    "rating_rank": 24,
+    "starts": 36,
+    "cut_rate": 0.806,
+    "top10_rate": 0.139,
+    "wins": 1,
+    "recent12": -0.334
+   },
+   {
+    "dg_id": 23602,
+    "player": "Hojgaard, Nicolai",
+    "on_list": false,
+    "rating_rank": 25,
+    "starts": 34,
+    "cut_rate": 0.735,
+    "top10_rate": 0.176,
+    "wins": 0,
+    "recent12": 1.512
+   },
+   {
+    "dg_id": 23604,
+    "player": "Clark, Wyndham",
+    "on_list": false,
+    "rating_rank": 26,
+    "starts": 44,
+    "cut_rate": 0.773,
+    "top10_rate": 0.182,
+    "wins": 1,
+    "recent12": 3.126
+   },
+   {
+    "dg_id": 16841,
+    "player": "Woo Lee, Min",
+    "on_list": false,
+    "rating_rank": 27,
+    "starts": 40,
+    "cut_rate": 0.775,
+    "top10_rate": 0.15,
+    "wins": 1,
+    "recent12": 1.262
+   },
+   {
+    "dg_id": 21407,
+    "player": "Reitan, Kristoffer",
+    "on_list": false,
+    "rating_rank": 28,
+    "starts": 15,
+    "cut_rate": 0.8,
+    "top10_rate": 0.2,
+    "wins": 1,
+    "recent12": 2.836
+   },
+   {
+    "dg_id": 23323,
+    "player": "MacIntyre, Robert",
+    "on_list": false,
+    "rating_rank": 29,
+    "starts": 43,
+    "cut_rate": 0.814,
+    "top10_rate": 0.256,
+    "wins": 1,
+    "recent12": -0.218
+   },
+   {
+    "dg_id": 13562,
+    "player": "Matsuyama, Hideki",
+    "on_list": false,
+    "rating_rank": 30,
+    "starts": 45,
+    "cut_rate": 0.911,
+    "top10_rate": 0.156,
+    "wins": 2,
+    "recent12": 1.162
+   }
+  ],
+  "liv_blocked": [
+   1435,
+   1547,
+   4052,
+   5689,
+   5994,
+   6516,
+   6762,
+   6892,
+   7108,
+   7334,
+   7398,
+   7452,
+   7532,
+   7548,
+   7649,
+   7672,
+   8117,
+   8605,
+   11019,
+   11357,
+   11641,
+   11826,
+   11952,
+   12337,
+   12413,
+   12422,
+   12637,
+   12669,
+   13944,
+   14013,
+   14120,
+   14196,
+   14209,
+   14373,
+   14559,
+   14706,
+   14735,
+   14795,
+   15274,
+   15856,
+   16160,
+   16231,
+   16563,
+   16602,
+   17064,
+   17386,
+   17872,
+   18079,
+   18238,
+   18524,
+   18580,
+   18662,
+   19232,
+   19455,
+   19538,
+   19841,
+   19866,
+   19899,
+   20770,
+   20780,
+   22322,
+   24200,
+   24660,
+   25919,
+   26745,
+   27258,
+   27597,
+   28276,
+   28473,
+   28984,
+   29579,
+   30428,
+   30463
+  ],
+  "done_share_1k": 0.667867,
+  "weeks_total_1k": 31,
+  "weeks_done_1k": 20,
+  "done_share_3.5k": 0.600685,
+  "weeks_total_3.5k": 29,
+  "weeks_done_3.5k": 17
+ },
+ "leagues": {
+  "1k": {
+   "rec": 23604,
+   "rec_name": "Wyndham Clark",
+   "backups": [
+    10419,
+    21407
+   ],
+   "margin": 125551.097051,
+   "rec_row": {
+    "dg_id": 23604,
+    "verdict": "Pick",
+    "form": "elite run (+3.6/rd)",
+    "value": 497426.3125,
+    "ev": 214141.1875,
+    "pwin": 0.035,
+    "ptop10": 0.266,
+    "pmc": 0.238,
+    "own": 0.10408,
+    "plan_at": "this week",
+    "plan_val": null,
+    "cost": 0.0,
+    "course_edge": -0.03768,
+    "heat": 2.516667
+   },
+   "beta": 2.0,
+   "alpha": 0.0,
+   "phase": "middle",
+   "note": "",
+   "wk_done": 20,
+   "wk_total": 31,
+   "done_share": 0.667867,
+   "exp_wins": 0.226305,
+   "plan_value": 4741870.726028,
+   "used": [
+    24968,
+    17646,
+    26651,
+    14609,
+    10091,
+    19895,
+    23838,
+    12294,
+    14578,
+    15466,
+    16841,
+    14636,
+    19841,
+    23950,
+    18417,
+    19483,
+    19195,
+    16243,
+    12965,
+    14139
+   ],
+   "rank": 22,
+   "points": 8541939.419395,
+   "mode": "Normal",
+   "plan": [
+    {
+     "event": "RBC Canadian Open",
+     "etype": "REG",
+     "dg_id": 23604,
+     "pwin": 0.035
+    },
+    {
+     "event": "U.S. Open",
+     "etype": "MAJOR",
+     "dg_id": 14838,
+     "pwin": 0.01725
+    },
+    {
+     "event": "Travelers Championship",
+     "etype": "SIG",
+     "dg_id": 13900,
+     "pwin": 0.01675
+    },
+    {
+     "event": "John Deere Classic",
+     "etype": "REG",
+     "dg_id": 27774,
+     "pwin": 0.04225
+    },
+    {
+     "event": "Genesis Scottish Open",
+     "etype": "REG",
+     "dg_id": 6430,
+     "pwin": 0.018
+    },
+    {
+     "event": "The Open Championship",
+     "etype": "MAJOR",
+     "dg_id": 22085,
+     "pwin": 0.0195
+    },
+    {
+     "event": "3M Open",
+     "etype": "REG",
+     "dg_id": 10419,
+     "pwin": 0.04475
+    },
+    {
+     "event": "Rocket Classic",
+     "etype": "REG",
+     "dg_id": 19396,
+     "pwin": 0.02775
+    },
+    {
+     "event": "Wyndham Championship",
+     "etype": "REG",
+     "dg_id": 23602,
+     "pwin": 0.0265
+    },
+    {
+     "event": "FedEx St. Jude Championship",
+     "etype": "PLAYOFF",
+     "dg_id": 18634,
+     "pwin": 0.0185
+    },
+    {
+     "event": "BMW Championship",
+     "etype": "PLAYOFF",
+     "dg_id": 17536,
+     "pwin": 0.019
+    }
+   ]
+  },
+  "3.5k": {
+   "rec": 23604,
+   "rec_name": "Wyndham Clark",
+   "backups": [
+    10419,
+    21407
+   ],
+   "margin": 83052.040474,
+   "rec_row": {
+    "dg_id": 23604,
+    "verdict": "Pick",
+    "form": "elite run (+3.6/rd)",
+    "value": 328085.518478,
+    "ev": 202242.71875,
+    "pwin": 0.035,
+    "ptop10": 0.266,
+    "pmc": 0.238,
+    "own": 0.09189,
+    "plan_at": "this week",
+    "plan_val": null,
+    "cost": 0.0,
+    "course_edge": -0.03768,
+    "heat": 2.516667
+   },
+   "beta": 1.0,
+   "alpha": 0.5,
+   "phase": "middle",
+   "note": "",
+   "wk_done": 17,
+   "wk_total": 29,
+   "done_share": 0.600685,
+   "exp_wins": 0.494821,
+   "plan_value": 7708114.976358,
+   "used": [
+    26651,
+    10091,
+    19895,
+    23838,
+    17646,
+    14609,
+    15466,
+    16841,
+    14636,
+    19841,
+    23950,
+    22085,
+    19483,
+    12294,
+    16243,
+    12965,
+    14578
+   ],
+   "rank": 233,
+   "points": 3421666.0,
+   "mode": "Normal",
+   "plan": [
+    {
+     "event": "RBC Canadian Open",
+     "etype": "REG",
+     "dg_id": 23604,
+     "pwin": 0.035
+    },
+    {
+     "event": "U.S. Open",
+     "etype": "MAJOR",
+     "dg_id": 14838,
+     "pwin": 0.01725
+    },
+    {
+     "event": "Travelers Championship",
+     "etype": "SIG",
+     "dg_id": 13900,
+     "pwin": 0.01675
+    },
+    {
+     "event": "John Deere Classic",
+     "etype": "REG",
+     "dg_id": 27774,
+     "pwin": 0.04225
+    },
+    {
+     "event": "Genesis Scottish Open",
+     "etype": "REG",
+     "dg_id": 6430,
+     "pwin": 0.018
+    },
+    {
+     "event": "The Open Championship",
+     "etype": "MAJOR",
+     "dg_id": 19195,
+     "pwin": 0.05375
+    },
+    {
+     "event": "3M Open",
+     "etype": "REG",
+     "dg_id": 10419,
+     "pwin": 0.04475
+    },
+    {
+     "event": "Rocket Classic",
+     "etype": "REG",
+     "dg_id": 19396,
+     "pwin": 0.02775
+    },
+    {
+     "event": "Wyndham Championship",
+     "etype": "REG",
+     "dg_id": 24968,
+     "pwin": 0.025
+    },
+    {
+     "event": "FedEx St. Jude Championship",
+     "etype": "PLAYOFF",
+     "dg_id": 18634,
+     "pwin": 0.0185
+    },
+    {
+     "event": "BMW Championship",
+     "etype": "PLAYOFF",
+     "dg_id": 17536,
+     "pwin": 0.019
+    },
+    {
+     "event": "TOUR Championship",
+     "etype": "TC",
+     "dg_id": 18417,
+     "pwin": 0.2385
+    }
+   ]
+  }
+ },
+ "context": {
+  "start": "2026-06-11",
+  "end": "2026-06-14",
+  "field": {
+   "size": 146,
+   "projected": false,
+   "expected": 146.0,
+   "top10": 2,
+   "top30": 8,
+   "top50": 14
+  },
+  "absent": [
+   {
+    "dg_id": 18417,
+    "player": "Scottie Scheffler",
+    "rank": 1
+   },
+   {
+    "dg_id": 10091,
+    "player": "Rory McIlroy",
+    "rank": 3
+   },
+   {
+    "dg_id": 26651,
+    "player": "Cameron Young",
+    "rank": 5
+   },
+   {
+    "dg_id": 23950,
+    "player": "Ludvig Aberg",
+    "rank": 6
+   },
+   {
+    "dg_id": 19895,
+    "player": "Xander Schauffele",
+    "rank": 7
+   },
+   {
+    "dg_id": 14578,
+    "player": "Russell Henley",
+    "rank": 9
+   },
+   {
+    "dg_id": 14609,
+    "player": "Si Woo Kim",
+    "rank": 11
+   },
+   {
+    "dg_id": 15466,
+    "player": "Patrick Cantlay",
+    "rank": 12
+   },
+   {
+    "dg_id": 18634,
+    "player": "Maverick McNealy",
+    "rank": 16
+   },
+   {
+    "dg_id": 17536,
+    "player": "J.J. Spaun",
+    "rank": 17
+   },
+   {
+    "dg_id": 19396,
+    "player": "Jake Knapp",
+    "rank": 22
+   },
+   {
+    "dg_id": 27774,
+    "player": "Chris Gotterup",
+    "rank": 23
+   }
+  ],
+  "course_num": 935,
+  "course": {
+   "course_name": "TPC Toronto at Osprey Valley (North Course)",
+   "par": 70.0,
+   "n_events": 2,
+   "primary_skill": "Off the Tee",
+   "to_par_vs_tour": -0.395922,
+   "birdies_vs_tour": 0.218845,
+   "bogeys_plus_vs_tour": -0.18237,
+   "dist_premium_vs_tour": 0.070756,
+   "acc_premium_vs_tour": 0.22748,
+   "index_sg_ott": 1.266455,
+   "index_sg_app": 0.943964,
+   "index_sg_arg": 0.545804,
+   "index_sg_putt": 1.099605,
+   "share_sg_ott": 0.230228,
+   "share_sg_app": 0.327451,
+   "share_sg_arg": 0.07485,
+   "share_sg_putt": 0.367472,
+   "driving_dist": 301.774463,
+   "gir": 0.703033,
+   "score_sd": 2.849715
+  },
+  "course_fits": [
+   {
+    "dg_id": 11889,
+    "player": "Ryan Fox",
+    "edge": 0.097395,
+    "rank": 73
+   },
+   {
+    "dg_id": 19483,
+    "player": "Sam Burns",
+    "edge": 0.073167,
+    "rank": 13
+   },
+   {
+    "dg_id": 14704,
+    "player": "Andrew Putnam",
+    "edge": 0.072524,
+    "rank": 80
+   },
+   {
+    "dg_id": 13126,
+    "player": "Nick Taylor",
+    "edge": 0.03855,
+    "rank": 56
+   },
+   {
+    "dg_id": 23505,
+    "player": "Max McGreevy",
+    "edge": 0.033591,
+    "rank": 131
+   }
+  ],
+  "heaters": [
+   {
+    "dg_id": 23604,
+    "player": "Wyndham Clark",
+    "heat": 2.516667,
+    "level": 3.612369,
+    "rank": 35
+   },
+   {
+    "dg_id": 21407,
+    "player": "Kristoffer Reitan",
+    "heat": 1.757405,
+    "level": 2.836196,
+    "rank": 37
+   },
+   {
+    "dg_id": 18554,
+    "player": "Aaron Rai",
+    "heat": 1.720421,
+    "level": 2.72154,
+    "rank": 41
+   },
+   {
+    "dg_id": 21756,
+    "player": "Eric Cole",
+    "heat": 1.531523,
+    "level": 2.355526,
+    "rank": 51
+   },
+   {
+    "dg_id": 29279,
+    "player": "Jackson Suber",
+    "heat": 1.364562,
+    "level": 1.030347,
+    "rank": 282
+   },
+   {
+    "dg_id": 11676,
+    "player": "Tony Finau",
+    "heat": 0.997214,
+    "level": 1.21997,
+    "rank": 146
+   },
+   {
+    "dg_id": 24342,
+    "player": "Garrick Higgo",
+    "heat": 0.973876,
+    "level": 0.751296,
+    "rank": 248
+   },
+   {
+    "dg_id": 19846,
+    "player": "Zach Bauchou",
+    "heat": 0.908282,
+    "level": 1.36368,
+    "rank": 109
+   }
+  ],
+  "cold": [
+   {
+    "dg_id": 17646,
+    "player": "Matt Fitzpatrick",
+    "heat": -0.824768,
+    "rank": 8
+   },
+   {
+    "dg_id": 23323,
+    "player": "Robert MacIntyre",
+    "heat": -1.192548,
+    "rank": 38
+   }
+  ],
+  "favourites": [
+   {
+    "dg_id": 12294,
+    "player": "Tommy Fleetwood",
+    "pwin": 0.0595,
+    "ptop10": 0.38125,
+    "mkt": 0.052076,
+    "rank": 4
+   },
+   {
+    "dg_id": 17646,
+    "player": "Matt Fitzpatrick",
+    "pwin": 0.0565,
+    "ptop10": 0.3345,
+    "mkt": 0.043798,
+    "rank": 8
+   },
+   {
+    "dg_id": 19483,
+    "player": "Sam Burns",
+    "pwin": 0.0505,
+    "ptop10": 0.33,
+    "mkt": 0.043798,
+    "rank": 13
+   },
+   {
+    "dg_id": 23604,
+    "player": "Wyndham Clark",
+    "pwin": 0.035,
+    "ptop10": 0.266,
+    "mkt": 0.034559,
+    "rank": 35
+   },
+   {
+    "dg_id": 22085,
+    "player": "Collin Morikawa",
+    "pwin": 0.03375,
+    "ptop10": 0.253,
+    "mkt": 0.02826,
+    "rank": 15
+   },
+   {
+    "dg_id": 10419,
+    "player": "Alex Noren",
+    "pwin": 0.032,
+    "ptop10": 0.234,
+    "mkt": 0.018358,
+    "rank": 18
+   },
+   {
+    "dg_id": 21407,
+    "player": "Kristoffer Reitan",
+    "pwin": 0.0295,
+    "ptop10": 0.23375,
+    "mkt": 0.025141,
+    "rank": 37
+   },
+   {
+    "dg_id": 6093,
+    "player": "Justin Rose",
+    "pwin": 0.0265,
+    "ptop10": 0.2405,
+    "mkt": 0.02409,
+    "rank": 26
+   },
+   {
+    "dg_id": 25362,
+    "player": "Alex Fitzpatrick",
+    "pwin": 0.02525,
+    "ptop10": 0.2265,
+    "mkt": 0.018492,
+    "rank": 21
+   },
+   {
+    "dg_id": 18841,
+    "player": "Viktor Hovland",
+    "pwin": 0.02425,
+    "ptop10": 0.20975,
+    "mkt": 0.018652,
+    "rank": 32
+   }
+  ],
+  "movers_since": "2026-06-02",
+  "risers": [
+   {
+    "dg_id": 21554,
+    "player": "J.T. Poston",
+    "delta": 0.300012,
+    "rank": 62,
+    "rank_prev": 108,
+    "in_field": false
+   },
+   {
+    "dg_id": 23604,
+    "player": "Wyndham Clark",
+    "delta": 0.260889,
+    "rank": 35,
+    "rank_prev": 49,
+    "in_field": true
+   },
+   {
+    "dg_id": 29767,
+    "player": "Ryan Gerard",
+    "delta": 0.256373,
+    "rank": 42,
+    "rank_prev": 63,
+    "in_field": false
+   },
+   {
+    "dg_id": 18238,
+    "player": "Abraham Ancer",
+    "delta": 0.238038,
+    "rank": 76,
+    "rank_prev": 122,
+    "in_field": false
+   },
+   {
+    "dg_id": 26745,
+    "player": "Eugenio Lopez-Chacarra",
+    "delta": 0.220457,
+    "rank": 45,
+    "rank_prev": 64,
+    "in_field": false
+   },
+   {
+    "dg_id": 14796,
+    "player": "Tyrrell Hatton",
+    "delta": 0.204405,
+    "rank": 24,
+    "rank_prev": 38,
+    "in_field": false
+   }
+  ],
+  "fallers": [
+   {
+    "dg_id": 12965,
+    "player": "Rickie Fowler",
+    "delta": -0.296496,
+    "rank": 61,
+    "rank_prev": 34,
+    "in_field": false
+   },
+   {
+    "dg_id": 18474,
+    "player": "Alex Smalley",
+    "delta": -0.232187,
+    "rank": 53,
+    "rank_prev": 35,
+    "in_field": false
+   },
+   {
+    "dg_id": 26651,
+    "player": "Cameron Young",
+    "delta": -0.198822,
+    "rank": 5,
+    "rank_prev": 4,
+    "in_field": false
+   },
+   {
+    "dg_id": 23950,
+    "player": "Ludvig Aberg",
+    "delta": -0.131761,
+    "rank": 6,
+    "rank_prev": 5,
+    "in_field": false
+   },
+   {
+    "dg_id": 26096,
+    "player": "Akshay Bhatia",
+    "delta": -0.125217,
+    "rank": 47,
+    "rank_prev": 37,
+    "in_field": false
+   },
+   {
+    "dg_id": 16841,
+    "player": "Min Woo Lee",
+    "delta": -0.115882,
+    "rank": 36,
+    "rank_prev": 22,
+    "in_field": false
+   }
+  ],
+  "last_year": [
+   {
+    "dg_id": 11889,
+    "player": "Ryan Fox",
+    "fin": "1"
+   },
+   {
+    "dg_id": 19483,
+    "player": "Sam Burns",
+    "fin": "2"
+   },
+   {
+    "dg_id": 17881,
+    "player": "Kevin Yu",
+    "fin": "3"
+   },
+   {
+    "dg_id": 26651,
+    "player": "Cameron Young",
+    "fin": "T4"
+   },
+   {
+    "dg_id": 28635,
+    "player": "Matt McCarty",
+    "fin": "T4"
+   }
+  ]
+ },
+ "review": {
+  "leaderboard": [
+   {
+    "dg_id": 14502,
+    "player": "Bud Cauley",
+    "fin": "1",
+    "pwin": 0.01275,
+    "ptop10": 0.14175,
+    "wrank": 22,
+    "pts_1k": 1764000.0,
+    "own_est_1k": 0.010859,
+    "own_1k": 0.0,
+    "pts_3.5k": 1764000.0,
+    "own_est_3.5k": 0.013292,
+    "own_3.5k": 0.0
+   },
+   {
+    "dg_id": 17646,
+    "player": "Matt Fitzpatrick",
+    "fin": "2",
+    "pwin": 0.0565,
+    "ptop10": 0.3345,
+    "wrank": 2,
+    "pts_1k": 1068200.0,
+    "own_est_1k": 0.077619,
+    "own_1k": 0.0625,
+    "pts_3.5k": 1068200.0,
+    "own_est_3.5k": 0.073738,
+    "own_3.5k": 0.014388
+   },
+   {
+    "dg_id": 18841,
+    "player": "Viktor Hovland",
+    "fin": "3",
+    "pwin": 0.02425,
+    "ptop10": 0.20975,
+    "wrank": 10,
+    "pts_1k": 676200.0,
+    "own_est_1k": 0.030568,
+    "own_1k": 0.0,
+    "pts_3.5k": 676200.0,
+    "own_est_3.5k": 0.026923,
+    "own_3.5k": 0.010791
+   },
+   {
+    "dg_id": 11451,
+    "player": "Brice Garnett",
+    "fin": "T4",
+    "pwin": 0.0005,
+    "ptop10": 0.02,
+    "wrank": 113,
+    "pts_1k": 392000.0,
+    "own_est_1k": 5e-06,
+    "own_1k": 0.0,
+    "pts_3.5k": 392000.0,
+    "own_est_3.5k": 0.0,
+    "own_3.5k": 0.0
+   },
+   {
+    "dg_id": 26850,
+    "player": "Jesper Svensson",
+    "fin": "T4",
+    "pwin": 0.00325,
+    "ptop10": 0.05775,
+    "wrank": 70,
+    "pts_1k": 392000.0,
+    "own_est_1k": 0.00035,
+    "own_1k": 0.0,
+    "pts_3.5k": 392000.0,
+    "own_est_3.5k": 0.000295,
+    "own_3.5k": 0.0
+   },
+   {
+    "dg_id": 23048,
+    "player": "Jimmy Stanger",
+    "fin": "T4",
+    "pwin": 0.001,
+    "ptop10": 0.027,
+    "wrank": 106,
+    "pts_1k": 392000.0,
+    "own_est_1k": 2.1e-05,
+    "own_1k": 0.0,
+    "pts_3.5k": 392000.0,
+    "own_est_3.5k": 0.0,
+    "own_3.5k": 0.0
+   },
+   {
+    "dg_id": 29279,
+    "player": "Jackson Suber",
+    "fin": "T4",
+    "pwin": 0.005,
+    "ptop10": 0.06825,
+    "wrank": 56,
+    "pts_1k": 392000.0,
+    "own_est_1k": 0.000885,
+    "own_1k": 0.0,
+    "pts_3.5k": 392000.0,
+    "own_est_3.5k": 0.000928,
+    "own_3.5k": 0.0
+   },
+   {
+    "dg_id": 11889,
+    "player": "Ryan Fox",
+    "fin": "T8",
+    "pwin": 0.01375,
+    "ptop10": 0.1575,
+    "wrank": 21,
+    "pts_1k": 286650.0,
+    "own_est_1k": 0.0131,
+    "own_1k": 0.0,
+    "pts_3.5k": 286650.0,
+    "own_est_3.5k": 0.01552,
+    "own_3.5k": 0.0
+   },
+   {
+    "dg_id": 29925,
+    "player": "Sudarshan Yellamaraju",
+    "fin": "T8",
+    "pwin": 0.009,
+    "ptop10": 0.11625,
+    "wrank": 29,
+    "pts_1k": 286650.0,
+    "own_est_1k": 0.004153,
+    "own_1k": 0.0,
+    "pts_3.5k": 286650.0,
+    "own_est_3.5k": 0.005553,
+    "own_3.5k": 0.0
+   },
+   {
+    "dg_id": 27900,
+    "player": "Aldrich Potgieter",
+    "fin": "T8",
+    "pwin": 0.00575,
+    "ptop10": 0.08775,
+    "wrank": 50,
+    "pts_1k": 286650.0,
+    "own_est_1k": 0.001269,
+    "own_1k": 0.0,
+    "pts_3.5k": 286650.0,
+    "own_est_3.5k": 0.001729,
+    "own_3.5k": 0.0
+   }
+  ],
+  "calibration": {
+   "model_top10_hits": 2,
+   "model_top10_expected": 2.70925,
+   "winner_wrank": 22,
+   "winner_pwin": 0.01275
+  },
+  "leagues": {
+   "1k": {
+    "pick": 23604,
+    "pick_name": "Wyndham Clark",
+    "best_allowed": 14502,
+    "best_allowed_name": "Bud Cauley",
+    "best_allowed_fin": "1",
+    "best_allowed_pts": 1764000.0,
+    "best_allowed_model_rank": 20,
+    "pick_fin": "T11",
+    "pick_pts": 218050.0,
+    "best": 14502,
+    "best_name": "Bud Cauley",
+    "best_fin": "1",
+    "best_pts": 1764000.0,
+    "best_model_rank": 22,
+    "popular": [
+     {
+      "dg_id": 19483,
+      "player": "Sam Burns",
+      "own": 0.208333,
+      "pts": 96857.0,
+      "own_est": 0.152968
+     },
+     {
+      "dg_id": 6093,
+      "player": "Justin Rose",
+      "own": 0.104167,
+      "pts": 0.0,
+      "own_est": 0.045504
+     },
+     {
+      "dg_id": 23604,
+      "player": "Wyndham Clark",
+      "own": 0.083333,
+      "pts": 218050.0,
+      "own_est": 0.10408
+     },
+     {
+      "dg_id": 25362,
+      "player": "Alex Fitzpatrick",
+      "own": 0.083333,
+      "pts": 96857.0,
+      "own_est": 0.048813
+     },
+     {
+      "dg_id": 23602,
+      "player": "Nicolai Hojgaard",
+      "own": 0.083333,
+      "pts": 0.0,
+      "own_est": 0.026078
+     },
+     {
+      "dg_id": 29433,
+      "player": "Jacob Bridgeman",
+      "own": 0.0625,
+      "pts": 218050.0,
+      "own_est": 0.022595
+     },
+     {
+      "dg_id": 17646,
+      "player": "Matt Fitzpatrick",
+      "own": 0.0625,
+      "pts": 1068200.0,
+      "own_est": 0.077619
+     },
+     {
+      "dg_id": 12294,
+      "player": "Tommy Fleetwood",
+      "own": 0.0625,
+      "pts": 218050.0,
+      "own_est": 0.0
+     },
+     {
+      "dg_id": 10419,
+      "player": "Alex Noren",
+      "own": 0.041667,
+      "pts": 0.0,
+      "own_est": 0.0833
+     },
+     {
+      "dg_id": 16243,
+      "player": "Brooks Koepka",
+      "own": 0.041667,
+      "pts": 0.0,
+      "own_est": 0.011921
+     }
+    ],
+    "field_median": 96857.0,
+    "beat_share": 0.833333,
+    "pick_own": 0.083333,
+    "winner_own": 0.0,
+    "after": {
+     "points": 8759989.419395,
+     "rank": 22,
+     "entrants": 50,
+     "leader": 16615019.0,
+     "paid_line": 11546309.0,
+     "paid": 7,
+     "median": 8158632.0
+    }
+   },
+   "3.5k": {
+    "pick": 23604,
+    "pick_name": "Wyndham Clark",
+    "best_allowed": 14502,
+    "best_allowed_name": "Bud Cauley",
+    "best_allowed_fin": "1",
+    "best_allowed_pts": 1764000.0,
+    "best_allowed_model_rank": 20,
+    "pick_fin": "T11",
+    "pick_pts": 218050.0,
+    "best": 14502,
+    "best_name": "Bud Cauley",
+    "best_fin": "1",
+    "best_pts": 1764000.0,
+    "best_model_rank": 22,
+    "popular": [
+     {
+      "dg_id": 19483,
+      "player": "Sam Burns",
+      "own": 0.179856,
+      "pts": 96857.0,
+      "own_est": 0.157529
+     },
+     {
+      "dg_id": 23604,
+      "player": "Wyndham Clark",
+      "own": 0.143885,
+      "pts": 218050.0,
+      "own_est": 0.09189
+     },
+     {
+      "dg_id": 25362,
+      "player": "Alex Fitzpatrick",
+      "own": 0.104317,
+      "pts": 96857.0,
+      "own_est": 0.060156
+     },
+     {
+      "dg_id": 21407,
+      "player": "Kristoffer Reitan",
+      "own": 0.093525,
+      "pts": 21854.0,
+      "own_est": 0.063683
+     },
+     {
+      "dg_id": 6093,
+      "player": "Justin Rose",
+      "own": 0.05036,
+      "pts": -50000.0,
+      "own_est": 0.041921
+     },
+     {
+      "dg_id": 18554,
+      "player": "Aaron Rai",
+      "own": 0.05036,
+      "pts": -50000.0,
+      "own_est": 0.035368
+     },
+     {
+      "dg_id": 13900,
+      "player": "Shane Lowry",
+      "own": 0.043165,
+      "pts": 58854.0,
+      "own_est": 0.040304
+     },
+     {
+      "dg_id": 16243,
+      "player": "Brooks Koepka",
+      "own": 0.039568,
+      "pts": 0.0,
+      "own_est": 0.020812
+     },
+     {
+      "dg_id": 21756,
+      "player": "Eric Cole",
+      "own": 0.039568,
+      "pts": -50000.0,
+      "own_est": 0.018454
+     },
+     {
+      "dg_id": 23602,
+      "player": "Nicolai Hojgaard",
+      "own": 0.028777,
+      "pts": -50000.0,
+      "own_est": 0.028825
+     }
+    ],
+    "field_median": 96857.0,
+    "beat_share": 0.883094,
+    "pick_own": 0.143885,
+    "winner_own": 0.0,
+    "after": {
+     "points": 3639716.0,
+     "rank": 226,
+     "entrants": 280,
+     "leader": 19145989.0,
+     "paid_line": 11393199.0,
+     "paid": 20,
+     "median": 6324652.0
+    }
+   }
+  }
+ }
+}

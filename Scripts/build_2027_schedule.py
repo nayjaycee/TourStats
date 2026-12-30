@@ -10,8 +10,9 @@ Event ids are DataGolf ids, matched to the historical round data so course
 history, cut rules and pick files line up. Notes:
 - 2027 purses are not announced: each event carries its 2026 purse
   (``purse_estimated`` = True). New / changed events use a comparable event.
-- The Sentry moves to Torrey Pines and is no longer a Signature Event; it keeps
-  DataGolf id 16 and uses Torrey Pines South (course 4) for course history.
+- The Sentry is the Farmers Insurance Open renamed (Torrey Pines, full field, not a
+  Signature Event). It carries the Farmers' DataGolf id 4 so past fields, odds, ownership
+  and course history line up; season_config.yaml maps DataGolf's id 16 to 4 for 2027 data.
 - PGA Championship at PGA Frisco and the Sompo Championship have no course
   history in the data (Sompo is at Silverado North, course 926 / 552, which
   has Procore Championship history).
@@ -40,7 +41,7 @@ SOURCE_URL = ("https://www.pgatour.com/article/news/latest/2026/08/26/"
 # (start Thursday, event_id, name, course, course_num, location, type, fedex_pts, purse_like_event_id)
 EVENTS_2027 = [
     ("2027-01-21", 2,    "The American Express", "PGA WEST (Pete Dye Stadium)", 704, "La Quinta, CA", "REGULAR", 500, 9002),
-    ("2027-01-28", 16,   "The Sentry", "Torrey Pines (South)", 4, "San Diego, CA", "REGULAR", 500, 9003),
+    ("2027-01-28", 4,    "The Sentry", "Torrey Pines (South)", 4, "San Diego, CA", "REGULAR", 500, 9003),
     ("2027-02-04", 5,    "AT&T Pebble Beach Pro-Am", "Pebble Beach Golf Links", 5, "Pebble Beach, CA", "SIGNATURE", 700, 5),
     ("2027-02-11", 3,    "WM Phoenix Open", "TPC Scottsdale (Stadium Course)", 510, "Scottsdale, AZ", "REGULAR", 500, 3),
     ("2027-02-18", 7,    "The Genesis Invitational", "The Riviera Country Club", 500, "Pacific Palisades, CA", "SIGNATURE", 700, 7),

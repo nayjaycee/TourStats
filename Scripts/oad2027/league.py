@@ -21,13 +21,15 @@ def ownership(opp_picks: list[np.ndarray], weeks: list[int]) -> dict[int, pd.Ser
     return own
 
 
-def run_strategy(eng, lg, *, plan=True, beta=0.0, alpha=0.0, own=None, fixed=None, disc=1.0, vault=None, liv_rule=None, per_week=None) -> list[int]:
+def run_strategy(eng, lg, *, plan=True, beta=0.0, alpha=0.0, own=None, fixed=None, disc=1.0, vault=None, liv_rule=None, per_week=None, policy=None) -> list[int]:
     """Return our pick (dg_id) for each league week.
 
     plan=False -> greedy (best value this week).  plan=True -> rolling assignment.
     value = (EV + beta * EV_top5) * (1 - alpha * ownership)
     disc: future weeks count disc ** (weeks_ahead / 10) as much (1.0 = full saving).
     vault: optional Vault; its members (as of each week) can only be picked at premium events.
+    policy: optional callable(k, picks_so_far) -> {"beta":..., "alpha":...} chosen each week from
+            information available then (e.g. our standing so far); overrides per_week.
     """
     from .vault import PREMIUM
     weeks = league_weeks(eng, lg)
@@ -40,6 +42,10 @@ def run_strategy(eng, lg, *, plan=True, beta=0.0, alpha=0.0, own=None, fixed=Non
         if per_week is not None:
             beta = per_week[k].get("beta", beta0)
             alpha = per_week[k].get("alpha", alpha0)
+        if policy is not None:
+            pw = policy(k, picks)
+            beta = pw.get("beta", beta0)
+            alpha = pw.get("alpha", alpha0)
         cur = eng.cur[t]
         s = cur["summ"][lg]
         field = cur["field"]
@@ -141,7 +147,7 @@ def evaluate(eng, lg, our_picks: dict[str, list[int]], opp_picks: list[np.ndarra
         rows[name] = {
             "act_points": ours_act, "act_rank": np.mean(ranks), "act_prize": np.mean(prize),
             "act_p_cash": np.mean(np.array(ranks) <= len(LEAGUES[lg]["prizes"])),
-            "sim_points": ours_sim.mean(), "sim_prize": sp.mean(), "sim_p_win": (sr == 1).mean(),
+            "sim_points": ours_sim.mean(), "sim_prize": sp.mean(), "sim_p_win": (sr == 1).mean(), "sim_p_top3": (sr <= 3).mean(),
             "sim_p_cash": (sr <= len(LEAGUES[lg]["prizes"])).mean(), "sim_rank": sr.mean(),
         }
     # opponents' own benchmark (typical entrant)

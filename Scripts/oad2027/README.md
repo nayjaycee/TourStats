@@ -23,6 +23,30 @@ python -m Scripts.oad2027.plan_2027 --asof 2027-03-09 --start "THE PLAYERS Champ
 
 Opponent model parameters live in `Data/OAD/oad2027/opp_<league>.json` (fitted to 2026 picks; `b_sharp`/`herd_sharp` match 2026 scoring).
 
+## Weekly briefs (Streamlit "Week" tab, the landing tab)
+
+`weekly.py` also stores each week's board as a brief in `Data/OAD/oad2027/briefs/2027/<sunday>_<event>/`
+(board, weeks, context, rating trends). The Week tab shows four views:
+
+- **Prebrief**: the call per league (pick, value, chances, ownership, what the next option costs, backups), then
+  the evidence: field strength and absences, favourites (model vs market), last year here, what the course
+  rewards and who has history there, heaters and rating movers, the full options table, every number for the
+  field, and the rest-of-season plan. Live weeks replan from your saved used players; lock in a pick there.
+- **After-action**: your pick vs the best pick the rules allowed and the best overall, the model's rank for each,
+  what the league picked (real vs estimated ownership), standings, and a model check. Run
+  `python -m Scripts.oad2027.brief --review 2027` once results are in.
+- **Season**: week-by-week log and points vs the leader, paid line and median.
+- **Watchlist**: your tracked players and suggested risers and fallers with 12-month rating trends.
+
+Notes and the watchlist are saved on your computer only (`Data/OAD/journal/`, gitignored).
+
+The 2026 replay (`python -m Scripts.oad2027.brief --archive 2026`) rebuilds every 2026 league week as of the
+Tuesday before it, on the real field and market odds (Fields.xlsx closing odds, else the ownership snapshots),
+with ownership estimated from the real entrants' used players, and assumes the board's pick was played every
+week. Caveat: the ownership and entry models were fitted on data that includes 2026.
+
+Code: `board_logic.py` (planning math shared with the tabs), `board_build.py` (one week's board), `brief.py`.
+
 ## Weekly decision board (Streamlit "OAD Board" tab)
 
 Every Tuesday once the field and odds files are refreshed:
@@ -40,3 +64,50 @@ estimate, drop this season's league exports at `Data/OAD/solo_OaD_2027.csv` (1k)
 
 Requirements: `pip install scipy pyarrow` (added to requirements.txt). The board needs the model
 caches; rebuild them with the commands above if `Data/OAD/oad2027/skill_model.pkl` is missing.
+
+## December 2026 changes (play to win)
+- Goal is winning both leagues, with ~$16M as the floor. `decision.py` scores strategies on P(1st),
+  P(top 3), P($16M+) and P($20M+). Settings: 1k upside 2; 5k upside 1 + fade chalk (ownership 0.5).
+- The 5k league ($5,000 entry, keyed "3.5k") is planned at 330 entries; update `events.py` when
+  entries lock on Feb 4.
+- LIV folded into the DP World Tour for 2027. Eligibility is membership-based (`project.py`): players
+  with LIV rounds in the last two years and fewer than 3 non-major PGA TOUR starts in the last year are
+  expected at majors only. The major-record rule applies to them. Field strength is measured from
+  the players in each field, so stronger DP World Tour events are rated harder automatically.
+- The OAD Board has a weekly watchlist (top options for each of the next six league weeks, with
+  reason tags) and a $16M pace line.
+
+## Decision rebuilt on the league history study (Dec 2026)
+Study: `league_study.py`, `form_study.py`, report data `report_history.py` (Data/OAD/history/report).
+- `form_check.py`: the model's 12-round form term already captures most of a 3-event heater
+  (joint fit 0.046 x 12-round gap + 0.025 x 3-event gap vs 0.07 today), so the projection is unchanged
+  and heaters are a board flag (`Projector.heat`): heater >= +0.75/round over the last 3 events within
+  35 days, on fire >= +1.25, elite run when the 3-event level is >= +2.0/round.
+- `decision_phase.py`: late-season standings rule adopted for the 5k (last quarter: in the money, no
+  chalk fade; outside it, fade 0.8 and upside +1). The 1k keeps its settings. Pressing early was not
+  adopted (better real 5k seasons, lower simulated win chances). `league.run_strategy(policy=...)`
+  takes a weekly settings callback.
+- The OAD Board: season phase banner, current rank input (drives the 5k late rule), pace to the
+  $16M floor and to a winning season ($20M 1k, $25M 5k), expected winning picks for the plan, form tags
+  in this week's options and the watchlist, and the rest of season shown as "as it looks today" with
+  the top contenders at each premium week and where the plan currently uses them.
+- Fixed: the 5k board crashed in this week's options (pandas renames "ev_3.5k" in itertuples).
+- New 2027 PGA TOUR members from the DP World Tour top 10 (`Data/OAD/oad2027/members_2027.csv`):
+  from 2027-01-01 they are members (Reed, Chacarra, Wiesberger are no longer majors-only), enter the
+  planning pool, and get an assumed schedule (signature events at most 15% until they earn in, regular
+  events at least 70%); the real field replaces this each week once posted. Hatton stays majors-only.
+- `liv_check.py`: ex-LIV players outside LIV matched their ratings (majors -0.02/round +/- 0.10, DP World
+  +0.07 +/- 0.08, 2023-26), so fields stacked with ex-LIV players are rated as strong as they were.
+  The late-2026 ex-LIV winners were mostly top-10 rated in their fields (Rahm 3rd, Niemann 2nd, Hatton 7th,
+  Puig 10th; Meronk 66th). Outliers: Rahm (-0.46/round at 8 majors since 2025) and Cameron Smith (-0.65)
+  have played below their ratings outside LIV; noisy at this sample, watch as LIV rounds age out.
+- Entry model for status events (`eligibility.py`, built on `fedex.py`): FedEx standings are rebuilt from
+  results (2026 check: points within 5% of the real end-of-regular-season table, correlation 0.95, 47 of
+  the top 50). Entry to signature events, THE PLAYERS, the three playoff events and majors is a logistic
+  model of last season's FedEx rank, this season's rank, wins, skill rank, weeks ahead, last year's field
+  and LIV status, with a field-size constraint for signature and playoff events. 2026 holdout log loss
+  vs the old participation model: SIG 0.360 -> 0.256, PLAYERS 0.497 -> 0.361, playoffs 0.29/0.28/0.19 ->
+  0.20/0.19/0.14, majors 0.434 -> 0.392. The weekly board uses it (`Projector.use_eligibility`); regular
+  events keep the old model. Rebuild after each season: `python3 -m Scripts.oad2027.eligibility`.
+  Known soft spot: elite players are ~80-90% for signature events (the data average for the top 10);
+  the real field replaces the projection each week.

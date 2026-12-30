@@ -32,6 +32,13 @@ python Scripts/model_tracking.py --tune --n 40
 
 # 2027 schedule (event ids aligned to DataGolf history) -> Data/in Use/OAD_2027_Schedule.xlsx
 python Scripts/build_2027_schedule.py
+
+# Weekly board + this week's brief (Week tab); run Tuesdays once the field and odds are out
+python -m Scripts.oad2027.weekly --asof 2027-01-19
+# After-action for finished 2027 weeks (after the rounds refresh)
+python -m Scripts.oad2027.brief --review 2027
+# Rebuild the 2026 replay archive (~15 min)
+python -m Scripts.oad2027.brief --archive 2026
 ```
 
 ## Architecture
@@ -52,7 +59,8 @@ Each tab is a self-contained module that receives prepared dataframes and render
 
 | Module | Tab |
 |--------|-----|
-| `command_center_tab.py` | Command (default landing tab) |
+| `week_tab.py` + `watchlist_view.py` + `oad2027/brief.py` | Week (default landing tab): prebrief, after-action, season log, watchlist |
+| `command_center_tab.py` | Command |
 | `tracking_tab.py` + `model_tracking.py` | Tracking (projected vs actual, re-tune, refit) |
 | `course_intel_tab.py` + `course_intel.py` | Course Intel (Course tab, Command) |
 | `oad_render.py` + `oad_league_engine.py` | Leagues (league sim, Plan sub-tab via `season_plan.py`) |

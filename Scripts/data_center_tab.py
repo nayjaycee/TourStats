@@ -347,7 +347,8 @@ def _import_section() -> None:
                 raw = pd.read_csv(up2)
                 ev_name = None
                 if "Tournament" not in raw.columns:
-                    sched = pd.read_excel(INUSE / "OAD_2026_Schedule.xlsx")
+                    from season_config import cfg as _scfg   # current season's schedule (season_config.yaml)
+                    sched = pd.read_excel(_scfg.SCHED_PATH)
                     ev_name = st.selectbox("Event", sched["event_name"].tolist(), key="dc_35k_ev")
                 clean, info = LI.clean_35k_event(raw, ev_name)
                 st.markdown(f"**{info['event']}** (event id {info['event_id']}) - {info['rows']} picks - "

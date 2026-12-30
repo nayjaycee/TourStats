@@ -1636,6 +1636,7 @@ _OAD_RENDER_AVAILABLE = (Path(__file__).parent / "oad_render.py").exists()
 _LEAGUES_AVAILABLE = _OAD_RENDER_AVAILABLE or _OAD_GT_AVAILABLE or _OAD_SOLO_AVAILABLE
 
 TAB_NAMES = [
+    "Week",
     "Command",
     "Overview",
     "Field",
@@ -1663,7 +1664,7 @@ if "_pending_tab" in st.session_state:
         st.session_state.active_tab = _pending
 
 if "active_tab" not in st.session_state or st.session_state.active_tab not in TAB_NAMES:
-    st.session_state.active_tab = "Command"
+    st.session_state.active_tab = "Week"
 
 
 active_tab = st.segmented_control(
@@ -1671,6 +1672,13 @@ active_tab = st.segmented_control(
     TAB_NAMES,
     key="active_tab",
 )
+
+# Week: weekly briefs (prebrief, after-action, season log, watchlist). Reads its own stored files, so it
+# renders here and skips the per-event computation below.
+if active_tab == "Week":
+    from week_tab import render_week_tab
+    render_week_tab(selected_row=selected_row)
+    st.stop()
 
 # ── Event context bar ─────────────────────────────────────────────────────────
 _ctx_name   = str(selected_row.get("event_name", "")).strip()

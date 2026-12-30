@@ -1,0 +1,7 @@
+event_key,event_name,field_n,etype,cut,table,purse,in_1k,in_3.5k,date
+2026-07-26|3M Open,3M Open,144,REG,65.0,STD,8800000.0,True,True,2026-07-26
+2026-08-02|Rocket Classic,Rocket Classic,147,REG,65.0,STD,10000000.0,True,True,2026-08-02
+2026-08-09|Wyndham Championship,Wyndham Championship,147,REG,65.0,STD,8500000.0,True,True,2026-08-09
+2026-08-16|FedEx St. Jude Championship,FedEx St. Jude Championship,69,PLAYOFF,,FSJ,20000000.0,True,True,2026-08-16
+2026-08-23|BMW Championship,BMW Championship,50,PLAYOFF,,FSJ,20000000.0,True,True,2026-08-23
+2026-08-30|TOUR Championship,TOUR Championship,29,TC,,TC,40000000.0,False,True,2026-08-30

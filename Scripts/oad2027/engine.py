@@ -78,7 +78,8 @@ class SeasonEngine:
         return {lg: league_payout_vector(self.tabs[w.table], w.purse, w.etype, lg) for lg in LG}
 
     def _pool(self, snap):
-        cand = snap[(snap.pga_rounds >= 8) | snap.liv].head(POOL_N).reset_index(drop=True)
+        new = snap.new_member if "new_member" in snap else False
+        cand = snap[(snap.pga_rounds >= 8) | snap.liv | new].head(POOL_N).reset_index(drop=True)
         return cand
 
     def run(self, verbose=False):
@@ -111,7 +112,7 @@ class SeasonEngine:
             for u in range(u0, len(W)):
                 wu = W.iloc[u]
                 lf = self.prev_fields.get(canon(wu.event_name))
-                p = self.pj.p_play(cand, wu.event_name, lf)
+                p = self.pj.p_play(cand, wu.event_name, lf, asof=asof, event_date=wu.date)
                 order = np.lexsort((-cand.skill.values, -p))
                 n_field = int(wu.field_n)
                 tmpl = order[:n_field]

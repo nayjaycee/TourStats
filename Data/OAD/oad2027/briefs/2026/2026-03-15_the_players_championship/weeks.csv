@@ -1,0 +1,25 @@
+event_key,event_name,field_n,etype,cut,table,purse,in_1k,in_3.5k,date
+2026-03-15|THE PLAYERS Championship,THE PLAYERS Championship,122,PLAYERS,65.0,STD,25000000.0,True,True,2026-03-15
+2026-03-22|Valspar Championship,Valspar Championship,135,REG,65.0,STD,9100000.0,True,True,2026-03-22
+2026-03-29|Texas Children's Houston Open,Texas Children's Houston Open,135,REG,65.0,STD,9900000.0,True,True,2026-03-29
+2026-04-05|Valero Texas Open,Valero Texas Open,132,REG,65.0,STD,9800000.0,True,True,2026-04-05
+2026-04-12|Masters Tournament,Masters Tournament,91,MAJOR,50.0,SIG20,22500000.0,True,True,2026-04-12
+2026-04-19|RBC Heritage,RBC Heritage,82,SIG,,SIG18,20000000.0,True,True,2026-04-19
+2026-05-03|Cadillac Championship,Cadillac Championship,72,SIG,,SIG18,20000000.0,True,True,2026-05-03
+2026-05-10|Truist Championship,Truist Championship,72,SIG,,SIG18,20000000.0,True,True,2026-05-10
+2026-05-17|PGA Championship,PGA Championship,156,MAJOR,70.0,SIG18,20500000.0,True,True,2026-05-17
+2026-05-24|THE CJ CUP Byron Nelson,THE CJ CUP Byron Nelson,147,REG,65.0,STD,10300000.0,True,True,2026-05-24
+2026-05-31|Charles Schwab Challenge,Charles Schwab Challenge,132,REG,65.0,STD,9900000.0,True,True,2026-05-31
+2026-06-07|the Memorial Tournament presented by Workday,the Memorial Tournament presented by Workday,72,SIG,50.0,SIG20,20000000.0,True,True,2026-06-07
+2026-06-14|RBC Canadian Open,RBC Canadian Open,146,REG,65.0,STD,9800000.0,True,True,2026-06-14
+2026-06-21|U.S. Open,U.S. Open,155,MAJOR,60.0,SIG20,21500000.0,True,True,2026-06-21
+2026-06-28|Travelers Championship,Travelers Championship,72,SIG,,SIG18,20000000.0,True,True,2026-06-28
+2026-07-05|John Deere Classic,John Deere Classic,144,REG,65.0,STD,8800000.0,True,True,2026-07-05
+2026-07-12|Genesis Scottish Open,Genesis Scottish Open,156,REG,65.0,STD,9000000.0,True,True,2026-07-12
+2026-07-19|The Open Championship,The Open Championship,156,MAJOR,70.0,SIG18,17000000.0,True,True,2026-07-19
+2026-07-26|3M Open,3M Open,144,REG,65.0,STD,8800000.0,True,True,2026-07-26
+2026-08-02|Rocket Classic,Rocket Classic,147,REG,65.0,STD,10000000.0,True,True,2026-08-02
+2026-08-09|Wyndham Championship,Wyndham Championship,147,REG,65.0,STD,8500000.0,True,True,2026-08-09
+2026-08-16|FedEx St. Jude Championship,FedEx St. Jude Championship,69,PLAYOFF,,FSJ,20000000.0,True,True,2026-08-16
+2026-08-23|BMW Championship,BMW Championship,50,PLAYOFF,,FSJ,20000000.0,True,True,2026-08-23
+2026-08-30|TOUR Championship,TOUR Championship,29,TC,,TC,40000000.0,False,True,2026-08-30
