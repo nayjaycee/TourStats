@@ -969,10 +969,11 @@ ID_TO_IMG, NAME_TO_IMG = build_headshot_maps(all_players)
 
 with st.sidebar:
 
-    st.selectbox(
-        "Season", VIEW_SEASONS, key="view_season",
-        format_func=lambda y: f"{y}" + ("" if y == _cfg.SEASON_YEAR else " (replay)"),
-        help="One timeline for the whole app: every tab, including the Week briefs, follows this season and event.",
+    st.markdown("<div class='cc-bluf-label' style='margin-bottom:4px'>Calendar</div>", unsafe_allow_html=True)
+    st.radio(
+        "Year", VIEW_SEASONS, key="view_season", horizontal=True,
+        format_func=lambda y: f"{y}" + ("" if y == _cfg.SEASON_YEAR else " replay"),
+        help="One calendar for the whole app: every tab, including the Week briefs, follows this year and event.",
     )
     sched = schedule.copy()
 
