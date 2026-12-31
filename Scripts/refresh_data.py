@@ -73,6 +73,7 @@ DG_FIELD_URL  = "https://feeds.datagolf.com/field-updates"
 DG_ODDS_URL   = "https://feeds.datagolf.com/betting-tools/outrights"
 DG_PREDS_URL  = "https://feeds.datagolf.com/preds/pre-tournament"
 DG_APPROACH_URL = "https://feeds.datagolf.com/preds/approach-skill"
+DG_RANKINGS_URL = "https://feeds.datagolf.com/preds/get-dg-rankings"   # top 500: DG rank, skill and OWGR
 
 DG_API_KEY = get_secret("DATAGOLF_API_KEY")
 if not DG_API_KEY:
@@ -101,6 +102,7 @@ ALL_PLAYERS_XLSX     = INUSE_DIR / "All_players.xlsx"
 SCHED_XLSX           = _season.SCHED_PATH
 CHANGELOG_PATH       = INUSE_DIR / "data_changelog.json"
 FIELD_STATUS_PATH    = INUSE_DIR / "field_status.json"
+OWGR_RANKINGS_CSV    = INUSE_DIR / "owgr_rankings.csv"
 LIVE_DIR             = DATA_ROOT / "live"
 LIVE_LATEST_PATH     = LIVE_DIR / "live_latest.csv"
 
@@ -363,6 +365,34 @@ def build_finishes(full_path: Path, out_path: Path, year: int = YEAR) -> None:
 
 # ── Blocks ────────────────────────────────────────────────────────────────────
 
+def pull_rankings() -> Optional[pd.DataFrame]:
+    """Current DataGolf top 500 with OWGR, saved to owgr_rankings.csv (Week tab set-aside lists use it)."""
+    try:
+        resp = SESSION.get(DG_RANKINGS_URL, params={"file_format": "json", "key": DG_API_KEY}, timeout=TIMEOUT)
+        resp.raise_for_status()
+        js = resp.json()
+        rows = js.get("rankings", js) if isinstance(js, dict) else js
+        df = pd.DataFrame(rows)
+        if df.empty or "dg_id" not in df or "owgr_rank" not in df:
+            _log("Rankings pull returned no OWGR data")
+            return None
+        keep = [c for c in ["dg_id", "player_name", "owgr_rank", "datagolf_rank", "dg_skill_estimate", "primary_tour", "country"]
+                if c in df.columns]
+        df = df[keep].copy()
+        df["dg_id"] = pd.to_numeric(df["dg_id"], errors="coerce").astype("Int64")
+        df["owgr_rank"] = pd.to_numeric(df["owgr_rank"], errors="coerce")
+        df["pulled_at"] = datetime.now(ET).strftime("%Y-%m-%d %H:%M")
+        if isinstance(js, dict) and js.get("last_updated"):
+            df["dg_updated"] = js["last_updated"]
+        df = df.dropna(subset=["dg_id"]).sort_values("owgr_rank")
+        df.to_csv(OWGR_RANKINGS_CSV, index=False)
+        _log(f"Saved -> {OWGR_RANKINGS_CSV.name} | rows: {len(df):,}")
+        return df
+    except Exception as e:
+        _log(f"Rankings pull failed: {e}")
+        return None
+
+
 def _pull_field(tour_param: str) -> Optional[pd.DataFrame]:
     """Fetch field for the given DataGolf tour param. Returns None on failure."""
     try:
@@ -505,9 +535,16 @@ def run_block1() -> None:
         _log(f"Ownership snapshot skipped: {e}")
 
     # ── OWGR update ───────────────────────────────────────────────────────────
+    # Full current rankings (top 500) first, then this week's field on top; before, only the field's
+    # players were refreshed, so everyone else kept the rank from the last field they were in.
+    owgr_map = {}
+    rk = pull_rankings()
+    if rk is not None:
+        owgr_map.update({int(d): r for d, r in zip(rk["dg_id"], rk["owgr_rank"]) if pd.notna(r)})
     if this_raw is not None:
-        owgr_field = this_raw[["dg_id", "owgr_rank"]].dropna(subset=["dg_id"])
-        owgr_map   = dict(zip(owgr_field["dg_id"].astype(int), owgr_field["owgr_rank"]))
+        owgr_field = this_raw[["dg_id", "owgr_rank"]].dropna(subset=["dg_id", "owgr_rank"])
+        owgr_map.update(dict(zip(owgr_field["dg_id"].astype(int), owgr_field["owgr_rank"])))
+    if owgr_map:
         ap = read_excel(ALL_PLAYERS_XLSX)
         ap["dg_id"] = pd.to_numeric(ap["dg_id"], errors="coerce").astype("Int64")
         ap["owgr"]  = ap.apply(
@@ -525,7 +562,7 @@ def run_block1() -> None:
 
     push_paths = [
         THIS_WEEK_FIELD_CSV, NEXT_WEEK_FIELD_CSV, FIELDS_XLSX,
-        ALL_PLAYERS_XLSX, FIELD_STATUS_PATH, CHANGELOG_PATH, THIS_WEEK_ODDS_CSV,
+        ALL_PLAYERS_XLSX, FIELD_STATUS_PATH, CHANGELOG_PATH, THIS_WEEK_ODDS_CSV, OWGR_RANKINGS_CSV,
         # league files: all of Data/OAD (gitignored model caches excluded) + OAD Board picks
         DATA_ROOT / "OAD", INUSE_DIR / "oad_picks_2027.json",
     ]
@@ -803,6 +840,13 @@ def run_block5() -> None:
     _log("Block 5 complete.")
 
 
+def run_block6() -> None:
+    """OWGR only: current rankings -> owgr_rankings.csv (also part of block 1)."""
+    _log("=== Block 6: OWGR rankings ===")
+    if pull_rankings() is not None:
+        git_push([OWGR_RANKINGS_CSV], f"data: OWGR rankings {datetime.now(ET).strftime('%Y-%m-%d %H:%M ET')}")
+
+
 # ── Entry point ───────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
@@ -829,4 +873,6 @@ if __name__ == "__main__":
         run_block4()
     if 5 in blocks:
         run_block5()
+    if 6 in blocks:
+        run_block6()
     _log("All done.")

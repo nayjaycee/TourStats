@@ -44,8 +44,11 @@ step through league weeks.
 - **Season**: week-by-week log and points vs the leader, paid line and median.
 - **Watchlist**: your tracked players and suggested risers and fallers with 12-month rating trends.
 - **Set-aside**: per league, players held for signature events and above (signature, THE PLAYERS, majors,
-  playoffs, TOUR Championship). Two lists, each with a switch: the model's elite list (its rules, or the top
-  10/15/20/30 by rating) and your own list. The brief and the OAD Board plan with them (`reserve.py`).
+  playoffs, TOUR Championship). Two lists, each with a switch: an automatic list and your own list. The
+  automatic list is the model's elite list (its rules), the top N by rating, the OWGR top N, or players in the
+  top N on both. The brief and the OAD Board plan with them (`reserve.py`). OWGR comes from
+  `Data/in Use/owgr_rankings.csv` (DataGolf's top 500, pulled by `refresh_data.py` block 1, or block 6 on its
+  own); past weeks use the OWGR stored with that week's fields (from February 2026).
 - **League setup**: add or edit a league once you are in (name, window, skipped events, real or scaled scoring,
   missed-cut points, entries, prize table, and which built-in league to plan it like). Stored in
   `Data/OAD/oad2027/leagues.json` (`leagues.py`); press Rebuild now so the board includes it.

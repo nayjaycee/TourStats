@@ -376,7 +376,8 @@ def _setaside_strip(lg, c, names):
     cfg = RES.for_league(lg)
     k = f"{lg}"
     def _save(field, key):
-        RES.save_league(lg, {field: st.session_state[key]})
+        v = st.session_state[key]
+        RES.save_league(lg, RES.option_cfg(v) if field == "auto" else {field: v})
 
     a = b_ = c_ = st.container()
     with a:
@@ -384,14 +385,14 @@ def _setaside_strip(lg, c, names):
                   on_change=_save, args=("mine_on", f"wk_mine_on_{k}"),
                   help="Your own list of players kept for signature events and above. Edit it in the Set-aside view.")
     with b_:
-        st.toggle("Model's elite list", value=cfg["auto_on"], key=f"wk_auto_on_{k}",
+        st.toggle("Automatic list", value=cfg["auto_on"], key=f"wk_auto_on_{k}",
                   on_change=_save, args=("auto_on", f"wk_auto_on_{k}"),
-                  help="The model's held-back list: top-rated players who are also consistent and in form.")
+                  help="Held automatically: the model's elite list (top rated, consistent, in form), the top N by "
+                       "rating, the OWGR top N, or players in the top N on both.")
     with c_:
-        st.selectbox("Model list size", RES.AUTO_CHOICES, index=RES.AUTO_CHOICES.index(int(cfg.get("auto_n", 0) or 0))
-                     if int(cfg.get("auto_n", 0) or 0) in RES.AUTO_CHOICES else 0,
-                     format_func=lambda n: "Model's rules" if not n else f"Top {n} by rating", key=f"wk_auto_n_{k}",
-                     on_change=_save, args=("auto_n", f"wk_auto_n_{k}"), disabled=not cfg["auto_on"],
+        st.selectbox("Automatic list", RES.AUTO_OPTIONS, index=RES.AUTO_OPTIONS.index(RES.option_of(cfg)),
+                     format_func=RES.option_label, key=f"wk_auto_opt_{k}",
+                     on_change=_save, args=("auto", f"wk_auto_opt_{k}"), disabled=not cfg["auto_on"],
                      label_visibility="collapsed")
 
 
@@ -720,7 +721,7 @@ def _render_setaside(b, P, W, names, ranks):
     _sec("Set aside for signature events and above")
     st.caption("Players on a held list are kept out of regular events, so the board only uses them at signature events, "
                "THE PLAYERS, majors, the playoffs and the TOUR Championship. Two lists per league, each with its own switch: "
-               "the model's elite list and your own. Saved on this computer only (Data/OAD/journal/reserve.json).")
+               "an automatic list (the model's elite list, top N by rating, OWGR top N, or top N on both) and your own. Saved on this computer only (Data/OAD/journal/reserve.json).")
     lgs = [lg for lg in _lgs(W) if f"ev_{lg}" in P.columns] or list(REG.active(LIVE_SEASON))
     lg = st.radio("League", lgs, horizontal=True, format_func=_llong, key="wk_res_lg")
     cfg = RES.for_league(lg)
@@ -735,22 +736,27 @@ def _render_setaside(b, P, W, names, ranks):
                               placeholder="Add players to keep for signature events and above")
         on = st.toggle("Use my list", value=cfg["mine_on"], key=f"wk_res_mine_on_{lg}")
     with bcol:
-        st.markdown("**Model's elite list**")
-        auto_on = st.toggle("Use the model's list", value=cfg["auto_on"], key=f"wk_res_auto_on_{lg}")
-        n0 = int(cfg.get("auto_n", 0) or 0)
-        auto_n = st.selectbox("Size", RES.AUTO_CHOICES, index=RES.AUTO_CHOICES.index(n0) if n0 in RES.AUTO_CHOICES else 0,
-                              format_func=lambda n: "Model's rules (top rated, consistent, in form)" if not n else f"Top {n} by rating",
-                              key=f"wk_res_auto_n_{lg}")
+        st.markdown("**Automatic list**")
+        auto_on = st.toggle("Use the automatic list", value=cfg["auto_on"], key=f"wk_res_auto_on_{lg}")
+        auto_opt = st.selectbox("Who goes on it", RES.AUTO_OPTIONS, index=RES.AUTO_OPTIONS.index(RES.option_of(cfg)),
+                                format_func=RES.option_label, key=f"wk_res_auto_opt_{lg}",
+                                help="OWGR: the Official World Golf Ranking (lags form; ex-LIV players rank low). "
+                                     "Rating: the model's current skill rating (PGA TOUR players). Both: only players "
+                                     "high on both lists, which drops names living off old results.")
+        if auto_opt.split(":")[0] in ("owgr", "both"):
+            st.caption(RES.owgr_ranks(b.get("meta", {}).get("asof"))[1])
     if st.button("Save set-aside settings", key=f"wk_res_save_{lg}", type="primary"):
-        RES.save_league(lg, {"mine": [int(x) for x in mine], "mine_on": bool(on), "auto_on": bool(auto_on), "auto_n": int(auto_n)})
+        RES.save_league(lg, {"mine": [int(x) for x in mine], "mine_on": bool(on), "auto_on": bool(auto_on),
+                             **RES.option_cfg(auto_opt)})
         st.success(f"Saved for the {_lname(lg)}. The brief and the OAD Board use it from now on.")
         cfg = RES.for_league(lg)
     held, auto, mine_s = RES.held(b.get("meta", {}), cfg)
-    rows = [{"Player": names.get(d, str(d)), "Rating rank": ranks.get(d), "On": "both" if (d in auto and d in mine_s) else
-             ("model's list" if d in auto else "my list")} for d in held]
+    ow = RES.owgr_ranks(b.get("meta", {}).get("asof"))[0]
+    rows = [{"Player": names.get(d, str(d)), "Rating rank": ranks.get(d), "OWGR": ow.get(d),
+             "On": "both" if (d in auto and d in mine_s) else ("automatic list" if d in auto else "my list")} for d in held]
     st.markdown(f"**Held this week ({len(rows)})**")
     if rows:
-        st.dataframe(pd.DataFrame(rows).sort_values("Rating rank"), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(rows).sort_values(["OWGR", "Rating rank"]), hide_index=True, use_container_width=True)
     else:
         st.caption("Nobody is held: every player can be used at any event.")
 

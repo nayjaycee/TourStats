@@ -162,7 +162,7 @@ def render_oad_board_tab(selected_row=None) -> None:
     liv_blocked = set(meta.get("liv_blocked", []))
     lg_opts = [c[3:] for c in W.columns if c.startswith("in_")]
     lg = st.radio("League", lg_opts, horizontal=True, format_func=lambda x: LEAGUE_LABEL[x], key="oadb_league")
-    # held for premium weeks: the model's list and your set-aside list (Week tab > Set-aside), per their switches
+    # held for premium weeks: the automatic list and your set-aside list (Week tab > Set-aside), per their switches
     shortlist, _auto, _mine = _RES.held(meta, _RES.for_league(lg))
     USE_LIV = _LgMap(lambda k: True)   # per decision.py (Dec 2026)
     if not W[f"in_{lg}"].any() or not bool(W[f"in_{lg}"].iloc[0]):
@@ -280,7 +280,7 @@ def render_oad_board_tab(selected_row=None) -> None:
     if et not in PREMIUM:
         held = [names.get(d) for d in shortlist if d not in used]
         if held:
-            st.caption("Held for premium weeks (model's list and your set-aside list; edit on Week > Set-aside): "
+            st.caption("Held for premium weeks (automatic list and your set-aside list; edit on Week > Set-aside): "
                        + ", ".join(sorted(held)))
 
     # ---- watchlist: who could be a good pick over the next six league weeks

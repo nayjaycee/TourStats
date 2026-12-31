@@ -14,6 +14,9 @@ Opens at `http://localhost:8501`. Python 3.13, virtual env at `.venv/`.
 ## Data Refresh Scripts
 
 ```bash
+# Current OWGR (DataGolf top 500) -> Data/in Use/owgr_rankings.csv (also part of block 1)
+python Scripts/refresh_data.py --blocks 6
+
 # Pull live DraftKings odds from DataGolf (run during tournaments)
 python Scripts/refresh_live_odds.py
 
