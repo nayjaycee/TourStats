@@ -40,8 +40,9 @@ python Scripts/build_2027_schedule.py
 python -m Scripts.oad2027.weekly --asof 2027-01-19
 # After-action for finished 2027 weeks (after the rounds refresh)
 python -m Scripts.oad2027.brief --review 2027
-# Rebuild the 2026 replay archive (~15 min)
+# Rebuild the 2026 replay archive (~15 min), then the practice season data on top of it
 python -m Scripts.oad2027.brief --archive 2026
+python -m Scripts.oad2027.practice --build 2026
 ```
 
 ## Architecture
@@ -62,7 +63,7 @@ Each tab is a self-contained module that receives prepared dataframes and render
 
 | Module | Tab |
 |--------|-----|
-| `week_tab.py` + `watchlist_view.py` + `oad2027/brief.py` | Week (default landing tab): executive brief, after-action, season log, watchlist, set-aside lists, league setup |
+| `week_tab.py` + `watchlist_view.py` + `oad2027/brief.py` | Week (default landing tab): executive brief, after-action, season log, watchlist, set-aside lists, practice season (`practice_view.py`), league setup |
 | `command_center_tab.py` | Command |
 | `tracking_tab.py` + `model_tracking.py` | Tracking (projected vs actual, re-tune, refit) |
 | `course_intel_tab.py` + `course_intel.py` | Course Intel (Course tab, Command) |

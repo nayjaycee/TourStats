@@ -45,10 +45,16 @@ step through league weeks.
 - **Watchlist**: your tracked players and suggested risers and fallers with 12-month rating trends.
 - **Set-aside**: per league, players held for signature events and above (signature, THE PLAYERS, majors,
   playoffs, TOUR Championship). Two lists, each with a switch: an automatic list and your own list. The
-  automatic list is the model's elite list (its rules), the top N by rating, the OWGR top N, or players in the
-  top N on both. The brief and the OAD Board plan with them (`reserve.py`). OWGR comes from
-  `Data/in Use/owgr_rankings.csv` (DataGolf's top 500, pulled by `refresh_data.py` block 1, or block 6 on its
-  own); past weeks use the OWGR stored with that week's fields (from February 2026).
+  automatic list is the model's elite list (its rules), or the top N (any number, 1-60) by OWGR, by rating,
+  or on both. The brief and the OAD Board plan with them (`reserve.py`). OWGR: every refresh
+  (`refresh_data.py` block 1, or block 6 on its own) pulls DataGolf's top 500 into `owgr_rankings.csv` and
+  appends it, dated, to `owgr_history.csv`, so each week uses the ranking from that week. Weeks before the
+  history starts use the OWGR stored with that week's fields (from February 2026).
+- **Practice**: a blind 2026 test season. Pick week by week from what the app showed that Tuesday, with
+  disguised player names; each pick reveals the finish, points, the app's pick, the best available and your
+  rank against the real 2026 entrants. Set-aside lists and planner mode are per run; runs are saved in
+  `Data/OAD/journal/practice.json`. Data: `python -m Scripts.oad2027.practice --build 2026` (results and
+  the real standings after each week, no entrant names) on top of the brief archive.
 - **League setup**: add or edit a league once you are in (name, window, skipped events, real or scaled scoring,
   missed-cut points, entries, prize table, and which built-in league to plan it like). Stored in
   `Data/OAD/oad2027/leagues.json` (`leagues.py`); press Rebuild now so the board includes it.
@@ -61,7 +67,7 @@ with ownership estimated from the real entrants' used players, and assumes the b
 week. Caveat: the ownership and entry models were fitted on data that includes 2026.
 
 Code: `board_logic.py` (planning math shared with the tabs), `board_build.py` (one week's board), `brief.py`,
-`leagues.py` (league registry), `reserve.py` (set-aside lists).
+`leagues.py` (league registry), `reserve.py` (set-aside lists), `practice.py` (practice season data).
 
 ## Weekly decision board (Streamlit "OAD Board" tab)
 

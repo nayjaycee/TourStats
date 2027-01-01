@@ -5,11 +5,13 @@ Stored on this computer only: Data/OAD/journal/reserve.json (gitignored).
     {lg: {"mine_on": bool, "mine": [dg_id, ...],             # your own list
           "auto_on": bool, "auto_by": "model", "auto_n": 0}}  # the automatic list
 auto_by: "model"  the model's elite list (vault.py rules: top rated, consistent, in form)
-         "rating" the top auto_n by the model's rating (PGA TOUR players, top 30 at most)
+         "rating" the top auto_n by the model's rating
          "owgr"   the top auto_n in the Official World Golf Ranking
          "both"   players in the top auto_n on both lists
-OWGR: Data/in Use/owgr_rankings.csv (DataGolf top 500, pulled by refresh_data.py) for the live season;
-for past weeks the OWGR stored with that week's fields (Fields.xlsx, ownership snapshots; from about May 2026).
+auto_n: any number from 1 to 60.
+OWGR: the full DataGolf top 500, dated, from each refresh (owgr_history.csv; owgr_rankings.csv is the latest):
+a week uses the latest pull up to 14 days before it. Weeks with no full pull (before 2027) use the OWGR stored
+with that week's fields (ownership snapshots from Feb 2026, Fields.xlsx), each player's latest before the week.
 """
 from __future__ import annotations
 
@@ -23,10 +25,11 @@ ROOT = Path(__file__).resolve().parents[2]
 PATH = ROOT / "Data" / "OAD" / "journal" / "reserve.json"
 INUSE = ROOT / "Data" / "in Use"
 OWGR_NOW = INUSE / "owgr_rankings.csv"
-DEFAULT = {"mine_on": True, "mine": [], "auto_on": True, "auto_by": "model", "auto_n": 0}
-AUTO_BY = {"model": "Model's rules", "rating": "Top N by rating", "owgr": "Top N by OWGR", "both": "Top N on both"}
-AUTO_N = {"rating": [10, 15, 20, 30], "owgr": [10, 15, 20, 30, 50], "both": [10, 15, 20, 30]}
-AUTO_CHOICES = [0, 10, 15, 20, 30]   # kept for older callers: 0 = model's rules, N = top N by rating
+OWGR_HIST = INUSE / "owgr_history.csv"   # every full rankings pull, dated (refresh_data.py appends)
+DEFAULT = {"mine_on": True, "mine": [], "auto_on": True, "auto_by": "model", "auto_n": 20}
+AUTO_BY = {"model": "Model's rules (top rated, consistent, in form)", "owgr": "OWGR", "rating": "Model rating",
+           "both": "Both OWGR and rating"}
+N_MIN, N_MAX = 1, 60
 
 
 def load() -> dict:
@@ -42,11 +45,9 @@ def for_league(lg: str) -> dict:
     raw = load().get(lg, {})
     cfg = {**DEFAULT, **raw}
     if "auto_by" not in raw:   # older settings: auto_n 0 = model's rules, N = top N by rating
-        cfg["auto_by"] = "model" if not int(cfg.get("auto_n") or 0) else "rating"
-    if cfg["auto_by"] != "model":
-        ns = AUTO_N[cfg["auto_by"]]
-        n = int(cfg.get("auto_n") or 0)
-        cfg["auto_n"] = n if n in ns else ns[1]
+        cfg["auto_by"] = "model" if not int(raw.get("auto_n") or 0) else "rating"
+    n = int(cfg.get("auto_n") or 0)
+    cfg["auto_n"] = min(max(n, N_MIN), N_MAX) if n else DEFAULT["auto_n"]
     return cfg
 
 
@@ -86,16 +87,35 @@ def _history(m1: float, m2: float) -> pd.DataFrame:
     return h.sort_values("date")
 
 
+@lru_cache(maxsize=4)
+def _full(m_now: float, m_hist: float) -> pd.DataFrame:
+    """Every full rankings pull (top 500) with its date: the dated history plus the current file."""
+    parts = []
+    for p in (OWGR_HIST, OWGR_NOW):
+        if p.exists():
+            x = pd.read_csv(p)
+            if {"dg_id", "owgr_rank", "pulled_at"} <= set(x.columns):
+                parts.append(x[["dg_id", "owgr_rank", "pulled_at"]])
+    if not parts:
+        return pd.DataFrame(columns=["dg_id", "owgr_rank", "date"])
+    f = pd.concat(parts).dropna(subset=["dg_id", "owgr_rank"])
+    f["date"] = pd.to_datetime(f.pulled_at, errors="coerce")
+    f["dg_id"] = f.dg_id.astype(int)
+    return f.dropna(subset=["date"]).drop_duplicates(["date", "dg_id"]).sort_values("date")
+
+
 @lru_cache(maxsize=32)
-def _owgr(asof: str, m_now: float, m1: float, m2: float) -> tuple[tuple, str]:
+def _owgr(asof: str, m_now: float, m1: float, m2: float, m_hist: float = 0.0) -> tuple[tuple, str]:
     at = pd.Timestamp(asof) if asof else None
-    if OWGR_NOW.exists():
-        cur = pd.read_csv(OWGR_NOW)
-        pulled = pd.to_datetime(cur.get("pulled_at", pd.Series([None])).iloc[0], errors="coerce")
-        if at is None or pd.isna(pulled) or at >= pulled - pd.Timedelta(days=21):
-            cur = cur.dropna(subset=["dg_id", "owgr_rank"])
-            when = f"{pulled:%b %-d, %Y}" if pd.notna(pulled) else "the last refresh"
-            return tuple(zip(cur.dg_id.astype(int), cur.owgr_rank.astype(int))), f"OWGR as of {when}"
+    full = _full(m_now, m_hist)
+    if len(full):
+        # the latest full pull before the week (up to 3 days after the as-of date, so Tuesday's pull counts),
+        # no more than 14 days old; now = the latest pull
+        ok = full if at is None else full[(full.date <= at + pd.Timedelta(days=3)) & (full.date >= at - pd.Timedelta(days=14))]
+        if len(ok):
+            last = ok[ok.date == ok.date.max()]
+            return (tuple(zip(last.dg_id, last.owgr_rank.astype(int))),
+                    f"OWGR from the full ranking pulled {last.date.iloc[0]:%b %-d, %Y}")
     h = _history(m1, m2)
     if len(h):
         if at is not None:
@@ -119,19 +139,23 @@ def owgr_ranks(asof=None) -> tuple[dict, str]:
     """({dg_id: OWGR rank}, where it came from) as of a date (None = now)."""
     snap = ROOT / "Data" / "OAD" / "ownership_snapshots.csv"
     a = "" if asof is None else pd.Timestamp(asof).strftime("%Y-%m-%d")
-    pairs, label = _owgr(a, _mtime(OWGR_NOW), _mtime(snap), _mtime(INUSE / "Fields.xlsx"))
+    pairs, label = _owgr(a, _mtime(OWGR_NOW), _mtime(snap), _mtime(INUSE / "Fields.xlsx"), _mtime(OWGR_HIST))
     return dict(pairs), label
 
 
 # ── the held set ─────────────────────────────────────────────────────────────
-def held(meta: dict, cfg: dict) -> tuple[set, set, set]:
-    """(all held at non-premium weeks, automatic part, your part) for a board's meta and a league's settings."""
+def held(meta: dict, cfg: dict, ranks: dict | None = None) -> tuple[set, set, set]:
+    """(all held at non-premium weeks, automatic part, your part) for a board's meta and a league's settings.
+    ranks: {dg_id: rating rank} for the whole tour (the brief's rating table); without it the board's top 30."""
     sl = meta.get("shortlist", [])
     auto = set()
     if cfg.get("auto_on", True):
-        by = cfg.get("auto_by") or ("model" if not int(cfg.get("auto_n") or 0) else "rating")
+        by = cfg.get("auto_by") or "model"
         n = int(cfg.get("auto_n") or 0)
-        rating = {int(r["dg_id"]) for r in sl if int(r.get("rating_rank", 999)) <= n}
+        rk = dict(ranks or {})
+        for r in sl:
+            rk.setdefault(int(r["dg_id"]), int(r.get("rating_rank", 999)))
+        rating = {d for d, r in rk.items() if r <= n}
         if by == "model":
             auto = {int(r["dg_id"]) for r in sl if r.get("on_list")}
         elif by == "rating":
@@ -142,24 +166,6 @@ def held(meta: dict, cfg: dict) -> tuple[set, set, set]:
             auto = top if by == "owgr" else (top & rating)
     mine = {int(x) for x in cfg.get("mine", [])} if cfg.get("mine_on", True) else set()
     return auto | mine, auto, mine
-
-
-AUTO_OPTIONS = ["model:0"] + [f"{by}:{n}" for by in ("owgr", "rating", "both") for n in AUTO_N[by]]
-
-
-def option_of(cfg: dict) -> str:
-    return "model:0" if cfg.get("auto_by", "model") == "model" else f"{cfg['auto_by']}:{int(cfg['auto_n'])}"
-
-
-def option_label(opt: str) -> str:
-    by, n = opt.split(":")
-    return {"model": "Model's rules (top rated, consistent, in form)", "rating": f"Top {n} by rating",
-            "owgr": f"OWGR top {n}", "both": f"Top {n} by both OWGR and rating"}[by]
-
-
-def option_cfg(opt: str) -> dict:
-    by, n = opt.split(":")
-    return {"auto_by": by, "auto_n": int(n)}
 
 
 def auto_label(cfg: dict) -> str:

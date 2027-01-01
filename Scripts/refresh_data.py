@@ -103,6 +103,7 @@ SCHED_XLSX           = _season.SCHED_PATH
 CHANGELOG_PATH       = INUSE_DIR / "data_changelog.json"
 FIELD_STATUS_PATH    = INUSE_DIR / "field_status.json"
 OWGR_RANKINGS_CSV    = INUSE_DIR / "owgr_rankings.csv"
+OWGR_HISTORY_CSV     = INUSE_DIR / "owgr_history.csv"   # every pull, dated: replays use the ranking of that week
 LIVE_DIR             = DATA_ROOT / "live"
 LIVE_LATEST_PATH     = LIVE_DIR / "live_latest.csv"
 
@@ -387,6 +388,14 @@ def pull_rankings() -> Optional[pd.DataFrame]:
         df = df.dropna(subset=["dg_id"]).sort_values("owgr_rank")
         df.to_csv(OWGR_RANKINGS_CSV, index=False)
         _log(f"Saved -> {OWGR_RANKINGS_CSV.name} | rows: {len(df):,}")
+        # dated history: one ranking per day (a second pull the same day replaces the first)
+        h = df[["pulled_at", "dg_id", "owgr_rank"] + [c for c in ["datagolf_rank"] if c in df.columns]]
+        if OWGR_HISTORY_CSV.exists():
+            old = pd.read_csv(OWGR_HISTORY_CSV)
+            old = old[old.pulled_at.astype(str).str[:10] != h.pulled_at.iloc[0][:10]]
+            h = pd.concat([old, h], ignore_index=True)
+        h.to_csv(OWGR_HISTORY_CSV, index=False)
+        _log(f"Saved -> {OWGR_HISTORY_CSV.name} | {h.pulled_at.astype(str).str[:10].nunique()} dated rankings")
         return df
     except Exception as e:
         _log(f"Rankings pull failed: {e}")
@@ -562,7 +571,7 @@ def run_block1() -> None:
 
     push_paths = [
         THIS_WEEK_FIELD_CSV, NEXT_WEEK_FIELD_CSV, FIELDS_XLSX,
-        ALL_PLAYERS_XLSX, FIELD_STATUS_PATH, CHANGELOG_PATH, THIS_WEEK_ODDS_CSV, OWGR_RANKINGS_CSV,
+        ALL_PLAYERS_XLSX, FIELD_STATUS_PATH, CHANGELOG_PATH, THIS_WEEK_ODDS_CSV, OWGR_RANKINGS_CSV, OWGR_HISTORY_CSV,
         # league files: all of Data/OAD (gitignored model caches excluded) + OAD Board picks
         DATA_ROOT / "OAD", INUSE_DIR / "oad_picks_2027.json",
     ]
@@ -844,7 +853,7 @@ def run_block6() -> None:
     """OWGR only: current rankings -> owgr_rankings.csv (also part of block 1)."""
     _log("=== Block 6: OWGR rankings ===")
     if pull_rankings() is not None:
-        git_push([OWGR_RANKINGS_CSV], f"data: OWGR rankings {datetime.now(ET).strftime('%Y-%m-%d %H:%M ET')}")
+        git_push([OWGR_RANKINGS_CSV, OWGR_HISTORY_CSV], f"data: OWGR rankings {datetime.now(ET).strftime('%Y-%m-%d %H:%M ET')}")
 
 
 # ── Entry point ───────────────────────────────────────────────────────────────

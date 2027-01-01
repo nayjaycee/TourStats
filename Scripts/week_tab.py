@@ -13,6 +13,8 @@ Views
   Season        week-by-week log of picks, points and rank, with the leader and paid line.
   Watchlist     players you are tracking plus suggested risers (watchlist_view.py).
   Set-aside     players you hold for signature events and above, per league, with on/off switches.
+  Practice      a blind 2026 test season: pick week by week with disguised names, see results and your rank
+                against the real league (practice_view.py).
   League setup  add or edit a league once you are in (leagues.py registry), and rebuild the board.
 
 Briefs: Data/OAD/oad2027/briefs/<season>/<date>_<event>/. 2027 weeks are written by
@@ -48,7 +50,7 @@ NOTES_PATH = JOURNAL / "notes.json"
 LIVE_SEASON = 2027
 ETYPE_LABEL = {"REG": "Regular", "SIG": "Signature", "MAJOR": "Major", "PLAYERS": "THE PLAYERS", "PLAYOFF": "Playoff",
                "TC": "TOUR Championship"}
-VIEWS = ["Brief", "After-action", "Season", "Watchlist", "Set-aside", "League setup"]
+VIEWS = ["Brief", "After-action", "Season", "Watchlist", "Set-aside", "Practice", "League setup"]
 
 usd, fl = BL.usd, BL.fl
 MONEY = st.column_config.NumberColumn(format="compact")   # league points (dollars): 2.4M, 113K
@@ -105,6 +107,15 @@ def _load_brief(d: str, mtime: float):
     for r in b.get("meta", {}).get("shortlist", []):
         ranks.setdefault(int(r["dg_id"]), int(r["rating_rank"]))
     return b, P, W, ranks
+
+
+@st.cache_data(show_spinner=False)
+def _practice_names() -> dict:
+    try:
+        ap = pd.read_excel(ROOT / "Data" / "in Use" / "All_players.xlsx", usecols=["dg_id", "player_name"]).dropna()
+        return {int(d): fl(n) for d, n in zip(ap.dg_id, ap.player_name)}
+    except Exception:
+        return {}
 
 
 def _brief_args(x):
@@ -190,7 +201,7 @@ def _memo(parts):
 
 # ── live replan ──────────────────────────────────────────────────────────────
 def _call(P, W, meta, lg, used, rank, mode, season, ranks):
-    held, auto, mine = RES.held(meta, RES.for_league(lg))
+    held, auto, mine = RES.held(meta, RES.for_league(lg), ranks)
     liv_blocked = set(meta.get("liv_blocked", []))
     wk_total = int(meta.get(f"weeks_total_{lg}", int(W[f"in_{lg}"].sum())))
     wk_done = int(meta.get(f"weeks_done_{lg}", 0))
@@ -376,8 +387,7 @@ def _setaside_strip(lg, c, names):
     cfg = RES.for_league(lg)
     k = f"{lg}"
     def _save(field, key):
-        v = st.session_state[key]
-        RES.save_league(lg, RES.option_cfg(v) if field == "auto" else {field: v})
+        RES.save_league(lg, {field: st.session_state[key]})
 
     a = b_ = c_ = st.container()
     with a:
@@ -390,10 +400,26 @@ def _setaside_strip(lg, c, names):
                   help="Held automatically: the model's elite list (top rated, consistent, in form), the top N by "
                        "rating, the OWGR top N, or players in the top N on both.")
     with c_:
-        st.selectbox("Automatic list", RES.AUTO_OPTIONS, index=RES.AUTO_OPTIONS.index(RES.option_of(cfg)),
-                     format_func=RES.option_label, key=f"wk_auto_opt_{k}",
-                     on_change=_save, args=("auto", f"wk_auto_opt_{k}"), disabled=not cfg["auto_on"],
-                     label_visibility="collapsed")
+        auto_controls(cfg, f"wk_{k}", on_change=_save, disabled=not cfg["auto_on"], compact=True)
+
+
+def auto_controls(cfg, k, on_change=None, disabled=False, compact=False):
+    """Who goes on the automatic list and how many: returns (auto_by, auto_n). With on_change, each change
+    calls on_change(field, widget key) at once (field is "auto_by" or "auto_n")."""
+    bys = list(RES.AUTO_BY)
+    kw = lambda f, key: {"on_change": on_change, "args": (f, key)} if on_change else {}  # noqa: E731
+    by = st.selectbox("Rank by", bys, index=bys.index(cfg.get("auto_by", "model")), format_func=RES.AUTO_BY.get,
+                      key=f"{k}_by", disabled=disabled, **kw("auto_by", f"{k}_by"),
+                      label_visibility="collapsed" if compact else "visible",
+                      help="Model's rules: top rated, consistent and in form (usually 5-8 players). OWGR: the Official "
+                           "World Golf Ranking (lags form; ex-LIV players rank low). Model rating: current skill. Both: "
+                           "only players inside the number on both lists, which drops names living off old results.")
+    n = int(cfg.get("auto_n") or 20)
+    if by != "model":
+        n = st.number_input("How many players", min_value=RES.N_MIN, max_value=RES.N_MAX, value=n, step=1,
+                            key=f"{k}_n", disabled=disabled, **kw("auto_n", f"{k}_n"),
+                            help="Set aside the top N on the chosen ranking.")
+    return by, int(n)
 
 
 def _render_brief(b, P, W, names, season, live, ranks):
@@ -738,19 +764,18 @@ def _render_setaside(b, P, W, names, ranks):
     with bcol:
         st.markdown("**Automatic list**")
         auto_on = st.toggle("Use the automatic list", value=cfg["auto_on"], key=f"wk_res_auto_on_{lg}")
-        auto_opt = st.selectbox("Who goes on it", RES.AUTO_OPTIONS, index=RES.AUTO_OPTIONS.index(RES.option_of(cfg)),
-                                format_func=RES.option_label, key=f"wk_res_auto_opt_{lg}",
-                                help="OWGR: the Official World Golf Ranking (lags form; ex-LIV players rank low). "
-                                     "Rating: the model's current skill rating (PGA TOUR players). Both: only players "
-                                     "high on both lists, which drops names living off old results.")
-        if auto_opt.split(":")[0] in ("owgr", "both"):
+        auto_by, auto_n = auto_controls(cfg, f"wk_res_{lg}")
+        if auto_by in ("owgr", "both"):
             st.caption(RES.owgr_ranks(b.get("meta", {}).get("asof"))[1])
+        prev = RES.held(b.get("meta", {}), {**cfg, "auto_on": auto_on, "auto_by": auto_by, "auto_n": auto_n,
+                                            "mine_on": False}, ranks)[1]
+        st.caption(f"With these settings the automatic list holds {len(prev)} players this week.")
     if st.button("Save set-aside settings", key=f"wk_res_save_{lg}", type="primary"):
         RES.save_league(lg, {"mine": [int(x) for x in mine], "mine_on": bool(on), "auto_on": bool(auto_on),
-                             **RES.option_cfg(auto_opt)})
+                             "auto_by": auto_by, "auto_n": int(auto_n)})
         st.success(f"Saved for the {_lname(lg)}. The brief and the OAD Board use it from now on.")
         cfg = RES.for_league(lg)
-    held, auto, mine_s = RES.held(b.get("meta", {}), cfg)
+    held, auto, mine_s = RES.held(b.get("meta", {}), cfg, ranks)
     ow = RES.owgr_ranks(b.get("meta", {}).get("asof"))[0]
     rows = [{"Player": names.get(d, str(d)), "Rating rank": ranks.get(d), "OWGR": ow.get(d),
              "On": "both" if (d in auto and d in mine_s) else ("automatic list" if d in auto else "my list")} for d in held]
@@ -939,6 +964,13 @@ def render_week_tab(selected_row=None, season: int | None = None) -> None:
 
     if view == "League setup":
         _render_leagues(season)
+        return
+    if view == "Practice":
+        try:
+            from practice_view import render_practice
+        except ImportError:
+            from Scripts.practice_view import render_practice
+        render_practice(_practice_names())
         return
     if view == "Season":
         _render_season(season, briefs) if briefs else st.info(f"No briefs for {season}.")
