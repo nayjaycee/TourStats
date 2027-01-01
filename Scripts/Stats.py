@@ -967,7 +967,25 @@ all_players = supplement_all_players(all_players, rounds_df, version=_cfg.data_v
 
 ID_TO_IMG, NAME_TO_IMG = build_headshot_maps(all_players)
 
+def _back_to_practice():
+    """Sidebar button callback: return from researching a practice week to Week > Practice."""
+    r = st.session_state.pop("_practice_return", None) or {}
+    if r.get("season") in VIEW_SEASONS:
+        st.session_state["view_season"] = r["season"]
+        if r.get("event") is not None:
+            st.session_state[f"event_select_row_id_{r['season']}"] = r["event"]
+    st.session_state["_pending_tab"] = "Week"
+    st.session_state["wk_view"] = "Practice"
+
+
 with st.sidebar:
+    if st.session_state.get("_practice_return"):
+        _pr = st.session_state["_practice_return"]
+        st.markdown(f"<div class='cc-bluf' style='padding:10px 12px;margin-bottom:8px'><div class='cc-bluf-label'>Practice</div>"
+                    f"<div class='cc-bluf-line' style='font-size:13px'>Researching {_pr.get('event_name', 'this week')}. "
+                    f"Names here are real, so try not to think about who won.</div></div>", unsafe_allow_html=True)
+        st.button("Back to practice", on_click=_back_to_practice, type="primary", use_container_width=True,
+                  key="pr_back_btn")
 
     st.markdown("<div class='cc-bluf-label' style='margin-bottom:4px'>Calendar</div>", unsafe_allow_html=True)
     st.selectbox(
@@ -1025,6 +1043,11 @@ with st.sidebar:
                  for r, d in st.session_state["_event_rows"]}
     _opts = sorted(row_ids, key=lambda r: pd.Timestamp(_start_of.get(r)) if _start_of.get(r) is not None and pd.notna(_start_of.get(r))
                    else pd.Timestamp.max)
+    _jump = st.session_state.pop("_pending_event", None)   # (season, start date) from Week > Practice
+    if _jump and int(_jump[0]) == VIEW_SEASON and date_col2:
+        _best = min(st.session_state["_event_rows"], key=lambda r: abs((pd.Timestamp(r[1]) - pd.Timestamp(_jump[1])).days)
+                    if r[1] is not None and pd.notna(r[1]) else 10**6)
+        st.session_state[_ev_key] = int(_best[0])
     if st.session_state.get(_ev_key) not in row_ids:   # first visit to this season: current or next event
         st.session_state[_ev_key] = int(default_row_id)
     selected_row_id = st.selectbox(

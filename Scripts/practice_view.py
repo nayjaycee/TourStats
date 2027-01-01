@@ -277,6 +277,17 @@ def render_practice(names: dict):
             st.rerun()
 
 
+def _jump(lg, w):
+    """Button callback: point the sidebar at this practice week and open Overview; remember where to come back."""
+    cur = st.session_state.get("view_season")
+    st.session_state["_practice_return"] = {"season": cur, "event": st.session_state.get(f"event_select_row_id_{cur}"),
+                                            "lg": lg, "event_name": w["event"]}
+    st.session_state["view_season"] = SEASON
+    st.session_state["_pending_event"] = (SEASON, str(w["start"]))
+    st.session_state["_pending_tab"] = "Overview"
+    st.session_state["pr_lg"] = lg
+
+
 def _week(run, w, lg, nm, res, stand):
     b, P, W, ranks = WT._load_brief(w["dir"], WT.Path(w["dir"], "brief.json").stat().st_mtime)
     meta = b["meta"]
@@ -288,6 +299,9 @@ def _week(run, w, lg, nm, res, stand):
         f" // {SEASON}</div><div class='cc-hero-title'>{_e(w['event'])}</div>"
         f"<div class='cc-hero-meta'>{_e(' · '.join(x for x in [(ctx.get('course') or {}).get('course_name', ''), pd.Timestamp(w['start']).strftime('%b %-d, %Y')] if x))}"
         f" · purse {usd(w['purse'])}</div></div></div>", unsafe_allow_html=True)
+    st.button("Research this week in the app", key=f"pr_jump_{lg}_{w['week']}", on_click=_jump, args=(lg, w),
+              help=f"Moves the whole app to {w['event']} {SEASON} (field, odds and stats as of the week before) and opens "
+                   "Overview. Player names there are real. A Back to practice button waits in the sidebar.")
     modes = list(BL.MODES)
     mode = st.radio("Planner mode", modes, index=modes.index(run.get("mode", "Normal")) if run.get("mode") in modes else 0,
                     horizontal=True,

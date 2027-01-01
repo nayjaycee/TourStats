@@ -674,7 +674,7 @@ def _render_field_snapshot(field_ev, rounds_df, cutoff_dt, id_to_img, field_df=N
 # D - Event history chart + past winners  (with cancelled year support)
 # ─────────────────────────────────────────────────────────────────────────────
 
-def _render_event_history(rounds_df, event_id, course_num) -> None:
+def _render_event_history(rounds_df, event_id, course_num, cutoff_dt=None) -> None:
     _divider()
     st.markdown(_label("Event History"), unsafe_allow_html=True)
     if event_id is None: st.caption("No event_id - history unavailable."); return
@@ -689,6 +689,14 @@ def _render_event_history(rounds_df, event_id, course_num) -> None:
     if "round_date" in r.columns: r["round_date"] = pd.to_datetime(r["round_date"], errors="coerce")
     all_eids = {eid_int} | set(_EVENT_ID_ALIASES.get(eid_int, []))
     r = r[r["event_id"].isin(all_eids)].copy()
+    # one timeline: only editions played before the selected week (a replayed event must not show its own result)
+    if cutoff_dt is not None and pd.notna(pd.Timestamp(cutoff_dt)):
+        cut = pd.Timestamp(cutoff_dt)
+        if "round_date" in r.columns and r["round_date"].notna().any():
+            r = r[r["round_date"].isna() | (r["round_date"] < cut)]
+            r = r[r["year"] < cut.year + 1]
+        else:
+            r = r[r["year"] < cut.year]
     if r.empty: st.caption("No historical data found for this event."); return
 
     score_col = "cum_to_par" if "cum_to_par" in r.columns else ("to_par" if "to_par" in r.columns else None)
@@ -962,6 +970,6 @@ def render_overview_tab(
     _render_course_dna(course_fit_df, course_num, rounds_df=rounds_df)
     with st.spinner("Loading field data…"):
         featured_ids = _render_field_snapshot(field_ev, rounds_df, cutoff_dt, id_to_img or {}, field_df=field_df, all_players_df=all_players)
-    _render_event_history(rounds_df, event_id, course_num)
+    _render_event_history(rounds_df, event_id, course_num, cutoff_dt)
     if weather_api_key and event_id is not None:
         _render_weather_section(weather_api_key, schedule_df, event_id, tee_times_path, featured_dg_ids=featured_ids)

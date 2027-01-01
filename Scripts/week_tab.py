@@ -943,7 +943,9 @@ def render_week_tab(selected_row=None, season: int | None = None) -> None:
     event = str(selected_row.get("event_name", "")) if selected_row is not None else ""
     briefs = _list_briefs(season, _dir_mtime(BRIEFS / str(season))) if (BRIEFS / str(season)).exists() else []
     i = _match(briefs, start)
-    view = st.segmented_control("View", VIEWS, default="Brief", key="wk_view") or "Brief"
+    if st.session_state.get("wk_view") not in VIEWS:
+        st.session_state["wk_view"] = "Brief"
+    view = st.segmented_control("View", VIEWS, key="wk_view") or "Brief"
     if briefs and start is not None and pd.notna(start):
         _nav(season, briefs, i, start)
 
