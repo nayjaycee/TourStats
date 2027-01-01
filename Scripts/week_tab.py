@@ -626,9 +626,6 @@ DECISION_CONFIG = {"Exp. points": MONEY, "Cost to use now": MONEY, "Win %": PCT,
                                                                 "(the raw number shrunk by how many rounds back it)"),
                    "Rating": SG,
                    "Win %": PCT, "Exp. points": MONEY,
-                   **{f"Course {k.upper()}": st.column_config.NumberColumn(format="%+.2f", help=f"SG {k.upper()} per round "
-                                                                            "at this course (PGA TOUR/LIV rounds with ShotLink data)")
-                      for k in ["ott", "app", "arg", "putt"]},
                    **{f"{k.upper()} L24": st.column_config.NumberColumn(format="%+.2f", help=f"SG {k.upper()} per round over "
                                                                           "his last 24 rounds with category data")
                       for k in ["ott", "app", "arg", "putt"]}}
@@ -649,9 +646,6 @@ def decision_df(c, names, extras=None, ranks=None) -> pd.DataFrame:
     df["Exp. points"] = o.ev.values
     df["Course rds"] = col("crs_rds")
     df["Course SG/rd"] = col("crs_sg")
-    for k in BLCATS:
-        df[f"Course {k.upper()}"] = col(f"crs_{k}")
-    df["Course vs rating"] = col("crs_vs")
     df["SG L12"], df["SG L24"], df["SG L40"] = col("l12"), col("l24"), col("l40")
     df["Last 3 vs rating"] = col("last3_vs")
     for k in BLCATS:
@@ -661,6 +655,7 @@ def decision_df(c, names, extras=None, ranks=None) -> pd.DataFrame:
     df["Cost to use now"] = o.cost.values
     df["Plan uses him at"] = o.plan_at.values
     df["Days off"] = col("days_off")
+    df["Course vs rating"] = col("crs_vs")
     df["Course edge"] = o.course_edge.values
     form = list(o.form.values)
     if extras is not None:   # the board's tags need 3 events inside 35 days; fall back to the rolling last 3

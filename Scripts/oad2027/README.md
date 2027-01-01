@@ -51,8 +51,8 @@ step through league weeks.
   appends it, dated, to `owgr_history.csv`, so each week uses the ranking from that week. Weeks before the
   history starts use the OWGR stored with that week's fields (from February 2026).
 - **Decision table** (the practice week and Brief annex D): name, rating rank, verdict, win %, expected points,
-  course history (rounds, SG per round, by category, versus rating), rolling SG (L12/L24/L40, last 3 events,
-  last 24 rounds by category), then the rest. Set-aside players are starred and highlighted, with what using
+  course history (rounds, SG per round), rolling SG (L12/L24/L40, last 3 events, last 24 rounds by
+  category), then the rest (course versus rating and the model's course edge among them). Set-aside players are starred and highlighted, with what using
   one now would cost. In detail: for each option, the plan's numbers (win, top-10,
   miss-cut, ownership, season cost, where the plan uses him) beside rolling form (field-adjusted SG per round
   over his last 12/24/40 rounds and last 3 events, whenever they were, so time off is not penalised; days
