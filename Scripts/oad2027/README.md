@@ -53,7 +53,9 @@ step through league weeks.
 - **Practice**: a blind 2026 test season. Pick week by week from what the app showed that Tuesday, with
   disguised player names; each pick reveals the finish, points, the app's pick, the best available and your
   rank against the real 2026 entrants. "Research this week in the app" moves the whole app to that week
-  (real names) with a Back to practice button in the sidebar. Set-aside lists and planner mode are per run; runs are saved in
+  with a Back to practice button in the sidebar; while researching, every tab draws the practice's fake names
+  and no headshots (`Scripts/blind.py` wraps Streamlit's output functions), and Week, Leagues, Tracking
+  and Data are closed because they would show results. Set-aside lists and planner mode are per run; runs are saved in
   `Data/OAD/journal/practice.json`. Data: `python -m Scripts.oad2027.practice --build 2026` (results and
   the real standings after each week, no entrant names) on top of the brief archive.
 - **League setup**: add or edit a league once you are in (name, window, skipped events, real or scaled scoring,

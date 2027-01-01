@@ -238,7 +238,7 @@ def render_practice(names: dict):
         _start(lg)
         return
     weeks = _weeks(SEASON, lg, _mtime())
-    al = PR.aliases(_all_ids(SEASON, _mtime()), run["seed"])
+    al = PR.alias_map(run["seed"], SEASON)
     reveal = st.session_state.get(f"pr_reveal_{lg}", False)
     blind = run.get("blind", True) and not reveal
     nm = (lambda d: al.get(int(d), f"Player {int(d) % 1000}")) if blind else (lambda d: names.get(int(d), al.get(int(d), str(d))))
@@ -281,7 +281,9 @@ def _jump(lg, w):
     """Button callback: point the sidebar at this practice week and open Overview; remember where to come back."""
     cur = st.session_state.get("view_season")
     st.session_state["_practice_return"] = {"season": cur, "event": st.session_state.get(f"event_select_row_id_{cur}"),
-                                            "lg": lg, "event_name": w["event"]}
+                                            "lg": lg, "event_name": w["event"],
+                                            "seed": _runs().get(lg, {}).get("seed") if _runs().get(lg, {}).get("blind", True)
+                                            and not st.session_state.get(f"pr_reveal_{lg}") else None}
     st.session_state["view_season"] = SEASON
     st.session_state["_pending_event"] = (SEASON, str(w["start"]))
     st.session_state["_pending_tab"] = "Overview"
@@ -301,7 +303,7 @@ def _week(run, w, lg, nm, res, stand):
         f" · purse {usd(w['purse'])}</div></div></div>", unsafe_allow_html=True)
     st.button("Research this week in the app", key=f"pr_jump_{lg}_{w['week']}", on_click=_jump, args=(lg, w),
               help=f"Moves the whole app to {w['event']} {SEASON} (field, odds and stats as of the week before) and opens "
-                   "Overview. Player names there are real. A Back to practice button waits in the sidebar.")
+                   "Overview, with the same fake names and no headshots. A Back to practice button waits in the sidebar.")
     modes = list(BL.MODES)
     mode = st.radio("Planner mode", modes, index=modes.index(run.get("mode", "Normal")) if run.get("mode") in modes else 0,
                     horizontal=True,

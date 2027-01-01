@@ -18,7 +18,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .common import OUT_DIR
+from functools import lru_cache
+
+from .common import OUT_DIR, ROOT
 
 PRACTICE_DIR = OUT_DIR / "practice"
 BRIEFS = OUT_DIR / "briefs"
@@ -40,6 +42,40 @@ def aliases(ids, seed: int) -> dict:
     rnd = random.Random(seed)
     rnd.shuffle(combos)
     return {int(d): combos[i % len(combos)] for i, d in enumerate(sorted({int(x) for x in ids}))}
+
+
+def alias_map(seed: int, season: int = 2026) -> dict:
+    """{dg_id: fake name} for one practice run: every player in the season's boards and results first (same
+    order every time), then everyone else in the player list, never reusing a real player's name."""
+    return dict(_alias_map(int(seed), int(season)))
+
+
+@lru_cache(maxsize=4)
+def _alias_map(seed: int, season: int) -> tuple:
+    base = set()
+    for d in week_dirs(season):
+        base |= set(pd.read_parquet(d / "board.parquet", columns=["dg_id"]).dg_id.astype(int))
+    res, _ = load(season)
+    if res is not None:
+        base |= set(res.dg_id.astype(int))
+    real, extra = set(), []
+    ap = ROOT / "Data" / "in Use" / "All_players.xlsx"
+    if ap.exists():
+        a = pd.read_excel(ap, usecols=["dg_id", "player_name"]).dropna()
+        for n in a.player_name.astype(str):
+            last, _, first = n.partition(",")
+            real |= {n.strip(), f"{first.strip()} {last.strip()}"}
+        extra = sorted(set(a.dg_id.astype(int)) - base)
+    combos = [f"{f} {l}" for f in FIRST for l in LAST]
+    combos = [c for c in combos if c not in real]
+    rnd = random.Random(seed)
+    rnd.shuffle(combos)
+    ids = sorted(base) + extra
+    out = []
+    for i, d in enumerate(ids):
+        c = combos[i % len(combos)]
+        out.append((d, c if i < len(combos) else f"{c} {'II III IV V'.split()[min(i // len(combos) - 1, 3)]}"))
+    return tuple(out)
 
 
 def week_dirs(season: int) -> list[Path]:

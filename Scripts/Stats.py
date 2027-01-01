@@ -967,6 +967,27 @@ all_players = supplement_all_players(all_players, rounds_df, version=_cfg.data_v
 
 ID_TO_IMG, NAME_TO_IMG = build_headshot_maps(all_players)
 
+# ── Blind practice research: while a practice week is being researched, every name is drawn disguised ──
+import blind as _BLIND
+_BLIND.install()
+
+
+@st.cache_resource(show_spinner=False)
+def _practice_blinder(seed: int, version, _ap, _rounds):
+    from oad2027 import practice as _PR
+    real = {}
+    for _df in (_rounds, _ap):
+        if _df is not None and {"dg_id", "player_name"} <= set(_df.columns):
+            _u = _df[["dg_id", "player_name"]].dropna().drop_duplicates()
+            for _d, _n in zip(pd.to_numeric(_u.dg_id, errors="coerce").fillna(-1).astype(int), _u.player_name.astype(str)):
+                real.setdefault(int(_d), set()).add(_n)
+    return _BLIND.Blinder(real, _PR.alias_map(int(seed)))
+
+
+_pr_seed = (st.session_state.get("_practice_return") or {}).get("seed")
+_BLIND.set_active(_practice_blinder(int(_pr_seed), _cfg.data_version(), all_players, rounds_df) if _pr_seed else None)
+PRACTICE_LOCKED_TABS = {"Week", "Leagues", "Tracking", "Data"}   # tabs that would show results or real names
+
 def _back_to_practice():
     """Sidebar button callback: return from researching a practice week to Week > Practice."""
     r = st.session_state.pop("_practice_return", None) or {}
@@ -983,7 +1004,9 @@ with st.sidebar:
         _pr = st.session_state["_practice_return"]
         st.markdown(f"<div class='cc-bluf' style='padding:10px 12px;margin-bottom:8px'><div class='cc-bluf-label'>Practice</div>"
                     f"<div class='cc-bluf-line' style='font-size:13px'>Researching {_pr.get('event_name', 'this week')}. "
-                    f"Names here are real, so try not to think about who won.</div></div>", unsafe_allow_html=True)
+                    + ("Every player has the same fake name as in your practice, and headshots are hidden. "
+                       if _pr.get("seed") else "Names here are real, so try not to think about who won. ")
+                    + "Week, Leagues, Tracking and Data are closed until you go back.</div></div>", unsafe_allow_html=True)
         st.button("Back to practice", on_click=_back_to_practice, type="primary", use_container_width=True,
                   key="pr_back_btn")
 
@@ -1729,6 +1752,11 @@ active_tab = st.segmented_control(
 
 # Week: weekly briefs (prebrief, after-action, season log, watchlist). Reads its own stored files, so it
 # renders here and skips the per-event computation below.
+if st.session_state.get("_practice_return") and active_tab in PRACTICE_LOCKED_TABS:
+    st.info(f"{active_tab} is closed while you research a practice week: it would show results or real names. "
+            "Use Back to practice in the sidebar to return.")
+    st.stop()
+
 if active_tab == "Week":
     from week_tab import render_week_tab
     render_week_tab(selected_row=selected_row, season=SEASON_YEAR)
