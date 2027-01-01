@@ -100,7 +100,7 @@ def _call(P, W, meta, lg, used, rank, mode, cfg, ranks):
     wk_done = int(meta.get(f"weeks_done_{lg}", 0))
     phase = BL.phase_of(wk_done, wk_total)
     beta, alpha, note = BL.settings(lg, mode, phase, rank, SEASON)
-    opts, assign, total, V, q, wks = BL.week_options(P, W, lg, used, held, liv_blocked, beta, alpha, top=25)
+    opts, assign, total, V, q, wks = BL.week_options(P, W, lg, used, held, liv_blocked, beta, alpha, top=40)
     plan, _ = BL.plan_rows(W, q, wks, assign, lg)
     rec = int(assign[wks[0]])
     others = opts[opts.dg_id != rec]
@@ -328,11 +328,12 @@ def _week(run, w, lg, nm, res, stand):
                 f"<div class='cc-bluf-foot'>{_e(c['note'])}"
                 + (f" Held for bigger events: {len(c['held'])} players." if c["held"] else "") + "</div></div>",
                 unsafe_allow_html=True)
-    df = WT._options_df(c, {d: nm(d) for d in o.index})
-    df.insert(1, "Rating rank", [ranks.get(d) for d in c["opts"].dg_id])
-    st.dataframe(df.drop(columns=["Value", "Value there"], errors="ignore"), hide_index=True, use_container_width=True,
-                 column_config={"Exp. points": MONEY, "Cost to use now": MONEY, "Win %": PCT, "Top 10 %": PCT,
-                                "Miss cut %": PCT, "Own % (est.)": PCT})
+    df = WT.decision_df(c, {d: nm(d) for d in o.index}, WT.extras_for(w["dir"]), ranks)
+    st.dataframe(df, hide_index=True, use_container_width=True, column_config=WT.DECISION_CONFIG, height=560)
+    st.caption("Rank = rating rank. SG columns are field-adjusted strokes gained per round on the rating's scale; "
+               "L12/L24/L40 and Last 3 roll back over his last rounds and events whenever they were, so time off "
+               "does not count against anyone. Course columns: rounds here since 2017, SG per round here, and that "
+               "versus what his rating expected; Course edge is what the model actually adds.")
     with st.expander("Rest-of-season plan"):
         pl = pd.DataFrame([{"Date": pd.Timestamp(x["date"]).strftime("%b %-d"), "Event": x["event"],
                             "Type": WT.ETYPE_LABEL.get(x["etype"], x["etype"]), "Plan": nm(x["dg_id"]),

@@ -260,6 +260,63 @@ def write_trends(season):
         print("trend", f.parent.name, flush=True)
 
 
+# ── decision-table stats (rolling form and course history, as of the week) ───
+def week_extras(m, pj, asof, event_key, ids) -> pd.DataFrame:
+    """Per player in this week's field, as of `asof` (field-adjusted SG per round, all tours, the same scale
+    as the rating), with no calendar reset, so time off does not count against anyone:
+      l12/l24/l40   mean over his last 12/24/40 rounds, whenever they were (n_rounds = rounds available)
+      last3         his last 3 events, whenever they were; last3_vs = last3 minus his rating
+      days_off      days since his last event
+      crs_rds       rounds at this course since 2017; crs_sg = SG per round there; crs_vs = per round versus
+                    what his rating at the time expected (the raw edge; the model shrinks it into course_edge)"""
+    asof = pd.Timestamp(asof)
+    ids = pd.Index(sorted({int(x) for x in ids}))
+    r = m.r[(m.r.date < asof) & m.r.dg_id.isin(ids)].sort_values(["date", "round_num"])
+    out = pd.DataFrame(index=ids)
+    g = r.groupby("dg_id").adj_sg
+    out["n_rounds"] = g.size()
+    for n in (12, 24, 40):
+        out[f"l{n}"] = r.groupby("dg_id").tail(n).groupby("dg_id").adj_sg.mean()
+    et = m.event_table()
+    e = et[(et.date < asof) & et.dg_id.isin(ids) & (et.n >= 1)].sort_values("date")
+    t3 = e.groupby("dg_id").tail(3)
+    s3 = t3.assign(x=t3.adj_mean * t3.n).groupby("dg_id").agg(x=("x", "sum"), n=("n", "sum"), k=("date", "size"))
+    out["last3"] = (s3.x / s3.n).where(s3.k >= 2)
+    snap = pj.snapshot(asof).set_index("dg_id")
+    out["rating"] = snap.skill.reindex(ids)
+    out["last3_vs"] = out.last3 - out.rating
+    out["days_off"] = (asof - e.groupby("dg_id").date.max()).dt.days
+    course = pj.course_of.get(event_key)
+    if course is not None:
+        h = pj.et[(pj.et.course == course) & (pj.et.date < asof) & pj.et.dg_id.isin(ids)]
+        ek = et.assign(course=et.event_key.map(pj.course_of))
+        ek = ek[(ek.course == course) & (ek.date < asof) & ek.dg_id.isin(ids)]
+        cg = ek.assign(x=ek.adj_mean * ek.n).groupby("dg_id").agg(x=("x", "sum"), n=("n", "sum"))
+        out["crs_rds"] = cg.n
+        out["crs_sg"] = cg.x / cg.n
+        cv = h.assign(x=h.res * h.n).groupby("dg_id").agg(x=("x", "sum"), n=("n", "sum"))
+        out["crs_vs"] = cv.x / cv.n
+    out["crs_rds"] = out.get("crs_rds", pd.Series(dtype=float)).reindex(ids).fillna(0).astype(int)
+    for c in ("crs_sg", "crs_vs"):
+        if c not in out:
+            out[c] = np.nan
+    return out.rename_axis("dg_id").reset_index().round(3)
+
+
+def write_extras(m, pj, d: "Path"):
+    b = json.load(open(d / "brief.json"))
+    P = pd.read_parquet(d / "board.parquet", columns=["dg_id", "u"])
+    ids = set(P.dg_id.astype(int))
+    week_extras(m, pj, b["asof"], b["event_key"], ids).to_parquet(d / "extras.parquet", compression="zstd")
+
+
+def write_all_extras(season):
+    m, res, pj, names = load_context()
+    for f in sorted((BRIEFS / str(season)).glob("*/brief.json")):
+        write_extras(m, pj, f.parent)
+        print("extras", f.parent.name, flush=True)
+
+
 # ── after-action ─────────────────────────────────────────────────────────────
 def league_picks(season):
     """Real league picks per league for a season (all_picks.parquet), keyed by our league code."""
@@ -433,6 +490,7 @@ def build_archive(season=2026, sims=4000, mode="Normal", limit=None):
                 path[lg]["rank"] = a.get("rank", 0)
         d = save_brief(season, weeks, P, brief)
         write_trend(pj, names, season, d, asof)
+        write_extras(m, pj, d)
         prev_asof = asof
         msg = " | ".join(f"{lg}: {names.get(c['rec'])} -> {rv['leagues'][lg]['pick_fin'] if rv else '?'}, "
                          f"rank {rv['leagues'][lg]['after'].get('rank', '?') if rv else '?'}" for lg, c in brief["leagues"].items())
@@ -484,6 +542,7 @@ def archive_live(pj, m, weeks, P, meta, course_map):
                                                float(lk.get("points", 0) or 0), "Normal", season)
     d = save_brief(season, weeks, P, brief)
     write_trend(pj, names, season, d, meta["asof"])
+    write_extras(m, pj, d)
 
 
 def review_season(season=2027):
@@ -521,7 +580,10 @@ def main():
     ap.add_argument("--sims", type=int, default=4000)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--trends", type=int, help="(re)write rating trends for a season's briefs")
+    ap.add_argument("--extras", type=int, help="(re)write decision-table stats (rolling SG, course history)")
     a = ap.parse_args()
+    if a.extras:
+        write_all_extras(a.extras)
     if a.trends:
         write_trends(a.trends)
     if a.archive:

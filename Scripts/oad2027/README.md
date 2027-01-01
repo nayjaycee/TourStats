@@ -50,6 +50,11 @@ step through league weeks.
   (`refresh_data.py` block 1, or block 6 on its own) pulls DataGolf's top 500 into `owgr_rankings.csv` and
   appends it, dated, to `owgr_history.csv`, so each week uses the ranking from that week. Weeks before the
   history starts use the OWGR stored with that week's fields (from February 2026).
+- **Decision table** (the practice week and Brief annex D): for each option, the plan's numbers (win, top-10,
+  miss-cut, ownership, season cost, where the plan uses him) beside rolling form (field-adjusted SG per round
+  over his last 12/24/40 rounds and last 3 events, whenever they were, so time off is not penalised; days
+  off) and course history (rounds here since 2017, SG per round here, versus his rating, and the model's
+  course edge). Stored per brief as `extras.parquet` (`brief.py --extras <season>` to rebuild).
 - **Practice**: a blind 2026 test season. Pick week by week from what the app showed that Tuesday, with
   disguised player names; each pick reveals the finish, points, the app's pick, the best available and your
   rank against the real 2026 entrants. "Research this week in the app" moves the whole app to that week

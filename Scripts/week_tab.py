@@ -96,6 +96,7 @@ def _list_briefs(season: int, mtime: float) -> list[dict]:
 def _load_brief(d: str, mtime: float):
     d = Path(d)
     b = json.load(open(d / "brief.json"))
+    b["_dir"] = str(d)
     P = pd.read_parquet(d / "board.parquet")
     for c in P.select_dtypes("float32").columns:
         P[c] = P[c].astype("float64")
@@ -563,11 +564,8 @@ def _render_brief(b, P, W, names, season, live, ranks):
     with st.expander("D. Every option this week", expanded=False):
         lg = st.radio("League", list(calls), horizontal=True, format_func=_llong, key=f"wk_lg_{b['event']}")
         c = calls[lg][0]
-        st.dataframe(_options_df(c, names), hide_index=True, use_container_width=True,
-                     column_config={"Value": MONEY, "Exp. points": MONEY, "Value there": MONEY, "Cost to use now": MONEY,
-                                    "Win %": PCT, "Top 10 %": PCT, "Miss cut %": PCT, "Own % (est.)": PCT,
-                                    "Course edge (SG/rd)": st.column_config.NumberColumn(format="%+.2f"),
-                                    "Last 3 events vs rating": st.column_config.NumberColumn(format="%+.2f")})
+        st.dataframe(decision_df(c, names, extras_for(b["_dir"]) if b.get("_dir") else None, ranks), hide_index=True,
+                     use_container_width=True, column_config=DECISION_CONFIG)
         st.caption("Value = chance he plays x (expected points + upside weight x top-5 money), discounted for weeks ahead. "
                    "Cost to use now = season value lost against the best full plan if you pick him this week. "
                    f"Settings: upside {c['beta']:.1f}, chalk fade {c['alpha']:.1f}.")
@@ -596,17 +594,67 @@ def _render_brief(b, P, W, names, season, live, ranks):
             st.caption("Nothing here is locked: the plan is redrawn every week from current form, fields and odds.")
 
 
-def _options_df(c, names):
+@st.cache_data(show_spinner=False)
+def load_extras(d: str, mtime: float) -> pd.DataFrame | None:
+    """Rolling form and course history for a brief (brief.py week_extras), or None for older briefs."""
+    p = Path(d) / "extras.parquet"
+    return pd.read_parquet(p).set_index("dg_id") if p.exists() else None
+
+
+def extras_for(d) -> pd.DataFrame | None:
+    p = Path(d) / "extras.parquet"
+    return load_extras(str(d), p.stat().st_mtime) if p.exists() else None
+
+
+SG = st.column_config.NumberColumn(format="%+.2f")
+DECISION_CONFIG = {"Exp. points": MONEY, "Cost to use now": MONEY, "Win %": PCT, "Top 10 %": PCT, "Miss cut %": PCT,
+                   "Own % (est.)": PCT,
+                   "SG L12": st.column_config.NumberColumn(format="%+.2f", help="Field-adjusted SG per round over his last "
+                                                           "12 rounds, whenever they were (all tours, same scale as the rating)"),
+                   "SG L24": SG, "SG L40": SG,
+                   "Last 3 vs rating": st.column_config.NumberColumn(format="%+.2f", help="His last 3 events, whenever they "
+                                                                     "were, minus his rating (no calendar cut-off)"),
+                   "Days off": st.column_config.NumberColumn(format="%d", help="Days since his last event"),
+                   "Course rds": st.column_config.NumberColumn(format="%d", help="Rounds at this course since 2017"),
+                   "Course SG/rd": st.column_config.NumberColumn(format="%+.2f", help="Field-adjusted SG per round here"),
+                   "Course vs rating": st.column_config.NumberColumn(format="%+.2f", help="Per round here versus what his "
+                                                                     "rating at the time expected (raw)"),
+                   "Course edge": st.column_config.NumberColumn(format="%+.2f", help="What the model adds for this course "
+                                                                "(the raw number shrunk by how many rounds back it)"),
+                   "Rating": SG}
+
+
+def decision_df(c, names, extras=None, ranks=None) -> pd.DataFrame:
+    """One table to decide from: the plan's view of each option plus rolling form and course history."""
     o = c["opts"].copy()
-    o.insert(0, "Player", o.dg_id.map(lambda d: names.get(d, str(d))))
-    o = o.rename(columns={"verdict": "Verdict", "form": "Form", "value": "Value", "ev": "Exp. points", "pwin": "Win %",
-                          "ptop10": "Top 10 %", "pmc": "Miss cut %", "own": "Own % (est.)", "plan_at": "Plan uses him at",
-                          "plan_val": "Value there", "cost": "Cost to use now", "course_edge": "Course edge (SG/rd)",
-                          "heat": "Last 3 events vs rating"})
-    for col in ["Win %", "Top 10 %", "Miss cut %", "Own % (est.)"]:
-        o[col] = o[col] * 100
-    o = pd.concat([o[o.Verdict == "Pick"], o[o.Verdict != "Pick"]])
-    return o.drop(columns=["dg_id"])
+    ids = o.dg_id.astype(int)
+    df = pd.DataFrame({"Player": ids.map(lambda d: names.get(d, str(d))).values})
+    if ranks is not None:
+        df["Rank"] = [ranks.get(d) for d in ids]
+    df["Verdict"] = o.verdict.values
+    df["Win %"], df["Top 10 %"], df["Miss cut %"] = o.pwin.values * 100, o.ptop10.values * 100, o.pmc.values * 100
+    df["Own % (est.)"] = o.own.values * 100
+    df["Cost to use now"] = o.cost.values
+    df["Plan uses him at"] = o.plan_at.values
+    if extras is not None:
+        x = extras.reindex(ids)
+        for a, b in [("l12", "SG L12"), ("l24", "SG L24"), ("l40", "SG L40"), ("last3_vs", "Last 3 vs rating"),
+                     ("days_off", "Days off"), ("crs_rds", "Course rds"), ("crs_sg", "Course SG/rd"),
+                     ("crs_vs", "Course vs rating")]:
+            df[b] = x[a].values
+    df["Course edge"] = o.course_edge.values
+    form = list(o.form.values)
+    if extras is not None:   # the board's tags need 3 events inside 35 days; fall back to the rolling last 3
+        for i, (f, v, off) in enumerate(zip(form, df["Last 3 vs rating"], df["Days off"])):
+            tags = [f] if f else []
+            if not f and pd.notna(v):
+                tags += ["on fire"] if v >= 1.25 else ["hot"] if v >= 0.5 else ["cold"] if v <= -0.75 else []
+            if pd.notna(off) and off >= 60:
+                tags.append(f"{int(off)} days off")
+            form[i] = ", ".join(tags)
+    df["Form"] = form
+    df["Exp. points"] = o.ev.values
+    return pd.concat([df[df.Verdict == "Pick"], df[df.Verdict != "Pick"]])
 
 
 def _lock_in(b, lg, c, names):
