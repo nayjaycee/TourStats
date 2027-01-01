@@ -208,12 +208,15 @@ def _call(P, W, meta, lg, used, rank, mode, season, ranks):
     wk_done = int(meta.get(f"weeks_done_{lg}", 0))
     phase = BL.phase_of(wk_done, wk_total)
     beta, alpha, note = BL.settings(lg, mode, phase, rank, season)
-    opts, assign, total, V, q, wks = BL.week_options(P, W, lg, used, held, liv_blocked, beta, alpha, top=25)
+    opts, assign, total, V, q, wks = BL.week_options(P, W, lg, used, held, liv_blocked, beta, alpha, top=25,
+                                                     held_rows=True)
+    table = opts
+    opts = opts[opts.verdict != "Set aside"]
     plan, exp_wins = BL.plan_rows(W, q, wks, assign, lg)
     rec = int(assign[wks[0]])
     lesser = BL.lesser_option(V, q, wks, total, ranks, rec)
     others = opts[opts.dg_id != rec]
-    return {"opts": opts, "assign": assign, "total": total, "q": q, "weeks": wks, "plan": plan, "exp_wins": exp_wins,
+    return {"opts": opts, "table": table, "assign": assign, "total": total, "q": q, "weeks": wks, "plan": plan, "exp_wins": exp_wins,
             "rec": rec, "phase": phase, "note": note, "wk_done": wk_done, "wk_total": wk_total,
             "beta": beta, "alpha": alpha, "held": held, "auto": auto, "mine": mine, "lesser": lesser,
             "margin": float(others.cost.iloc[0]) if len(others) else np.nan}
@@ -564,8 +567,7 @@ def _render_brief(b, P, W, names, season, live, ranks):
     with st.expander("D. Every option this week", expanded=False):
         lg = st.radio("League", list(calls), horizontal=True, format_func=_llong, key=f"wk_lg_{b['event']}")
         c = calls[lg][0]
-        st.dataframe(decision_df(c, names, extras_for(b["_dir"]) if b.get("_dir") else None, ranks), hide_index=True,
-                     use_container_width=True, column_config=DECISION_CONFIG)
+        decision_table(decision_df(c, names, extras_for(b["_dir"]) if b.get("_dir") else None, ranks))
         st.caption("Value = chance he plays x (expected points + upside weight x top-5 money), discounted for weeks ahead. "
                    "Cost to use now = season value lost against the best full plan if you pick him this week. "
                    f"Settings: upside {c['beta']:.1f}, chalk fade {c['alpha']:.1f}.")
@@ -607,6 +609,7 @@ def extras_for(d) -> pd.DataFrame | None:
 
 
 SG = st.column_config.NumberColumn(format="%+.2f")
+BLCATS = ["ott", "app", "arg", "putt"]
 DECISION_CONFIG = {"Exp. points": MONEY, "Cost to use now": MONEY, "Win %": PCT, "Top 10 %": PCT, "Miss cut %": PCT,
                    "Own % (est.)": PCT,
                    "SG L12": st.column_config.NumberColumn(format="%+.2f", help="Field-adjusted SG per round over his last "
@@ -621,27 +624,43 @@ DECISION_CONFIG = {"Exp. points": MONEY, "Cost to use now": MONEY, "Win %": PCT,
                                                                      "rating at the time expected (raw)"),
                    "Course edge": st.column_config.NumberColumn(format="%+.2f", help="What the model adds for this course "
                                                                 "(the raw number shrunk by how many rounds back it)"),
-                   "Rating": SG}
+                   "Rating": SG,
+                   "Win %": PCT, "Exp. points": MONEY,
+                   **{f"Course {k.upper()}": st.column_config.NumberColumn(format="%+.2f", help=f"SG {k.upper()} per round "
+                                                                            "at this course (PGA TOUR/LIV rounds with ShotLink data)")
+                      for k in ["ott", "app", "arg", "putt"]},
+                   **{f"{k.upper()} L24": st.column_config.NumberColumn(format="%+.2f", help=f"SG {k.upper()} per round over "
+                                                                          "his last 24 rounds with category data")
+                      for k in ["ott", "app", "arg", "putt"]}}
 
 
 def decision_df(c, names, extras=None, ranks=None) -> pd.DataFrame:
-    """One table to decide from: the plan's view of each option plus rolling form and course history."""
-    o = c["opts"].copy()
+    """One table to decide from: the plan's view of each option plus course history and form.
+    Players on a set-aside list (held for signature events and above) are starred."""
+    o = c.get("table", c["opts"]).copy()
     ids = o.dg_id.astype(int)
-    df = pd.DataFrame({"Player": ids.map(lambda d: names.get(d, str(d))).values})
-    if ranks is not None:
-        df["Rank"] = [ranks.get(d) for d in ids]
+    held = set(c.get("held") or [])
+    x = extras.reindex(ids) if extras is not None else pd.DataFrame(index=ids)
+    col = lambda k: x[k].values if k in x else np.nan  # noqa: E731
+    df = pd.DataFrame({"Player": [("\u2605 " if d in held else "") + names.get(d, str(d)) for d in ids]})
+    df["Rank"] = [ranks.get(d) for d in ids] if ranks is not None else np.nan
     df["Verdict"] = o.verdict.values
-    df["Win %"], df["Top 10 %"], df["Miss cut %"] = o.pwin.values * 100, o.ptop10.values * 100, o.pmc.values * 100
+    df["Win %"] = o.pwin.values * 100
+    df["Exp. points"] = o.ev.values
+    df["Course rds"] = col("crs_rds")
+    df["Course SG/rd"] = col("crs_sg")
+    for k in BLCATS:
+        df[f"Course {k.upper()}"] = col(f"crs_{k}")
+    df["Course vs rating"] = col("crs_vs")
+    df["SG L12"], df["SG L24"], df["SG L40"] = col("l12"), col("l24"), col("l40")
+    df["Last 3 vs rating"] = col("last3_vs")
+    for k in BLCATS:
+        df[f"{k.upper()} L24"] = col(f"r24_{k}")
+    df["Top 10 %"], df["Miss cut %"] = o.ptop10.values * 100, o.pmc.values * 100
     df["Own % (est.)"] = o.own.values * 100
     df["Cost to use now"] = o.cost.values
     df["Plan uses him at"] = o.plan_at.values
-    if extras is not None:
-        x = extras.reindex(ids)
-        for a, b in [("l12", "SG L12"), ("l24", "SG L24"), ("l40", "SG L40"), ("last3_vs", "Last 3 vs rating"),
-                     ("days_off", "Days off"), ("crs_rds", "Course rds"), ("crs_sg", "Course SG/rd"),
-                     ("crs_vs", "Course vs rating")]:
-            df[b] = x[a].values
+    df["Days off"] = col("days_off")
     df["Course edge"] = o.course_edge.values
     form = list(o.form.values)
     if extras is not None:   # the board's tags need 3 events inside 35 days; fall back to the rolling last 3
@@ -653,16 +672,32 @@ def decision_df(c, names, extras=None, ranks=None) -> pd.DataFrame:
                 tags.append(f"{int(off)} days off")
             form[i] = ", ".join(tags)
     df["Form"] = form
-    df["Exp. points"] = o.ev.values
-    return pd.concat([df[df.Verdict == "Pick"], df[df.Verdict != "Pick"]])
+    if extras is None:
+        df = df.dropna(axis=1, how="all")
+    df = pd.concat([df[df.Verdict == "Pick"], df[df.Verdict != "Pick"]]).reset_index(drop=True)
+    return df
 
+
+def decision_table(df: pd.DataFrame, height=None):
+    """Draw a decision table with set-aside players highlighted."""
+    def _row(r):
+        on = str(r["Player"]).startswith("\u2605")
+        return ["background-color: rgba(250, 204, 21, 0.13)" if on else ""] * len(r)
+    kw = {"height": height} if height else {}
+    st.dataframe(df.style.apply(_row, axis=1), hide_index=True, use_container_width=True,
+                 column_config=DECISION_CONFIG, **kw)
+    if df.Player.astype(str).str.startswith("\u2605").any():
+        st.caption("\u2605 Highlighted = on a set-aside list (held for signature events and above). "
+                   "The plan only uses them at premium weeks; you can still pick them. Their cost to use now is what "
+                   "breaking the hold costs over the season; a negative number means using him now would add that much "
+                   "and only the set-aside list is keeping him out.")
 
 def _lock_in(b, lg, c, names):
     picks = _picks()
     lk = _pkey(lg)
     picks.setdefault(lk, {"name": _lname(lg), "used_players": [], "points": 0})
     locked = [x for x in picks[lk].get("picks", []) if x.get("event") == b["event"]]
-    opts = [int(d) for d in c["opts"].dg_id]
+    opts = [int(d) for d in c.get("table", c["opts"]).dg_id]
     cur = int(locked[-1]["dg_id"]) if locked else c["rec"]
     if cur not in opts:
         opts = [cur] + opts

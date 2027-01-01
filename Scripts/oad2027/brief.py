@@ -261,6 +261,23 @@ def write_trends(season):
 
 
 # ── decision-table stats (rolling form and course history, as of the week) ───
+CATS = ["ott", "app", "arg", "putt"]
+_CAT_ROUNDS = None
+
+
+def cat_rounds() -> pd.DataFrame:
+    """Rounds with SG by category (PGA TOUR and LIV; DP World rounds have none), with event_key and course."""
+    global _CAT_ROUNDS
+    if _CAT_ROUNDS is None:
+        from .common import ROUNDS_ALL
+        r = pd.read_csv(ROUNDS_ALL, usecols=["dg_id", "event_completed", "event_name", "round_num"] + [f"sg_{c}" for c in CATS],
+                        low_memory=False).dropna(subset=["sg_app"])
+        r["date"] = pd.to_datetime(r.event_completed, errors="coerce")
+        r["event_key"] = r.date.dt.strftime("%Y-%m-%d") + "|" + r.event_name.astype(str)
+        _CAT_ROUNDS = r.dropna(subset=["date"]).sort_values(["date", "round_num"])
+    return _CAT_ROUNDS
+
+
 def week_extras(m, pj, asof, event_key, ids) -> pd.DataFrame:
     """Per player in this week's field, as of `asof` (field-adjusted SG per round, all tours, the same scale
     as the rating), with no calendar reset, so time off does not count against anyone:
@@ -300,6 +317,19 @@ def week_extras(m, pj, asof, event_key, ids) -> pd.DataFrame:
     for c in ("crs_sg", "crs_vs"):
         if c not in out:
             out[c] = np.nan
+    # SG by category (raw, versus the field that round): last 24 rounds that have it, and at this course
+    cr = cat_rounds()
+    cr = cr[(cr.date < asof) & cr.dg_id.isin(ids)]
+    t24 = cr.groupby("dg_id").tail(24).groupby("dg_id")
+    for c in CATS:
+        out[f"r24_{c}"] = t24[f"sg_{c}"].mean()
+    if course is not None:
+        cc = cr[cr.event_key.map(pj.course_of) == course].groupby("dg_id")
+        for c in CATS:
+            out[f"crs_{c}"] = cc[f"sg_{c}"].mean()
+    for c in CATS:
+        if f"crs_{c}" not in out:
+            out[f"crs_{c}"] = np.nan
     return out.rename_axis("dg_id").reset_index().round(3)
 
 

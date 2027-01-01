@@ -100,12 +100,15 @@ def _call(P, W, meta, lg, used, rank, mode, cfg, ranks):
     wk_done = int(meta.get(f"weeks_done_{lg}", 0))
     phase = BL.phase_of(wk_done, wk_total)
     beta, alpha, note = BL.settings(lg, mode, phase, rank, SEASON)
-    opts, assign, total, V, q, wks = BL.week_options(P, W, lg, used, held, liv_blocked, beta, alpha, top=40)
+    opts, assign, total, V, q, wks = BL.week_options(P, W, lg, used, held, liv_blocked, beta, alpha, top=40,
+                                                     held_rows=True)
+    table = opts
+    opts = opts[opts.verdict != "Set aside"]
     plan, _ = BL.plan_rows(W, q, wks, assign, lg)
     rec = int(assign[wks[0]])
     others = opts[opts.dg_id != rec]
     cur = q[(q.u == wks[0]) & (q.val > BL.BIG / 2)].sort_values("val", ascending=False)
-    return {"opts": opts, "rec": rec, "plan": plan, "note": note, "held": held, "phase": phase,
+    return {"opts": opts, "table": table, "rec": rec, "plan": plan, "note": note, "held": held, "phase": phase,
             "margin": float(others.cost.iloc[0]) if len(others) else np.nan, "order": cur.dg_id.astype(int).tolist()}
 
 
@@ -328,8 +331,8 @@ def _week(run, w, lg, nm, res, stand):
                 f"<div class='cc-bluf-foot'>{_e(c['note'])}"
                 + (f" Held for bigger events: {len(c['held'])} players." if c["held"] else "") + "</div></div>",
                 unsafe_allow_html=True)
-    df = WT.decision_df(c, {d: nm(d) for d in o.index}, WT.extras_for(w["dir"]), ranks)
-    st.dataframe(df, hide_index=True, use_container_width=True, column_config=WT.DECISION_CONFIG, height=560)
+    df = WT.decision_df(c, {int(d): nm(d) for d in c["table"].dg_id}, WT.extras_for(w["dir"]), ranks)
+    WT.decision_table(df, height=560)
     st.caption("Rank = rating rank. SG columns are field-adjusted strokes gained per round on the rating's scale; "
                "L12/L24/L40 and Last 3 roll back over his last rounds and events whenever they were, so time off "
                "does not count against anyone. Course columns: rounds here since 2017, SG per round here, and that "

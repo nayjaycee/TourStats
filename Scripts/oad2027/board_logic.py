@@ -193,8 +193,10 @@ def form_tags(x) -> list[str]:
     return tags
 
 
-def week_options(P, W, lg, used, shortlist, liv_blocked, beta, alpha, top=12, pins=None, bans=None):
+def week_options(P, W, lg, used, shortlist, liv_blocked, beta, alpha, top=12, pins=None, bans=None, held_rows=False):
     """This week's options with the plan's view of each player (numeric columns).
+    held_rows: also list set-aside players in this week's field (verdict "Set aside"), with what using one
+    now would cost over the season.
 
     Returns (options DataFrame, assign {u: dg_id}, total plan value, V, q, weeks)."""
     V, q, weeks = value_matrix(P, W, lg, set(used), shortlist, liv_blocked, beta, alpha, pins, bans)
@@ -224,7 +226,27 @@ def week_options(P, W, lg, used, shortlist, liv_blocked, beta, alpha, top=12, pi
                     "ev": g(x, "ev", lg), "pwin": x.pwin, "ptop10": x.ptop10, "pmc": g(x, "pmc", lg),
                     "own": own if pd.notna(own) else np.nan, "plan_at": keep_ev, "plan_val": keep_val, "cost": cost,
                     "course_edge": getattr(x, "course_edge", 0.0), "heat": getattr(x, "heat", np.nan)})
-    return pd.DataFrame(out), assign, total, V, q, weeks
+    if held_rows and W.etype[cur_u] not in PREMIUM:
+        hq = q[(q.u == cur_u) & q.dg_id.isin(set(shortlist)) & ~q.dg_id.isin([o["dg_id"] for o in out])]
+        for x in rows(hq):
+            d = int(x.dg_id)
+            raw = x.p * (g(x, "ev", lg) + beta * g(x, "evtop", lg))
+            if alpha and pd.notna(g(x, "own", lg)):
+                raw *= 1 - alpha * g(x, "own", lg)
+            if d not in V.index:
+                continue
+            V2 = V.copy()
+            V2[cur_u] = BIG
+            V2.loc[d, cur_u] = raw
+            fu = inv.get(d)
+            own = g(x, "own", lg)
+            out.append({"dg_id": d, "verdict": "Set aside", "form": ", ".join(form_tags(x)), "value": raw,
+                        "ev": g(x, "ev", lg), "pwin": x.pwin, "ptop10": x.ptop10, "pmc": g(x, "pmc", lg),
+                        "own": own if pd.notna(own) else np.nan,
+                        "plan_at": W.event_name[fu] if fu is not None else "", "plan_val": V.loc[d, fu] if fu is not None else np.nan,
+                        "cost": total - solve(V2)[1], "course_edge": getattr(x, "course_edge", 0.0),
+                        "heat": getattr(x, "heat", np.nan)})
+    return pd.DataFrame(out).sort_values("value", ascending=False, kind="stable"), assign, total, V, q, weeks
 
 
 def lesser_option(V, q, weeks, total, ranks: dict, rec: int, min_rank: int = 40):
